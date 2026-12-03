@@ -1,0 +1,3216 @@
+{
+  "commit": "f16823ef76f806bd2765d0f32e18d5f3810bfac8",
+  "case": "S000325",
+  "health": {
+    "status": "ok",
+    "app": "PVPT Executive Demo",
+    "mode": "DEMO_SYNTHETIC",
+    "storage": "sqlite"
+  },
+  "steps": [
+    {
+      "step": "scenario",
+      "method": "GET",
+      "path": "/scenarios/S000325",
+      "request": null,
+      "http": 200,
+      "response": {
+        "id": "S000325",
+        "anchor": "PUB-THERMAL-MGG72-SH2",
+        "stage": "quality_fat",
+        "resource": "test_cell",
+        "option": "alternate",
+        "profile": "approved",
+        "variant": 0,
+        "gate": "FEASIBLE",
+        "decision": "APPROVED",
+        "execution": "COMPLETED",
+        "outcome": "VERIFIED",
+        "data_class": "DEMO_SYNTHETIC",
+        "anchor_details": {
+          "id": "PUB-THERMAL-MGG72-SH2",
+          "family": "THERMAL_GENERATORS",
+          "provenance": "PUBLIC_CATALOGUE"
+        },
+        "event": [
+          {
+            "scenario": "S000325",
+            "sequence": 1,
+            "actor": "OWNER",
+            "action": "BASELINE",
+            "status": "FROZEN"
+          },
+          {
+            "scenario": "S000325",
+            "sequence": 2,
+            "actor": "EXPERT",
+            "action": "DETECTION",
+            "status": "REPORTED"
+          },
+          {
+            "scenario": "S000325",
+            "sequence": 3,
+            "actor": "ASSESSOR",
+            "action": "ASSESS",
+            "status": "FEASIBLE"
+          },
+          {
+            "scenario": "S000325",
+            "sequence": 4,
+            "actor": "DECIDER",
+            "action": "DECIDE",
+            "status": "APPROVED"
+          },
+          {
+            "scenario": "S000325",
+            "sequence": 5,
+            "actor": "EXECUTOR",
+            "action": "EXECUTE",
+            "status": "COMPLETED"
+          },
+          {
+            "scenario": "S000325",
+            "sequence": 6,
+            "actor": "REVIEWER",
+            "action": "OBSERVE",
+            "status": "VERIFIED"
+          },
+          {
+            "scenario": "S000325",
+            "sequence": 7,
+            "actor": "OWNER",
+            "action": "LESSON",
+            "status": "CAPTURED"
+          }
+        ],
+        "effect": [
+          {
+            "scenario": "S000325",
+            "node": "engineering",
+            "baseline": 4,
+            "without_action": 4,
+            "proposed": 4,
+            "current_forecast": 4,
+            "observed": 4
+          },
+          {
+            "scenario": "S000325",
+            "node": "procurement",
+            "baseline": 8,
+            "without_action": 8,
+            "proposed": 8,
+            "current_forecast": 8,
+            "observed": 8
+          },
+          {
+            "scenario": "S000325",
+            "node": "stock_release",
+            "baseline": 12,
+            "without_action": 12,
+            "proposed": 12,
+            "current_forecast": 12,
+            "observed": 12
+          },
+          {
+            "scenario": "S000325",
+            "node": "manufacturing",
+            "baseline": 16,
+            "without_action": 16,
+            "proposed": 16,
+            "current_forecast": 16,
+            "observed": 16
+          },
+          {
+            "scenario": "S000325",
+            "node": "quality_fat",
+            "baseline": 20,
+            "without_action": 23,
+            "proposed": 21,
+            "current_forecast": 21,
+            "observed": 21
+          },
+          {
+            "scenario": "S000325",
+            "node": "dispatch",
+            "baseline": 24,
+            "without_action": 27,
+            "proposed": 25,
+            "current_forecast": 25,
+            "observed": 25
+          },
+          {
+            "scenario": "S000325",
+            "node": "acceptance",
+            "baseline": 28,
+            "without_action": 31,
+            "proposed": 29,
+            "current_forecast": 29,
+            "observed": 29
+          },
+          {
+            "scenario": "S000325",
+            "node": "collection",
+            "baseline": 32,
+            "without_action": 35,
+            "proposed": 33,
+            "current_forecast": 33,
+            "observed": 33
+          },
+          {
+            "scenario": "S000325",
+            "node": "donor_delivery",
+            "baseline": 24,
+            "without_action": 24,
+            "proposed": 24,
+            "current_forecast": 24,
+            "observed": null
+          }
+        ],
+        "directEffects": [
+          {
+            "scenario": "S000325",
+            "node": "engineering",
+            "baseline": 4,
+            "without_action": 4,
+            "proposed": 4,
+            "current_forecast": 4,
+            "observed": 4
+          },
+          {
+            "scenario": "S000325",
+            "node": "procurement",
+            "baseline": 8,
+            "without_action": 8,
+            "proposed": 8,
+            "current_forecast": 8,
+            "observed": 8
+          },
+          {
+            "scenario": "S000325",
+            "node": "stock_release",
+            "baseline": 12,
+            "without_action": 12,
+            "proposed": 12,
+            "current_forecast": 12,
+            "observed": 12
+          },
+          {
+            "scenario": "S000325",
+            "node": "manufacturing",
+            "baseline": 16,
+            "without_action": 16,
+            "proposed": 16,
+            "current_forecast": 16,
+            "observed": 16
+          },
+          {
+            "scenario": "S000325",
+            "node": "quality_fat",
+            "baseline": 20,
+            "without_action": 23,
+            "proposed": 21,
+            "current_forecast": 21,
+            "observed": 21
+          },
+          {
+            "scenario": "S000325",
+            "node": "dispatch",
+            "baseline": 24,
+            "without_action": 27,
+            "proposed": 25,
+            "current_forecast": 25,
+            "observed": 25
+          },
+          {
+            "scenario": "S000325",
+            "node": "acceptance",
+            "baseline": 28,
+            "without_action": 31,
+            "proposed": 29,
+            "current_forecast": 29,
+            "observed": 29
+          },
+          {
+            "scenario": "S000325",
+            "node": "collection",
+            "baseline": 32,
+            "without_action": 35,
+            "proposed": 33,
+            "current_forecast": 33,
+            "observed": 33
+          }
+        ],
+        "optionSideEffects": [
+          {
+            "scenario": "S000325",
+            "node": "donor_delivery",
+            "baseline": 24,
+            "without_action": 24,
+            "proposed": 24,
+            "current_forecast": 24,
+            "observed": null
+          }
+        ],
+        "precomputedBankEvidence": true
+      }
+    },
+    {
+      "step": "relationships",
+      "method": "GET",
+      "path": "/scenarios/S000325/relationships",
+      "request": null,
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "sourceMode": "DERIVED_PRECOMPUTED_SCENARIO_BANK",
+        "operationalStatus": "INTERNAL_SOURCE_REQUIRED",
+        "challenge": {
+          "id": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+          "anchor": "PUB-THERMAL-MGG72-SH2",
+          "stage": "quality_fat",
+          "profile": "approved",
+          "variant": 0,
+          "data_class": "DEMO_SYNTHETIC"
+        },
+        "options": [
+          {
+            "scenarioId": "S000301",
+            "code": "expedite",
+            "gate": "FEASIBLE",
+            "decision": "APPROVED",
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0"
+          },
+          {
+            "scenarioId": "S000325",
+            "code": "alternate",
+            "gate": "FEASIBLE",
+            "decision": "APPROVED",
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0"
+          },
+          {
+            "scenarioId": "S000349",
+            "code": "transfer",
+            "gate": "BLOCKED_DONOR",
+            "decision": "NOT_APPROVED",
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0"
+          }
+        ],
+        "links": [
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:quality_fat",
+            "node": "quality_fat",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000301",
+            "optionCode": "expedite",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000301",
+              "node": "quality_fat"
+            },
+            "values": {
+              "baseline": 20,
+              "withoutAction": 23,
+              "proposed": 22,
+              "currentForecast": 22,
+              "observed": 22
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:dispatch",
+            "node": "dispatch",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000301",
+            "optionCode": "expedite",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000301",
+              "node": "dispatch"
+            },
+            "values": {
+              "baseline": 24,
+              "withoutAction": 27,
+              "proposed": 26,
+              "currentForecast": 26,
+              "observed": 26
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:acceptance",
+            "node": "acceptance",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000301",
+            "optionCode": "expedite",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000301",
+              "node": "acceptance"
+            },
+            "values": {
+              "baseline": 28,
+              "withoutAction": 31,
+              "proposed": 30,
+              "currentForecast": 30,
+              "observed": 30
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:collection",
+            "node": "collection",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000301",
+            "optionCode": "expedite",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000301",
+              "node": "collection"
+            },
+            "values": {
+              "baseline": 32,
+              "withoutAction": 35,
+              "proposed": 34,
+              "currentForecast": 34,
+              "observed": 34
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:quality_fat",
+            "node": "quality_fat",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000325",
+            "optionCode": "alternate",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000325",
+              "node": "quality_fat"
+            },
+            "values": {
+              "baseline": 20,
+              "withoutAction": 23,
+              "proposed": 21,
+              "currentForecast": 21,
+              "observed": 21
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:dispatch",
+            "node": "dispatch",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000325",
+            "optionCode": "alternate",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000325",
+              "node": "dispatch"
+            },
+            "values": {
+              "baseline": 24,
+              "withoutAction": 27,
+              "proposed": 25,
+              "currentForecast": 25,
+              "observed": 25
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:acceptance",
+            "node": "acceptance",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000325",
+            "optionCode": "alternate",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000325",
+              "node": "acceptance"
+            },
+            "values": {
+              "baseline": 28,
+              "withoutAction": 31,
+              "proposed": 29,
+              "currentForecast": 29,
+              "observed": 29
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:collection",
+            "node": "collection",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000325",
+            "optionCode": "alternate",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000325",
+              "node": "collection"
+            },
+            "values": {
+              "baseline": 32,
+              "withoutAction": 35,
+              "proposed": 33,
+              "currentForecast": 33,
+              "observed": 33
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:quality_fat",
+            "node": "quality_fat",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000349",
+            "optionCode": "transfer",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000349",
+              "node": "quality_fat"
+            },
+            "values": {
+              "baseline": 20,
+              "withoutAction": 23,
+              "proposed": 20,
+              "currentForecast": 23,
+              "observed": null
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:dispatch",
+            "node": "dispatch",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000349",
+            "optionCode": "transfer",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000349",
+              "node": "dispatch"
+            },
+            "values": {
+              "baseline": 24,
+              "withoutAction": 27,
+              "proposed": 24,
+              "currentForecast": 27,
+              "observed": null
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:acceptance",
+            "node": "acceptance",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000349",
+            "optionCode": "transfer",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000349",
+              "node": "acceptance"
+            },
+            "values": {
+              "baseline": 28,
+              "withoutAction": 31,
+              "proposed": 28,
+              "currentForecast": 31,
+              "observed": null
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-COMMITMENT:PUB-THERMAL-MGG72-SH2:collection",
+            "node": "collection",
+            "kind": "DIRECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000349",
+            "optionCode": "transfer",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000349",
+              "node": "collection"
+            },
+            "values": {
+              "baseline": 32,
+              "withoutAction": 35,
+              "proposed": 32,
+              "currentForecast": 35,
+              "observed": null
+            }
+          },
+          {
+            "challengeId": "DEMO-ISSUE:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "commitmentId": "DEMO-DONOR:PUB-THERMAL-MGG72-SH2:quality_fat:approved:0",
+            "node": "donor_delivery",
+            "kind": "SIDE_EFFECT",
+            "status": "MODELLED_BANK_EFFECT",
+            "scenarioId": "S000349",
+            "optionCode": "transfer",
+            "physicalOrderId": null,
+            "source": {
+              "table": "effect",
+              "scenarioId": "S000349",
+              "node": "donor_delivery"
+            },
+            "values": {
+              "baseline": 24,
+              "withoutAction": 24,
+              "proposed": 25,
+              "currentForecast": 24,
+              "observed": null
+            }
+          }
+        ],
+        "unresolved": []
+      }
+    },
+    {
+      "step": "initial",
+      "method": "GET",
+      "path": "/cases/S000325",
+      "request": null,
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 0,
+        "status": "DRAFT",
+        "history": [],
+        "allowedActions": [
+          {
+            "action": "REPORT",
+            "actor": "EXPERT"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "APPROVE",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 0,
+        "action": "APPROVE",
+        "actor": "DECIDER",
+        "reason": "آزمون منفی تصویب پیش از ارزیابی"
+      },
+      "http": 403,
+      "response": {
+        "error": "action_not_allowed",
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 0,
+        "status": "DRAFT",
+        "history": [],
+        "allowedActions": [
+          {
+            "action": "REPORT",
+            "actor": "EXPERT"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "reserve-before-approval",
+      "method": "POST",
+      "path": "/cases/S000325/reservations",
+      "request": {
+        "start_min": 10,
+        "end_min": 20,
+        "expires_at": 30,
+        "now": 0,
+        "owner": "OWNER-DEMO",
+        "decision_revision": 4
+      },
+      "http": 403,
+      "response": {
+        "error": "approval_required",
+        "id": "RES-B35950455837",
+        "status": "APPROVAL_REQUIRED",
+        "conflictingOrders": [],
+        "conflicts": []
+      }
+    },
+    {
+      "step": "REPORT",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 0,
+        "action": "REPORT",
+        "actor": "EXPERT",
+        "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 1,
+        "status": "REPORTED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "SCOPE",
+            "actor": "OWNER"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "SCOPE",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 1,
+        "action": "SCOPE",
+        "actor": "OWNER",
+        "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 2,
+        "status": "SCOPED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "ASSESS",
+            "actor": "ASSESSOR"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "ASSESS",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 2,
+        "action": "ASSESS",
+        "actor": "ASSESSOR",
+        "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 3,
+        "status": "ASSESSED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+            "at": "2026-12-03T16:14:19.946Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "APPROVE",
+            "actor": "DECIDER"
+          },
+          {
+            "action": "DECLINE",
+            "actor": "DECIDER"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "APPROVE",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 2,
+        "action": "APPROVE",
+        "actor": "DECIDER",
+        "reason": "آزمون منفی نسخه قدیمی"
+      },
+      "http": 409,
+      "response": {
+        "error": "revision_conflict",
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 3,
+        "status": "ASSESSED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+            "at": "2026-12-03T16:14:19.946Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "APPROVE",
+            "actor": "DECIDER"
+          },
+          {
+            "action": "DECLINE",
+            "actor": "DECIDER"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "APPROVE",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 3,
+        "action": "APPROVE",
+        "actor": "DECIDER",
+        "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 4,
+        "status": "APPROVED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+            "at": "2026-12-03T16:14:19.946Z"
+          },
+          {
+            "revision": 4,
+            "action": "APPROVE",
+            "actor": "DECIDER",
+            "status": "APPROVED",
+            "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+            "at": "2026-12-03T16:14:19.953Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "EXECUTE",
+            "actor": "OWNER"
+          }
+        ],
+        "approvedSnapshot": {
+          "decisionRevision": 4,
+          "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+          "actor": "DECIDER",
+          "option": "alternate",
+          "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+          "effects": [
+            {
+              "node": "engineering",
+              "baseline": 4,
+              "without_action": 4,
+              "proposed": 4,
+              "approved_forecast": 4
+            },
+            {
+              "node": "procurement",
+              "baseline": 8,
+              "without_action": 8,
+              "proposed": 8,
+              "approved_forecast": 8
+            },
+            {
+              "node": "stock_release",
+              "baseline": 12,
+              "without_action": 12,
+              "proposed": 12,
+              "approved_forecast": 12
+            },
+            {
+              "node": "manufacturing",
+              "baseline": 16,
+              "without_action": 16,
+              "proposed": 16,
+              "approved_forecast": 16
+            },
+            {
+              "node": "quality_fat",
+              "baseline": 20,
+              "without_action": 23,
+              "proposed": 21,
+              "approved_forecast": 21
+            },
+            {
+              "node": "dispatch",
+              "baseline": 24,
+              "without_action": 27,
+              "proposed": 25,
+              "approved_forecast": 25
+            },
+            {
+              "node": "acceptance",
+              "baseline": 28,
+              "without_action": 31,
+              "proposed": 29,
+              "approved_forecast": 29
+            },
+            {
+              "node": "collection",
+              "baseline": 32,
+              "without_action": 35,
+              "proposed": 33,
+              "approved_forecast": 33
+            },
+            {
+              "node": "donor_delivery",
+              "baseline": 24,
+              "without_action": 24,
+              "proposed": 24,
+              "approved_forecast": 24
+            }
+          ],
+          "at": "2026-12-03T16:14:19.953Z"
+        },
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "reserve-after-approval",
+      "method": "POST",
+      "path": "/cases/S000325/reservations",
+      "request": {
+        "start_min": 10,
+        "end_min": 20,
+        "expires_at": 30,
+        "now": 0,
+        "owner": "OWNER-DEMO",
+        "decision_revision": 4
+      },
+      "http": 201,
+      "response": {
+        "data_class": "DEMO_SYNTHETIC",
+        "engine": "LIVE_SQLITE_TRANSACTION",
+        "id": "RES-DE5516FDD242",
+        "status": "RESERVED",
+        "decisionRevision": 4,
+        "conflictingOrders": [],
+        "conflicts": [],
+        "case": {
+          "scenarioId": "S000325",
+          "data_class": "DEMO_SYNTHETIC",
+          "actorMode": "DEMO_SIMULATED_ROLE",
+          "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+          "revision": 4,
+          "status": "APPROVED",
+          "history": [
+            {
+              "revision": 1,
+              "action": "REPORT",
+              "actor": "EXPERT",
+              "status": "REPORTED",
+              "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+              "at": "2026-12-03T16:14:19.937Z"
+            },
+            {
+              "revision": 2,
+              "action": "SCOPE",
+              "actor": "OWNER",
+              "status": "SCOPED",
+              "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+              "at": "2026-12-03T16:14:19.942Z"
+            },
+            {
+              "revision": 3,
+              "action": "ASSESS",
+              "actor": "ASSESSOR",
+              "status": "ASSESSED",
+              "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+              "at": "2026-12-03T16:14:19.946Z"
+            },
+            {
+              "revision": 4,
+              "action": "APPROVE",
+              "actor": "DECIDER",
+              "status": "APPROVED",
+              "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+              "at": "2026-12-03T16:14:19.953Z"
+            }
+          ],
+          "allowedActions": [
+            {
+              "action": "EXECUTE",
+              "actor": "OWNER"
+            }
+          ],
+          "approvedSnapshot": {
+            "decisionRevision": 4,
+            "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+            "actor": "DECIDER",
+            "option": "alternate",
+            "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+            "effects": [
+              {
+                "node": "engineering",
+                "baseline": 4,
+                "without_action": 4,
+                "proposed": 4,
+                "approved_forecast": 4
+              },
+              {
+                "node": "procurement",
+                "baseline": 8,
+                "without_action": 8,
+                "proposed": 8,
+                "approved_forecast": 8
+              },
+              {
+                "node": "stock_release",
+                "baseline": 12,
+                "without_action": 12,
+                "proposed": 12,
+                "approved_forecast": 12
+              },
+              {
+                "node": "manufacturing",
+                "baseline": 16,
+                "without_action": 16,
+                "proposed": 16,
+                "approved_forecast": 16
+              },
+              {
+                "node": "quality_fat",
+                "baseline": 20,
+                "without_action": 23,
+                "proposed": 21,
+                "approved_forecast": 21
+              },
+              {
+                "node": "dispatch",
+                "baseline": 24,
+                "without_action": 27,
+                "proposed": 25,
+                "approved_forecast": 25
+              },
+              {
+                "node": "acceptance",
+                "baseline": 28,
+                "without_action": 31,
+                "proposed": 29,
+                "approved_forecast": 29
+              },
+              {
+                "node": "collection",
+                "baseline": 32,
+                "without_action": 35,
+                "proposed": 33,
+                "approved_forecast": 33
+              },
+              {
+                "node": "donor_delivery",
+                "baseline": 24,
+                "without_action": 24,
+                "proposed": 24,
+                "approved_forecast": 24
+              }
+            ],
+            "at": "2026-12-03T16:14:19.953Z"
+          },
+          "lessons": [],
+          "observations": [],
+          "reservations": [
+            {
+              "id": "RES-DE5516FDD242",
+              "scenario_id": "S000325",
+              "decision_revision": 4,
+              "resource": "test_cell",
+              "owner": "OWNER-DEMO",
+              "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+              "start_min": 10,
+              "end_min": 20,
+              "expires_at": 30,
+              "recorded_at": 0,
+              "created_at": "2026-12-03T16:14:19.956Z"
+            }
+          ],
+          "reservationAttempts": [
+            {
+              "id": "RES-DE5516FDD242",
+              "scenario_id": "S000325",
+              "decision_revision": 4,
+              "resource": "test_cell",
+              "owner": "OWNER-DEMO",
+              "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+              "start_min": 10,
+              "end_min": 20,
+              "expires_at": 30,
+              "recorded_at": 0,
+              "status": "RESERVED",
+              "created_at": "2026-12-03T16:14:19.956Z",
+              "conflicts": []
+            },
+            {
+              "id": "RES-B35950455837",
+              "scenario_id": "S000325",
+              "decision_revision": null,
+              "resource": "test_cell",
+              "owner": "OWNER-DEMO",
+              "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+              "start_min": 10,
+              "end_min": 20,
+              "expires_at": 30,
+              "recorded_at": 0,
+              "status": "APPROVAL_REQUIRED",
+              "created_at": "2026-12-03T16:14:19.933Z",
+              "conflicts": []
+            }
+          ],
+          "remainingRiskStatus": "UNVERIFIED_OPEN"
+        }
+      }
+    },
+    {
+      "step": "EXECUTE",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 4,
+        "action": "EXECUTE",
+        "actor": "OWNER",
+        "reason": "ثبت اجرای آموزشی مطابق گزینه مصوب"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 5,
+        "status": "EXECUTED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+            "at": "2026-12-03T16:14:19.946Z"
+          },
+          {
+            "revision": 4,
+            "action": "APPROVE",
+            "actor": "DECIDER",
+            "status": "APPROVED",
+            "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+            "at": "2026-12-03T16:14:19.953Z"
+          },
+          {
+            "revision": 5,
+            "action": "EXECUTE",
+            "actor": "OWNER",
+            "status": "EXECUTED",
+            "reason": "ثبت اجرای آموزشی مطابق گزینه مصوب",
+            "at": "2026-12-03T16:14:19.960Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "OBSERVE",
+            "actor": "OWNER"
+          }
+        ],
+        "approvedSnapshot": {
+          "decisionRevision": 4,
+          "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+          "actor": "DECIDER",
+          "option": "alternate",
+          "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+          "effects": [
+            {
+              "node": "engineering",
+              "baseline": 4,
+              "without_action": 4,
+              "proposed": 4,
+              "approved_forecast": 4
+            },
+            {
+              "node": "procurement",
+              "baseline": 8,
+              "without_action": 8,
+              "proposed": 8,
+              "approved_forecast": 8
+            },
+            {
+              "node": "stock_release",
+              "baseline": 12,
+              "without_action": 12,
+              "proposed": 12,
+              "approved_forecast": 12
+            },
+            {
+              "node": "manufacturing",
+              "baseline": 16,
+              "without_action": 16,
+              "proposed": 16,
+              "approved_forecast": 16
+            },
+            {
+              "node": "quality_fat",
+              "baseline": 20,
+              "without_action": 23,
+              "proposed": 21,
+              "approved_forecast": 21
+            },
+            {
+              "node": "dispatch",
+              "baseline": 24,
+              "without_action": 27,
+              "proposed": 25,
+              "approved_forecast": 25
+            },
+            {
+              "node": "acceptance",
+              "baseline": 28,
+              "without_action": 31,
+              "proposed": 29,
+              "approved_forecast": 29
+            },
+            {
+              "node": "collection",
+              "baseline": 32,
+              "without_action": 35,
+              "proposed": 33,
+              "approved_forecast": 33
+            },
+            {
+              "node": "donor_delivery",
+              "baseline": 24,
+              "without_action": 24,
+              "proposed": 24,
+              "approved_forecast": 24
+            }
+          ],
+          "at": "2026-12-03T16:14:19.953Z"
+        },
+        "lessons": [],
+        "observations": [],
+        "reservations": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "created_at": "2026-12-03T16:14:19.956Z"
+          }
+        ],
+        "reservationAttempts": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "RESERVED",
+            "created_at": "2026-12-03T16:14:19.956Z",
+            "conflicts": []
+          },
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "OBSERVE",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 5,
+        "action": "OBSERVE",
+        "actor": "OWNER",
+        "reason": "آزمون منفی خودتأییدی",
+        "verifier": "OWNER"
+      },
+      "http": 403,
+      "response": {
+        "error": "self_verification_forbidden",
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 5,
+        "status": "EXECUTED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+            "at": "2026-12-03T16:14:19.946Z"
+          },
+          {
+            "revision": 4,
+            "action": "APPROVE",
+            "actor": "DECIDER",
+            "status": "APPROVED",
+            "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+            "at": "2026-12-03T16:14:19.953Z"
+          },
+          {
+            "revision": 5,
+            "action": "EXECUTE",
+            "actor": "OWNER",
+            "status": "EXECUTED",
+            "reason": "ثبت اجرای آموزشی مطابق گزینه مصوب",
+            "at": "2026-12-03T16:14:19.960Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "OBSERVE",
+            "actor": "OWNER"
+          }
+        ],
+        "approvedSnapshot": {
+          "decisionRevision": 4,
+          "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+          "actor": "DECIDER",
+          "option": "alternate",
+          "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+          "effects": [
+            {
+              "node": "engineering",
+              "baseline": 4,
+              "without_action": 4,
+              "proposed": 4,
+              "approved_forecast": 4
+            },
+            {
+              "node": "procurement",
+              "baseline": 8,
+              "without_action": 8,
+              "proposed": 8,
+              "approved_forecast": 8
+            },
+            {
+              "node": "stock_release",
+              "baseline": 12,
+              "without_action": 12,
+              "proposed": 12,
+              "approved_forecast": 12
+            },
+            {
+              "node": "manufacturing",
+              "baseline": 16,
+              "without_action": 16,
+              "proposed": 16,
+              "approved_forecast": 16
+            },
+            {
+              "node": "quality_fat",
+              "baseline": 20,
+              "without_action": 23,
+              "proposed": 21,
+              "approved_forecast": 21
+            },
+            {
+              "node": "dispatch",
+              "baseline": 24,
+              "without_action": 27,
+              "proposed": 25,
+              "approved_forecast": 25
+            },
+            {
+              "node": "acceptance",
+              "baseline": 28,
+              "without_action": 31,
+              "proposed": 29,
+              "approved_forecast": 29
+            },
+            {
+              "node": "collection",
+              "baseline": 32,
+              "without_action": 35,
+              "proposed": 33,
+              "approved_forecast": 33
+            },
+            {
+              "node": "donor_delivery",
+              "baseline": 24,
+              "without_action": 24,
+              "proposed": 24,
+              "approved_forecast": 24
+            }
+          ],
+          "at": "2026-12-03T16:14:19.953Z"
+        },
+        "lessons": [],
+        "observations": [],
+        "reservations": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "created_at": "2026-12-03T16:14:19.956Z"
+          }
+        ],
+        "reservationAttempts": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "RESERVED",
+            "created_at": "2026-12-03T16:14:19.956Z",
+            "conflicts": []
+          },
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "OBSERVE",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 5,
+        "action": "OBSERVE",
+        "actor": "OWNER",
+        "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+        "verifier": "DEMO-REVIEWER"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 6,
+        "status": "OBSERVED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+            "at": "2026-12-03T16:14:19.946Z"
+          },
+          {
+            "revision": 4,
+            "action": "APPROVE",
+            "actor": "DECIDER",
+            "status": "APPROVED",
+            "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+            "at": "2026-12-03T16:14:19.953Z"
+          },
+          {
+            "revision": 5,
+            "action": "EXECUTE",
+            "actor": "OWNER",
+            "status": "EXECUTED",
+            "reason": "ثبت اجرای آموزشی مطابق گزینه مصوب",
+            "at": "2026-12-03T16:14:19.960Z"
+          },
+          {
+            "revision": 6,
+            "action": "OBSERVE",
+            "actor": "OWNER",
+            "status": "OBSERVED",
+            "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+            "at": "2026-12-03T16:14:19.969Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "CLOSE",
+            "actor": "EXPERT"
+          }
+        ],
+        "approvedSnapshot": {
+          "decisionRevision": 4,
+          "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+          "actor": "DECIDER",
+          "option": "alternate",
+          "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+          "effects": [
+            {
+              "node": "engineering",
+              "baseline": 4,
+              "without_action": 4,
+              "proposed": 4,
+              "approved_forecast": 4
+            },
+            {
+              "node": "procurement",
+              "baseline": 8,
+              "without_action": 8,
+              "proposed": 8,
+              "approved_forecast": 8
+            },
+            {
+              "node": "stock_release",
+              "baseline": 12,
+              "without_action": 12,
+              "proposed": 12,
+              "approved_forecast": 12
+            },
+            {
+              "node": "manufacturing",
+              "baseline": 16,
+              "without_action": 16,
+              "proposed": 16,
+              "approved_forecast": 16
+            },
+            {
+              "node": "quality_fat",
+              "baseline": 20,
+              "without_action": 23,
+              "proposed": 21,
+              "approved_forecast": 21
+            },
+            {
+              "node": "dispatch",
+              "baseline": 24,
+              "without_action": 27,
+              "proposed": 25,
+              "approved_forecast": 25
+            },
+            {
+              "node": "acceptance",
+              "baseline": 28,
+              "without_action": 31,
+              "proposed": 29,
+              "approved_forecast": 29
+            },
+            {
+              "node": "collection",
+              "baseline": 32,
+              "without_action": 35,
+              "proposed": 33,
+              "approved_forecast": 33
+            },
+            {
+              "node": "donor_delivery",
+              "baseline": 24,
+              "without_action": 24,
+              "proposed": 24,
+              "approved_forecast": 24
+            }
+          ],
+          "at": "2026-12-03T16:14:19.953Z"
+        },
+        "lessons": [],
+        "observations": [
+          {
+            "revision": 6,
+            "decisionRevision": 4,
+            "actor": "OWNER",
+            "verifier": "DEMO-REVIEWER",
+            "verificationStatus": "INTERNAL_SOURCE_REQUIRED",
+            "outcome": "VERIFIED",
+            "effects": [
+              {
+                "node": "engineering",
+                "baseline": 4,
+                "current_forecast": 4,
+                "observed": 4
+              },
+              {
+                "node": "procurement",
+                "baseline": 8,
+                "current_forecast": 8,
+                "observed": 8
+              },
+              {
+                "node": "stock_release",
+                "baseline": 12,
+                "current_forecast": 12,
+                "observed": 12
+              },
+              {
+                "node": "manufacturing",
+                "baseline": 16,
+                "current_forecast": 16,
+                "observed": 16
+              },
+              {
+                "node": "quality_fat",
+                "baseline": 20,
+                "current_forecast": 21,
+                "observed": 21
+              },
+              {
+                "node": "dispatch",
+                "baseline": 24,
+                "current_forecast": 25,
+                "observed": 25
+              },
+              {
+                "node": "acceptance",
+                "baseline": 28,
+                "current_forecast": 29,
+                "observed": 29
+              },
+              {
+                "node": "collection",
+                "baseline": 32,
+                "current_forecast": 33,
+                "observed": 33
+              },
+              {
+                "node": "donor_delivery",
+                "baseline": 24,
+                "current_forecast": 24,
+                "observed": null
+              }
+            ],
+            "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+            "at": "2026-12-03T16:14:19.969Z"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "created_at": "2026-12-03T16:14:19.956Z"
+          }
+        ],
+        "reservationAttempts": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "RESERVED",
+            "created_at": "2026-12-03T16:14:19.956Z",
+            "conflicts": []
+          },
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "LATE_REALIZED"
+      }
+    },
+    {
+      "step": "CLOSE",
+      "method": "POST",
+      "path": "/cases/S000325/actions",
+      "request": {
+        "revision": 6,
+        "action": "CLOSE",
+        "actor": "EXPERT",
+        "reason": "ثبت درس آموزشی و بستن پرونده با نمایش ریسک باقی‌مانده",
+        "lesson": {
+          "text": "گزینه جایگزین دو روز بازیافت؛ باقی‌ماندن یک روز تأخیر را جدا از بستن پرونده پایش کنید.",
+          "applicability": "فقط نمونه آموزشی FAT؛ نیازمند اهراز ظرفیت، کیفیت و موعد واقعی در پایلوت"
+        }
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 7,
+        "status": "CLOSED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+            "at": "2026-12-03T16:14:19.946Z"
+          },
+          {
+            "revision": 4,
+            "action": "APPROVE",
+            "actor": "DECIDER",
+            "status": "APPROVED",
+            "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+            "at": "2026-12-03T16:14:19.953Z"
+          },
+          {
+            "revision": 5,
+            "action": "EXECUTE",
+            "actor": "OWNER",
+            "status": "EXECUTED",
+            "reason": "ثبت اجرای آموزشی مطابق گزینه مصوب",
+            "at": "2026-12-03T16:14:19.960Z"
+          },
+          {
+            "revision": 6,
+            "action": "OBSERVE",
+            "actor": "OWNER",
+            "status": "OBSERVED",
+            "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+            "at": "2026-12-03T16:14:19.969Z"
+          },
+          {
+            "revision": 7,
+            "action": "CLOSE",
+            "actor": "EXPERT",
+            "status": "CLOSED",
+            "reason": "ثبت درس آموزشی و بستن پرونده با نمایش ریسک باقی‌مانده",
+            "at": "2026-12-03T16:14:19.976Z"
+          }
+        ],
+        "allowedActions": [],
+        "approvedSnapshot": {
+          "decisionRevision": 4,
+          "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+          "actor": "DECIDER",
+          "option": "alternate",
+          "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+          "effects": [
+            {
+              "node": "engineering",
+              "baseline": 4,
+              "without_action": 4,
+              "proposed": 4,
+              "approved_forecast": 4
+            },
+            {
+              "node": "procurement",
+              "baseline": 8,
+              "without_action": 8,
+              "proposed": 8,
+              "approved_forecast": 8
+            },
+            {
+              "node": "stock_release",
+              "baseline": 12,
+              "without_action": 12,
+              "proposed": 12,
+              "approved_forecast": 12
+            },
+            {
+              "node": "manufacturing",
+              "baseline": 16,
+              "without_action": 16,
+              "proposed": 16,
+              "approved_forecast": 16
+            },
+            {
+              "node": "quality_fat",
+              "baseline": 20,
+              "without_action": 23,
+              "proposed": 21,
+              "approved_forecast": 21
+            },
+            {
+              "node": "dispatch",
+              "baseline": 24,
+              "without_action": 27,
+              "proposed": 25,
+              "approved_forecast": 25
+            },
+            {
+              "node": "acceptance",
+              "baseline": 28,
+              "without_action": 31,
+              "proposed": 29,
+              "approved_forecast": 29
+            },
+            {
+              "node": "collection",
+              "baseline": 32,
+              "without_action": 35,
+              "proposed": 33,
+              "approved_forecast": 33
+            },
+            {
+              "node": "donor_delivery",
+              "baseline": 24,
+              "without_action": 24,
+              "proposed": 24,
+              "approved_forecast": 24
+            }
+          ],
+          "at": "2026-12-03T16:14:19.953Z"
+        },
+        "lessons": [
+          {
+            "scenarioId": "S000325",
+            "closeRevision": 7,
+            "observationRevision": 6,
+            "decisionRevision": 4,
+            "text": "گزینه جایگزین دو روز بازیافت؛ باقی‌ماندن یک روز تأخیر را جدا از بستن پرونده پایش کنید.",
+            "applicability": "فقط نمونه آموزشی FAT؛ نیازمند اهراز ظرفیت، کیفیت و موعد واقعی در پایلوت"
+          }
+        ],
+        "observations": [
+          {
+            "revision": 6,
+            "decisionRevision": 4,
+            "actor": "OWNER",
+            "verifier": "DEMO-REVIEWER",
+            "verificationStatus": "INTERNAL_SOURCE_REQUIRED",
+            "outcome": "VERIFIED",
+            "effects": [
+              {
+                "node": "engineering",
+                "baseline": 4,
+                "current_forecast": 4,
+                "observed": 4
+              },
+              {
+                "node": "procurement",
+                "baseline": 8,
+                "current_forecast": 8,
+                "observed": 8
+              },
+              {
+                "node": "stock_release",
+                "baseline": 12,
+                "current_forecast": 12,
+                "observed": 12
+              },
+              {
+                "node": "manufacturing",
+                "baseline": 16,
+                "current_forecast": 16,
+                "observed": 16
+              },
+              {
+                "node": "quality_fat",
+                "baseline": 20,
+                "current_forecast": 21,
+                "observed": 21
+              },
+              {
+                "node": "dispatch",
+                "baseline": 24,
+                "current_forecast": 25,
+                "observed": 25
+              },
+              {
+                "node": "acceptance",
+                "baseline": 28,
+                "current_forecast": 29,
+                "observed": 29
+              },
+              {
+                "node": "collection",
+                "baseline": 32,
+                "current_forecast": 33,
+                "observed": 33
+              },
+              {
+                "node": "donor_delivery",
+                "baseline": 24,
+                "current_forecast": 24,
+                "observed": null
+              }
+            ],
+            "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+            "at": "2026-12-03T16:14:19.969Z"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "created_at": "2026-12-03T16:14:19.956Z"
+          }
+        ],
+        "reservationAttempts": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "RESERVED",
+            "created_at": "2026-12-03T16:14:19.956Z",
+            "conflicts": []
+          },
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "LATE_REALIZED"
+      }
+    },
+    {
+      "step": "restore",
+      "method": "GET",
+      "path": "/cases/S000325",
+      "request": null,
+      "http": 200,
+      "response": {
+        "scenarioId": "S000325",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 7,
+        "status": "CLOSED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+            "at": "2026-12-03T16:14:19.937Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+            "at": "2026-12-03T16:14:19.942Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+            "at": "2026-12-03T16:14:19.946Z"
+          },
+          {
+            "revision": 4,
+            "action": "APPROVE",
+            "actor": "DECIDER",
+            "status": "APPROVED",
+            "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+            "at": "2026-12-03T16:14:19.953Z"
+          },
+          {
+            "revision": 5,
+            "action": "EXECUTE",
+            "actor": "OWNER",
+            "status": "EXECUTED",
+            "reason": "ثبت اجرای آموزشی مطابق گزینه مصوب",
+            "at": "2026-12-03T16:14:19.960Z"
+          },
+          {
+            "revision": 6,
+            "action": "OBSERVE",
+            "actor": "OWNER",
+            "status": "OBSERVED",
+            "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+            "at": "2026-12-03T16:14:19.969Z"
+          },
+          {
+            "revision": 7,
+            "action": "CLOSE",
+            "actor": "EXPERT",
+            "status": "CLOSED",
+            "reason": "ثبت درس آموزشی و بستن پرونده با نمایش ریسک باقی‌مانده",
+            "at": "2026-12-03T16:14:19.976Z"
+          }
+        ],
+        "allowedActions": [],
+        "approvedSnapshot": {
+          "decisionRevision": 4,
+          "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+          "actor": "DECIDER",
+          "option": "alternate",
+          "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+          "effects": [
+            {
+              "node": "engineering",
+              "baseline": 4,
+              "without_action": 4,
+              "proposed": 4,
+              "approved_forecast": 4
+            },
+            {
+              "node": "procurement",
+              "baseline": 8,
+              "without_action": 8,
+              "proposed": 8,
+              "approved_forecast": 8
+            },
+            {
+              "node": "stock_release",
+              "baseline": 12,
+              "without_action": 12,
+              "proposed": 12,
+              "approved_forecast": 12
+            },
+            {
+              "node": "manufacturing",
+              "baseline": 16,
+              "without_action": 16,
+              "proposed": 16,
+              "approved_forecast": 16
+            },
+            {
+              "node": "quality_fat",
+              "baseline": 20,
+              "without_action": 23,
+              "proposed": 21,
+              "approved_forecast": 21
+            },
+            {
+              "node": "dispatch",
+              "baseline": 24,
+              "without_action": 27,
+              "proposed": 25,
+              "approved_forecast": 25
+            },
+            {
+              "node": "acceptance",
+              "baseline": 28,
+              "without_action": 31,
+              "proposed": 29,
+              "approved_forecast": 29
+            },
+            {
+              "node": "collection",
+              "baseline": 32,
+              "without_action": 35,
+              "proposed": 33,
+              "approved_forecast": 33
+            },
+            {
+              "node": "donor_delivery",
+              "baseline": 24,
+              "without_action": 24,
+              "proposed": 24,
+              "approved_forecast": 24
+            }
+          ],
+          "at": "2026-12-03T16:14:19.953Z"
+        },
+        "lessons": [
+          {
+            "scenarioId": "S000325",
+            "closeRevision": 7,
+            "observationRevision": 6,
+            "decisionRevision": 4,
+            "text": "گزینه جایگزین دو روز بازیافت؛ باقی‌ماندن یک روز تأخیر را جدا از بستن پرونده پایش کنید.",
+            "applicability": "فقط نمونه آموزشی FAT؛ نیازمند اهراز ظرفیت، کیفیت و موعد واقعی در پایلوت"
+          }
+        ],
+        "observations": [
+          {
+            "revision": 6,
+            "decisionRevision": 4,
+            "actor": "OWNER",
+            "verifier": "DEMO-REVIEWER",
+            "verificationStatus": "INTERNAL_SOURCE_REQUIRED",
+            "outcome": "VERIFIED",
+            "effects": [
+              {
+                "node": "engineering",
+                "baseline": 4,
+                "current_forecast": 4,
+                "observed": 4
+              },
+              {
+                "node": "procurement",
+                "baseline": 8,
+                "current_forecast": 8,
+                "observed": 8
+              },
+              {
+                "node": "stock_release",
+                "baseline": 12,
+                "current_forecast": 12,
+                "observed": 12
+              },
+              {
+                "node": "manufacturing",
+                "baseline": 16,
+                "current_forecast": 16,
+                "observed": 16
+              },
+              {
+                "node": "quality_fat",
+                "baseline": 20,
+                "current_forecast": 21,
+                "observed": 21
+              },
+              {
+                "node": "dispatch",
+                "baseline": 24,
+                "current_forecast": 25,
+                "observed": 25
+              },
+              {
+                "node": "acceptance",
+                "baseline": 28,
+                "current_forecast": 29,
+                "observed": 29
+              },
+              {
+                "node": "collection",
+                "baseline": 32,
+                "current_forecast": 33,
+                "observed": 33
+              },
+              {
+                "node": "donor_delivery",
+                "baseline": 24,
+                "current_forecast": 24,
+                "observed": null
+              }
+            ],
+            "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+            "at": "2026-12-03T16:14:19.969Z"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "created_at": "2026-12-03T16:14:19.956Z"
+          }
+        ],
+        "reservationAttempts": [
+          {
+            "id": "RES-DE5516FDD242",
+            "scenario_id": "S000325",
+            "decision_revision": 4,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "RESERVED",
+            "created_at": "2026-12-03T16:14:19.956Z",
+            "conflicts": []
+          },
+          {
+            "id": "RES-B35950455837",
+            "scenario_id": "S000325",
+            "decision_revision": null,
+            "resource": "test_cell",
+            "owner": "OWNER-DEMO",
+            "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+            "start_min": 10,
+            "end_min": 20,
+            "expires_at": 30,
+            "recorded_at": 0,
+            "status": "APPROVAL_REQUIRED",
+            "created_at": "2026-12-03T16:14:19.933Z",
+            "conflicts": []
+          }
+        ],
+        "remainingRiskStatus": "LATE_REALIZED"
+      }
+    },
+    {
+      "step": "donor-initial",
+      "method": "GET",
+      "path": "/cases/S000349",
+      "request": null,
+      "http": 200,
+      "response": {
+        "scenarioId": "S000349",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 0,
+        "status": "DRAFT",
+        "history": [],
+        "allowedActions": [
+          {
+            "action": "REPORT",
+            "actor": "EXPERT"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "REPORT",
+      "method": "POST",
+      "path": "/cases/S000349/actions",
+      "request": {
+        "revision": 0,
+        "action": "REPORT",
+        "actor": "EXPERT",
+        "reason": "شاخه مقایسه آموزشی انتقال ظرفیت"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000349",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 1,
+        "status": "REPORTED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.988Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "SCOPE",
+            "actor": "OWNER"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "SCOPE",
+      "method": "POST",
+      "path": "/cases/S000349/actions",
+      "request": {
+        "revision": 1,
+        "action": "SCOPE",
+        "actor": "OWNER",
+        "reason": "شاخه مقایسه آموزشی انتقال ظرفیت"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000349",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 2,
+        "status": "SCOPED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.988Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.992Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "ASSESS",
+            "actor": "ASSESSOR"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "ASSESS",
+      "method": "POST",
+      "path": "/cases/S000349/actions",
+      "request": {
+        "revision": 2,
+        "action": "ASSESS",
+        "actor": "ASSESSOR",
+        "reason": "شاخه مقایسه آموزشی انتقال ظرفیت"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000349",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 3,
+        "status": "ASSESSED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.988Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.992Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.996Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "DECLINE",
+            "actor": "DECIDER"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "APPROVE",
+      "method": "POST",
+      "path": "/cases/S000349/actions",
+      "request": {
+        "revision": 3,
+        "action": "APPROVE",
+        "actor": "DECIDER",
+        "reason": "آزمون تصویب گزینه نقض موعد اهداکننده"
+      },
+      "http": 403,
+      "response": {
+        "error": "action_not_allowed",
+        "scenarioId": "S000349",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 3,
+        "status": "ASSESSED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.988Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.992Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.996Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "DECLINE",
+            "actor": "DECIDER"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "DECLINE",
+      "method": "POST",
+      "path": "/cases/S000349/actions",
+      "request": {
+        "revision": 3,
+        "action": "DECLINE",
+        "actor": "DECIDER",
+        "reason": "انتقال موعد سفارش اهداکننده را یک روز نقض می‌کند"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000349",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 4,
+        "status": "DECLINED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.988Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.992Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.996Z"
+          },
+          {
+            "revision": 4,
+            "action": "DECLINE",
+            "actor": "DECIDER",
+            "status": "DECLINED",
+            "reason": "انتقال موعد سفارش اهداکننده را یک روز نقض می‌کند",
+            "at": "2026-12-03T16:14:20.000Z"
+          }
+        ],
+        "allowedActions": [
+          {
+            "action": "CLOSE",
+            "actor": "EXPERT"
+          }
+        ],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    },
+    {
+      "step": "CLOSE",
+      "method": "POST",
+      "path": "/cases/S000349/actions",
+      "request": {
+        "revision": 4,
+        "action": "CLOSE",
+        "actor": "EXPERT",
+        "reason": "بستن شاخه رد گزینه"
+      },
+      "http": 200,
+      "response": {
+        "scenarioId": "S000349",
+        "data_class": "DEMO_SYNTHETIC",
+        "actorMode": "DEMO_SIMULATED_ROLE",
+        "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+        "revision": 5,
+        "status": "CLOSED",
+        "history": [
+          {
+            "revision": 1,
+            "action": "REPORT",
+            "actor": "EXPERT",
+            "status": "REPORTED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.988Z"
+          },
+          {
+            "revision": 2,
+            "action": "SCOPE",
+            "actor": "OWNER",
+            "status": "SCOPED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.992Z"
+          },
+          {
+            "revision": 3,
+            "action": "ASSESS",
+            "actor": "ASSESSOR",
+            "status": "ASSESSED",
+            "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+            "at": "2026-12-03T16:14:19.996Z"
+          },
+          {
+            "revision": 4,
+            "action": "DECLINE",
+            "actor": "DECIDER",
+            "status": "DECLINED",
+            "reason": "انتقال موعد سفارش اهداکننده را یک روز نقض می‌کند",
+            "at": "2026-12-03T16:14:20.000Z"
+          },
+          {
+            "revision": 5,
+            "action": "CLOSE",
+            "actor": "EXPERT",
+            "status": "CLOSED",
+            "reason": "بستن شاخه رد گزینه",
+            "at": "2026-12-03T16:14:20.003Z"
+          }
+        ],
+        "allowedActions": [],
+        "approvedSnapshot": null,
+        "lessons": [],
+        "observations": [],
+        "reservations": [],
+        "reservationAttempts": [],
+        "remainingRiskStatus": "UNVERIFIED_OPEN"
+      }
+    }
+  ],
+  "final": {
+    "scenarioId": "S000325",
+    "data_class": "DEMO_SYNTHETIC",
+    "actorMode": "DEMO_SIMULATED_ROLE",
+    "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+    "revision": 7,
+    "status": "CLOSED",
+    "history": [
+      {
+        "revision": 1,
+        "action": "REPORT",
+        "actor": "EXPERT",
+        "status": "REPORTED",
+        "reason": "رخداد آموزشی در ایستگاه آزمون و اثر سه روزه بدون اقدام",
+        "at": "2026-12-03T16:14:19.937Z"
+      },
+      {
+        "revision": 2,
+        "action": "SCOPE",
+        "actor": "OWNER",
+        "status": "SCOPED",
+        "reason": "بررسی FAT، ارسال، پذیرش و وصول به عنوان گره‌های متأثر",
+        "at": "2026-12-03T16:14:19.942Z"
+      },
+      {
+        "revision": 3,
+        "action": "ASSESS",
+        "actor": "ASSESSOR",
+        "status": "ASSESSED",
+        "reason": "جایگزین دو روز بازیابی و یک روز تأخیر باقی‌مانده دارد؛ انتقال موعد اهداکننده را نقض می‌کند",
+        "at": "2026-12-03T16:14:19.946Z"
+      },
+      {
+        "revision": 4,
+        "action": "APPROVE",
+        "actor": "DECIDER",
+        "status": "APPROVED",
+        "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+        "at": "2026-12-03T16:14:19.953Z"
+      },
+      {
+        "revision": 5,
+        "action": "EXECUTE",
+        "actor": "OWNER",
+        "status": "EXECUTED",
+        "reason": "ثبت اجرای آموزشی مطابق گزینه مصوب",
+        "at": "2026-12-03T16:14:19.960Z"
+      },
+      {
+        "revision": 6,
+        "action": "OBSERVE",
+        "actor": "OWNER",
+        "status": "OBSERVED",
+        "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+        "at": "2026-12-03T16:14:19.969Z"
+      },
+      {
+        "revision": 7,
+        "action": "CLOSE",
+        "actor": "EXPERT",
+        "status": "CLOSED",
+        "reason": "ثبت درس آموزشی و بستن پرونده با نمایش ریسک باقی‌مانده",
+        "at": "2026-12-03T16:14:19.976Z"
+      }
+    ],
+    "allowedActions": [],
+    "approvedSnapshot": {
+      "decisionRevision": 4,
+      "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+      "actor": "DECIDER",
+      "option": "alternate",
+      "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+      "effects": [
+        {
+          "node": "engineering",
+          "baseline": 4,
+          "without_action": 4,
+          "proposed": 4,
+          "approved_forecast": 4
+        },
+        {
+          "node": "procurement",
+          "baseline": 8,
+          "without_action": 8,
+          "proposed": 8,
+          "approved_forecast": 8
+        },
+        {
+          "node": "stock_release",
+          "baseline": 12,
+          "without_action": 12,
+          "proposed": 12,
+          "approved_forecast": 12
+        },
+        {
+          "node": "manufacturing",
+          "baseline": 16,
+          "without_action": 16,
+          "proposed": 16,
+          "approved_forecast": 16
+        },
+        {
+          "node": "quality_fat",
+          "baseline": 20,
+          "without_action": 23,
+          "proposed": 21,
+          "approved_forecast": 21
+        },
+        {
+          "node": "dispatch",
+          "baseline": 24,
+          "without_action": 27,
+          "proposed": 25,
+          "approved_forecast": 25
+        },
+        {
+          "node": "acceptance",
+          "baseline": 28,
+          "without_action": 31,
+          "proposed": 29,
+          "approved_forecast": 29
+        },
+        {
+          "node": "collection",
+          "baseline": 32,
+          "without_action": 35,
+          "proposed": 33,
+          "approved_forecast": 33
+        },
+        {
+          "node": "donor_delivery",
+          "baseline": 24,
+          "without_action": 24,
+          "proposed": 24,
+          "approved_forecast": 24
+        }
+      ],
+      "at": "2026-12-03T16:14:19.953Z"
+    },
+    "lessons": [
+      {
+        "scenarioId": "S000325",
+        "closeRevision": 7,
+        "observationRevision": 6,
+        "decisionRevision": 4,
+        "text": "گزینه جایگزین دو روز بازیافت؛ باقی‌ماندن یک روز تأخیر را جدا از بستن پرونده پایش کنید.",
+        "applicability": "فقط نمونه آموزشی FAT؛ نیازمند اهراز ظرفیت، کیفیت و موعد واقعی در پایلوت"
+      }
+    ],
+    "observations": [
+      {
+        "revision": 6,
+        "decisionRevision": 4,
+        "actor": "OWNER",
+        "verifier": "DEMO-REVIEWER",
+        "verificationStatus": "INTERNAL_SOURCE_REQUIRED",
+        "outcome": "VERIFIED",
+        "effects": [
+          {
+            "node": "engineering",
+            "baseline": 4,
+            "current_forecast": 4,
+            "observed": 4
+          },
+          {
+            "node": "procurement",
+            "baseline": 8,
+            "current_forecast": 8,
+            "observed": 8
+          },
+          {
+            "node": "stock_release",
+            "baseline": 12,
+            "current_forecast": 12,
+            "observed": 12
+          },
+          {
+            "node": "manufacturing",
+            "baseline": 16,
+            "current_forecast": 16,
+            "observed": 16
+          },
+          {
+            "node": "quality_fat",
+            "baseline": 20,
+            "current_forecast": 21,
+            "observed": 21
+          },
+          {
+            "node": "dispatch",
+            "baseline": 24,
+            "current_forecast": 25,
+            "observed": 25
+          },
+          {
+            "node": "acceptance",
+            "baseline": 28,
+            "current_forecast": 29,
+            "observed": 29
+          },
+          {
+            "node": "collection",
+            "baseline": 32,
+            "current_forecast": 33,
+            "observed": 33
+          },
+          {
+            "node": "donor_delivery",
+            "baseline": 24,
+            "current_forecast": 24,
+            "observed": null
+          }
+        ],
+        "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+        "at": "2026-12-03T16:14:19.969Z"
+      }
+    ],
+    "reservations": [
+      {
+        "id": "RES-DE5516FDD242",
+        "scenario_id": "S000325",
+        "decision_revision": 4,
+        "resource": "test_cell",
+        "owner": "OWNER-DEMO",
+        "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+        "start_min": 10,
+        "end_min": 20,
+        "expires_at": 30,
+        "recorded_at": 0,
+        "created_at": "2026-12-03T16:14:19.956Z"
+      }
+    ],
+    "reservationAttempts": [
+      {
+        "id": "RES-DE5516FDD242",
+        "scenario_id": "S000325",
+        "decision_revision": 4,
+        "resource": "test_cell",
+        "owner": "OWNER-DEMO",
+        "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+        "start_min": 10,
+        "end_min": 20,
+        "expires_at": 30,
+        "recorded_at": 0,
+        "status": "RESERVED",
+        "created_at": "2026-12-03T16:14:19.956Z",
+        "conflicts": []
+      },
+      {
+        "id": "RES-B35950455837",
+        "scenario_id": "S000325",
+        "decision_revision": null,
+        "resource": "test_cell",
+        "owner": "OWNER-DEMO",
+        "order_id": "S000325:PUB-THERMAL-MGG72-SH2",
+        "start_min": 10,
+        "end_min": 20,
+        "expires_at": 30,
+        "recorded_at": 0,
+        "status": "APPROVAL_REQUIRED",
+        "created_at": "2026-12-03T16:14:19.933Z",
+        "conflicts": []
+      }
+    ],
+    "remainingRiskStatus": "LATE_REALIZED"
+  },
+  "blocked_alternative": {
+    "scenarioId": "S000349",
+    "data_class": "DEMO_SYNTHETIC",
+    "actorMode": "DEMO_SIMULATED_ROLE",
+    "enterpriseAuthStatus": "INTERNAL_SOURCE_REQUIRED",
+    "revision": 5,
+    "status": "CLOSED",
+    "history": [
+      {
+        "revision": 1,
+        "action": "REPORT",
+        "actor": "EXPERT",
+        "status": "REPORTED",
+        "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+        "at": "2026-12-03T16:14:19.988Z"
+      },
+      {
+        "revision": 2,
+        "action": "SCOPE",
+        "actor": "OWNER",
+        "status": "SCOPED",
+        "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+        "at": "2026-12-03T16:14:19.992Z"
+      },
+      {
+        "revision": 3,
+        "action": "ASSESS",
+        "actor": "ASSESSOR",
+        "status": "ASSESSED",
+        "reason": "شاخه مقایسه آموزشی انتقال ظرفیت",
+        "at": "2026-12-03T16:14:19.996Z"
+      },
+      {
+        "revision": 4,
+        "action": "DECLINE",
+        "actor": "DECIDER",
+        "status": "DECLINED",
+        "reason": "انتقال موعد سفارش اهداکننده را یک روز نقض می‌کند",
+        "at": "2026-12-03T16:14:20.000Z"
+      },
+      {
+        "revision": 5,
+        "action": "CLOSE",
+        "actor": "EXPERT",
+        "status": "CLOSED",
+        "reason": "بستن شاخه رد گزینه",
+        "at": "2026-12-03T16:14:20.003Z"
+      }
+    ],
+    "allowedActions": [],
+    "approvedSnapshot": null,
+    "lessons": [],
+    "observations": [],
+    "reservations": [],
+    "reservationAttempts": [],
+    "remainingRiskStatus": "UNVERIFIED_OPEN"
+  },
+  "status": "PASS",
+  "sqlite": {
+    "integrity": [
+      [
+        "ok"
+      ]
+    ],
+    "fk_errors": [],
+    "actions": 12,
+    "lessons": 1,
+    "reservations": 1
+  }
+}
