@@ -1,6 +1,6 @@
 /* PVPT connected-domain interaction layer.
    Public catalogue facts are sourced; all operational fixtures stay DEMO_SYNTHETIC.
-   This browser prototype persists only in this browser, not in an enterprise database. */
+   This local demonstration persists workspace records through the server SQLite database. */
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
@@ -178,7 +178,7 @@ function filterBannerHtml(){
 
 function frame(key,view,title,desc,content){
  const subs=SUBS[key]||[];
- return '<section class="app-page"><div class="app-page-title"><div><span class="app-eyebrow">PARS VALUE PROTECTION TOWER / '+esc(key.toUpperCase())+'</span><h1>'+esc(title||LABELS[key])+'</h1><p>'+esc(desc||'نمای عملیاتی متصل به مدل داده مشترک؛ وضعیت منشأ هر رکورد حفظ می‌شود.')+'</p></div><div class="app-page-state">'+badge('LOCAL DEMO','blue')+badge('منبع داخلی متصل نیست','warn')+'</div></div><nav class="app-subnav">'+subs.map(s=>'<button type="button" class="'+(s[0]===view?'active':'')+'" data-view="'+s[0]+'">'+s[1]+'</button>').join('')+'</nav>'+filterBannerHtml()+'<div class="app-page-content">'+content+'</div><footer class="app-page-footer">داده‌های عملیاتی واقعی PARS در این نسخه متصل نیستند. رکوردهای ایجادشده فقط در همین مرورگر ذخیره می‌شوند؛ تصمیم سازمانی یا ثبت ERP انجام نمی‌شود.</footer></section>';
+ return '<section class="app-page"><div class="app-page-title"><div><span class="app-eyebrow">PARS VALUE PROTECTION TOWER / '+esc(key.toUpperCase())+'</span><h1>'+esc(title||LABELS[key])+'</h1><p>'+esc(desc||'نمای عملیاتی متصل به مدل داده مشترک؛ وضعیت منشأ هر رکورد حفظ می‌شود.')+'</p></div><div class="app-page-state">'+badge('LOCAL DEMO','blue')+badge('منبع داخلی متصل نیست','warn')+'</div></div><nav class="app-subnav">'+subs.map(s=>'<button type="button" class="'+(s[0]===view?'active':'')+'" data-view="'+s[0]+'">'+s[1]+'</button>').join('')+'</nav>'+filterBannerHtml()+'<div class="app-page-content">'+content+'</div><footer class="app-page-footer">داده‌های عملیاتی واقعی PARS در این نسخه متصل نیستند. رکوردهای فضای کار در پایگاه داده محلی SQLite سرور ذخیره می‌شوند؛ تصمیم سازمانی یا ثبت ERP انجام نمی‌شود.</footer></section>';
 }
 function stat(label,value,detail,kind='blue'){return '<div class="app-stat '+kind+'"><span>'+label+'</span><strong>'+value+'</strong><small>'+detail+'</small></div>';}
 function metrics(items){return '<div class="app-stats">'+items.join('')+'</div>';}

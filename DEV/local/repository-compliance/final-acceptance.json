@@ -1,0 +1,78 @@
+{
+  "baseCommit": "47728a13de791528622aea9cd397e5f59ea77dde",
+  "runtimeSourceFingerprint": "afaf3eeb760680fcd4ceae0897aeb6bdec569b302346abcfbaecfb4dd65259d2",
+  "checks": [
+    {
+      "name": "contract",
+      "command": [
+        "node",
+        "DEV/validate-spec.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "localhost-contract",
+      "command": [
+        "node",
+        "scripts/validate-local-contract.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "python-unit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scenario-lab",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "node-unit",
+      "command": [
+        "node",
+        "--test",
+        "unit/residual-risk.test.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "bank",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scenario-lab/build_bank.py",
+        "--db",
+        "/workspace/scratch/c7a81777f3d4/compliance-final/reference.sqlite"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "browser",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm",
+        "test",
+        "--",
+        "--workers=4",
+        "--reporter=list,json",
+        "--output=/workspace/scratch/c7a81777f3d4/compliance-final/artifacts"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "localhost",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/npm",
+        "run",
+        "localhost"
+      ],
+      "exitCode": 0,
+      "scenarios": 43200,
+      "restoredCaseRevision": 1
+    }
+  ]
+}

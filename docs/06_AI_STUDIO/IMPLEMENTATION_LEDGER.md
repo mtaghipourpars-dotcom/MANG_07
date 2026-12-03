@@ -204,3 +204,6 @@ See [the Persian build contract and verification status](../09_TOTAL_DEMO/README
 ## Total Demo — database and four workspaces
 
 [`DEV`](../../DEV/README.md) records the machine contract, setup and acceptance criteria. The scenario bank is reproduced from reviewed evidence and opened read-only. The separate workspace database records training actions with optimistic concurrency. Browser QA and human acceptance have distinct evidence requirements.
+
+## Repository-driven compliance — 3 December 2026
+Active baseline `47728a13de791528622aea9cd397e5f59ea77dde`. The new register in [repository-compliance](../../DEV/local/repository-compliance/README.md) indexes all tracked paths and separates historical clauses from 34 active requirement groups. Baseline and final browser suites each observed 92 passing executions. A separate 144-view observation run passed render/overflow checks. AUD-UI-01 corrected the related-screen persistence footer and expanded primary navigation coverage. At 1536×1024 baseline and final home screenshots were equal, while the static historical reference differs. Human visual acceptance, enterprise identity/finance and approved SAP data remain open. No production readiness sign-off is granted.

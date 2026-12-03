@@ -148,9 +148,10 @@ test('resource, cash and source-readiness pages make missing real data explicit'
 test('all primary navigation destinations work without uncaught browser errors', async ({ page }) => {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/demo/index.html');
-  for(const key of ['decisions','projects','portfolio','risk','interventions','resources','memory','sources','home']){
+  for(const key of ['decisions','projects','portfolio','issues','solutions','risk','interventions','resources','memory','sources','home']){
     await page.locator('.nav[data-page="'+key+'"]').click();
     await expect(page.locator('.nav[data-page="'+key+'"]')).toHaveClass(/active/);
+    if (key !== 'home') await expect(page.locator('#entityContent .app-page-footer')).toContainText('SQLite');
   }
   expect(errors).toEqual([]);
 });

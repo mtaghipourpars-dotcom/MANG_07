@@ -1,0 +1,12 @@
+{
+  "reference": "demo/main.png",
+  "viewport": [1536, 1024],
+  "reference_vs_final_fraction_pixels_different": 0.9926306406656901,
+  "reference_vs_final_mean_absolute_RGB_error": 26.06855795118544,
+  "baseline_vs_final_fraction_pixels_different": 0.0,
+  "visual_reference_match": "FAIL",
+  "preserved_executable_baseline": "PASS",
+  "observations": ["Legacy reference hero region is absent in executable baseline", "Different sidebar icons, card header hierarchy and table content", "Two externally referenced decision photos were unavailable in local capture", "The approved developer task preserves existing home and data; screenshot acceptance requires human reconciliation"],
+  "viewport_checks": [1536, 1280, 1024, 768, 390],
+  "comparison_artifact": "reference-comparison.png"
+}
