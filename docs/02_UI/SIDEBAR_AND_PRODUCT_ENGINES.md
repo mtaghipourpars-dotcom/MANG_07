@@ -1,5 +1,8 @@
 # Sidebar & Core Product Engines — PARS Mission Control MVP
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](../../DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](../../DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 ## Purpose
 
 The MVP is a capability-demonstration product, not a complete simulation of MAPNA PARS. The sidebar is organized around the user's five operating domains. Each domain is both a navigation destination and a product-development engine.

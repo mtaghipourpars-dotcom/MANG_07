@@ -1,5 +1,8 @@
 # PVPT / Mission Control — Canonical Data Model v0.1
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](../../DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](../../DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 ## Governing rules
 - All UI pages are views over canonical entities, never independent mock datasets.
 - Financial values are never fabricated. If source, currency, period, calculation basis or approval is absent, store NULL and show NOT YET QUANTIFIED / INTERNAL SOURCE REQUIRED.
@@ -99,3 +102,6 @@ DATA_PROVENANCE: provenance_id PK, source_class, source_name, source_url nullabl
 8. Date comparisons require approved baseline and timezone convention.
 9. Feasibility is time-phased and considers shared capacity.
 10. Every decision preserves selected option, historical feasibility, evidence and rationale.
+
+## مدل داده هدف نسخه ۲
+قرارداد فنی جدید شامل Project/WBS/Order/Operation، confirmation، cost posting، performance snapshot، cost forecast، case/issue/commitment/solution link، additional_info، stakeholder_score، comparison، level_assessment، escalation_event، assignment، committee vote/decision و lesson است. جداول هدف هنوز موجود نیستند. actual و forecast جدا، baseline immutable، پیوند رخداد مالی و حذف دوباره‌شماری، role+scope+field و audit نسخه‌دار. نمونه‌های آموزشی تاریخی حذف نشوند.

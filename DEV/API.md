@@ -1,5 +1,8 @@
 # قرارداد رابط دموی جامع
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 [api-contract.json](api-contract.json) قرارداد ماشینی نسخه ۱ را ثبت می‌کند. پیاده‌سازی مرجع در `server/total-demo.js` و `server/workspace-db.js` است.
 
 | مسیر نسبت به `/api/total-demo` | نتیجه در پاسخ موفق |
@@ -16,3 +19,6 @@
 تاریخچه بانک `event` نتیجه شبیه‌سازی از پیش ثبت‌شده است. تاریخچه `history` اقدام‌های همان فضای کاری را ثبت می‌کند. `status` پرونده و فیلدهای `gate`، `decision`، `execution`، `outcome` سناریو مستقل‌اند. `EXECUTED` در پرونده یک اقدام نمایشی است. ثبت آن هیچ عملیات، رزرو منبع یا سند مالی واقعی صادر نمی‌کند.
 
 در دریافت خطای `revision_conflict`، وضعیت تازه پرونده را بخوان و امکان اقدام را دوباره از `allowedActions` بگیر. خطای `scenario_source_changed` نشانه تغییر مرجع پس از آغاز پرونده است. داده مرجع را بررسی کن. در فقدان بانک، داده ساختگی یا متغیر نمونه به‌جای داده وارد نکن. در پاسخ و رابط `null` به معنی نامعلوم است.
+
+## API هدف جدید (پیشنهادی)
+پیشوند /api/uvm/v1 در TECHNICAL-CONTRACT و GOVERNANCE-AND-CARTABLES تعریف شده؛ API فعلی تغییر نکرده. /projects/:id/performance، /commitments/:id/cases و /issues/:id/cases از read-model مشترک؛ /cases/:id/level-assessments، /scores، /escalations، /comparisons، /committee/:id/votes و /inbox با کنترل scope و revision. هیچ درخواست نقش را از body به‌عنوان هویت معتبر نپذیرد.

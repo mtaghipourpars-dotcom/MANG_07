@@ -1,5 +1,8 @@
 # PVPT Demo v0.3 — Executive Walkthrough and QA
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](../../DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](../../DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 ## Purpose and truth boundary
 
 This is a guided concept demo, not a connected operational system. Project IDs, component IDs, capacities, budgets, dates, costs, and outcomes in DEMO-01 and DEMO-02 are fictional. The prototype has no live SAP/ERP integration, persistent database, validated general-purpose optimizer, or autonomous learning. Decisions and lessons recorded in the browser exist only for the current session.

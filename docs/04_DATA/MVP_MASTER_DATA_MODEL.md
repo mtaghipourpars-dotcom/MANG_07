@@ -1,5 +1,8 @@
 # MVP Master Data Model — PARS Mission Control
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](../../DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](../../DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 **Status:** Initial simulation baseline; six product families preserved from Image 2.  
 **Purpose:** Define the connected master data needed for a deterministic, resource-constrained commitment simulation.  
 **Truth boundary:** Public product names/specifications are only used where sourced. Project, BOM, routing, capacity, calendar, cost and commitment records in the demo dataset are synthetic and must remain visibly labelled `DEMO_SYNTHETIC`; they are not claims about current PARS operations.

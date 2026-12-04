@@ -1,5 +1,8 @@
 # PVPT Acceptance Gates and Quality Contract
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](../../DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](../../DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 ## A. Visual/UI
 - [ ] Actual `demo/main.png` opened and dimensions recorded.
 - [ ] Main screen captured at same viewport; side-by-side comparison attached.
@@ -62,3 +65,6 @@
 - [ ] Human approval recorded before release.
 
 **Fail rule:** any unchecked mandatory item means the corresponding readiness claim is not passed. A working preview alone is not a completed Web App.
+
+## معیار افزوده هدف اقتصادی
+تمام پروژه‌ها حتی بدون Issue، چهار KPI مستقل، EAC سناریویی و حفظ actual/PV، گردش مشترک ۱۰گانه و دو مسیر، سه سطح و سه کارتابل/چهار فضای کاری، hard gates قبل SS، عدم اقدام قابل مقایسه، audit/authority و بدون تغییر Main. معیار تفصیلی و آزمون در DEV/unified-value؛ شواهد legacy جای آزمون جدید را نمی‌گیرند.

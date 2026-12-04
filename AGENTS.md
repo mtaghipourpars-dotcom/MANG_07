@@ -35,3 +35,5 @@ These rules apply to every coding agent, including Google AI Studio Build mode w
 
 ## Agent Skills
 Portable Agent Skills live under `.agents/skills/`. Google AI Studio may not automatically activate every skill from this folder; explicitly load the applicable `SKILL.md` and its linked references in the prompt when needed. These files are instructions, not proof that a platform executed them.
+
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.

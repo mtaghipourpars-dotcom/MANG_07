@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "2.0",
   "baseline": "5a2964994494a950f2dbbe58e6308d2ed72cf6db",
   "status": "PLANNED",
   "tasks": [
@@ -195,7 +195,7 @@
         "UVM-08"
       ],
       "days": 8,
-      "scope": "هویت سمت سرور، نقش/scope/delegation/expiry، audit append-only transactional، hash/attestation؛ mock صریح دمو؛ SSO/AD و امضا واقعی فقط با IdP/PKI مصوب",
+      "scope": "هویت سمت سرور، نقش/scope/delegation/expiry، audit append-only transactional، hash/attestation؛ mock صریح دمو؛ SSO/AD و امضا واقعی فقط با IdP/PKI مصوب؛ دسترسی role+scope+field، read audit مستقل؛ تفکیک OWNER/ASSESSOR و جانشین",
       "accept": "deny-by-default و cross-scope، no self-verify، audit replay؛ gate واقعی مسدود تا دسترسی",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/11",
@@ -258,7 +258,11 @@
         "UVM-11",
         "UVM-12",
         "UVM-13",
-        "UVM-14"
+        "UVM-14",
+        "UVM-17",
+        "UVM-18",
+        "UVM-19",
+        "UVM-20"
       ],
       "days": 8,
       "scope": "۵ E2E مستقل، ۶ trigger، پوشش ≥۸۰٪ موتور، benchmark ۱۰۰ پروژه و ۵۰۰ issue؛ regression تاریخی و ثبات Main؛ ماتریس شواهد و امتیاز با rubric ثابت",
@@ -282,6 +286,80 @@
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/14",
       "issue": 14
+    },
+    {
+      "id": "UVM-17",
+      "phase": "F2",
+      "source": "1,2,5,6",
+      "title": "طبقه‌بندی، امتیازدهی و مسیر ارجاع",
+      "owner": "Domain/Planning",
+      "depends": [
+        "UVM-07",
+        "UVM-08",
+        "UVM-10"
+      ],
+      "days": 6,
+      "scope": "ISS/IS/SS نسخه‌دار، normalization و unknown، hard gates، سطح مستقل از state، override، escalation deadline؛ تست مرز 4/7.5 و cross-unit واقعی، اختلاف رأی و عدم اقدام",
+      "accept": "ISS/IS/SS نسخه‌دار، normalization و unknown، hard gates، سطح مستقل از state، override، escalation deadline؛ تست مرز 4/7.5 و cross-unit واقعی، اختلاف رأی و عدم اقدام",
+      "status": "PLANNED",
+      "issue": 18,
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/18"
+    },
+    {
+      "id": "UVM-18",
+      "phase": "F2",
+      "source": "1.2.9,5.3,7",
+      "title": "مقایسه اقدام و عدم اقدام و ارزیابی اقتصادی",
+      "owner": "Analytics/Finance",
+      "depends": [
+        "UVM-05",
+        "UVM-09",
+        "UVM-10"
+      ],
+      "days": 4,
+      "scope": "counterfactual واحد و اثر چندبعدی، هزینه و EAC/EV/CPI forecast، عدم دوباره‌شماری، نتیجه مستقل؛ تست اعداد نمونه و فقدان داده",
+      "accept": "counterfactual واحد و اثر چندبعدی، هزینه و EAC/EV/CPI forecast، عدم دوباره‌شماری، نتیجه مستقل؛ تست اعداد نمونه و فقدان داده",
+      "status": "PLANNED",
+      "issue": 21,
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/21"
+    },
+    {
+      "id": "UVM-19",
+      "phase": "F3",
+      "source": "2.3,4,6,7",
+      "title": "اختیار چندواحدی و کمیته راهبری",
+      "owner": "Backend/Security",
+      "depends": [
+        "UVM-08",
+        "UVM-12",
+        "UVM-17",
+        "UVM-18"
+      ],
+      "days": 6,
+      "scope": "ماتریس اختیار و delegation، quorum، minutes و رأی مخالف، امضا mock/واقعی، SLA و ارجاع/تنزل با version؛ تست concurrent decision، timeout و non-member",
+      "accept": "ماتریس اختیار و delegation، quorum، minutes و رأی مخالف، امضا mock/واقعی، SLA و ارجاع/تنزل با version؛ تست concurrent decision، timeout و non-member",
+      "status": "PLANNED",
+      "issue": 20,
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/20"
+    },
+    {
+      "id": "UVM-20",
+      "phase": "F3",
+      "source": "3,4,8,9",
+      "title": "قرارداد UX سه کارتابل و چهار فضای کار",
+      "owner": "Frontend/QA",
+      "depends": [
+        "UVM-14",
+        "UVM-17",
+        "UVM-18",
+        "UVM-19"
+      ],
+      "days": 5,
+      "scope": "سه route مستقل، مدیر دارای Owner/Assessor، inbox و داده scope، executive visibility≠authority، دو صفحه ثبت، autosave server، و drilldown؛ تست desktop/mobile و عدم تغییر Main",
+      "accept": "سه route مستقل، مدیر دارای Owner/Assessor، inbox و داده scope، executive visibility≠authority، دو صفحه ثبت، autosave server، و drilldown؛ تست desktop/mobile و عدم تغییر Main",
+      "status": "PLANNED",
+      "issue": 19,
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/19"
     }
   ]
 }

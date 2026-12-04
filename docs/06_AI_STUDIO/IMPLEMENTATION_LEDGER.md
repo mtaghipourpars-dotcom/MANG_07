@@ -211,3 +211,6 @@ Active baseline `47728a13de791528622aea9cd397e5f59ea77dde`. The new register in 
 ## Board demo — 3 December 2026 (documentation archive only)
 
 The [board demo package](../../DEV/board-demo/README.md) archives the 22-slide PPTX, speaker guide, three program architecture documents, board playbook, generated industrial artwork, raw FAT replay evidence, historical scripts/logs, and compressed training-only database snapshots. Baseline f16823ef76f806bd2765d0f32e18d5f3810bfac8. No application, UI, or seed changes. Archive verification is separate from operational acceptance; no new application test or production sign-off is claimed.
+
+## 2026-12-04 — Economic performance transition / governance v2 (docs only)
+User approved the goal shift. DEV/unified-value now contains the authoritative future-design roadmap, unified core, scoring/levels, three cartables/four workspaces, acceptance tests and register of active/historical documents. UVM-17..20 extend the existing backlog; no executable code, data, evidence or Main UI changed. Docs review and issue tracking only; no implementation gate passed.

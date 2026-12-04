@@ -1,5 +1,8 @@
 # PVPT MVP Architecture
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](../../DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](../../DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 ## 1. Product Boundary
 
 ```text
@@ -108,3 +111,6 @@ Capture actual outcome and compare with pre-decision exposure.
 Measure whether the intervention produced measurable preservation/reduction of loss.
 
 Only after these steps should broader integration and technical hardening begin.
+
+## مرز هسته اقتصادی هدف
+Read model مشترک از Project/WBS/Order/Operation/Confirmation و اسناد هزینه نسخه‌دار، PV/EV/AC و PP مستقل می‌سازد. هشدار انحراف به پرونده مشترک پیوند می‌خورد؛ مصوبه صرفاً forecast را تغییر می‌دهد؛ actual به تأیید معتبر منوط است. منابع و تعهدات رابطه چندبه‌چند دارند. گردش پرونده، سطح اختیار، رزرو، وضعیت اجرا و کیفیت شاهد محورهای مستقل‌اند. engine و API جدید مستقل و migration افزایشی، سه برنامه موجود حفظ.

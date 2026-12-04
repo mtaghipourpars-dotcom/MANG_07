@@ -9,6 +9,9 @@ metadata:
 
 # PVPT Quality Gates Skill
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](../../../DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](../../../DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 ## Mandatory checklist
 1. Read `docs/06_AI_STUDIO/ACCEPTANCE_GATES.md` and current `IMPLEMENTATION_LEDGER.md`.
 2. Inspect changed-file diff and confirm changes are within approved scope.

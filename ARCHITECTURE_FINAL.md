@@ -1,4 +1,7 @@
 # ARCHITECTURE_FINAL: Unified Enterprise Value Protection & Decision Management System
+
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
 **System:** PARS Value Protection Tower (PVPT / MANG_06)  
 **Date:** 2026-10-30  
 **Status:** Approved Target Architecture Specification  

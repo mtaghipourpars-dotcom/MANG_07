@@ -9,6 +9,9 @@ metadata:
 
 # PVPT Build Orchestrator
 
+> **مرجع جاری طراحی هدف PVPT (۴ دسامبر ۲۰۲۶):** مأموریت، مدیریت عملکرد اقتصادی تمام پروژه‌ها و تعهدات، حتی بدون چالش است؛ Issue/Solution/Knowledge سازوکار مداخله‌اند. [نقشه راه و قراردادهای هسته واحد](../../../DEV/unified-value/README.md) و [سه سطح، سه کارتابل و چهار فضای کار](../../../DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) در تعارض مفهومی بر طرح قدیمی مقدم‌اند؛ این سند همچنان مرجع رفتار نسخه پیشین/جزئیات سازگار است. هیچ قابلیت طراحی هدف به‌عنوان پیاده‌شده تلقی نشود. Main و داده تاریخی محفوظ؛ اجرای کار فقط با allowlist همان مرحله.
+
+
 ## Required workflow
 1. Read root `AGENTS.md`, `docs/06_AI_STUDIO/MASTER_PROTOCOL.md`, `IMPLEMENTATION_SEQUENCE.md`, `IMPLEMENTATION_LEDGER.md`, and `SOURCE_INDEX_AND_HISTORY.md`.
 2. Identify current branch, commit, uncommitted changes, last passed gate and its evidence.
