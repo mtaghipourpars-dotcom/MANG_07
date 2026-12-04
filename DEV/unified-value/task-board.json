@@ -1,0 +1,287 @@
+{
+  "version": "1.0",
+  "baseline": "5a2964994494a950f2dbbe58e6308d2ed72cf6db",
+  "status": "PLANNED",
+  "tasks": [
+    {
+      "id": "UVM-01",
+      "phase": "F0",
+      "source": "3.1–3.9",
+      "title": "معماری، قراردادها و دامنه",
+      "owner": "Architect",
+      "depends": [],
+      "days": 3,
+      "scope": "C4/ERD/sequence؛ قرارداد versioned API/DB؛ دو ورودی با caseId مشترک؛ حفظ Main و fixture تاریخی؛ ماتریس تمام الزامات",
+      "accept": "contract lint؛ تطبیق ۱۰۰٪ الزامات با تست",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/3",
+      "issue": 3
+    },
+    {
+      "id": "UVM-02",
+      "phase": "F1",
+      "source": "3.7.1,4",
+      "title": "مدل داده و migration",
+      "owner": "Backend/DB",
+      "depends": [
+        "UVM-01"
+      ],
+      "days": 8,
+      "scope": "Project/WBS/Order/Operation، Resource، Commitment و جداول link چندبه‌چند Issue/Case/Solution، تاریخچه و provenance، FK و قیود؛ migration additive و rollback نسخه کپی",
+      "accept": "FK و unique، migration دوبار، rollback، عدم تغییر بانک مبدأ",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/4",
+      "issue": 4
+    },
+    {
+      "id": "UVM-03",
+      "phase": "F1",
+      "source": "3.1.1–3.1.3",
+      "title": "Progress Engine",
+      "owner": "Analytics",
+      "depends": [
+        "UVM-02"
+      ],
+      "days": 6,
+      "scope": "وزن مستقل از بودجه؛ confirmation معتبر و برگشتی؛ دامنه و as-of؛ PP مستقل از EV؛ null در فقدان داده؛ snapshot",
+      "accept": "۲۰ تست مستقل شامل وزن/واحد/برگشت/تکرار/صفر/چند WBS",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/5",
+      "issue": 5
+    },
+    {
+      "id": "UVM-04",
+      "phase": "F1",
+      "source": "3.3.1,5.3",
+      "title": "Cost Engine و تطبیق مالی",
+      "owner": "Finance/Backend",
+      "depends": [
+        "UVM-02"
+      ],
+      "days": 7,
+      "scope": "اسناد منبع تأییدشده؛ کلید سند/ردیف/سال/شرکت؛ period/currency/FX؛ حذف گردش داخلی فقط با تطبیق؛ هزینه واقعی بدون ثبت خودکار SAP",
+      "accept": "۱۵ تست چندپروژه‌ای/دوره/ارز/برگشت/تسویه و عدم دوباره‌شماری",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/2",
+      "issue": 2
+    },
+    {
+      "id": "UVM-05",
+      "phase": "F1",
+      "source": "3.2,3.3.2,5.2",
+      "title": "EVM و پیش‌بینی پایه",
+      "owner": "Analytics",
+      "depends": [
+        "UVM-03",
+        "UVM-04"
+      ],
+      "days": 7,
+      "scope": "BAC/PV/EV/AC و PP/EVP/CP/CPI/SPI/CV/SV/ETC/EAC/VAC/TCPI؛ snapshot و روش EAC versioned؛ null برای مخرج صفر؛ EVM در تاریخ و خط مبنای واحد",
+      "accept": "۳۰ تست شامل صفر/نامعلوم، 0/100 و 50/50، CPI سه حالت، EAC مستقل",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/6",
+      "issue": 6
+    },
+    {
+      "id": "UVM-06",
+      "phase": "F1",
+      "source": "3.7.2,7.3",
+      "title": "Adapter داده و منابع مرجع",
+      "owner": "Data Steward",
+      "depends": [
+        "UVM-02"
+      ],
+      "days": 5,
+      "scope": "بانک ۴۳۲۰۰ فقط‌خواندنی حفظ؛ داده آموزشی برچسب‌خورده و منفک؛ واردسازی deterministic موجود؛ پوشش همه anchorهای معتبر بدون ساخت داده واقعی؛ missing≠0",
+      "accept": "تکرار idempotent، تطبیق ردیف به منبع، عدم آلودگی واقعی/آموزشی",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/9",
+      "issue": 9
+    },
+    {
+      "id": "UVM-07",
+      "phase": "F2",
+      "source": "3.4.1,6.2",
+      "title": "تشخیص انحراف و Trigger",
+      "owner": "Backend/Analytics",
+      "depends": [
+        "UVM-05",
+        "UVM-06"
+      ],
+      "days": 5,
+      "scope": "CPI/CV/موعد → هشدار و Issue پیشنهادی idempotent؛ آستانه مصوب نسخه‌دار؛ بدون علت‌سازی؛ PV مصوب دست‌نخورده؛ ارجاع انسانی",
+      "accept": "۳ trigger تشخیص، replay بدون تکرار؛ عدم تغییر baseline",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/8",
+      "issue": 8
+    },
+    {
+      "id": "UVM-08",
+      "phase": "F2",
+      "source": "3.4.2,3.7,6.1",
+      "title": "پرونده مشترک و workflow",
+      "owner": "Backend",
+      "depends": [
+        "UVM-02",
+        "UVM-06"
+      ],
+      "days": 8,
+      "scope": "دو ورودی یک case؛ link چندبه‌چند؛ نقش و guard سرور؛ REPORTED…CLOSED و DECLINED؛ reopen با revision و reason؛ نتیجه و lesson وابسته",
+      "accept": "آزمون ۹ وضعیت/۹ گذار پایه و reopen/reject، همزمانی، عدم تکثیر پرونده",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/7",
+      "issue": 7
+    },
+    {
+      "id": "UVM-09",
+      "phase": "F2",
+      "source": "3.4.3,5.4,6.3",
+      "title": "Forecast متصل به مداخله",
+      "owner": "Analytics/Backend",
+      "depends": [
+        "UVM-05",
+        "UVM-08"
+      ],
+      "days": 8,
+      "scope": "approve: EAC سناریویی نسخه‌دار؛ execute: هزینه تعهدشده/سند شاهد نه AC فرضی؛ observe: مقایسه و بازتطبیق فقط داده تأییدشده؛ CPI واقعی حفظ تا داده جدید؛ اثر مشترک یک‌بار",
+      "accept": "۱۰ E2E approve/execute/observe، دوباره‌شماری، فسخ، تغییر نسخه، خط مبنا ثابت",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/10",
+      "issue": 10
+    },
+    {
+      "id": "UVM-10",
+      "phase": "F2",
+      "source": "3.5,3.6",
+      "title": "منابع کلیدی و اثر شبکه",
+      "owner": "Planning/Analytics",
+      "depends": [
+        "UVM-02",
+        "UVM-08"
+      ],
+      "days": 6,
+      "scope": "وابستگی و DAG با مسیر بحرانی/float؛ مشترک بودن رخداد وصول؛ شناسایی منابع کلیدی با شاهد و بازبینی؛ ناشناخته propagates",
+      "accept": "تست cycle، دو علت یک FAT، resource shared، موعد و اثر انتقال",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/13",
+      "issue": 13
+    },
+    {
+      "id": "UVM-11",
+      "phase": "F3",
+      "source": "3.6,5.6",
+      "title": "درس‌آموخته و جستجوی دانش",
+      "owner": "Backend",
+      "depends": [
+        "UVM-08",
+        "UVM-09",
+        "UVM-10"
+      ],
+      "days": 4,
+      "scope": "درس مرتبط با observation/approval/commitment/resource؛ جستجوی تاریخی دوطرفه؛ تفکیک lesson معتبر و پیشنهادی؛ گراف رابطه SQL کافی",
+      "accept": "آزمون یک درس چند تعهد و traversal معکوس، provenance",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/12",
+      "issue": 12
+    },
+    {
+      "id": "UVM-12",
+      "phase": "F3",
+      "source": "3.8,6.1",
+      "title": "RBAC، Audit و SSO boundary",
+      "owner": "Security/Backend",
+      "depends": [
+        "UVM-02",
+        "UVM-08"
+      ],
+      "days": 8,
+      "scope": "هویت سمت سرور، نقش/scope/delegation/expiry، audit append-only transactional، hash/attestation؛ mock صریح دمو؛ SSO/AD و امضا واقعی فقط با IdP/PKI مصوب",
+      "accept": "deny-by-default و cross-scope، no self-verify، audit replay؛ gate واقعی مسدود تا دسترسی",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/11",
+      "issue": 11
+    },
+    {
+      "id": "UVM-13",
+      "phase": "F3",
+      "source": "3.9,5.5",
+      "title": "Portfolio Optimizer",
+      "owner": "Analytics/Planning",
+      "depends": [
+        "UVM-09",
+        "UVM-10",
+        "UVM-12"
+      ],
+      "days": 8,
+      "scope": "گزینه، مصوبه و رزرو مستقل؛ overlap بازه در سبد shared؛ بودجه/نقدینگی/موعد/کیفیت؛ lexicographic hard-gates سپس ارزش خالص؛ optimality یا gap صریح با timeout",
+      "accept": "۵ تست قیود و no feasible، tie، concurrency؛ benchmark ۵۰۰ با کیفیت گزارش‌شده",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/16",
+      "issue": 16
+    },
+    {
+      "id": "UVM-14",
+      "phase": "F3",
+      "source": "2.1,3.1.2,3.4.3",
+      "title": "UI سه سطح/چهار فضای کار",
+      "owner": "Frontend",
+      "depends": [
+        "UVM-05",
+        "UVM-08",
+        "UVM-09",
+        "UVM-11",
+        "UVM-12",
+        "UVM-13"
+      ],
+      "days": 10,
+      "scope": "main design محافظت؛ read-model واحد و drilldown، چهار KPI مستقل، دو مسیر همان پرونده، فارسی/انگلیسی و تم‌ها، loading/error/unknown؛ عدم تغییر Main بدون allowlist",
+      "accept": "test browser desktop/mobile، DOM/visual baseline، refresh و role denial",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/17",
+      "issue": 17
+    },
+    {
+      "id": "UVM-15",
+      "phase": "F4",
+      "source": "7,8,9,11",
+      "title": "آزمون یکپارچه و ممیزی مجدد",
+      "owner": "QA",
+      "depends": [
+        "UVM-03",
+        "UVM-04",
+        "UVM-05",
+        "UVM-06",
+        "UVM-07",
+        "UVM-08",
+        "UVM-09",
+        "UVM-10",
+        "UVM-11",
+        "UVM-12",
+        "UVM-13",
+        "UVM-14"
+      ],
+      "days": 8,
+      "scope": "۵ E2E مستقل، ۶ trigger، پوشش ≥۸۰٪ موتور، benchmark ۱۰۰ پروژه و ۵۰۰ issue؛ regression تاریخی و ثبات Main؛ ماتریس شواهد و امتیاز با rubric ثابت",
+      "accept": "تمام gateهای demo با شاهد؛ operational gate جدا؛ هیچ قبولی صوری",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/15",
+      "issue": 15
+    },
+    {
+      "id": "UVM-16",
+      "phase": "F5",
+      "source": "3.8,8.5,9.4,11",
+      "title": "اتصال SAP/مالی و پایلوت واقعی",
+      "owner": "ERP/Finance/IT",
+      "depends": [
+        "UVM-15"
+      ],
+      "days": 10,
+      "scope": "منبع SAP خواندنی و سند تأییدشده، mapping WBS/Order، reconcile FI/CO، SSO/AD/PKI و UAT؛ ثبت محدودیت و مالک؛ بدون posting",
+      "accept": "قبولی مستقل مالی و IT، اجرای واقعی با داده مصوب؛ blocked تا مجوز/داده",
+      "status": "PLANNED",
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/14",
+      "issue": 14
+    }
+  ]
+}

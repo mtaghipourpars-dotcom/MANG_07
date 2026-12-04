@@ -1,0 +1,770 @@
+PROMPT جامع: نقشه راه تحول سیستم PVPT از «دموی اثبات مفهوم» به «سامانه یکپارچه مدیریت ارزش، هزینه و پیشرفت سازمانی»
+🎯 بخش صفر: زمینه، مأموریت و مبنای شروع
+۰.۱. زمینه (Context)
+رپوزیتوری MANG_07 (سیستم PVPT — PARS Value Protection Tower) در تاریخ ۴ دسامبر ۲۰۲۶ توسط ممیزی راهبردی مبتنی بر «هدف کسب‌وکار» (و نه تعداد قابلیت‌ها) ارزیابی شده است. نتیجه ممیزی صریح است:
+
+حکم نهایی: تحقق ناقص هدف — تحقق هدف اصلی کسب‌وکار ۵۰٪، در حالی که پوشش مفاهیم کلیدی ۱۰ از ۱۰ است.
+
+این یعنی مسئله «نبود مفهوم» نیست، بلکه «عدم اتصال پویا، یکپارچه و سازمانی میان اجزای موجود» است.
+
+۰.۲. مأموریت این پرامپت
+شما به‌عنوان معمار ارشد سیستم و مدیر تحول دیجیتال موظف هستید:
+
+تمام شکاف‌های شناسایی‌شده در ممیزی را به الزامات فنی دقیق، قابل پیاده‌سازی و قابل آزمون تبدیل کنید.
+
+معماری هدف (Target Architecture) را به‌گونه‌ای طراحی کنید که دو حلقه کنترلی «عملکرد پروژه (Costing & EVM)» و «مداخله مدیریتی (Issue & Solution)» به یک حلقه واحد و به‌هم‌پیوسته تبدیل شوند.
+
+موتورهای محاسباتی پویا برای پیشرفت فیزیکی، پیشرفت ارزشی، هزینه، کارایی (CPI) و اثربخشی مداخله طراحی و مستند کنید که از داده‌های واقعی سازمان تغذیه شوند، نه از fixtureهای آموزشی.
+
+مدل داده واحد (Unified Domain Model) شامل موجودیت‌های مستقل Project، WBS، Commitment، Issue، Solution، Intervention Case، Cost Document، Progress Snapshot، Risk و Lesson Learned را تعریف کنید.
+
+مسیرهای ردیابی (Traceability) هر دو سناریو را از وضعیت «جزئی/کامل در دمو» به وضعیت «کامل و قابل استناد در سطح سازمان» ارتقا دهید.
+
+معیارهای پذیرش (Acceptance Criteria) و برنامه اعتبارسنجی (Validation Plan) را ارائه دهید که بتوان تحقق هدف ۵۰٪ → ۱۰۰٪ را با شواهد کدمحور و تست‌محور اثبات کرد.
+
+📊 بخش یک: خلاصه وضعیت فعلی (Current State) که باید مبنای طراحی باشد
+۱.۱. بلوغ فعلی مفاهیم (از ممیزی)
+#	مفهوم	بلوغ فعلی	شکاف اصلی که باید رفع شود
+۱	محصولات و پروژه‌ها	۸۵٪	عدم اتصال به موتور پیشرفت پویا؛ fixture-محور بودن
+۲	تعهدات	۸۰٪	عدم دسترسی از هر تعهد مستقل به کل درس‌آموخته‌های تاریخی در سطح سبد
+۳	چالش‌ها (Issues)	۸۵٪	استخراج از بانک سناریو، نه موجودیت مستقل سازمانی
+۴	ارزیابی چالش‌ها	۸۰٪	فاقد اتصال به پیامدهای مالی واقعی
+۵	راهکارها	۸۵٪	استخراج از بانک سناریو، نه موجودیت مستقل
+۶	ارزیابی راهکار	۸۵٪	فاقد بهینه‌سازی سبدی با قیود مشترک
+۷	درس‌آموخته‌ها	۹۰٪	عدم اتصال سراسری به تعهدات مستقل
+۸	پیشرفت فیزیکی	۴۰٪	مقدار hardcoded در reference-datasets.json؛ physical = 100 × earned / 100
+۹	پیشرفت ارزشی	۳۵٪	EVM در نمونه‌های مستقل آموزشی؛ عدم اتصال به همه پروژه‌ها
+۱۰	ریسک‌ها	۸۵٪	عدم به‌روزرسانی خودکار پس از مداخله
+۱.۲. شکاف معماری (از ممیزی)
+سه برنامه مستقل (P1: PVPT Main، P2: SAP Commitments، P3: Total System) فقط از یک سرور Express و یک SQLite مشترک استفاده می‌کنند، اما مدل واحد ندارند.
+
+روابط سناریو از بانک سناریو (Scenario Bank) استخراج می‌شوند، نه از موجودیت‌های مستقل و قابل توسعه سازمانی.
+
+فقط یک نمونه کنترل هزینه وجود دارد: SYN-COST-01 (با WBS-A، ORD-A، دوره 2026-11، BL-01).
+
+پیشرفت ۶۸٪ پروژه P-1405 به‌صورت مستقیم در fixture ذخیره شده است، نه محاسبه لحظه‌ای از عملیات تأییدشده.
+
+۱.۳. شکاف حیاتی (از ممیزی — بخش ۳.۶)
+«دو حلقه کنترل هنوز یک حلقه واحد نشده‌اند.»
+
+حلقه A — عملکرد پروژه: پروژه/WBS/اردر → پیشرفت فیزیکی → بودجه و هزینه واقعی → EV/CPI/CV → تشخیص انحراف اقتصادی
+
+حلقه B — مداخله مدیریتی: منابع کلیدی/تعهدات → شناسایی چالش → ارزیابی اثر و گزینه‌ها → تصویب و اجرای راهکار → اثربخشی و درس‌آموخته
+
+اتصال مفقود: «انحراف هزینه ← علت عملیاتی ← چالش ← راهکار ← پیش‌بینی جدید هزینه ← نتیجه واقعی ← محاسبه مجدد کارایی پروژه»
+
+پرسش ممیزی: «آیا پس از تصویب راهکار، پیش‌بینی هزینه نهایی پروژه به‌صورت خودکار به‌روزرسانی می‌شود؟ پاسخ: خیر.»
+
+۱.۴. شکاف هویت و Audit (از ممیزی — بخش ۴.۴ و ۴.۵)
+نقش‌ها از درخواست دمو دریافت می‌شوند، نه از سیستم احراز هویت سازمانی.
+
+تاریخچه کامل Issue و Solution مستقل: ناقص.
+
+هویت تأییدشده فرد و سند سازمانی: مفقود.
+
+۱.۵. ماشین وضعیت موجود (که باید حفظ و تقویت شود)
+text
+DRAFT → REPORTED → SCOPED → ASSESSED → APPROVED → EXECUTED → OBSERVED → CLOSED
+                 ↘ DECLINED → CLOSED
+این ماشین وضعیت در server/total-demo.js:12–29 تعریف شده و نقطه قوت است؛ باید به یک Workflow Engine سازمانی ارتقا یابد.
+
+۱.۶. جداول فعلی که باید در مدل واحد ادغام شوند
+scenario.resource, effect, total_demo_actions, total_demo_approvals, total_demo_observations, total_demo_reservations, total_demo_reservation_attempts, total_demo_reservation_conflicts, total_demo_lessons, workspace_changes
+
+🏗️ بخش دو: معماری هدف (Target Architecture)
+۲.۱. اصل حاکم: «یک مدل، یک موتور، چند نما»
+سیستم هدف باید از «سه برنامه جدا» به «یک هسته واحد + چند لایه نمایشی» تبدیل شود:
+
+text
+┌─────────────────────────────────────────────────────────────┐
+│                     PVPT Unified Core                        │
+│                                                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐  │
+│  │ Domain Model │  │ Calculation  │  │ Workflow Engine  │  │
+│  │  (Entities)  │  │   Engines    │  │ (State Machine)  │  │
+│  └──────┬───────┘  └──────┬───────┘  └────────┬─────────┘  │
+│         │                 │                    │            │
+│         └─────────────────┼────────────────────┘            │
+│                           │                                 │
+│              ┌────────────▼──────────────┐                  │
+│              │  Unified Persistence Layer│                  │
+│              │  (PostgreSQL / SQLite)    │                  │
+│              └───────────────────────────┘                  │
+└─────────────────────────────────────────────────────────────┘
+                            │
+        ┌───────────────────┼───────────────────┐
+        │                   │                   │
+   ┌────▼────┐         ┌────▼────┐        ┌────▼────┐
+   │ Web API │         │Analytics│        │ Mobile/ │
+   │(REST)   │         │Dashboard│        │ Executive│
+   └─────────┘         └─────────┘        └─────────┘
+۲.۲. الزام: «حلقه واحد مدیریت ارزش»
+باید یک موتور واحد مدیریت ارزش (Unified Value Management Engine) طراحی شود که جریان زیر را به‌صورت خودکار و دوطرفه پشتیبانی کند:
+
+text
+[انحراف CPI/CV شناسایی شد]
+        ↓ (Trigger خودکار)
+[ایجاد Issue پیشنهادی با علت اقتصادی]
+        ↓
+[اتصال Issue به Commitment/WBS/Order متأثر]
+        ↓
+[ارزیابی اثر گزینه‌ها بر: EV، AC، EAC، CPI، موعد، نقدینگی]
+        ↓
+[تصویب راهکار → ثبت پیش‌بینی اثر بر EAC/CPI نهایی]
+        ↓
+[اجرا → ثبت هزینه واقعی راهکار در Cost Document]
+        ↓
+[مشاهده نتیجه → به‌روزرسانی خودکار AC، EV، CPI، EAC پروژه]
+        ↓
+[محاسبه مجدد کارایی پروژه + مقایسه با پیش‌بینی]
+        ↓
+[درس‌آموخته → تغذیه بانک دانش سازمانی]
+این جریان باید در قالب یک API واحد و یک مدل داده واحد قابل فراخوانی و قابل تست باشد.
+
+🔧 بخش سه: الزامات تفصیلی بر اساس شکاف‌های ممیزی
+۳.۱. رفع شکاف «پیشرفت فیزیکی ۴۰٪»
+الزام ۳.۱.۱ — موتور مستقل پیشرفت فیزیکی
+
+حذف کامل physical: 100 * earned / 100 و هرگونه محاسبه پیشرفت فیزیکی از EV.
+
+طراحی یک Progress Engine مستقل که پیشرفت فیزیکی را از:
+
+تأیید عملیات تولید (Production Confirmation)
+
+ساختار WBS (Work Breakdown Structure)
+
+Routing و مراحل تولید
+
+مقادیر واقعی تأییدشده (Actual Confirmed Quantities)
+
+وزن‌های استاندارد هر فعالیت (Standard Activity Weights)
+محاسبه کند.
+
+فرمول پیشنهادی (قابل بازبینی):
+
+text
+Physical Progress (%) = Σ (Confirmed Qty_i × Weight_i) / Σ (Planned Qty_i × Weight_i) × 100
+الزام: پیشرفت فیزیکی باید مستقل از EV باشد و بتواند با آن اختلاف داشته باشد (این اختلاف خودش یک شاخص مدیریتی است).
+
+الزام ۳.۱.۲ — حذف Fixture-محور بودن
+
+حذف مقدار hardcoded 68% برای پروژه P-1405 از data/reference-datasets.json.
+
+جایگزینی با فراخوانی لحظه‌ای ProgressEngine.calculate(projectId, periodId).
+
+ارائه Snapshot دوره‌ای (روزانه/هفتگی/ماهانه) برای مقایسه تاریخی.
+
+الزام ۳.۱.۳ — تفکیک شاخص‌ها
+باید چهار شاخص زیر به‌صورت مستقل در مدل داده و موتور محاسبات نگهداری شوند:
+
+شاخص	فرمول	منبع داده
+پیشرفت فیزیکی (PP)	کار تأییدشده / دامنه کار	Progress Engine
+پیشرفت ارزشی بودجه‌وزن‌شده (EVP)	EV / BAC	EVM Engine
+درصد مصرف هزینه (CP)	AC / BAC	Cost Engine
+کارایی هزینه (CPI)	EV / AC	EVM Engine
+۳.۲. رفع شکاف «پیشرفت ارزشی ۳۵٪»
+الزام ۳.۲.۱ — موتور EVM سازمانی
+
+ارتقای demo/sap-commitments/model.js:54–62 به یک EVM Engine سراسری که برای همه پروژه‌ها، همه دوره‌ها و همه ساختارهای WBS کار کند.
+
+حذف بودجه ثابت ۱۰۰ در محاسبات؛ خواندن BAC از مدل واقعی پروژه.
+
+پشتیبانی از:
+
+PV (Planned Value) بر اساس برنامه زمان‌بندی
+
+EV (Earned Value) بر اساس قواعد Earned Value (مثلاً 0/100، 50/50، یا درصد تکمیل)
+
+AC (Actual Cost) از finance.py:cost_view() تجمیع‌شده در سطح سازمان
+
+BAC, EAC, ETC, VAC, SPI, CPI, TCPI
+
+الزام ۳.۲.۲ — اتصال پویا به همه پروژه‌ها
+
+حذف نمونه‌های مستقل آموزشی (SYN-COST-01).
+
+ایجاد رابط (Interface) که هر پروژه را به موتور EVM متصل کند.
+
+پیاده‌سازی Project → WBS → Order → Cost Document به‌صورت یک زنجیره داده‌ای پیوسته.
+
+۳.۳. رفع شکاف «کنترل هزینه — فقط یک نمونه»
+الزام ۳.۳.۱ — موتور کنترل هزینه سازمانی
+
+ارتقای scenario-lab/finance.py:88–103 (cost_view()) به یک Cost Engine سازمانی با قابلیت:
+
+تجمیع سندهای هزینه برای همه پروژه‌ها
+
+کنترل تعلق به WBS و Order (نه فقط SYN-WBS-A و SYN-ORD-A)
+
+کنترل تطابق دوره مالی
+
+کنترل تطابق واحد پولی
+
+حذف گردش داخلی دارای سند متناظر
+
+محاسبه AC، CPI، CV در سطح پروژه، WBS، Order و سازمان
+
+الزام تست: verify_finance() باید به مجموعه‌ای از تست‌های چندپروژه‌ای و چنددوره‌ای گسترش یابد.
+
+الزام ۳.۳.۲ — پیش‌بینی هزینه پویا (EAC)
+
+پیاده‌سازی فرمول‌های استاندارد EAC:
+
+EAC = AC
++ (BAC - EV) / CPI
+ (با فرض CPI ثابت)
+
+EAC = AC + ETC (با ETC بر اساس برآورد کارشناسانه)
+
+الزام حیاتی: هر بار که یک Intervention Case تصویب/اجرا/مشاهده می‌شود، EAC و CPI پروژه به‌صورت خودکار بازمحاسبه و نسخه‌دار شود.
+
+۳.۴. رفع شکاف حیاتی «اتصال دو حلقه»
+الزام ۳.۴.۱ — Triggerهای خودکار دوسویه
+سیستم باید حداقل این Triggerهای خودکار را پیاده کند:
+
+Trigger	از حلقه	به حلقه	اقدام خودکار
+CPI < آستانه (مثلاً 0.9)	A (EVM)	B (Issue)	ایجاد Issue پیشنهادی با علت اقتصادی
+CV < آستانه منفی	A (EVM)	B (Issue)	ایجاد Issue پیشنهادی
+تأخیر در Commitment	B (Commitment)	A (EVM)	به‌روزرسانی PV، هشدار SPI
+تصویب راهکار با اثر هزینه‌ای	B (Solution)	A (EVM)	به‌روزرسانی پیش‌بینی EAC
+اجرای راهکار	B (Solution)	A (Cost)	ثبت Cost Document مرتبط
+مشاهده نتیجه	B (Observation)	A (EVM)	بازمحاسبه AC، EV، CPI، EAC
+الزام ۳.۴.۲ — مدل «پرونده مداخله متصل به WBS»
+
+هر Intervention Case باید به‌صورت اجباری به:
+
+ProjectId
+
+WBSNodeId
+
+OrderId (در صورت وجود)
+
+CommitmentId (در صورت وجود)
+
+AffectedCostDocuments[]
+متصل باشد.
+
+الزام ۳.۴.۳ — به‌روزرسانی خودکار پیش‌بینی هزینه
+
+پیاده‌سازی یک CostForecastEngine که پس از هر رخداد در حلقه B:
+
+اثر مالی راهکار را از Effect بخواند.
+EAC جدید را محاسبه کند.
+نسخه جدید پیش‌بینی را در جدول cost_forecast_history ذخیره کند.
+تغییرات را در داشبورد مدیریتی نمایش دهد.
+۳.۵. رفع شکاف «ردیابی جزئی» در سناریوی اول
+مرحله	شکاف فعلی	الزام رفع
+۱. تعریف منابع کلیدی	منبع در فهرست قرار می‌گیرد، اما از تحلیل پویای وابستگی تعهدات و مسیر بحرانی استخراج نمی‌شود	پیاده‌سازی CriticalResourceAnalyzer که منابع کلیدی را از تحلیل مسیر بحرانی، وابستگی تعهدات و سهم در EV استخراج کند
+۵. انتخاب راهکار بهینه	گیت‌های امکان‌پذیری وجود دارد، اما بهینه‌سازی سبدی با قیود مشترک اثبات نشده	پیاده‌سازی PortfolioOptimizer با قیود: بودجه، نقدینگی، ظرفیت، موعد؛ الگوریتم پیشنهادی: LP/MILP یا Heuristic
+۷. بررسی اثربخشی	نتیجه از بانک از پیش محاسبه‌شده خوانده می‌شود؛ پیوند خودکار با سند مالی یا تأیید عملیات نیست	اتصال Observation به CostDocument و ProductionConfirmation واقعی؛ محاسبه اثربخشی بر اساس داده واقعی، نه از پیش محاسبه‌شده
+۳.۶. رفع شکاف «ردیابی جزئی» در سناریوی دوم
+مرحله	شکاف فعلی	الزام رفع
+۱. کنترل تعهدات	دسترسی جامع از هر تعهد مستقل به کل درس‌آموخته‌های تاریخی در سطح سبد نیست	پیاده‌سازی CommitmentKnowledgeGraph که هر تعهد را به همه درس‌آموخته‌های مرتبط در سطح سازمان متصل کند
+۵. انتخاب راه‌حل	جزئی	همانند ۳.۵ — استفاده از PortfolioOptimizer
+۷. ارزیابی اثربخشی	جزئی	اتصال به Observation واقعی
+۸. درس‌آموخته‌ها	جزئی در نمای تعهد-محور سبد	پیاده‌سازی نمای «درس‌آموخته‌های مرتبط با این تعهد» در سطح سبد
+۳.۷. رفع شکاف «موجودیت مستقل در برابر بانک سناریو»
+الزام ۳.۷.۱ — مدل داده واحد و قابل توسعه
+
+ایجاد موجودیت‌های مستقل:
+
+Project, WBSNode, Order, Resource, KeyResource
+
+Commitment (با انواع: تکمیل، تحویل، وصول مطالبات)
+
+Issue (مستقل از سناریو، قابل ثبت دستی و خودکار)
+
+Solution (مستقل، قابل تعریف چندگانه برای یک Issue)
+
+Inter
+ventionCase
+ (پرونده مشترک متصل‌کننده Issue و Commitment)
+
+Effect (اثر عددی با نسخه‌بندی)
+
+Approval, Action, Observation, LessonLearned
+
+CostDocument, ProgressSnapshot, Risk
+
+الزام ۳.۷.۲ — مهاجرت از بانک سناریو
+
+بانک سناریو (۴۳٬۲۰۰ سناریو) باید به‌عنوان داده آموزشی (Training Data) باقی بماند، اما موجودیت‌های عملیاتی سازمان باید مستقل از آن ایجاد شوند.
+
+ایجاد Adapter که سناریوهای آموزشی را به موجودیت‌های مستقل تبدیل کند (فقط برای مهاجرت و آموزش).
+
+۳.۸. رفع شکاف «هویت و Audit»
+الزام ۳.۸.۱ — احراز هویت سازمانی
+
+جایگزینی نقش‌های دریافتی از درخواست دمو با:
+
+احراز هویت از Active Directory / LDAP / SSO سازمانی
+
+نگاشت نقش‌ها به RBAC سازمانی (Role-Based Access Control)
+
+ثبت UserId واقعی در تمام اقدامات
+
+پیاده‌سازی امضای دیجیتال سازمانی برای Approvals حساس.
+
+الزام ۳.۸.۲ — Audit Trail کامل
+
+ایجاد جدول audit_trail سراسری با فیلدهای:
+
+EntityType, EntityId, Action, ActorUserId, ActorRole, Timestamp, BeforeState, AfterState, Reason, DigitalSignature
+
+پوشش کامل همه موجودیت‌ها، نه فقط پرونده‌ها.
+
+الزام: هیچ تغییری در هیچ موجودیتی بدون ثبت در audit_trail ممکن نباشد (Triggerهای DB، همانند server/workspace-db.js:94–97 اما سراسری).
+
+۳.۹. رفع شکاف «بهینه‌سازی سبد مداخلات»
+الزام ۳.۹.۱ — Portfolio Optimizer
+
+طراحی موتور بهینه‌سازی که با ورودی:
+
+مجموعه Issues فعال
+
+مجموعه Solutions پیشنهادی
+
+قیود: بودجه کل، نقدینگی دوره‌ای، ظرفیت منابع، موعد تعهدات
+
+توابع هدف: حداقل‌سازی EAC، حداکثرسازی CPI، حداقل‌سازی تأخیر تعهدات
+
+خروجی: سبد بهینه مداخلات با اولویت‌بندی و تخصیص منابع.
+
+📐 بخش چهار: الزامات مدل داده (Data Model Requirements)
+۴.۱. موجودیت‌های اصلی (Core Entities) که باید ایجاد یا ارتقا یابند
+text
+Project
+  ├── id, name, code, BAC, startDate, endDate, status
+  ├── WBSNode[] (سلسله‌مراتبی)
+  ├── Commitment[] (تکمیل، تحویل، وصول)
+  ├── ProgressSnapshot[] (دوره‌ای)
+  ├── CostDocument[] (سند هزینه)
+  ├── InterventionCase[] (پرونده مداخله)
+  └── Risk[]
+
+WBSNode
+  ├── id, projectId, parentId, name, weight
+  ├── plannedQty, confirmedQty, plannedValue (PV)
+  ├── Order[]
+  └── ProgressSnapshot[]
+
+Order
+  ├── id, wbsNodeId, routingId, status
+  ├── plannedCost, actualCost
+  └── CostDocument[]
+
+Commitment
+  ├── id, projectId, type (COMPLETION|DELIVERY|COLLECTION)
+  ├── wbsNodeId, orderId
+  ├── baselineDate, forecastDate, actualDate
+  ├── value, currency
+  └── InterventionCase[]
+
+Issue
+  ├── id, projectId, wbsNodeId, orderId (optional)
+  ├── keyResourceId (optional), commitmentId (optional)
+  ├── title, description, severity, category
+  ├── detectedAt, detectedBy (auto|manual)
+  ├── autoTriggered (bool), triggerSource (CPI|CV|Delay|Manual)
+  └── Solution[]
+
+Solution
+  ├── id, issueId
+  ├── title, description, type (MITIGATE|AVOID|TRANSFER|ACCEPT)
+  ├── estimatedCost, estimatedBenefit
+  ├── feasibilityGates (budget, liquidity, capacity, deadline)
+  ├── predictedEffect (on EV, AC, EAC, CPI, schedule)
+  └── status
+
+InterventionCase
+  ├── id, projectId, wbsNodeId
+  ├── issueId, commitmentId (at least one required)
+  ├── state (DRAFT|REPORTED|SCOPED|ASSESSED|APPROVED|EXECUTED|OBSERVED|CLOSED|DECLINED)
+  ├── version
+  ├── effect[]
+  ├── approval[]
+  ├── action[]
+  ├── observation[]
+  ├── lessonLearned[]
+  └── auditTrail[]
+
+Effect
+  ├── id, caseId, version
+  ├── baseline, noAction, proposed, approved, observed
+  ├── delayDays, costImpact, evImpact, cpiImpact
+  └── affectedCommitmentId, affectedWBSNodeId
+
+CostDocument
+  ├── id, projectId, wbsNodeId, orderId
+  ├── period, currency, amount
+  ├── type (ACTUAL|FORECAST|INTERVENTION)
+  ├── relatedCaseId (optional, for intervention costs)
+  └── internalCirculationFlag
+
+ProgressSnapshot
+  ├── id, projectId, wbsNodeId, period
+  ├── physicalProgress (%)
+  ├── valueProgress (EV/BAC %)
+  ├── costConsumption (AC/BAC %)
+  ├── CPI, CV, SPI, EAC
+  └── source (CALCULATED|MANUAL|IMPORTED)
+
+LessonLearned
+  ├── id, caseId, projectId
+  ├── title, description, category
+  ├── relatedIssues[], relatedCommitments[]
+  ├── reusabilityScore
+  └── knowledgeGraphLinks[]
+
+AuditTrail
+  ├── id, entityType, entityId, action
+  ├── actorUserId, actorRole, timestamp
+  ├── beforeState, afterState, reason
+  └── digitalSignature
+۴.۲. الزامات یکپارچگی
+Foreign Key Constraints بین همه موجودیت‌ها
+
+Versioning برای Effect, Approval, Forecast
+
+Immutable History برای Approvals و Observations (با Trigger)
+
+Soft Delete به‌جای Hard Delete برای موجودیت‌های عملیاتی
+
+⚙️ بخش پنج: الزامات موتورهای محاسباتی (Calculation Engines)
+۵.۱. موتور پیشرفت فیزیکی (Physical Progress Engine)
+typescript
+interface ProgressEngine {
+  calculate(projectId, wbsNodeId?, period): PhysicalProgress
+  // ورودی: Confirmed Quantities از Production Confirmation
+  // خروجی: { physicalPercent, breakdown: WBSLevel[], confidence }
+}
+الزامات:
+
+مستقل از EV
+
+پشتیبانی از وزن‌های استاندارد
+
+Snapshot دوره‌ای
+
+قابلیت مقایسه با EVP برای تشخیص «ناهماهنگی پیشرفت فیزیکی و ارزشی»
+
+۵.۲. موتور EVM (Earned Value Management Engine)
+typescript
+interface EVMEngine {
+  calculate(projectId, period): EVMMetrics
+  // خروجی: { PV, EV, AC, BAC, EAC, ETC, VAC, CPI, SPI, TCPI, CV, SV }
+  forecast(projectId, assumptions): EACForecast
+  // پیش‌بینی EAC با فرض CPI ثابت / ETC کارشناسی
+}
+۵.۳. موتور هزینه (Cost Engine)
+typescript
+interface CostEngine {
+  aggregate(projectId, period, filters): CostAggregation
+  // تجمیع سندهای هزینه با کنترل‌های: WBS, Order, Period, Currency, Internal Circulation
+  registerInterventionCost(caseId, amount, period): CostDocument
+  // ثبت خودکار هزینه راهکار در Cost Document
+}
+۵.۴. موتور پیش‌بینی هزینه متصل به مداخله (Intervention-Aware Cost Forecast Engine)
+typescript
+interface InterventionCostForecastEngine {
+  onCaseApproved(caseId): ForecastUpdate
+  onCaseExecuted(caseId): ForecastUpdate
+  onCaseObserved(caseId): ForecastUpdate
+  // هر بار EAC و CPI پروژه بازمحاسبه و نسخه‌دار می‌شود
+}
+الزام حیاتی: این موتور باید دقیقاً همان شکاف بخش ۳.۶ ممیزی را پر کند.
+
+۵.۵. موتور بهینه‌سازی سبد (Portfolio Optimizer)
+typescript
+interface PortfolioOptimizer {
+  optimize(constraints, objectives): SolutionPortfolio
+  // قیود: بودجه، نقدینگی، ظرفیت، موعد
+  // اهداف: حداقل EAC، حداکثر CPI، حداقل تأخیر
+}
+۵.۶. موتور گراف دانش (Knowledge Graph Engine)
+typescript
+interface KnowledgeGraphEngine {
+  linkLessonToEntities(lessonId, entities[]): void
+  findRelatedLessons(commitmentId): LessonLearned[]
+  findRelatedIssues(resourceId): Issue[]
+}
+الزام: این موتور باید شکاف «دسترسی از هر تعهد مستقل به کل درس‌آموخته‌های تاریخی» را رفع کند.
+
+🔄 بخش شش: الزامات گردش‌کار و ماشین وضعیت (Workflow)
+۶.۱. حفظ و تقویت ماشین وضعیت موجود
+ماشین وضعیت DRAFT → REPORTED → SCOPED → ASSESSED → APPROVED → EXECUTED → OBSERVED → CLOSED باید حفظ شود، اما:
+
+Guard Conditions در Backend تقویت شود (نه فقط در UI)
+
+نقش‌های سازمانی واقعی (نه نقش دمو)
+
+Transition History کامل
+
+Rollback / Reopen با دلیل و مجوز
+
+۶.۲. گردش‌کار خودکار Issue از EVM
+text
+[EVM Engine: CPI < 0.9]
+        ↓
+[Auto-create Issue]
+  type: COST_DEVIATION
+  autoTriggered: true
+  triggerSource: CPI
+  linkedWBS: [WBS with highest CV]
+        ↓
+[Notify Project Manager]
+        ↓
+[PM confirms → Issue state: REPORTED]
+        ↓
+[Continue normal workflow]
+۶.۳. گردش‌کار خودکار پیش‌بینی هزینه
+text
+[Case state → APPROVED]
+        ↓
+[InterventionCostForecastEngine.onCaseApproved()]
+        ↓
+[EAC_new = AC + (BAC - EV) / CPI_new]
+  where CPI_new considers approved solution's cost & benefit
+        ↓
+[Create new CostForecast version]
+        ↓
+[Update dashboard, notify stakeholders]
+        ↓
+[Case state → EXECUTED]
+        ↓
+[Register actual intervention cost in CostDocument]
+        ↓
+[Recalculate AC → EAC → CPI]
+        ↓
+[Case state → OBSERVED]
+        ↓
+[Compare observed vs approved prediction]
+        ↓
+[Effectiveness Score = f(observed, approved)]
+✅ بخش هفت: معیارهای پذیرش (Acceptance Criteria)
+۷.۱. معیارهای سطح سیستم
+#	معیار	سنجه (KPI)	حد پذیرش
+۱	تحقق هدف کسب‌وکار	امتیاز ممیزی	≥ ۹۰٪
+۲	بلوغ پیشرفت فیزیکی	امتیاز	از ۴۰٪ → ≥ ۸۵٪
+۳	بلوغ پیشرفت ارزشی	امتیاز	از ۳۵٪ → ≥ ۸۵٪
+۴	ردیابی سناریوی ۱	درصد مراحل کامل	از ۸۱٫۲۵٪ → ۱۰۰٪
+۵	ردیابی سناریوی ۲	درصد مراحل کامل	از ۷۵٪ → ۱۰۰٪
+۶	اتصال دو حلقه	Triggerهای خودکار	حداقل ۶ Trigger فعال و تست‌شده
+۷	به‌روزرسانی خودکار EAC	تست end-to-end	۱۰۰٪ موفق
+۸	احراز هویت سازمانی	SSO/AD متصل	۱۰۰٪
+۹	Audit Trail کامل	پوشش موجودیت‌ها	۱۰۰٪
+۱۰	موجودیت مستقل Issue/Solution	حذف وابستگی به بانک سناریو	۱۰۰٪
+۷.۲. معیارهای سطح موتور
+ProgressEngine: حداقل ۲۰ تست واحد با سناریوهای مختلف WBS
+
+EVMEngine: حداقل ۳۰ تست (شامل CPI>1, CPI=1, CPI<1)
+
+CostEngine: حداقل ۱۵ تست چندپروژه‌ای و چنددوره‌ای
+
+InterventionCostForecastEngine: حداقل ۱۰ تست end-to-end (تصویب → اجرا → مشاهده → بازمحاسبه)
+
+PortfolioOptimizer: حداقل ۵ تست با قیود مختلف
+
+۷.۳. معیارهای سطح داده
+حذف کامل مقادیر hardcoded (مانند 68% برای P-1405)
+
+حذف کامل بودجه ثابت ۱۰۰ در محاسبات EVM
+
+همه پیشرفت‌ها از ProgressSnapshot خوانده شوند
+
+همه هزینه‌ها از CostDocument تجمیع شوند
+
+🧪 بخش هشت: برنامه اعتبارسنجی (Validation Plan)
+۸.۱. تست‌های واحد (Unit Tests)
+هر موتور محاسباتی مستقل تست شود
+
+پوشش حداقل ۸۰٪ کد موتورها
+
+۸.۲. تست‌های یکپارچگی (Integration Tests)
+جریان کامل: Project → WBS → Order → CostDocument → EVM
+
+جریان کامل: CPI Deviation → Auto Issue → Solution → Approve → Execute → Observe → EAC Update
+
+جریان کامل: Commitment Delay → Issue → Solution → Approve → Execute → Observe → Lesson
+
+۸.۳. تست‌های End-to-End (E2E)
+سناریوی E2E نمونه (باید پیاده و تست شود):
+
+text
+GIVEN: پروژه P-1405 با BAC=100B، EV=80B، AC=95B، CPI=0.8421
+WHEN: سیستم به‌صورت خودکار انحراف CPI را تشخیص می‌دهد
+THEN: Issue با type=COST_DEVIATION و autoTriggered=true ایجاد می‌شود
+
+WHEN: کارشناس راهکار «جایگزین» با estimatedCost=2B و estimatedBenefit=8B پیشنهاد می‌دهد
+THEN: PortfolioOptimizer راهکار را با قیود موجود ارزیابی می‌کند
+AND: Effect پیش‌بینی‌شده (EAC_new, CPI_new) محاسبه می‌شود
+
+WHEN: مدیر راهکار را APPROVE می‌کند
+THEN: InterventionCostForecastEngine.onCaseApproved() اجرا می‌شود
+AND: EAC_new در CostForecastHistory ثبت می‌شود
+AND: داشبورد مدیریتی به‌روزرسانی می‌شود
+
+WHEN: راهکار EXECUTE می‌شود و هزینه واقعی 2.5B ثبت می‌شود
+THEN: CostDocument با relatedCaseId ایجاد می‌شود
+AND: AC به 97.5B به‌روزرسانی می‌شود
+AND: CPI به 0.8205 بازمحاسبه می‌شود
+
+WHEN: نتیجه OBSERVE می‌شود و صرفه‌جویی واقعی 6B ثبت می‌شود
+THEN: Effectiveness Score محاسبه می‌شود (observed/approved)
+AND: Lesson Learned ثبت می‌شود
+AND: KnowledgeGraph به‌روزرسانی می‌شود
+AND: پرونده CLOSED می‌شود
+۸.۴. تست‌های عملکرد (Performance Tests)
+محاسبه EVM برای ۱۰۰ پروژه هم‌زمان < ۲ ثانیه
+
+PortfolioOptimizer برای ۵۰۰ Issue فعال < ۵ ثانیه
+
+۸.۵. تست‌های امنیت (Security Tests)
+احراز هویت SSO
+
+RBAC در همه Endpointها
+
+Audit Trail غیرقابل تغییر
+
+📦 بخش نه: خروجی‌های مورد انتظار (Deliverables)
+۹.۱. مستندات معماری
+سند معماری هدف (Target Architecture Document) با دیاگرام‌های C4
+
+سند مدل داده واحد (Unified Data Model) با ERD کامل
+
+سند موتورهای محاسباتی با فرمول‌ها و شبه‌کد
+
+سند گردش‌کار و ماشین وضعیت با State Diagram
+
+سند اتصال دو حلقه با Sequence Diagram
+
+۹.۲. کد و پیاده‌سازی
+پیاده‌سازی ProgressEngine
+
+پیاده‌سازی EVMEngine سازمانی
+
+پیاده‌سازی CostEngine سازمانی
+
+پیاده‌سازی InterventionCostForecastEngine
+
+پیاده‌سازی PortfolioOptimizer
+
+پیاده‌سازی KnowledgeGraphEngine
+
+پیاده‌سازی موجودیت‌های مستقل Issue, Solution, InterventionCase
+
+پیاده‌سازی AuditTrail سراسری
+
+پیاده‌سازی احراز هویت سازمانی (SSO/AD)
+
+مهاجرت از بانک سناریو به موجودیت‌های مستقل
+
+۹.۳. تست‌ها
+تست‌های واحد موتورها
+
+تست‌های یکپارچگی
+
+تست‌های E2E (حداقل ۵ سناریوی کامل)
+
+تست‌های عملکرد
+
+تست‌های امنیت
+
+۹.۴. مستندات عملیاتی
+راهنمای مهاجرت داده
+
+راهنمای استقرار
+
+راهنمای کاربری برای نقش‌های سازمانی
+
+گزارش ممیزی مجدد (برای اثبات رسیدن به ۱۰۰٪)
+
+🗺️ بخش ده: اولویت‌بندی و فازبندی (Phasing)
+فاز ۱ — پایه‌گذاری (Foundation) — اولویت بحرانی
+طراحی و پیاده‌سازی مدل داده واحد
+
+پیاده‌سازی ProgressEngine مستقل
+
+پیاده‌سازی EVMEngine سازمانی
+
+پیاده‌سازی CostEngine سازمانی
+
+حذف Fixtureهای hardcoded
+
+فاز ۲ — اتصال دو حلقه (Unification) — اولویت بحرانی
+پیاده‌سازی InterventionCostForecastEngine
+
+پیاده‌سازی Triggerهای خودکار دوسویه
+
+اتصال InterventionCase به WBSNode و CostDocument
+
+به‌روزرسانی خودکار EAC پس از هر رخداد
+
+فاز ۳ — موجودیت مستقل و دانش (Entity & Knowledge) — اولویت بالا
+ایجاد موجودیت‌های مستقل Issue, Solution, InterventionCase
+
+مهاجرت از بانک سناریو
+
+پیاده‌سازی KnowledgeGraphEngine
+
+اتصال سراسری درس‌آموخته‌ها به تعهدات
+
+فاز ۴ — بهینه‌سازی و امنیت (Optimization & Security) — اولویت متوسط
+پیاده‌سازی PortfolioOptimizer
+
+احراز هویت سازمانی (SSO/AD)
+
+AuditTrail سراسری
+
+امضای دیجیتال سازمانی
+
+فاز ۵ — اعتبارسنجی و ممیزی مجدد (Validation) — اولویت بالا
+تست‌های کامل E2E
+
+تست‌های عملکرد و امنیت
+
+ممیزی مجدد و اثبات رسیدن به ۱۰۰٪
+
+🎯 بخش یازده: حکم نهایی و معیار موفقیت
+۱۱.۱. حکم فعلی (مبنا)
+«تحقق ناقص هدف — ۵۰٪» — سیستم برای اثبات مفهوم مدیریتی مناسب است، اما هنوز به‌طور کامل به هدف نهایی مدیریت اقتصادی پروژه‌ها نرسیده است.
+
+۱۱.۲. حکم هدف (Target)
+«تحقق کامل هدف — ≥ ۹۰٪» — سیستم به یک سامانه یکپارچه مدیریت ارزش، هزینه، اثربخشی و کارایی سازمانی تبدیل شده است که:
+
+پیشرفت فیزیکی و ارزشی را مستقل و پویا محاسبه می‌کند.
+
+دو حلقه «عملکرد پروژه» و «مداخله مدیریتی» را به یک حلقه واحد متصل کرده است.
+
+پس از هر مداخله، پیش‌بینی هزینه نهایی (EAC) و کارایی (CPI) را به‌صورت خودکار بازمحاسبه می‌کند.
+
+موجودیت‌های مستقل سازمانی دارد و وابسته به بانک سناریو نیست.
+
+احراز هویت سازمانی و Audit Trail کامل دارد.
+
+سبد مداخلات را با قیود مشترک بهینه می‌کند.
+
+دانش سازمانی را از طریق گراف درس‌آموخته‌ها در دسترس همه تعهدات قرار می‌دهد.
+
+۱۱.۳. سه پرسش کلیدی که پاسخ نهایی باید به آن‌ها بدهد
+آیا پروژه به هدف اصلی خود رسیده است؟ → پاسخ باید با شواهد کدمحور و تست‌محور «بله، ≥ ۹۰٪» باشد.
+
+آیا هر دو سناریو قابل ردیابی و پیگیری هستند؟ → پاسخ باید «بله، ۱۰۰٪ مراحل» باشد.
+
+مسیر نمونه هر سناریو چیست؟ → مسیرهای نمونه باید از داده واقعی (نه fixture) تغذیه شوند و end-to-end قابل اجرا باشند.
+
+🚀 دستور اجرایی نهایی
+شما به‌عنوان معمار ارشد، موظف هستید:
+
+این پرامپت را به یک نقشه راه اجرایی (Roadmap) با تخمین زمان، منابع و وابستگی‌ها تبدیل کنید.
+
+برای هر الزام، یک Issue فنی قابل پیگیری در سیستم مدیریت پروژه ایجاد کنید.
+
+معیارهای پذیرش هر فاز را صریح و قابل اندازه‌گیری تعریف کنید.
+
+پس از اتمام هر فاز، یک گزارش پیشرفت با شواهد کدمحور ارائه دهید.
+
+در پایان، یک ممیزی مجدد بر مبنای همان معیارهای ممیزی اولیه انجام دهید و اثبات کنید که امتیاز از ۵۰٪ به ≥ ۹۰٪ رسیده است.
+
+حالا نقشه راه اجرایی را آغاز کنید. هر تصمیم معماری باید به یکی از شکاف‌های شناسایی‌شده در بخش‌های ۳.۱ تا ۳.۹ این پرامپت قابل ردیابی باشد. هیچ الزامی را بدون معیار پذیرش و تست متناظر رها نکنید.
+
