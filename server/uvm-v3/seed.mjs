@@ -1,8 +1,9 @@
 import {readFileSync} from 'node:fs';
+import {appendPortfolio} from './portfolio.mjs';
 
 const seedFixture = new URL('../../data/product-project-fixture.json', import.meta.url);
 export const DEMO_DATE = '2026-12-01';
-export const SEED_VERSION = 'pvpt-uvm-v3-seed-1';
+export const SEED_VERSION = 'pvpt-uvm-v3-seed-2';
 const source = 'server/uvm-v3/seed.mjs';
 export const demo = (row) => ({
   data_class: 'DEMO_SYNTHETIC', source_system: 'PVPT_DEMO', source_reference: source,
@@ -88,5 +89,5 @@ export function makeSeed() {
     option('S-TRANSFER','انتقال ظرفیت پروژه دیگر',3,3,{resourceId:'R-FAT',start:20,end:24,quantity:1,etcWithout:24,etcWith:17,donorCommitmentId:'C2-DEL',donorDelayDays:1})
   ];
   const cases=[demo({id:'C-FAT-01',issueId:'I-FAT-01',commitmentIds:['C1-COMP','C1-DEL','C1-ACCEPT','C1-CASH'],solutionIds:solutions.map(x=>x.id),state:'DRAFT',revision:0,level:2,unit:'QUALITY',selectedSolutionId:null})];
-  return {products,projects,wbs,orders,operations,confirmations,postings,resources,dependencies,commitments,issues,solutions,cases,events:[],reservations:[],lessons:[]};
+  return appendPortfolio({products,projects,wbs,orders,operations,confirmations,postings,resources,dependencies,commitments,issues,solutions,cases,events:[],reservations:[],lessons:[]},demo);
 }

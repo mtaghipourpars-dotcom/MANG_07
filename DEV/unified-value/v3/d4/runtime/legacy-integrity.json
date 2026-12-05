@@ -1,0 +1,297 @@
+{
+  "baseline": "fde20286f0bd1e26eaed6ad2e49b3323659a465f",
+  "runAt": "2026-12-05T18:28:33.636Z",
+  "scope": "All baseline tracked legacy demo/data/scenario-lab files (new additions allowed; byte-identical check only).",
+  "rows": [
+    {
+      "path": "data/product-project-fixture.json",
+      "expected": "c244d83814ab27111faa2d66d6e1ff8b940b3c56",
+      "actual": "c244d83814ab27111faa2d66d6e1ff8b940b3c56",
+      "status": "PASS"
+    },
+    {
+      "path": "data/reference-datasets.json",
+      "expected": "999ddc0a2023263a4795b6c4e601c8b98bacf35c",
+      "actual": "999ddc0a2023263a4795b6c4e601c8b98bacf35c",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/app-engine.css",
+      "expected": "b240bb41759410b8b020636ea05dd7f2bb4496b9",
+      "actual": "b240bb41759410b8b020636ea05dd7f2bb4496b9",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/app-engine.js",
+      "expected": "09fb970b3d4a7c565f64d8718eaf94f892ee7c3c",
+      "actual": "09fb970b3d4a7c565f64d8718eaf94f892ee7c3c",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/busduct.png",
+      "expected": "ff8a5ae7366101d0c54c906e4dda732ecff8d6c6",
+      "actual": "ff8a5ae7366101d0c54c906e4dda732ecff8d6c6",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/hydro.png",
+      "expected": "c5a93195247a78d9836cbcfb78c4742a37821a38",
+      "actual": "c5a93195247a78d9836cbcfb78c4742a37821a38",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/industrial.png",
+      "expected": "bd529635a3526dad2f75c7ef1e30d16a97d088e5",
+      "actual": "bd529635a3526dad2f75c7ef1e30d16a97d088e5",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/motors.png",
+      "expected": "1ce036f78cb4628375d9702e3b2738fb20fddce5",
+      "actual": "1ce036f78cb4628375d9702e3b2738fb20fddce5",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/prod-busduct.png",
+      "expected": "e7cc04e453c10cf1f9d72f157fa10769aec16510",
+      "actual": "e7cc04e453c10cf1f9d72f157fa10769aec16510",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/prod-hydro.png",
+      "expected": "a7cc9888c5e3f8208971d9da258d50e12d95ed98",
+      "actual": "a7cc9888c5e3f8208971d9da258d50e12d95ed98",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/prod-industrial.png",
+      "expected": "b06fab634049a23d27656a6ef711a97528d3e681",
+      "actual": "b06fab634049a23d27656a6ef711a97528d3e681",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/prod-motors.png",
+      "expected": "eeabe47ad98bae270d93d116c4e81ae5a65d09a7",
+      "actual": "eeabe47ad98bae270d93d116c4e81ae5a65d09a7",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/prod-thermal.png",
+      "expected": "56f33f9b7aa5dc619b24f978a009789a38909329",
+      "actual": "56f33f9b7aa5dc619b24f978a009789a38909329",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/prod-wind.png",
+      "expected": "cbfcaef385bffbbce16c8b467c8baf5d1a38e8ad",
+      "actual": "cbfcaef385bffbbce16c8b467c8baf5d1a38e8ad",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/thermal.png",
+      "expected": "ae17439c8089d5e5a5414af2ad4a53dbfb2ab9fd",
+      "actual": "ae17439c8089d5e5a5414af2ad4a53dbfb2ab9fd",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/assets/wind.png",
+      "expected": "ba5c1715ec205219d3e528ce79ca6291e8fe9d0d",
+      "actual": "ba5c1715ec205219d3e528ce79ca6291e8fe9d0d",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/case-governance.js",
+      "expected": "0d9d3a7eb6a1dc4b2ca43e0256eec6cfcbb9a495",
+      "actual": "0d9d3a7eb6a1dc4b2ca43e0256eec6cfcbb9a495",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/index.html",
+      "expected": "12a282a9b806db18cee250809abec43a4059ef2b",
+      "actual": "12a282a9b806db18cee250809abec43a4059ef2b",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/main.png",
+      "expected": "9cf1bae4b959ac66fac54f7823fb39b154f67310",
+      "actual": "9cf1bae4b959ac66fac54f7823fb39b154f67310",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/relationship-workbench.js",
+      "expected": "326776c66fee8b8d7289c90d13c325bd933d9ffd",
+      "actual": "326776c66fee8b8d7289c90d13c325bd933d9ffd",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/sap-commitments/index.html",
+      "expected": "34cc7884755310671edadd1948af80ad179752ed",
+      "actual": "34cc7884755310671edadd1948af80ad179752ed",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/sap-commitments/model.js",
+      "expected": "df358ea8dc036526eff4fd5367cb71991ced8da5",
+      "actual": "df358ea8dc036526eff4fd5367cb71991ced8da5",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/sap-commitments/style.css",
+      "expected": "ee9b4a3ff924c33af8c5fc894cc96cf4a9dfc330",
+      "actual": "ee9b4a3ff924c33af8c5fc894cc96cf4a9dfc330",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/sap-commitments/view.js",
+      "expected": "39c6be2d51acd299a8354db4a86433b751ce2fc0",
+      "actual": "39c6be2d51acd299a8354db4a86433b751ce2fc0",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/total-system/app.js",
+      "expected": "e7e3c43d5de34378ba9b5fc6b391389a09e95446",
+      "actual": "e7e3c43d5de34378ba9b5fc6b391389a09e95446",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/total-system/index.html",
+      "expected": "d30c028e7d89f1c3bc76047f0ac4674d86a1876b",
+      "actual": "d30c028e7d89f1c3bc76047f0ac4674d86a1876b",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/total-system/style.css",
+      "expected": "8ff798e9a7d7dedc2145e45ea03617fc5c22ad8b",
+      "actual": "8ff798e9a7d7dedc2145e45ea03617fc5c22ad8b",
+      "status": "PASS"
+    },
+    {
+      "path": "demo/ui-redesign.css",
+      "expected": "2cfbd0af3b25ac7980d00d92f12a7381d0000a2c",
+      "actual": "2cfbd0af3b25ac7980d00d92f12a7381d0000a2c",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/DECISION_FA.md",
+      "expected": "4d84730cf71271bd44a9873ddd130b8fba600f26",
+      "actual": "4d84730cf71271bd44a9873ddd130b8fba600f26",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/EXECUTIVE_FA.md",
+      "expected": "ee020f24d7011bbb998d2019c8b124413931049b",
+      "actual": "ee020f24d7011bbb998d2019c8b124413931049b",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/EXPERT_FA.md",
+      "expected": "5093ee950e63454e79264afa0b35949ce2291a66",
+      "actual": "5093ee950e63454e79264afa0b35949ce2291a66",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/OWNER_FA.md",
+      "expected": "f8ea4d839a889cde1988c800a9fa121da41254e8",
+      "actual": "f8ea4d839a889cde1988c800a9fa121da41254e8",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/README.md",
+      "expected": "64247c08699e996fc53a1587450b55fdb9797d18",
+      "actual": "64247c08699e996fc53a1587450b55fdb9797d18",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/audit_analysis.py",
+      "expected": "7dba800d96925c98ca1c04f2bf29ca4667abbf56",
+      "actual": "7dba800d96925c98ca1c04f2bf29ca4667abbf56",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/audit_oracle.py",
+      "expected": "f792ceab46ff4b07b53190494609dd086e35efd8",
+      "actual": "f792ceab46ff4b07b53190494609dd086e35efd8",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/audit_store.py",
+      "expected": "7e8b168a1e5ab92a0f22620668950972c45019fe",
+      "actual": "7e8b168a1e5ab92a0f22620668950972c45019fe",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/build_bank.py",
+      "expected": "5d6fb94577baeb5d5d2ce404185c120891c24905",
+      "actual": "5d6fb94577baeb5d5d2ce404185c120891c24905",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/evidence/example.json",
+      "expected": "2cde29282e267fc4239a2358caf6a0c24ddb4477",
+      "actual": "2cde29282e267fc4239a2358caf6a0c24ddb4477",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/evidence/executive.json",
+      "expected": "9338bfec773e529a5b6cecda98029a3636e01964",
+      "actual": "9338bfec773e529a5b6cecda98029a3636e01964",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/evidence/summary.json",
+      "expected": "ec947758550f3be00ef6bee8c35c5c196a6a74fe",
+      "actual": "ec947758550f3be00ef6bee8c35c5c196a6a74fe",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/executive.py",
+      "expected": "5692dbfbd9293ae81d72eb9c2b59342640cd9cf2",
+      "actual": "5692dbfbd9293ae81d72eb9c2b59342640cd9cf2",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/finance.py",
+      "expected": "4befaaf6f14141c45769d3540fa0721c4474956a",
+      "actual": "4befaaf6f14141c45769d3540fa0721c4474956a",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/governance.py",
+      "expected": "c8262d10f93d7049592dfeea0ce11960f0a40c86",
+      "actual": "c8262d10f93d7049592dfeea0ce11960f0a40c86",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/reexecute.py",
+      "expected": "e89778679b948b32171de0e8fc5822ad75245d63",
+      "actual": "e89778679b948b32171de0e8fc5822ad75245d63",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/reservation.py",
+      "expected": "795c6c9421513fbb151ac1f18104034603e0958b",
+      "actual": "795c6c9421513fbb151ac1f18104034603e0958b",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/run.py",
+      "expected": "57accffb57605d6e40613e652f926683c8a561ee",
+      "actual": "57accffb57605d6e40613e652f926683c8a561ee",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/test_build_bank.py",
+      "expected": "31394722323c4b61ab6e31ea270dcfa34fdbb0a3",
+      "actual": "31394722323c4b61ab6e31ea270dcfa34fdbb0a3",
+      "status": "PASS"
+    },
+    {
+      "path": "scenario-lab/test_reservation.py",
+      "expected": "b7193f9700cc03141e3e2f1d24ba134e4160e915",
+      "actual": "b7193f9700cc03141e3e2f1d24ba134e4160e915",
+      "status": "PASS"
+    }
+  ],
+  "pass": 48,
+  "fail": 0
+}

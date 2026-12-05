@@ -1,0 +1,56 @@
+[
+  {
+    "path": "demo/index.html",
+    "baseline_sha256": "fdced8d60b4e0aa6437e63c07111c36c95fb45e85d7bf1642892d4f0b87c3b1d",
+    "worktree_sha256": "fdced8d60b4e0aa6437e63c07111c36c95fb45e85d7bf1642892d4f0b87c3b1d",
+    "identical": true
+  },
+  {
+    "path": "demo/main.png",
+    "baseline_sha256": "24148d1d310fb09829fb2d4207c5990ecaf26679c39b7145c9cdf050e4c27d24",
+    "worktree_sha256": "24148d1d310fb09829fb2d4207c5990ecaf26679c39b7145c9cdf050e4c27d24",
+    "identical": true
+  },
+  {
+    "path": "demo/ui-redesign.css",
+    "baseline_sha256": "f1bd16524ec0d793190ded3eb3d5b4cb0b5f4d07eb9a1c3bf4f8c4b3a3a06f84",
+    "worktree_sha256": "f1bd16524ec0d793190ded3eb3d5b4cb0b5f4d07eb9a1c3bf4f8c4b3a3a06f84",
+    "identical": true
+  },
+  {
+    "path": "demo/total-system/index.html",
+    "baseline_sha256": "4de51ec357bc5d9fe6ea85d8840c6f33c87aebd2827289a5c6cd19759636c82b",
+    "worktree_sha256": "4de51ec357bc5d9fe6ea85d8840c6f33c87aebd2827289a5c6cd19759636c82b",
+    "identical": true
+  },
+  {
+    "path": "demo/total-system/style.css",
+    "baseline_sha256": "c0e80560855b5b708188d832f6f02bf392838b04fec052064969dbdb35fb78e6",
+    "worktree_sha256": "c0e80560855b5b708188d832f6f02bf392838b04fec052064969dbdb35fb78e6",
+    "identical": true
+  },
+  {
+    "path": "demo/total-system/app.js",
+    "baseline_sha256": "8cc18c8e8851b725805c739dc1efab8030d90d9a7acb2f9534b44ba735190193",
+    "worktree_sha256": "8cc18c8e8851b725805c739dc1efab8030d90d9a7acb2f9534b44ba735190193",
+    "identical": true
+  },
+  {
+    "path": "data/product-project-fixture.json",
+    "baseline_sha256": "7d992f350ea00ab43572026ea389aee9baf24f8ddef08e632fb85f8c334f7ecd",
+    "worktree_sha256": "7d992f350ea00ab43572026ea389aee9baf24f8ddef08e632fb85f8c334f7ecd",
+    "identical": true
+  },
+  {
+    "path": "data/reference-datasets.json",
+    "baseline_sha256": "7ce9a9f01cdbf621124d11e1db26f69aee540b5214323caff08c107c4e381a75",
+    "worktree_sha256": "7ce9a9f01cdbf621124d11e1db26f69aee540b5214323caff08c107c4e381a75",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/evidence/summary.json",
+    "baseline_sha256": "844c55a267e20200ae1356b3489fc15c4a5eca069ad2bd1b694481c28b2d1179",
+    "worktree_sha256": "844c55a267e20200ae1356b3489fc15c4a5eca069ad2bd1b694481c28b2d1179",
+    "identical": true
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "version": "D4-browser-v1",
+  "runAt": "2026-12-05T18:32:11.585Z",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "command": "node scripts/uvm-v3-browser-d4.mjs",
+  "sources": {
+    "demo/uvm-v3/index.html": "740d106ff8eff04d22781c1a33c31c5091e0902d3690fe32105ff01d60e4e08b",
+    "server/uvm-v3/http.mjs": "efb4aa1e0dc1c7aba4005b1c8a869b95b2c08b7ad632322cfe1782b3cdb40105",
+    "server/uvm-v3/service.mjs": "1a191b0f0ac82d12a8ae995ce5f76911e971f89406b391d697d127bc44d4b2d2",
+    "server/uvm-v3/workflow.mjs": "a9d790d6dfcd036633139fad2d5e928ed40f68e57f84862aa8677b63aec278c7",
+    "server/uvm-v3/seed.mjs": "8bcab62445de8857b02ba07366a13e6cf8ea7e62f9494a68e561bf1795514c4c",
+    "server/uvm-v3/store.mjs": "f37636ac81f453d447c521cd3b3b9120b88aa317dd7f10842c1beeb7ccc628a6",
+    "server/uvm-v3/economics.mjs": "18aaf7f0d9e572d93b6bc10d9d75b877eae724d7241aef5c498d1fabc9923e4a",
+    "server/uvm-v3/resources.mjs": "5fdb6701521834bf5e19ba5295f795865a5e7a863bbb23d0e736e657f5b91da7",
+    "server/uvm-v3/access.mjs": "1e1c5ad9fa65796b1fac9eb421a238bb02ca39fddf79ecd04039b54dabf3fa56",
+    "server/uvm-v3/portfolio.mjs": "f3f7292c052936cbbb1582e70f66729fc914460e2d0dcae525cace85fab546f2",
+    "server/uvm-v3/contract.mjs": "06768ae5479291249a181d9dc2c5f36e40096883a1af84a7c664aa237612fd30"
+  },
+  "tests": [
+    {
+      "id": "QA-B01-two-views",
+      "requirements": [
+        "UVM-03",
+        "UVM-04",
+        "UVM-05",
+        "UVM-14"
+      ],
+      "status": "BLOCKED",
+      "reason": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "id": "QA-B02-shared-case-entry",
+      "requirements": [
+        "UVM-08",
+        "UVM-10",
+        "UVM-11",
+        "UVM-20"
+      ],
+      "status": "BLOCKED",
+      "reason": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "id": "QA-B03-full-role-lifecycle",
+      "requirements": [
+        "UVM-08",
+        "UVM-09",
+        "UVM-11",
+        "UVM-12",
+        "UVM-13",
+        "UVM-17",
+        "UVM-18",
+        "UVM-19",
+        "UVM-20"
+      ],
+      "status": "BLOCKED",
+      "reason": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "id": "QA-B04-shell-theme-locale-mobile",
+      "requirements": [
+        "UVM-14",
+        "UVM-20"
+      ],
+      "status": "BLOCKED",
+      "reason": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "id": "QA-B05-empty-loading-error",
+      "requirements": [
+        "UVM-14",
+        "UVM-20"
+      ],
+      "status": "BLOCKED",
+      "reason": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "id": "QA-B06-restart-reset",
+      "requirements": [
+        "UVM-02",
+        "UVM-06",
+        "UVM-08",
+        "UVM-12",
+        "UVM-15"
+      ],
+      "status": "BLOCKED",
+      "reason": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "id": "QA-B07-quorum-and-blocked-option",
+      "requirements": [
+        "UVM-12",
+        "UVM-13",
+        "UVM-17",
+        "UVM-18",
+        "UVM-19"
+      ],
+      "status": "BLOCKED",
+      "reason": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    },
+    {
+      "id": "QA-B08-bottom-up-registration",
+      "requirements": [
+        "UVM-07",
+        "UVM-08",
+        "UVM-10",
+        "UVM-20"
+      ],
+      "status": "BLOCKED",
+      "reason": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+    }
+  ],
+  "blocker": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+  "totals": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 8,
+    "NOT_RUN": 0
+  },
+  "browserGate": "HOLD"
+}

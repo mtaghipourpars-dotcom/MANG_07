@@ -1,0 +1,762 @@
+{
+  "scope": "DEMO_SYNTHETIC; repository references only; no current PARS data assertion",
+  "asOf": "2026-12-01",
+  "seedCounts": {
+    "products": 24,
+    "projects": 105,
+    "wbs": 615,
+    "orders": 615,
+    "operations": 623,
+    "confirmations": 623,
+    "postings": 105,
+    "resources": 43,
+    "dependencies": 518,
+    "commitments": 316,
+    "issues": 26,
+    "solutions": 78,
+    "cases": 26,
+    "events": 0,
+    "reservations": 0,
+    "lessons": 0
+  },
+  "families": {
+    "THERMAL_GENERATORS": {
+      "products": 6,
+      "projects": 27,
+      "commitments": 82,
+      "issues": 8,
+      "resources": 12
+    },
+    "HYDRO_GENERATORS": {
+      "products": 1,
+      "projects": 2,
+      "commitments": 6,
+      "issues": 1,
+      "resources": 10
+    },
+    "WIND_TURBINES": {
+      "products": 5,
+      "projects": 43,
+      "commitments": 129,
+      "issues": 9,
+      "resources": 9
+    },
+    "INDUSTRIAL_GENERATORS": {
+      "products": 5,
+      "projects": 14,
+      "commitments": 42,
+      "issues": 3,
+      "resources": 6
+    },
+    "MOTORS": {
+      "products": 1,
+      "projects": 1,
+      "commitments": 3,
+      "issues": 1,
+      "resources": 6
+    },
+    "BUSDuct": {
+      "products": 6,
+      "projects": 18,
+      "commitments": 54,
+      "issues": 4,
+      "resources": 6
+    }
+  },
+  "sourceKinds": {
+    "ORIGINAL_ANCHOR": 3,
+    "LEGACY_DEMO_PROJECT": 7,
+    "HISTORICAL_UNIT_REFERENCE": 34,
+    "HISTORICAL_BUSD_REFERENCE": 17,
+    "MACRO_MODEL_ONLY_NOT_COUNTED_AS_HISTORICAL_UNIT": 1,
+    "HISTORICAL_MACRO_COMPONENT": 40,
+    "CATALOGUE_DEMO_OVERLAY": 3
+  },
+  "resourceTypes": {
+    "MACHINE": 15,
+    "MATERIAL": 7,
+    "SKILL": 7,
+    "METHOD": 7,
+    "CASH": 7
+  },
+  "forecastStatuses": {
+    "AT_RISK": 71,
+    "ON_TRACK": 245
+  },
+  "optionStatuses": {
+    "FEASIBLE": 27,
+    "BLOCKED": 26,
+    "WAIT_EVIDENCE": 25
+  },
+  "caseResults": [
+    {
+      "id": "C-FAT-01",
+      "issueId": "I-FAT-01",
+      "commitmentIds": [
+        "C1-COMP",
+        "C1-DEL",
+        "C1-ACCEPT",
+        "C1-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-EXPEDITE",
+          "status": "FEASIBLE",
+          "netValue": 1.0328767123287672
+        },
+        {
+          "id": "S-ALTERNATE",
+          "status": "FEASIBLE",
+          "netValue": 3.0657534246575344
+        },
+        {
+          "id": "S-TRANSFER",
+          "status": "BLOCKED",
+          "netValue": 4.098630136986301
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-1405",
+      "issueId": "I-P-1405",
+      "commitmentIds": [
+        "C-P-1405-COMP",
+        "C-P-1405-DEL",
+        "C-P-1405-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-1405-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.0657534246575344
+        },
+        {
+          "id": "S-P-1405-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.098630136986301
+        },
+        {
+          "id": "S-P-1405-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.0986301369863014
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-1398",
+      "issueId": "I-P-1398",
+      "commitmentIds": [
+        "C-P-1398-COMP",
+        "C-P-1398-DEL",
+        "C-P-1398-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-1398-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.1084931506849314
+        },
+        {
+          "id": "S-P-1398-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.1446575342465755
+        },
+        {
+          "id": "S-P-1398-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.1446575342465755
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-1412",
+      "issueId": "I-P-1412",
+      "commitmentIds": [
+        "C-P-1412-COMP",
+        "C-P-1412-DEL",
+        "C-P-1412-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-1412-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.157808219178082
+        },
+        {
+          "id": "S-P-1412-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.197260273972603
+        },
+        {
+          "id": "S-P-1412-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.197260273972603
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-1401",
+      "issueId": "I-P-1401",
+      "commitmentIds": [
+        "C-P-1401-COMP",
+        "C-P-1401-DEL",
+        "C-P-1401-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-1401-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.276164383561644
+        },
+        {
+          "id": "S-P-1401-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.3221917808219175
+        },
+        {
+          "id": "S-P-1401-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.322191780821918
+        }
+      ]
+    },
+    {
+      "id": "CASE-DEMO-PRJ-001",
+      "issueId": "I-DEMO-PRJ-001",
+      "commitmentIds": [
+        "C-DEMO-PRJ-001-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-DEMO-PRJ-001-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.345205479452055
+        },
+        {
+          "id": "S-DEMO-PRJ-001-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.394520547945206
+        },
+        {
+          "id": "S-DEMO-PRJ-001-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.3945205479452056
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-A-04",
+      "issueId": "I-P-REF-1404-A-04",
+      "commitmentIds": [
+        "C-P-REF-1404-A-04-COMP",
+        "C-P-REF-1404-A-04-DEL",
+        "C-P-REF-1404-A-04-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-A-04-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.3945205479452056
+        },
+        {
+          "id": "S-P-REF-1404-A-04-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.46027397260274
+        },
+        {
+          "id": "S-P-REF-1404-A-04-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.4602739726027396
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-A-09",
+      "issueId": "I-P-REF-1404-A-09",
+      "commitmentIds": [
+        "C-P-REF-1404-A-09-COMP",
+        "C-P-REF-1404-A-09-DEL",
+        "C-P-REF-1404-A-09-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-A-09-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.23013698630137
+        },
+        {
+          "id": "S-P-REF-1404-A-09-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.276164383561644
+        },
+        {
+          "id": "S-P-REF-1404-A-09-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.276164383561644
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-B-05",
+      "issueId": "I-P-REF-1404-B-05",
+      "commitmentIds": [
+        "C-P-REF-1404-B-05-COMP",
+        "C-P-REF-1404-B-05-DEL",
+        "C-P-REF-1404-B-05-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-B-05-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.24986301369863
+        },
+        {
+          "id": "S-P-REF-1404-B-05-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.3123287671232875
+        },
+        {
+          "id": "S-P-REF-1404-B-05-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.3123287671232875
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-C-03",
+      "issueId": "I-P-REF-1404-C-03",
+      "commitmentIds": [
+        "C-P-REF-1404-C-03-COMP",
+        "C-P-REF-1404-C-03-DEL",
+        "C-P-REF-1404-C-03-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-C-03-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.1282191780821917
+        },
+        {
+          "id": "S-P-REF-1404-C-03-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.170958904109589
+        },
+        {
+          "id": "S-P-REF-1404-C-03-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.170958904109589
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-D-04",
+      "issueId": "I-P-REF-1404-D-04",
+      "commitmentIds": [
+        "C-P-REF-1404-D-04-COMP",
+        "C-P-REF-1404-D-04-DEL",
+        "C-P-REF-1404-D-04-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-D-04-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.118356164383562
+        },
+        {
+          "id": "S-P-REF-1404-D-04-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.177534246575343
+        },
+        {
+          "id": "S-P-REF-1404-D-04-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.1775342465753424
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-D-09",
+      "issueId": "I-P-REF-1404-D-09",
+      "commitmentIds": [
+        "C-P-REF-1404-D-09-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-D-09-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.276164383561644
+        },
+        {
+          "id": "S-P-REF-1404-D-09-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.315616438356164
+        },
+        {
+          "id": "S-P-REF-1404-D-09-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.315616438356164
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-G-01",
+      "issueId": "I-P-REF-1404-G-01",
+      "commitmentIds": [
+        "C-P-REF-1404-G-01-COMP",
+        "C-P-REF-1404-G-01-DEL",
+        "C-P-REF-1404-G-01-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-G-01-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.3353424657534245
+        },
+        {
+          "id": "S-P-REF-1404-G-01-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.391232876712329
+        },
+        {
+          "id": "S-P-REF-1404-G-01-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.3912328767123285
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-BD-01",
+      "issueId": "I-P-REF-1404-BD-01",
+      "commitmentIds": [
+        "C-P-REF-1404-BD-01-COMP",
+        "C-P-REF-1404-BD-01-DEL",
+        "C-P-REF-1404-BD-01-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-BD-01-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.4142465753424656
+        },
+        {
+          "id": "S-P-REF-1404-BD-01-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.473424657534246
+        },
+        {
+          "id": "S-P-REF-1404-BD-01-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.4734246575342467
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-BD-05",
+      "issueId": "I-P-REF-1404-BD-05",
+      "commitmentIds": [
+        "C-P-REF-1404-BD-05-COMP",
+        "C-P-REF-1404-BD-05-DEL",
+        "C-P-REF-1404-BD-05-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-BD-05-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.180821917808219
+        },
+        {
+          "id": "S-P-REF-1404-BD-05-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.216986301369863
+        },
+        {
+          "id": "S-P-REF-1404-BD-05-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.216986301369863
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-BD-10",
+      "issueId": "I-P-REF-1404-BD-10",
+      "commitmentIds": [
+        "C-P-REF-1404-BD-10-COMP",
+        "C-P-REF-1404-BD-10-DEL",
+        "C-P-REF-1404-BD-10-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-BD-10-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.2104109589041094
+        },
+        {
+          "id": "S-P-REF-1404-BD-10-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.263013698630137
+        },
+        {
+          "id": "S-P-REF-1404-BD-10-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.263013698630137
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-BD-15",
+      "issueId": "I-P-REF-1404-BD-15",
+      "commitmentIds": [
+        "C-P-REF-1404-BD-15-COMP",
+        "C-P-REF-1404-BD-15-DEL",
+        "C-P-REF-1404-BD-15-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-BD-15-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.0986301369863014
+        },
+        {
+          "id": "S-P-REF-1404-BD-15-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.131506849315069
+        },
+        {
+          "id": "S-P-REF-1404-BD-15-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.1315068493150684
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-WIND-Hub-Nacelle-73",
+      "issueId": "I-P-REF-1404-WIND-Hub-Nacelle-73",
+      "commitmentIds": [
+        "C-P-REF-1404-WIND-Hub-Nacelle-73-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-WIND-Hub-Nacelle-73-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.0986301369863014
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Hub-Nacelle-73-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.147945205479452
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Hub-Nacelle-73-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.147945205479452
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-WIND-Hub-Nacelle-78",
+      "issueId": "I-P-REF-1404-WIND-Hub-Nacelle-78",
+      "commitmentIds": [
+        "C-P-REF-1404-WIND-Hub-Nacelle-78-COMP",
+        "C-P-REF-1404-WIND-Hub-Nacelle-78-DEL",
+        "C-P-REF-1404-WIND-Hub-Nacelle-78-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-WIND-Hub-Nacelle-78-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.4602739726027396
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Hub-Nacelle-78-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.526027397260274
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Hub-Nacelle-78-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.526027397260274
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-WIND-Blade-82",
+      "issueId": "I-P-REF-1404-WIND-Blade-82",
+      "commitmentIds": [
+        "C-P-REF-1404-WIND-Blade-82-COMP",
+        "C-P-REF-1404-WIND-Blade-82-DEL",
+        "C-P-REF-1404-WIND-Blade-82-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-WIND-Blade-82-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.276164383561644
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Blade-82-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.3221917808219175
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Blade-82-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.322191780821918
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-WIND-Blade-87",
+      "issueId": "I-P-REF-1404-WIND-Blade-87",
+      "commitmentIds": [
+        "C-P-REF-1404-WIND-Blade-87-COMP",
+        "C-P-REF-1404-WIND-Blade-87-DEL",
+        "C-P-REF-1404-WIND-Blade-87-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-WIND-Blade-87-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.3123287671232875
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Blade-87-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.374794520547945
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Blade-87-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.3747945205479453
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-WIND-Gearbox-81",
+      "issueId": "I-P-REF-1404-WIND-Gearbox-81",
+      "commitmentIds": [
+        "C-P-REF-1404-WIND-Gearbox-81-COMP",
+        "C-P-REF-1404-WIND-Gearbox-81-DEL",
+        "C-P-REF-1404-WIND-Gearbox-81-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-WIND-Gearbox-81-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.170958904109589
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Gearbox-81-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.213698630136986
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Gearbox-81-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.213698630136986
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-WIND-Gearbox-86",
+      "issueId": "I-P-REF-1404-WIND-Gearbox-86",
+      "commitmentIds": [
+        "C-P-REF-1404-WIND-Gearbox-86-COMP",
+        "C-P-REF-1404-WIND-Gearbox-86-DEL",
+        "C-P-REF-1404-WIND-Gearbox-86-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-WIND-Gearbox-86-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.1775342465753424
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Gearbox-86-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.236712328767124
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Gearbox-86-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.236712328767123
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-WIND-Tower-70",
+      "issueId": "I-P-REF-1404-WIND-Tower-70",
+      "commitmentIds": [
+        "C-P-REF-1404-WIND-Tower-70-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-WIND-Tower-70-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.078904109589041
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Tower-70-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.118356164383561
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Tower-70-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.118356164383562
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-REF-1404-WIND-Tower-75",
+      "issueId": "I-P-REF-1404-WIND-Tower-75",
+      "commitmentIds": [
+        "C-P-REF-1404-WIND-Tower-75-COMP",
+        "C-P-REF-1404-WIND-Tower-75-DEL",
+        "C-P-REF-1404-WIND-Tower-75-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-REF-1404-WIND-Tower-75-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.3912328767123285
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Tower-75-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.447123287671233
+        },
+        {
+          "id": "S-P-REF-1404-WIND-Tower-75-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.447123287671233
+        }
+      ]
+    },
+    {
+      "id": "CASE-P-PORTFOLIO-DEMO-MOTOR-01",
+      "issueId": "I-P-PORTFOLIO-DEMO-MOTOR-01",
+      "commitmentIds": [
+        "C-P-PORTFOLIO-DEMO-MOTOR-01-COMP",
+        "C-P-PORTFOLIO-DEMO-MOTOR-01-DEL",
+        "C-P-PORTFOLIO-DEMO-MOTOR-01-CASH"
+      ],
+      "optionStatuses": [
+        {
+          "id": "S-P-PORTFOLIO-DEMO-MOTOR-01-LOCAL",
+          "status": "FEASIBLE",
+          "netValue": 3.216986301369863
+        },
+        {
+          "id": "S-P-PORTFOLIO-DEMO-MOTOR-01-UNQUAL",
+          "status": "BLOCKED",
+          "netValue": 5.253150684931507
+        },
+        {
+          "id": "S-P-PORTFOLIO-DEMO-MOTOR-01-FUND",
+          "status": "WAIT_EVIDENCE",
+          "netValue": 2.253150684931507
+        }
+      ]
+    }
+  ]
+}

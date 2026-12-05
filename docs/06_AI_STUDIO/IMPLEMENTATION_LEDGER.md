@@ -220,3 +220,6 @@ Four specialist agents reviewed 20 UVM packages, coordinator merged the DAG. 19 
 
 ## 2026-12-05 — independent V3 core increment
 Implemented isolated demo core, seed, SQLite, economic/resource/workflow engines, service, localhost HTTP and initial separate UI. See DEV/unified-value/v3/EXECUTION-REPORT.md. 638 new tests PASS and 648 unit regression PASS; browser BLOCKED; D4 not passed. Legacy Main and bank unchanged.
+
+## 2026-12-05 — V3 portfolio, role workspaces and D4 acceptance attempt
+Four specialist agents and coordinator expanded the labeled demo portfolio (105 project/work units, 24 products, 10 patterns), added read/write scope, bulk performance API, five screen routes with role workspaces, and an additive seed-1 upgrade. The legacy scenario bank was rebuilt separately (43,200; five unittests green); legacy Main and source files unchanged. Integrated suite: 1,480 PASS, 0 FAIL. Browser launch genuinely attempted; Chromium binary missing, eight browser specs BLOCKED. D4 remains HOLD. See DEV/unified-value/v3/finalization/RELEASE-STATUS.md and d4/D4-RELEASE-REPORT.md for evidence and limitations. No production sign-off.

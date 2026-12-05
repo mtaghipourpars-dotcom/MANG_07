@@ -15,7 +15,9 @@
     "test": "npm run validate:skills && playwright test",
     "test:demo": "playwright test",
     "validate:skills": "node scripts/validate-agent-skills.mjs",
-    "localhost": "node scripts/localhost.mjs"
+    "localhost": "node scripts/localhost.mjs",
+    "demo:v3": "node server/uvm-v3/http.mjs",
+    "test:v3": "node --test unit/*v3*.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0"

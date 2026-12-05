@@ -1,6 +1,6 @@
 import {DatabaseSync} from 'node:sqlite';
 import {isDeepStrictEqual} from 'node:util';
-import {makeSeed, demo} from './seed.mjs';
+import {makeSeed, demo, SEED_VERSION} from './seed.mjs';
 
 export class StoreError extends Error {
   constructor(message, status=422, code='INVALID_MODEL') { super(message); this.name='StoreError'; this.status=status; this.code=code; }
@@ -164,7 +164,9 @@ function writeSnapshot(db,snapshot) {
     for(const row of snapshot[col])for(const target of row[field]??[])q.run(row.id,target);
   }
 }
-export function createStore(path=':memory:', seed=makeSeed()) {
+export function createStore(path=':memory:', seed) {
+  const defaultSeed=seed===undefined;
+  seed??=makeSeed();
   const db=new DatabaseSync(path);
   try { migrate(db); } catch(error) { db.close(); throw error; }
   const seedSnapshot=validateSnapshot(canonicalSnapshot(seed));
@@ -185,7 +187,29 @@ export function createStore(path=':memory:', seed=makeSeed()) {
     catch(error){try{db.exec('ROLLBACK');}catch{} throw error;}
   }
   try{
-    atomic(()=>{if(!db.prepare('SELECT revision FROM uvm_history WHERE revision=0').get())save(seedSnapshot,0,{action:'SEED',data_class:'DEMO_SYNTHETIC'});});
+    atomic(()=>{
+      const first=db.prepare('SELECT snapshot FROM uvm_history WHERE revision=0').get();
+      if(!first){save(seedSnapshot,0,{action:'SEED',seedVersion:SEED_VERSION,data_class:'DEMO_SYNTHETIC'});return;}
+      // Upgrade only an identifiable default V3 seed-1 database, not custom fixtures.
+      const baseline=JSON.parse(first.snapshot);
+      const priorSeed=baseline.projects.length===3&&baseline.projects.every(p=>p.snapshot_id==='pvpt-uvm-v3-seed-1'&&/^P-DEMO-0[123]$/.test(p.id));
+      const migration=db.prepare("SELECT revision FROM uvm_history WHERE json_extract(meta,'$.action')='SEED_UPGRADE' AND json_extract(meta,'$.seedVersion')=?").get(SEED_VERSION);
+      if(!defaultSeed||!priorSeed||migration)return;
+      const before=read(),next=copy(before);
+      // Legacy IDs are immutable; reject conflicting identities introduced by users.
+      for(const col of COLLECTIONS){
+        const oldIds=new Set(baseline[col].map(r=>r.id));
+        const existing=new Map(before[col].map(r=>[r.id,r]));
+        for(const row of seedSnapshot[col]){
+          if(existing.has(row.id)){
+            if(!oldIds.has(row.id)&&!isDeepStrictEqual(existing.get(row.id),row))fail('Seed upgrade ID collision '+col+'/'+row.id);
+          }else next[col].push(row);
+        }
+      }
+      const upgraded=validateSnapshot(canonicalSnapshot(next));
+      assertNoDeletionOrRewrite(before,upgraded);
+      save(upgraded,before.revision+1,{action:'SEED_UPGRADE',seedVersion:SEED_VERSION,data_class:'DEMO_SYNTHETIC'});
+    });
   }catch(error){db.close();throw error;}
   const expect = rev => {
     if(!Number.isSafeInteger(rev)||rev!==currentRevision())throw new StoreError('Stale snapshot revision; reload first',409,'REVISION_CONFLICT');
