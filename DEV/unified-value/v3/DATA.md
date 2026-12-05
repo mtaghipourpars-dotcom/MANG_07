@@ -1,0 +1,6 @@
+# مدل داده اجرایی V3
+تمام داده‌های پروژه، عملیات، منبع، مبلغ و تصمیم در این DB آموزشی هستند؛ فقط کاتالوگ محصول از fixture مرجع موجود با provenance اصلی خوانده می‌شود. سه پروژه مستقل، ۱۱ عملیات، ۷ منبع از پنج نوع، ۱۰ تعهد و یک پرونده FAT انتخاب‌شده. از سند تاریخی برنامه ۱۴۰۴ به عنوان شاهد وضعیت جاری استفاده نمی‌شود.
+- store.mjs: SQLite با ۱۶ جدول موجودیت، پنج جدول پیوند، meta و history. هر موجودیت id و provenance دارد؛ FK و unique، کنترل تساوی پروژه/اردر/WBS، relation issue/resource/operation و solution/issue. history append-only؛ رویداد/سند/confirmation غیرقابل بازنویسی. تغییر status درس تنها در review؛ محتوا ثابت. reset صرفاً پایگاه داده V3 با revision صریح.
+- seed.mjs: fixture deterministic، مقادیر M_TOMAN (میلیون تومان)، تاریخ برش 2026-12-01، موعد روز نسبی، نرخ ده‌دهی. برند و مدل محصول مرجع، پروژه‌ها و ارتباط تخصیص آموزشی. هیچ اتصال SAP یا actual واقعی.
+- مسیر اصلی: product→project→WBS→order→operation→confirmation/commitment؛ posting→project/WBS/order؛ operation↔resource؛ dependency→DAG؛ issue→resource/operation؛ solution→issue؛ case→issue و commitment/solution links؛ action/reservation/lesson→case.
+- موارد باز: تکمیل کاتالوگ همه پروژه‌های تاریخی در read-model جدا، mapping مستند به سناریوهای بیشتر، field-level access read projection، migration عملیاتی در پایلوت. عدم استفاده از داده تاریخی برای اثبات عملکرد واقعی.

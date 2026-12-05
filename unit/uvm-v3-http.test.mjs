@@ -1,0 +1,22 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {createDemoHttp} from '../server/uvm-v3/http.mjs';
+test('localhost HTTP: demo role session, live read model, denial and linked paths',async t=>{
+ const server=createDemoHttp({dbPath:':memory:'});await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(()=>new Promise(r=>server.close(r)));
+ const base='http://127.0.0.1:'+server.address().port;
+ const req=(p,token,body)=>fetch(base+p,{...(body?{method:'POST',body:JSON.stringify(body)}:{}),headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})}});
+ assert.equal((await req('/api/health')).status,200);assert.equal((await req('/api/snapshot')).status,401);
+ assert.equal((await req('/api/session',null,{role:'ADMIN'})).status,400);
+ const expert=(await (await req('/api/session',null,{role:'EXPERT'})).json()).token;
+ const owner=(await (await req('/api/session',null,{role:'OWNER'})).json()).token;
+ const ui=await req('/');assert.equal(ui.status,200);assert.match(await ui.text(),/DEMO SYNTHETIC/);
+ const p=await (await req('/api/performance/P-DEMO-01',expert)).json();assert.equal(p.ac,95);
+ const graph=await (await req('/api/graph',expert)).json();assert.equal(graph.commitments.find(c=>c.id==='C1-CASH').forecastFinish,35);
+ const alerts=await (await req('/api/alerts',expert)).json();assert.ok(alerts.some(a=>a.type==='CPI'));
+ const i=await (await req('/api/trace-by/issue/I-FAT-01',expert)).json();const c=await (await req('/api/trace-by/commitment/C1-CASH',owner)).json();assert.equal(i[0].case.id,c[0].case.id);
+ const s=await (await req('/api/snapshot',expert)).json();const cmd={action:'REPORT',caseId:'C-FAT-01',revision:0,expectedRevision:s.revision,reason:'HTTP QA'};
+ assert.equal((await req('/api/command',expert,cmd)).status,200);
+ assert.equal((await req('/api/command',expert,cmd)).status,409);
+ assert.equal((await req('/api/command',expert,{action:'SCOPE',caseId:'C-FAT-01',revision:1,reason:'QA'})).status,403);
+ assert.equal((await req('/api/reset',expert,{confirm:true,revision:1})).status,403);
+ assert.equal((await req('/api/command',owner,{action:'SCOPE',caseId:'C-FAT-01',revision:1,reason:'QA'})).status,200);
+});

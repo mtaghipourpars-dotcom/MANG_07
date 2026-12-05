@@ -1,0 +1,3 @@
+# موتورهای اقتصادی
+economics.mjs: calculateProgress، aggregateActualCost، calculatePerformance، evaluateEconomicOption و effectiveness. PP از مقدار تأییدشده و وزن فیزیکی مستقل؛ EV/PV از بودجه فعالیت و قواعد کسب ارزش؛ AC از سند آموزشی verified و تاریخ برش. بازگشت سند و duplicate، انتقال داخلی تطبیق‌دار، ارز و period کنترل می‌شوند؛ unknown از صفر متمایز. CPI=EV/AC، SPI=EV/PV، CP=AC/BAC*100، EVP=EV/BAC*100؛ EAC=AC+ETC مهندسی یا AC+(BAC-EV)/CPI. در نبود مخرج/داده معتبر null. پیش‌بینی راهکار فقط EAC سناریویی و منفعت زمان وصول با مبدأ واحد؛ اصل وجه نقد منفعت نیست.
+Golden P-DEMO-01: BAC=100 EV=PV=80 AC=95، PP=80، CPI=.842105، EAC=118.75 میلیون تومان. مثال هزینه/پیشرفت پس از مشاهده مستقل طبق Unit/Integration. آزمون‌ها در unit/economics-v3.test.mjs.

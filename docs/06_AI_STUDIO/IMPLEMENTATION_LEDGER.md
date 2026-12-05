@@ -217,3 +217,6 @@ User approved the goal shift. DEV/unified-value now contains the authoritative f
 
 ## 2026-12-05 — full-featured demo scope v3 (documentation only)
 Four specialist agents reviewed 20 UVM packages, coordinator merged the DAG. 19 demo packages (73 person-days, 39-day critical path), UVM-16 deferred to pilot; production activities explicitly segregated. Scope review only; no executable changes or new runtime tests claimed.
+
+## 2026-12-05 — independent V3 core increment
+Implemented isolated demo core, seed, SQLite, economic/resource/workflow engines, service, localhost HTTP and initial separate UI. See DEV/unified-value/v3/EXECUTION-REPORT.md. 638 new tests PASS and 648 unit regression PASS; browser BLOCKED; D4 not passed. Legacy Main and bank unchanged.
