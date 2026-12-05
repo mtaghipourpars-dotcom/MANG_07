@@ -214,3 +214,6 @@ The [board demo package](../../DEV/board-demo/README.md) archives the 22-slide P
 
 ## 2026-12-04 — Economic performance transition / governance v2 (docs only)
 User approved the goal shift. DEV/unified-value now contains the authoritative future-design roadmap, unified core, scoring/levels, three cartables/four workspaces, acceptance tests and register of active/historical documents. UVM-17..20 extend the existing backlog; no executable code, data, evidence or Main UI changed. Docs review and issue tracking only; no implementation gate passed.
+
+## 2026-12-05 — full-featured demo scope v3 (documentation only)
+Four specialist agents reviewed 20 UVM packages, coordinator merged the DAG. 19 demo packages (73 person-days, 39-day critical path), UVM-16 deferred to pilot; production activities explicitly segregated. Scope review only; no executable changes or new runtime tests claimed.

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "UVM-07",
+    "demoScope": "موتور هشدار CPI/CV/موعد/عدم دسترسی منبع از snapshot متغیر؛ Draft پیشنهادی، rule/version و trace تا تعهد، عدم تکثیر، بدون علت‌سازی.",
+    "deferredPilot": "stream واقعی SAP، آستانه‌های مصوب سازمان و alert خارجی",
+    "deferredProduction": "anomaly ML و discovery گسترده",
+    "deliverable": "ماژول deviation، policy آموزشی JSON، migration alert/trace، API evaluate/list",
+    "acceptance": "CPI/موعد محاسبه پویا، threshold boundary، unknown، replay بدون تکثیر؛ baseline ثابت؛ پروژه سالم در نما",
+    "demoDays": 3,
+    "depends": [
+      "UVM-05",
+      "UVM-06"
+    ]
+  },
+  {
+    "id": "UVM-08",
+    "demoScope": "از دو مسیر ثبت چالش/تعهد در خطر به caseId واحد، مدل پیوند چندبه‌چند، lifecycle DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED با DECLINED، no-action و reopen، revision و guard/RBAC آموزشی. قرارداد نقش/guard از UVM-01.",
+    "deferredPilot": "اختیار واقعی و identity pilot، اعلان واقعی",
+    "deferredProduction": "SSO/PKI واقعی، BPM عمومی/سازمانی",
+    "deliverable": "schema case/issue/commitment links/state events، API CRUD/advance/reopen و role actions، نمودار و trace DB",
+    "acceptance": "همان caseId در دو مسیر؛ stale revision رد؛ execution بدون approval/reservation لازم رد؛ observe/verify مستقل؛ persistence بعد restart؛ reopen immutable",
+    "demoDays": 5,
+    "depends": [
+      "UVM-02",
+      "UVM-06"
+    ]
+  },
+  {
+    "id": "UVM-09",
+    "demoScope": "مصرف خروجی محاسبات 18؛ approve نسخه forecast EAC/موعد و بدون تغییر AC/EV/CPI؛ execute هزینه/ظرفیت تعهدشده؛ observe با رویداد تأییدشده آموزشی و باز‌محاسبه AC/EV/EAC/KPI و residual risk؛ لغو و تغییر نسخه.",
+    "deferredPilot": "تطبیق FI/CO واقعی، دریافت داده actual SAP و بانک",
+    "deferredProduction": "ledger posting واقعی، پیش‌بینی آماری پیچیده",
+    "deliverable": "forecast integration، forecast_versions و observation events، API و نمودار before/after/observed",
+    "acceptance": "تغییر downtime/AC/ETC باعث تغییر forecast؛ approval actual ثابت؛ execute بی‌سند AC تغییر نکند؛ نتیجه تأییدشده باز‌محاسبه شود؛ partial/failed/cancelled/superseded؛ immutability؛ dedupe",
+    "demoDays": 5,
+    "depends": [
+      "UVM-05",
+      "UVM-08",
+      "UVM-10",
+      "UVM-18"
+    ]
+  },
+  {
+    "id": "UVM-10",
+    "demoScope": "گراف DAG تقدم فعالیت‌ها و منابع/ظرفیت و تعهدات تکمیل/تحویل/وصول، CPM ساده/float بحرانی، سناریوی اشتراک منابع و اثر donor، گلوگاه حتی بدون issue، unknown.",
+    "deferredPilot": "ظرفیت و تقویم واقعی، کالیبراسیون شبکه در خط واقعی",
+    "deferredProduction": "stochastic schedule و capacity optimization enterprise-scale",
+    "deliverable": "graph engine و seed وابستگی، API traversal/criticality و نمودار دوطرفه",
+    "acceptance": "cycle reject، مسیر float/بدون float، اثر تغییر downtime، عدم جمع دو رخداد مشترک، انتقال donor، unknown propagate",
+    "demoDays": 4,
+    "depends": [
+      "UVM-02",
+      "UVM-06"
+    ]
+  },
+  {
+    "id": "UVM-11",
+    "demoScope": "ثبت درس از مصوبه/مشاهده با provenance، وضعیت draft/verified و جستجو/پیوند معکوس با resource/project/commitment/issue؛ درس شکست و احضار درس در پرونده جدید.",
+    "deferredPilot": "اعتبارسنجی/بهره‌برداری درس واقعی سازمان",
+    "deferredProduction": "NLP/recommendation، knowledge graph database، learning deployment",
+    "deliverable": "schema lesson/links، API CRUD/search، فرم و گالری درس",
+    "acceptance": "درس مرتبط چند تعهد، query معکوس، draft/verified جدا، بدون شاهد رد، lesson در شکست و پرونده بعدی قابل بازیابی",
+    "demoDays": 2,
+    "depends": [
+      "UVM-08",
+      "UVM-09",
+      "UVM-10"
+    ]
+  },
+  {
+    "id": "UVM-17",
+    "demoScope": "policy نسخه‌دار ISS/IS/SS آموزشی، شدت مستقل از level/state، L1 واحد L2 چندواحد L3 خارج اختیار، hard gate پیش از رتبه، threshold 4 و 7.5 پیشنهادی، unknown range، ارجاع دستی/SLA زمان شبیه‌سازی، override و دلیل.",
+    "deferredPilot": "policy و آستانه مصوب، SLA و notification واقعی، آزمون اختیار مدیران",
+    "deferredProduction": "predictive routing و multi-criteria پیشرفته",
+    "deliverable": "policy JSON، scoring/level engine، escalation events/API و UI دلیل امتیاز",
+    "acceptance": "مرز 4/7.5، ISS بالا ولی L1 طبق اختیار؛ دو واحد کم‌امتیاز L2؛ hard L3؛ unknown نه صفر؛ infeasible نمره بالا مسدود؛ تعارض/عدم پاسخ بدون تصویب خودکار",
+    "demoDays": 3,
+    "depends": [
+      "UVM-07",
+      "UVM-08",
+      "UVM-10"
+    ]
+  },
+  {
+    "id": "UVM-18",
+    "demoScope": "محاسبه مقایسه no-action/action هم‌مبنا/نسخه، هر گزینه موعد/ETC/EAC/هزینه/اثرات جانبی/ریسک/زمان و نقدینگی، feasibility مقدم بر رتبه، تفکیک forecast از actual، dedupe رخداد، تحویل نتیجه engine به 09.",
+    "deferredPilot": "ROI واقعی، نرخ تنزیل و جریمه/هزینه واقعی",
+    "deferredProduction": "Monte Carlo، AI optimization",
+    "deliverable": "pure evaluation engine، option schema/API و comparison table+evidence drill-down",
+    "acceptance": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC فقط اگر SC در ETC نیست؛ پول/روز جدا؛ timing benefit با نرخ و مبلغ معلوم؛ رخداد مشترک وصول یک بار، unknown مالی صریح؛ donor infeasible",
+    "demoDays": 3,
+    "depends": [
+      "UVM-05",
+      "UVM-08",
+      "UVM-10"
+    ]
+  }
+]

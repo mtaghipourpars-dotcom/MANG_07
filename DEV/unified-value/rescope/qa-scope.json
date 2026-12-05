@@ -1,0 +1,45 @@
+[
+  {
+    "id": "UVM-15",
+    "disposition": "KEEP_SIMPLIFIED",
+    "demoScope": "QA مستقل دموی یکپارچه: ماتریس پذیرش تمام قابلیت‌های ضروری؛ آزمون E2E دو مسیر و سه سطح/چهار فضا؛ داده آموزشی و منطق پویا؛ حفظ Main و بانک؛ اجرای محلی و restart/reset امن؛ گزارش محدودیت و شواهد نسخه‌دار. QA از D0 همزمان، Gate نهایی پس از تحویل سایر بسته‌ها.",
+    "deferredPilot": "UAT سازمان با داده واقعی و تأیید منافع؛ benchmark ظرفیت هدف ۱۰۰ پروژه/۵۰۰ یا ۱۰۰۰ issue با dataset و محیط واقعی مصوب.",
+    "deferredProduction": "Stress/load و penetration حرفه‌ای، SLA/HA، DR، hardening و آزمون rollout سازمانی.",
+    "deliverable": "DEV/unified-value/qa/{feature-matrix.csv,scenario-manifest.json,oracle.json,release-report.md,evidence/index.json,demo-playbook.md,smoke-and-reset.md} + خروجی unit/integration/E2E/API/UI با screenshot و run metadata؛ path پیشنهادی آینده.",
+    "acceptance": "QA-01…06 شامل پروژه بدون چالش/دو view، مسیر bottom-up و top-down به caseId واحد، L1/L2/L3، feasibility و donor conflict، approval/execute/observe/lesson، unknown/denial/restart؛ همه Must با شواهد تازه PASS، هیچ demo FAIL/BLOCKED؛ source hash و Main ثابت؛ startup/reset/reload؛ browser desktop/mobile فارسی/انگلیسی light/dark. ارزیابی مستقل oracle، نه hardcode یا صرف شمار تست؛ ۲۲ آزمون blocked قبلی PASS نیستند.",
+    "demoDays": 6,
+    "depends": [
+      "UVM-01",
+      "UVM-02",
+      "UVM-03",
+      "UVM-04",
+      "UVM-05",
+      "UVM-06",
+      "UVM-07",
+      "UVM-08",
+      "UVM-09",
+      "UVM-10",
+      "UVM-11",
+      "UVM-12",
+      "UVM-13",
+      "UVM-14",
+      "UVM-17",
+      "UVM-18",
+      "UVM-19",
+      "UVM-20"
+    ]
+  },
+  {
+    "id": "UVM-16",
+    "disposition": "DEFER_PILOT",
+    "demoScope": "خارج از مسیر بحرانی دموی جامع؛ صفر کار connector و صفر شرط دسترسی سازمانی. قرارداد داده آموزشی Project/WBS/Order/confirmation/posting و mock هویت در بسته‌های 02/04/06/12؛ ثبت مرز و نیازهای آینده در گزارش release.",
+    "deferredPilot": "مجوز و قرارداد منبع SAP خواندنی، extract، mapping واقعی WBS/Order، reconcile FI/CO، صاحبان داده، UAT محدود واقعی و تأیید مشترک مالی و IT؛ ۱۰ نفرروز برآورد مهندسی قدیمی نه تعهد؛ زمان مجوز/پاکسازی جدا.",
+    "deferredProduction": "SSO/AD/PKI واقعی، امضا، rollout، مهاجرت کامل و امنیت تولید؛ وابسته به policy سازمانی.",
+    "deliverable": "دمو: کارت محدودیت non-operational در release report، بدون connector. پایلوت: plan مجوز/read-only import، mapping و reconciliation report، UAT/decision evidence.",
+    "acceptance": "D4 مستقل از UVM-16؛ عدم نیاز credential و عدم write به SAP؛ واقعی‌نمایی ممنوع. پذیرش پایلوت پس از تأیید مستقل مالی و IT، source mapping و اجرای واقعی با داده مصوب.",
+    "demoDays": 0,
+    "depends": [
+      "UVM-15"
+    ]
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "UVM-12",
+    "demoScope": "SIMPLIFY: سیاست نقش/عمل/scope ماشین‌خوان؛ انتخاب persona آموزشی از نشست سرور، منع گذار غیرمجاز، عدم خودتأییدی، audit append-only تراکنشی و نسخه پرونده؛ کنترل API واقعی در دمو.",
+    "deferredPilot": "نگاشت هویت و اختیار به کاربران واقعی، تفویض عملیاتی، آزمون مجوزها با داده مصوب.",
+    "deferredProduction": "SSO/AD، PKI و امضای واقعی، identity lifecycle، field masking سازمانی پیچیده، مدیریت کلید، لاگ خواندن متمرکز، hardening و ممیزی امنیت عملیاتی.",
+    "deliverable": "policy/schema؛ role/session guard module؛ migration پایدار audit؛ API contract؛ unit/integration test artifacts.",
+    "acceptance": "همه نقش‌ها در action matrix؛ actor جعلی/cross-scope/self-verify/stale revision رد؛ history بعد restart باقی؛ برچسب SIMULATED_ROLE.",
+    "demoDays": 4,
+    "depends": [
+      "UVM-02",
+      "UVM-08"
+    ]
+  },
+  {
+    "id": "UVM-13",
+    "demoScope": "SIMPLIFY: مقایسه deterministic چند گزینه و چند پرونده نماینده؛ no-action مستقل؛ hard gates قبل رتبه؛ ارزش خالص هم‌مبنا و بدون دوباره‌شماری؛ جداکردن پول، روز و نقدینگی؛ رزرو بازه‌ای shared تراکنشی، expiry؛ اثر بر پروژه اهداکننده و سایر تعهدات.",
+    "deferredPilot": "تطبیق قیدهای واقعی ظرفیت و نقدینگی و روش تصمیم با مالکان برنامه‌ریزی/مالی.",
+    "deferredProduction": "solver صنعتی/MILP، بهینه‌سازی کل سبد ۵۰۰ پرونده و SLA، مدل ریسک احتمالی کالیبره‌شده، همزمانی آنلاین سازمانی.",
+    "deliverable": "optimizer/feasibility module؛ schema ورودی/خروجی و trace explain؛ reservation persistence؛ fixtures آموزشی؛ unit/regression tests.",
+    "acceptance": "گزینه دارای قید نقض‌شده رد؛ انتخاب شدنی بین ≥۲؛ no feasible؛ tie deterministic؛ unknown not ranked؛ overlap conflict و adjacent allowed و expiry؛ عدم اقدام محفوظ.",
+    "demoDays": 5,
+    "depends": [
+      "UVM-09",
+      "UVM-10",
+      "UVM-12"
+    ]
+  },
+  {
+    "id": "UVM-14",
+    "demoScope": "KEEP: shell و design system RTL/LTR, light/dark؛ نمای Project Performance با Plan/Actual/PP و EV/BAC/AC/BAC/CPI/EAC از همان projectId/asOf؛ نمودار و drilldown WBS/Order/Commitment، read-model مشترک؛ loading/empty/error/unknown؛ responsive؛ Main بدون تغییر.",
+    "deferredPilot": "بازخورد کاربران واقعی و اصلاح ناوبری در پایلوت.",
+    "deferredProduction": "BI و داشبورد حجیم، telemetry، personalization، ممیزی accessibility و سازگاری enterprise.",
+    "deliverable": "design tokens/locale؛ ProjectPerformance view؛ read-model adapter؛ نمودار/drilldown؛ route map؛ screenshots desktop/mobile چهار ترکیب زبان/تم.",
+    "acceptance": "دو دیدگاه همان projectId/period؛ تغییر ورودی KPI را واقعاً تغییر دهد؛ تفکیک PP,EV,AC,CPI؛ unknown≠0؛ drilldown همان caseId؛ states کامل؛ Main baseline unchanged.",
+    "demoDays": 6,
+    "depends": [
+      "UVM-05",
+      "UVM-08",
+      "UVM-09"
+    ]
+  },
+  {
+    "id": "UVM-19",
+    "demoScope": "SIMPLIFY: L1/L2/L3 مستقل از state؛ authority policy آموزشی، سقف و قید؛ ارجاع نسخه‌دار، پذیرش مسئولیت، مهلت/عدم پاسخ و تنزل؛ L2 حداقل دو ذی‌نفع، تصمیم سطح ۳ با دلیل و صورت‌جلسه آموزشی و رأی مخالف؛ تأیید mock با برچسب.",
+    "deferredPilot": "سیاست اختیار، quorum و SLA واقعی سازمانی، تعیین جانشینی، تفویض تأیید رسمی و آزمون واقعی ارجاع.",
+    "deferredProduction": "PKI، امضای دیجیتال واقعی، یکپارچگی AD و ERP/اعلان ایمیل، حاکمیت رسمی کمیته.",
+    "deliverable": "authority policy؛ escalation/committee micro-workflow؛ assignment/SLA persistence؛ immutable decision snapshots؛ integration tests.",
+    "acceptance": "L1 واحد، L2 چندواحدی، L3 مستقیم؛ timeout؛ denial غیرعضو/خارج اختیار؛ downgrade و refusal؛ caseId ثابت؛ تصمیم بی‌شاهد/بی‌مقایسه مسدود؛ conflict همزمانی.",
+    "demoDays": 3,
+    "depends": [
+      "UVM-08",
+      "UVM-12",
+      "UVM-17",
+      "UVM-18"
+    ]
+  },
+  {
+    "id": "UVM-20",
+    "demoScope": "KEEP: سه کارتابل route/داشبورد نقش و چهار workspace Expert/Owner/Assessor/Executive؛ inbox همان read-model؛ ثبت ≤۲ صفحه و ذخیره سرور؛ فرم‌های ارزیابی/تصویب/اجرا/مشاهده/درس؛ action/no-action و drilldown؛ تغییر نقش ساده؛ اسکریپت نمایش ۱۰ گام.",
+    "deferredPilot": "آموزش کاربران واقعی و UAT رسمی، تطبیق تجربه کاربری با نقش و مسئولیت مصوب.",
+    "deferredProduction": "SSO و provisioning واقعی، اعلان و SLA سازمانی و پیام‌رسان‌ها.",
+    "deliverable": "route/UX contract؛ سه داشبورد و چهار فضای کار؛ inbox/forms/transitions؛ اسکریپت دو مسیر ارائه؛ UI E2E logs/video/screenshots.",
+    "acceptance": "Top-down و bottom-up همان caseId؛ چهار نقش و ۱۰ گام، پایدار پس reload/restart؛ مسیر ارجاع و رد؛ no self-approval؛ bilingual/dark-light desktop/mobile؛ Main unchanged.",
+    "demoDays": 4,
+    "depends": [
+      "UVM-14",
+      "UVM-17",
+      "UVM-18",
+      "UVM-19",
+      "UVM-13",
+      "UVM-11"
+    ]
+  }
+]

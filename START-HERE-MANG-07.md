@@ -23,3 +23,6 @@ MANG_07 ادامه دمو PVPT است. خط مبنای فایل‌های برن�
 
 ## مسیر توسعه جاری — Unified Value v2
 برای توسعه جدید از [فرمان ماشین](DEV/unified-value/AI-STUDIO.md)، [قرارداد هدف](DEV/unified-value/TECHNICAL-CONTRACT.md)، [حاکمیت و کارتابل](DEV/unified-value/GOVERNANCE-AND-CARTABLES.md) و [Task Board](DEV/unified-value/task-board.json) آغاز کنید. ابتدا UVM-01؛ طرح جدید به معنی مجوز بازنویسی کد یا Main نیست. مسیرهای اجرای نسخه‌های تاریخی بالا برای حفظ قابلیت بازتولید معتبرند.
+
+## مرجع جاری مصوب دامنه Demo v3
+از [منشور](DEV/unified-value/rescope/DEMO-CHARTER.md)، [Task Board v3](DEV/unified-value/task-board.json) و [فرمان ماشین](DEV/unified-value/AI-STUDIO.md) شروع کن. این مسیر از جهت دامنه نسبت به V2 مقدم است؛ داده آموزشی منسجم مجاز است، نه ادعای داده واقعی. UVM-16 بعد از قبولی دمو در پایلوت؛ Main و آثار قدیمی ثابت.

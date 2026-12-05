@@ -1,3 +1,8 @@
+# فرمان ماشین — PVPT Full-featured Demo v3
+
+ابتدا [منشور](rescope/DEMO-CHARTER.md)، [تصمیم دامنه](rescope/SCOPE-DECISIONS.md)، [قرارداد فنی](TECHNICAL-CONTRACT.md)، [حاکمیت](GOVERNANCE-AND-CARTABLES.md)، [Task Board v3](task-board.json) و [QA مستقل](rescope/qa-scope.md) را بخوان. هر تعارض دامنه با منشور v3 حل می‌شود؛ داده آموزشی منسجم و برچسب‌خورده مجاز، جعل واقعیت ممنوع؛ دمو نیاز به SAP/SSO/PKI واقعی ندارد. UVM-16 DEFERRED و شرط D4 نیست. ۱۹ کار دمو بر اساس DAG؛ از UVM-01 و قرارداد file-level آغاز کن؛ Gateهای D0–D4 در QA. اصل Main محفوظ؛ هیچ کد خارج allowlist.
+
+## سابقه دستور V2 (فقط جزئیات سازگار)
 # فرمان ماشین — PVPT Unified Value v2
 ابتدا START-HERE-MANG-07.md و DEV/unified-value/README.md، TECHNICAL-CONTRACT.md، GOVERNANCE-AND-CARTABLES.md، task-board.json و DOCUMENT-REGISTER.md را بخوان. این مسیر جایگزین اجرای بی‌قید promptهای قدیمی نیست؛ اسناد تاریخی برای شاهد باقی می‌مانند.
 ۱. UVM-01 ابتدا review؛ traceability الزام → قرارداد → فایل و تست مورد انتظار. از task-board اولین کار مجاز با تمام dependencies PASS را پیدا کن؛ برای آن file-level allowlist دقیق و plan ثبت کن. بدون اجازه scope هیچ فایل دیگری را تغییر نده.

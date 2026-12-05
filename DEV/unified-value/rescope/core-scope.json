@@ -1,0 +1,73 @@
+[
+  {
+    "id": "UVM-01",
+    "demoScope": "تثبیت قرارداد هسته واحد، ERD و sequence اصلی، دو نما و دو مسیر مشترک؛ حفاظت Main؛ نگاشت همه الزامات به تست",
+    "deferredPilot": "تکمیل نقشه اتصال SAP و قرارداد داده واقعی پس از پایلوت",
+    "deferredProduction": "C4 سازمانی جامع، معماری توزیع‌شده، deployment architecture و ظرفیت‌سنجی Production",
+    "deliverable": "منشور/قرارداد فنی Demo + ERD + sequence + traceability matrix",
+    "acceptance": "review 100% الزامات دمو و تطابق requirement-to-task-to-test؛ دو نما هم‌مبنا و یک caseId؛ هیچ تغییر Main",
+    "demoDays": 2,
+    "depends": []
+  },
+  {
+    "id": "UVM-02",
+    "demoScope": "schema افزایشی SQLite جدا؛ project/WBS/order/operation/confirmation/cost posting/commitment/resource dependency و issue/case/solution/impact/decision/observation/lesson، نسخه و audit سبک؛ FK/unique و persistence",
+    "deferredPilot": "نگاشت داده و مهاجرت آزمایشی منابع واقعی و validation مستقل مالک داده",
+    "deferredProduction": "PostgreSQL، migration عملیاتی، HA/DR، backup و restore enterprise، archival policy",
+    "deliverable": "migration SQL + repository layer و schema diagram + دستور setup/reset local + unit DB tests",
+    "acceptance": "idempotent migration، FK و orphan rejection، transaction rollback، reload/restart، حفظ checksum بانک تاریخی؛ حداقل 8 تست مثبت و منفی پوشش قرارداد",
+    "demoDays": 5,
+    "depends": [
+      "UVM-01"
+    ]
+  },
+  {
+    "id": "UVM-03",
+    "demoScope": "PP برنامه/واقعی از leaf operation/confirmation با وزن فیزیکی مستقل از BAC، as-of و scope، برگشت/تکرار و null؛ snapshot نمای متداول",
+    "deferredPilot": "اعتبارسنجی قواعد اندازه‌گیری فیزیکی در انواع کارگاه و داده PP/PS واقعی",
+    "deferredProduction": "اتصال خودکار پیوسته و پردازش انبوه تاریخچه عملیاتی",
+    "deliverable": "progress-engine module + performance read model + fixture/test vectors",
+    "acceptance": "وزن، EV independent، برگشت، تکرار، as-of، unknown/zero، parent/child، چند WBS؛ تغییر evidence KPI را پویا تغییر دهد؛ حداقل 12 تست",
+    "demoDays": 3,
+    "depends": [
+      "UVM-02"
+    ]
+  },
+  {
+    "id": "UVM-04",
+    "demoScope": "AC از posting آموزشی با source/identity/reversal/period؛ ارز واحد و واحد مبلغ؛ تفکیک actual/committed/forecast؛ internal transfer matched-only و عدم دوباره‌شماری",
+    "deferredPilot": "تطبیق رسمی WBS/Order/CO/FI با سند واقعی و استخراج SAP خواندنی",
+    "deferredProduction": "چندشرکت و چندارز واقعی/FX، closing period و کنترل‌های حسابداری Production",
+    "deliverable": "cost-engine + posting/reversal fixture + reconciliation summary + unit tests",
+    "acceptance": "aggregation، duplicate/reversal، period/scope/واحد نامعتبر، matched/unmatched transfer؛ approve موجب تغییر actual نشود؛ حداقل 10 تست",
+    "demoDays": 3,
+    "depends": [
+      "UVM-02"
+    ]
+  },
+  {
+    "id": "UVM-05",
+    "demoScope": "BAC/PV/EV/AC، PP/EVP/CP، CPI/SPI/CV/SV/ETC/EAC/VAC؛ versioned snapshot و فرض forecast؛ روش EV 0/100 یا درصد تأیید؛ null در مخرج صفر؛ دو نما هم‌مبنا",
+    "deferredPilot": "TCPI یا روش‌های EV تخصصی در صورت نیاز پایلوت؛ forecast آماری و calibration عملیاتی",
+    "deferredProduction": "خدمات گسترده planning و risk forecast سازمانی",
+    "deliverable": "evm-engine + baseline forecast read model/API + test vectors",
+    "acceptance": "golden BAC100/PV80/EV80/AC95: CPI=.842105 و EAC=118.75 با فرض CPI ثابت؛ EV≠PP در حالت وزن متفاوت؛ 3 حالت CPI و unknown/zero، نسخه immutable، recompute با evidence؛ حداقل 14 تست",
+    "demoDays": 4,
+    "depends": [
+      "UVM-03",
+      "UVM-04"
+    ]
+  },
+  {
+    "id": "UVM-06",
+    "demoScope": "adapter deterministic master مستند + seed آموزشی با provenance تفکیک‌شده؛ حداقل 2 پروژه با برنامه/بودجه متفاوت، یک پروژه بدون issue، منبع مشترک، case مشترک و outcome ناقص؛ reset و import idempotent؛ بانک 43200 read-only",
+    "deferredPilot": "نمونه عملیاتی معتبر منتخب، پاکسازی و reconciliation داده واقعی، SAP read-only migration",
+    "deferredProduction": "مهاجرت کامل داده‌های عملیاتی؛ الزام انتقال تمام 43200 سناریوی بانک تاریخی و پوشش 75 anchor به هسته جدید شرط دمو نیست؛ گسترش اختیاری به بعد",
+    "deliverable": "seed script + demo dataset + provenance manifest + coverage/checksum report",
+    "acceptance": "دو import بدون duplicate، reset/reload deterministic، provenance فیلد/رکورد، بدون جعل داده جاری، بانک تاریخی ثابت، خانواده‌ها در master، linkage و تنوع سناریو واقعی‌نما",
+    "demoDays": 3,
+    "depends": [
+      "UVM-02"
+    ]
+  }
+]

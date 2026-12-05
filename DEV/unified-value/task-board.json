@@ -1,73 +1,135 @@
 {
-  "version": "2.0",
-  "baseline": "5a2964994494a950f2dbbe58e6308d2ed72cf6db",
-  "status": "PLANNED",
+  "version": "3.0",
+  "baseline": "377ddf8624f9c44b67c5722bbe6ea5a678ff8d30",
+  "status": "SCOPE_REVIEWED_NOT_IMPLEMENTED",
   "tasks": [
     {
       "id": "UVM-01",
-      "phase": "F0",
+      "phase": "D0",
       "source": "3.1–3.9",
       "title": "معماری، قراردادها و دامنه",
       "owner": "Architect",
       "depends": [],
-      "days": 3,
-      "scope": "C4/ERD/sequence؛ قرارداد versioned API/DB؛ دو ورودی با caseId مشترک؛ حفظ Main و fixture تاریخی؛ ماتریس تمام الزامات",
-      "accept": "contract lint؛ تطبیق ۱۰۰٪ الزامات با تست",
+      "days": 2,
+      "scope": "تثبیت قرارداد هسته واحد، ERD و sequence اصلی، دو نما و دو مسیر مشترک؛ حفاظت Main؛ نگاشت همه الزامات به تست",
+      "accept": "review 100% الزامات دمو و تطابق requirement-to-task-to-test؛ دو نما هم‌مبنا و یک caseId؛ هیچ تغییر Main",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/3",
-      "issue": 3
+      "issue": 3,
+      "previous": {
+        "phase": "F0",
+        "days": 3,
+        "depends": [],
+        "scope": "C4/ERD/sequence؛ قرارداد versioned API/DB؛ دو ورودی با caseId مشترک؛ حفظ Main و fixture تاریخی؛ ماتریس تمام الزامات",
+        "accept": "contract lint؛ تطبیق ۱۰۰٪ الزامات با تست"
+      },
+      "demoScope": "تثبیت قرارداد هسته واحد، ERD و sequence اصلی، دو نما و دو مسیر مشترک؛ حفاظت Main؛ نگاشت همه الزامات به تست",
+      "deferredPilot": "تکمیل نقشه اتصال SAP و قرارداد داده واقعی پس از پایلوت",
+      "deferredProduction": "C4 سازمانی جامع، معماری توزیع‌شده، deployment architecture و ظرفیت‌سنجی Production",
+      "deliverable": "منشور/قرارداد فنی Demo + ERD + sequence + traceability matrix",
+      "acceptance": "review 100% الزامات دمو و تطابق requirement-to-task-to-test؛ دو نما هم‌مبنا و یک caseId؛ هیچ تغییر Main",
+      "demoDays": 2,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-02",
-      "phase": "F1",
+      "phase": "D1",
       "source": "3.7.1,4",
       "title": "مدل داده و migration",
       "owner": "Backend/DB",
       "depends": [
         "UVM-01"
       ],
-      "days": 8,
-      "scope": "Project/WBS/Order/Operation، Resource، Commitment و جداول link چندبه‌چند Issue/Case/Solution، تاریخچه و provenance، FK و قیود؛ migration additive و rollback نسخه کپی",
-      "accept": "FK و unique، migration دوبار، rollback، عدم تغییر بانک مبدأ",
+      "days": 5,
+      "scope": "schema افزایشی SQLite جدا؛ project/WBS/order/operation/confirmation/cost posting/commitment/resource dependency و issue/case/solution/impact/decision/observation/lesson، نسخه و audit سبک؛ FK/unique و persistence؛ DB اصلی و بانک تاریخی دست‌نخورده.",
+      "accept": "idempotent migration، FK و orphan rejection، transaction rollback، reload/restart، حفظ checksum بانک تاریخی؛ حداقل 8 تست مثبت و منفی پوشش قرارداد",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/4",
-      "issue": 4
+      "issue": 4,
+      "previous": {
+        "phase": "F1",
+        "days": 8,
+        "depends": [
+          "UVM-01"
+        ],
+        "scope": "Project/WBS/Order/Operation، Resource، Commitment و جداول link چندبه‌چند Issue/Case/Solution، تاریخچه و provenance، FK و قیود؛ migration additive و rollback نسخه کپی",
+        "accept": "FK و unique، migration دوبار، rollback، عدم تغییر بانک مبدأ"
+      },
+      "demoScope": "schema افزایشی SQLite جدا؛ project/WBS/order/operation/confirmation/cost posting/commitment/resource dependency و issue/case/solution/impact/decision/observation/lesson، نسخه و audit سبک؛ FK/unique و persistence",
+      "deferredPilot": "نگاشت داده و مهاجرت آزمایشی منابع واقعی و validation مستقل مالک داده",
+      "deferredProduction": "PostgreSQL، migration عملیاتی، HA/DR، backup و restore enterprise، archival policy",
+      "deliverable": "migration SQL + repository layer و schema diagram + دستور setup/reset local + unit DB tests",
+      "acceptance": "idempotent migration، FK و orphan rejection، transaction rollback، reload/restart، حفظ checksum بانک تاریخی؛ حداقل 8 تست مثبت و منفی پوشش قرارداد",
+      "demoDays": 5,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-03",
-      "phase": "F1",
+      "phase": "D1",
       "source": "3.1.1–3.1.3",
       "title": "Progress Engine",
       "owner": "Analytics",
       "depends": [
         "UVM-02"
       ],
-      "days": 6,
-      "scope": "وزن مستقل از بودجه؛ confirmation معتبر و برگشتی؛ دامنه و as-of؛ PP مستقل از EV؛ null در فقدان داده؛ snapshot",
-      "accept": "۲۰ تست مستقل شامل وزن/واحد/برگشت/تکرار/صفر/چند WBS",
+      "days": 3,
+      "scope": "PP برنامه/واقعی از leaf operation/confirmation با وزن فیزیکی مستقل از BAC، as-of و scope، برگشت/تکرار و null؛ snapshot نمای متداول",
+      "accept": "وزن، EV independent، برگشت، تکرار، as-of، unknown/zero، parent/child، چند WBS؛ تغییر evidence KPI را پویا تغییر دهد؛ حداقل 12 تست",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/5",
-      "issue": 5
+      "issue": 5,
+      "previous": {
+        "phase": "F1",
+        "days": 6,
+        "depends": [
+          "UVM-02"
+        ],
+        "scope": "وزن مستقل از بودجه؛ confirmation معتبر و برگشتی؛ دامنه و as-of؛ PP مستقل از EV؛ null در فقدان داده؛ snapshot",
+        "accept": "۲۰ تست مستقل شامل وزن/واحد/برگشت/تکرار/صفر/چند WBS"
+      },
+      "demoScope": "PP برنامه/واقعی از leaf operation/confirmation با وزن فیزیکی مستقل از BAC، as-of و scope، برگشت/تکرار و null؛ snapshot نمای متداول",
+      "deferredPilot": "اعتبارسنجی قواعد اندازه‌گیری فیزیکی در انواع کارگاه و داده PP/PS واقعی",
+      "deferredProduction": "اتصال خودکار پیوسته و پردازش انبوه تاریخچه عملیاتی",
+      "deliverable": "progress-engine module + performance read model + fixture/test vectors",
+      "acceptance": "وزن، EV independent، برگشت، تکرار، as-of، unknown/zero، parent/child، چند WBS؛ تغییر evidence KPI را پویا تغییر دهد؛ حداقل 12 تست",
+      "demoDays": 3,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-04",
-      "phase": "F1",
+      "phase": "D1",
       "source": "3.3.1,5.3",
       "title": "Cost Engine و تطبیق مالی",
       "owner": "Finance/Backend",
       "depends": [
         "UVM-02"
       ],
-      "days": 7,
-      "scope": "اسناد منبع تأییدشده؛ کلید سند/ردیف/سال/شرکت؛ period/currency/FX؛ حذف گردش داخلی فقط با تطبیق؛ هزینه واقعی بدون ثبت خودکار SAP",
-      "accept": "۱۵ تست چندپروژه‌ای/دوره/ارز/برگشت/تسویه و عدم دوباره‌شماری",
+      "days": 3,
+      "scope": "AC از posting آموزشی با source/identity/reversal/period؛ ارز واحد و واحد مبلغ؛ تفکیک actual/committed/forecast؛ internal transfer matched-only و عدم دوباره‌شماری",
+      "accept": "aggregation، duplicate/reversal، period/scope/واحد نامعتبر، matched/unmatched transfer؛ approve موجب تغییر actual نشود؛ حداقل 10 تست",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/2",
-      "issue": 2
+      "issue": 2,
+      "previous": {
+        "phase": "F1",
+        "days": 7,
+        "depends": [
+          "UVM-02"
+        ],
+        "scope": "اسناد منبع تأییدشده؛ کلید سند/ردیف/سال/شرکت؛ period/currency/FX؛ حذف گردش داخلی فقط با تطبیق؛ هزینه واقعی بدون ثبت خودکار SAP",
+        "accept": "۱۵ تست چندپروژه‌ای/دوره/ارز/برگشت/تسویه و عدم دوباره‌شماری"
+      },
+      "demoScope": "AC از posting آموزشی با source/identity/reversal/period؛ ارز واحد و واحد مبلغ؛ تفکیک actual/committed/forecast؛ internal transfer matched-only و عدم دوباره‌شماری",
+      "deferredPilot": "تطبیق رسمی WBS/Order/CO/FI با سند واقعی و استخراج SAP خواندنی",
+      "deferredProduction": "چندشرکت و چندارز واقعی/FX، closing period و کنترل‌های حسابداری Production",
+      "deliverable": "cost-engine + posting/reversal fixture + reconciliation summary + unit tests",
+      "acceptance": "aggregation، duplicate/reversal، period/scope/واحد نامعتبر، matched/unmatched transfer؛ approve موجب تغییر actual نشود؛ حداقل 10 تست",
+      "demoDays": 3,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-05",
-      "phase": "F1",
+      "phase": "D1",
       "source": "3.2,3.3.2,5.2",
       "title": "EVM و پیش‌بینی پایه",
       "owner": "Analytics",
@@ -75,32 +137,65 @@
         "UVM-03",
         "UVM-04"
       ],
-      "days": 7,
-      "scope": "BAC/PV/EV/AC و PP/EVP/CP/CPI/SPI/CV/SV/ETC/EAC/VAC/TCPI؛ snapshot و روش EAC versioned؛ null برای مخرج صفر؛ EVM در تاریخ و خط مبنای واحد",
-      "accept": "۳۰ تست شامل صفر/نامعلوم، 0/100 و 50/50، CPI سه حالت، EAC مستقل",
+      "days": 4,
+      "scope": "BAC/PV/EV/AC، PP/EVP/CP، CPI/SPI/CV/SV/ETC/EAC/VAC؛ versioned snapshot و فرض forecast؛ روش EV 0/100 یا درصد تأیید؛ null در مخرج صفر؛ دو نما هم‌مبنا",
+      "accept": "golden BAC100/PV80/EV80/AC95: CPI=.842105 و EAC=118.75 با فرض CPI ثابت؛ EV≠PP در حالت وزن متفاوت؛ 3 حالت CPI و unknown/zero، نسخه immutable، recompute با evidence؛ حداقل 14 تست",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/6",
-      "issue": 6
+      "issue": 6,
+      "previous": {
+        "phase": "F1",
+        "days": 7,
+        "depends": [
+          "UVM-03",
+          "UVM-04"
+        ],
+        "scope": "BAC/PV/EV/AC و PP/EVP/CP/CPI/SPI/CV/SV/ETC/EAC/VAC/TCPI؛ snapshot و روش EAC versioned؛ null برای مخرج صفر؛ EVM در تاریخ و خط مبنای واحد",
+        "accept": "۳۰ تست شامل صفر/نامعلوم، 0/100 و 50/50، CPI سه حالت، EAC مستقل"
+      },
+      "demoScope": "BAC/PV/EV/AC، PP/EVP/CP، CPI/SPI/CV/SV/ETC/EAC/VAC؛ versioned snapshot و فرض forecast؛ روش EV 0/100 یا درصد تأیید؛ null در مخرج صفر؛ دو نما هم‌مبنا",
+      "deferredPilot": "TCPI یا روش‌های EV تخصصی در صورت نیاز پایلوت؛ forecast آماری و calibration عملیاتی",
+      "deferredProduction": "خدمات گسترده planning و risk forecast سازمانی",
+      "deliverable": "evm-engine + baseline forecast read model/API + test vectors",
+      "acceptance": "golden BAC100/PV80/EV80/AC95: CPI=.842105 و EAC=118.75 با فرض CPI ثابت؛ EV≠PP در حالت وزن متفاوت؛ 3 حالت CPI و unknown/zero، نسخه immutable، recompute با evidence؛ حداقل 14 تست",
+      "demoDays": 4,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-06",
-      "phase": "F1",
+      "phase": "D1",
       "source": "3.7.2,7.3",
       "title": "Adapter داده و منابع مرجع",
       "owner": "Data Steward",
       "depends": [
         "UVM-02"
       ],
-      "days": 5,
-      "scope": "بانک ۴۳۲۰۰ فقط‌خواندنی حفظ؛ داده آموزشی برچسب‌خورده و منفک؛ واردسازی deterministic موجود؛ پوشش همه anchorهای معتبر بدون ساخت داده واقعی؛ missing≠0",
-      "accept": "تکرار idempotent، تطبیق ردیف به منبع، عدم آلودگی واقعی/آموزشی",
+      "days": 3,
+      "scope": "adapter deterministic master مستند + seed آموزشی با provenance تفکیک‌شده؛ حداقل 2 پروژه با برنامه/بودجه متفاوت، یک پروژه بدون issue، منبع مشترک، case مشترک و outcome ناقص؛ reset و import idempotent؛ بانک 43200 read-only",
+      "accept": "دو import بدون duplicate، reset/reload deterministic، provenance فیلد/رکورد، بدون جعل داده جاری، بانک تاریخی ثابت، خانواده‌ها در master، linkage و تنوع سناریو واقعی‌نما",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/9",
-      "issue": 9
+      "issue": 9,
+      "previous": {
+        "phase": "F1",
+        "days": 5,
+        "depends": [
+          "UVM-02"
+        ],
+        "scope": "بانک ۴۳۲۰۰ فقط‌خواندنی حفظ؛ داده آموزشی برچسب‌خورده و منفک؛ واردسازی deterministic موجود؛ پوشش همه anchorهای معتبر بدون ساخت داده واقعی؛ missing≠0",
+        "accept": "تکرار idempotent، تطبیق ردیف به منبع، عدم آلودگی واقعی/آموزشی"
+      },
+      "demoScope": "adapter deterministic master مستند + seed آموزشی با provenance تفکیک‌شده؛ حداقل 2 پروژه با برنامه/بودجه متفاوت، یک پروژه بدون issue، منبع مشترک، case مشترک و outcome ناقص؛ reset و import idempotent؛ بانک 43200 read-only",
+      "deferredPilot": "نمونه عملیاتی معتبر منتخب، پاکسازی و reconciliation داده واقعی، SAP read-only migration",
+      "deferredProduction": "مهاجرت کامل داده‌های عملیاتی؛ الزام انتقال تمام 43200 سناریوی بانک تاریخی و پوشش 75 anchor به هسته جدید شرط دمو نیست؛ گسترش اختیاری به بعد",
+      "deliverable": "seed script + demo dataset + provenance manifest + coverage/checksum report",
+      "acceptance": "دو import بدون duplicate، reset/reload deterministic، provenance فیلد/رکورد، بدون جعل داده جاری، بانک تاریخی ثابت، خانواده‌ها در master، linkage و تنوع سناریو واقعی‌نما",
+      "demoDays": 3,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-07",
-      "phase": "F2",
+      "phase": "D2",
       "source": "3.4.1,6.2",
       "title": "تشخیص انحراف و Trigger",
       "owner": "Backend/Analytics",
@@ -108,16 +203,33 @@
         "UVM-05",
         "UVM-06"
       ],
-      "days": 5,
-      "scope": "CPI/CV/موعد → هشدار و Issue پیشنهادی idempotent؛ آستانه مصوب نسخه‌دار؛ بدون علت‌سازی؛ PV مصوب دست‌نخورده؛ ارجاع انسانی",
-      "accept": "۳ trigger تشخیص، replay بدون تکرار؛ عدم تغییر baseline",
+      "days": 3,
+      "scope": "موتور هشدار CPI/CV/موعد/عدم دسترسی منبع از snapshot متغیر؛ Draft پیشنهادی، rule/version و trace تا تعهد، عدم تکثیر، بدون علت‌سازی.",
+      "accept": "CPI/موعد محاسبه پویا، threshold boundary، unknown، replay بدون تکثیر؛ baseline ثابت؛ پروژه سالم در نما",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/8",
-      "issue": 8
+      "issue": 8,
+      "previous": {
+        "phase": "F2",
+        "days": 5,
+        "depends": [
+          "UVM-05",
+          "UVM-06"
+        ],
+        "scope": "CPI/CV/موعد → هشدار و Issue پیشنهادی idempotent؛ آستانه مصوب نسخه‌دار؛ بدون علت‌سازی؛ PV مصوب دست‌نخورده؛ ارجاع انسانی",
+        "accept": "۳ trigger تشخیص، replay بدون تکرار؛ عدم تغییر baseline"
+      },
+      "demoScope": "موتور هشدار CPI/CV/موعد/عدم دسترسی منبع از snapshot متغیر؛ Draft پیشنهادی، rule/version و trace تا تعهد، عدم تکثیر، بدون علت‌سازی.",
+      "deferredPilot": "stream واقعی SAP، آستانه‌های مصوب سازمان و alert خارجی",
+      "deferredProduction": "anomaly ML و discovery گسترده",
+      "deliverable": "ماژول deviation، policy آموزشی JSON، migration alert/trace، API evaluate/list",
+      "acceptance": "CPI/موعد محاسبه پویا، threshold boundary، unknown، replay بدون تکثیر؛ baseline ثابت؛ پروژه سالم در نما",
+      "demoDays": 3,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-08",
-      "phase": "F2",
+      "phase": "D2",
       "source": "3.4.2,3.7,6.1",
       "title": "پرونده مشترک و workflow",
       "owner": "Backend",
@@ -125,50 +237,103 @@
         "UVM-02",
         "UVM-06"
       ],
-      "days": 8,
-      "scope": "دو ورودی یک case؛ link چندبه‌چند؛ نقش و guard سرور؛ REPORTED…CLOSED و DECLINED؛ reopen با revision و reason؛ نتیجه و lesson وابسته",
-      "accept": "آزمون ۹ وضعیت/۹ گذار پایه و reopen/reject، همزمانی، عدم تکثیر پرونده",
+      "days": 5,
+      "scope": "از دو مسیر ثبت چالش/تعهد در خطر به caseId واحد، مدل پیوند چندبه‌چند، lifecycle DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED با DECLINED، no-action و reopen، revision و guard/RBAC آموزشی. قرارداد نقش/guard از UVM-01.؛ قرارداد role guard در UVM-01، اجرای مستقل و آزمون نهایی UVM-12؛ بدون وابستگی دور.",
+      "accept": "همان caseId در دو مسیر؛ stale revision رد؛ execution بدون approval/reservation لازم رد؛ observe/verify مستقل؛ persistence بعد restart؛ reopen immutable",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/7",
-      "issue": 7
+      "issue": 7,
+      "previous": {
+        "phase": "F2",
+        "days": 8,
+        "depends": [
+          "UVM-02",
+          "UVM-06"
+        ],
+        "scope": "دو ورودی یک case؛ link چندبه‌چند؛ نقش و guard سرور؛ REPORTED…CLOSED و DECLINED؛ reopen با revision و reason؛ نتیجه و lesson وابسته",
+        "accept": "آزمون ۹ وضعیت/۹ گذار پایه و reopen/reject، همزمانی، عدم تکثیر پرونده"
+      },
+      "demoScope": "از دو مسیر ثبت چالش/تعهد در خطر به caseId واحد، مدل پیوند چندبه‌چند، lifecycle DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED با DECLINED، no-action و reopen، revision و guard/RBAC آموزشی. قرارداد نقش/guard از UVM-01.",
+      "deferredPilot": "اختیار واقعی و identity pilot، اعلان واقعی",
+      "deferredProduction": "SSO/PKI واقعی، BPM عمومی/سازمانی",
+      "deliverable": "schema case/issue/commitment links/state events، API CRUD/advance/reopen و role actions، نمودار و trace DB",
+      "acceptance": "همان caseId در دو مسیر؛ stale revision رد؛ execution بدون approval/reservation لازم رد؛ observe/verify مستقل؛ persistence بعد restart؛ reopen immutable",
+      "demoDays": 5,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-09",
-      "phase": "F2",
+      "phase": "D2",
       "source": "3.4.3,5.4,6.3",
       "title": "Forecast متصل به مداخله",
       "owner": "Analytics/Backend",
       "depends": [
         "UVM-05",
-        "UVM-08"
+        "UVM-08",
+        "UVM-10",
+        "UVM-18"
       ],
-      "days": 8,
-      "scope": "approve: EAC سناریویی نسخه‌دار؛ execute: هزینه تعهدشده/سند شاهد نه AC فرضی؛ observe: مقایسه و بازتطبیق فقط داده تأییدشده؛ CPI واقعی حفظ تا داده جدید؛ اثر مشترک یک‌بار",
-      "accept": "۱۰ E2E approve/execute/observe، دوباره‌شماری، فسخ، تغییر نسخه، خط مبنا ثابت",
+      "days": 5,
+      "scope": "مصرف خروجی محاسبات 18؛ approve نسخه forecast EAC/موعد و بدون تغییر AC/EV/CPI؛ execute هزینه/ظرفیت تعهدشده؛ observe با رویداد تأییدشده آموزشی و باز‌محاسبه AC/EV/EAC/KPI و residual risk؛ لغو و تغییر نسخه.",
+      "accept": "تغییر downtime/AC/ETC باعث تغییر forecast؛ approval actual ثابت؛ execute بی‌سند AC تغییر نکند؛ نتیجه تأییدشده باز‌محاسبه شود؛ partial/failed/cancelled/superseded؛ immutability؛ dedupe",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/10",
-      "issue": 10
+      "issue": 10,
+      "previous": {
+        "phase": "F2",
+        "days": 8,
+        "depends": [
+          "UVM-05",
+          "UVM-08"
+        ],
+        "scope": "approve: EAC سناریویی نسخه‌دار؛ execute: هزینه تعهدشده/سند شاهد نه AC فرضی؛ observe: مقایسه و بازتطبیق فقط داده تأییدشده؛ CPI واقعی حفظ تا داده جدید؛ اثر مشترک یک‌بار",
+        "accept": "۱۰ E2E approve/execute/observe، دوباره‌شماری، فسخ، تغییر نسخه، خط مبنا ثابت"
+      },
+      "demoScope": "مصرف خروجی محاسبات 18؛ approve نسخه forecast EAC/موعد و بدون تغییر AC/EV/CPI؛ execute هزینه/ظرفیت تعهدشده؛ observe با رویداد تأییدشده آموزشی و باز‌محاسبه AC/EV/EAC/KPI و residual risk؛ لغو و تغییر نسخه.",
+      "deferredPilot": "تطبیق FI/CO واقعی، دریافت داده actual SAP و بانک",
+      "deferredProduction": "ledger posting واقعی، پیش‌بینی آماری پیچیده",
+      "deliverable": "forecast integration، forecast_versions و observation events، API و نمودار before/after/observed",
+      "acceptance": "تغییر downtime/AC/ETC باعث تغییر forecast؛ approval actual ثابت؛ execute بی‌سند AC تغییر نکند؛ نتیجه تأییدشده باز‌محاسبه شود؛ partial/failed/cancelled/superseded؛ immutability؛ dedupe",
+      "demoDays": 5,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-10",
-      "phase": "F2",
+      "phase": "D2",
       "source": "3.5,3.6",
       "title": "منابع کلیدی و اثر شبکه",
       "owner": "Planning/Analytics",
       "depends": [
         "UVM-02",
-        "UVM-08"
+        "UVM-06"
       ],
-      "days": 6,
-      "scope": "وابستگی و DAG با مسیر بحرانی/float؛ مشترک بودن رخداد وصول؛ شناسایی منابع کلیدی با شاهد و بازبینی؛ ناشناخته propagates",
-      "accept": "تست cycle، دو علت یک FAT، resource shared، موعد و اثر انتقال",
+      "days": 4,
+      "scope": "گراف DAG تقدم فعالیت‌ها و منابع/ظرفیت و تعهدات تکمیل/تحویل/وصول، CPM ساده/float بحرانی، سناریوی اشتراک منابع و اثر donor، گلوگاه حتی بدون issue، unknown.",
+      "accept": "cycle reject، مسیر float/بدون float، اثر تغییر downtime، عدم جمع دو رخداد مشترک، انتقال donor، unknown propagate",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/13",
-      "issue": 13
+      "issue": 13,
+      "previous": {
+        "phase": "F2",
+        "days": 6,
+        "depends": [
+          "UVM-02",
+          "UVM-08"
+        ],
+        "scope": "وابستگی و DAG با مسیر بحرانی/float؛ مشترک بودن رخداد وصول؛ شناسایی منابع کلیدی با شاهد و بازبینی؛ ناشناخته propagates",
+        "accept": "تست cycle، دو علت یک FAT، resource shared، موعد و اثر انتقال"
+      },
+      "demoScope": "گراف DAG تقدم فعالیت‌ها و منابع/ظرفیت و تعهدات تکمیل/تحویل/وصول، CPM ساده/float بحرانی، سناریوی اشتراک منابع و اثر donor، گلوگاه حتی بدون issue، unknown.",
+      "deferredPilot": "ظرفیت و تقویم واقعی، کالیبراسیون شبکه در خط واقعی",
+      "deferredProduction": "stochastic schedule و capacity optimization enterprise-scale",
+      "deliverable": "graph engine و seed وابستگی، API traversal/criticality و نمودار دوطرفه",
+      "acceptance": "cycle reject، مسیر float/بدون float، اثر تغییر downtime، عدم جمع دو رخداد مشترک، انتقال donor، unknown propagate",
+      "demoDays": 4,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-11",
-      "phase": "F3",
+      "phase": "D3",
       "source": "3.6,5.6",
       "title": "درس‌آموخته و جستجوی دانش",
       "owner": "Backend",
@@ -177,16 +342,34 @@
         "UVM-09",
         "UVM-10"
       ],
-      "days": 4,
-      "scope": "درس مرتبط با observation/approval/commitment/resource؛ جستجوی تاریخی دوطرفه؛ تفکیک lesson معتبر و پیشنهادی؛ گراف رابطه SQL کافی",
-      "accept": "آزمون یک درس چند تعهد و traversal معکوس، provenance",
+      "days": 2,
+      "scope": "ثبت درس از مصوبه/مشاهده با provenance، وضعیت draft/verified و جستجو/پیوند معکوس با resource/project/commitment/issue؛ درس شکست و احضار درس در پرونده جدید.",
+      "accept": "درس مرتبط چند تعهد، query معکوس، draft/verified جدا، بدون شاهد رد، lesson در شکست و پرونده بعدی قابل بازیابی",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/12",
-      "issue": 12
+      "issue": 12,
+      "previous": {
+        "phase": "F3",
+        "days": 4,
+        "depends": [
+          "UVM-08",
+          "UVM-09",
+          "UVM-10"
+        ],
+        "scope": "درس مرتبط با observation/approval/commitment/resource؛ جستجوی تاریخی دوطرفه؛ تفکیک lesson معتبر و پیشنهادی؛ گراف رابطه SQL کافی",
+        "accept": "آزمون یک درس چند تعهد و traversal معکوس، provenance"
+      },
+      "demoScope": "ثبت درس از مصوبه/مشاهده با provenance، وضعیت draft/verified و جستجو/پیوند معکوس با resource/project/commitment/issue؛ درس شکست و احضار درس در پرونده جدید.",
+      "deferredPilot": "اعتبارسنجی/بهره‌برداری درس واقعی سازمان",
+      "deferredProduction": "NLP/recommendation، knowledge graph database، learning deployment",
+      "deliverable": "schema lesson/links، API CRUD/search، فرم و گالری درس",
+      "acceptance": "درس مرتبط چند تعهد، query معکوس، draft/verified جدا، بدون شاهد رد، lesson در شکست و پرونده بعدی قابل بازیابی",
+      "demoDays": 2,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-12",
-      "phase": "F3",
+      "phase": "D3",
       "source": "3.8,6.1",
       "title": "RBAC، Audit و SSO boundary",
       "owner": "Security/Backend",
@@ -194,59 +377,116 @@
         "UVM-02",
         "UVM-08"
       ],
-      "days": 8,
-      "scope": "هویت سمت سرور، نقش/scope/delegation/expiry، audit append-only transactional، hash/attestation؛ mock صریح دمو؛ SSO/AD و امضا واقعی فقط با IdP/PKI مصوب؛ دسترسی role+scope+field، read audit مستقل؛ تفکیک OWNER/ASSESSOR و جانشین",
-      "accept": "deny-by-default و cross-scope، no self-verify، audit replay؛ gate واقعی مسدود تا دسترسی",
+      "days": 4,
+      "scope": "SIMPLIFY: سیاست نقش/عمل/scope ماشین‌خوان؛ انتخاب persona آموزشی از نشست سرور، منع گذار غیرمجاز، عدم خودتأییدی، audit append-only تراکنشی و نسخه پرونده؛ کنترل API واقعی در دمو.",
+      "accept": "همه نقش‌ها در action matrix؛ actor جعلی/cross-scope/self-verify/stale revision رد؛ history بعد restart باقی؛ برچسب SIMULATED_ROLE.",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/11",
-      "issue": 11
+      "issue": 11,
+      "previous": {
+        "phase": "F3",
+        "days": 8,
+        "depends": [
+          "UVM-02",
+          "UVM-08"
+        ],
+        "scope": "هویت سمت سرور، نقش/scope/delegation/expiry، audit append-only transactional، hash/attestation؛ mock صریح دمو؛ SSO/AD و امضا واقعی فقط با IdP/PKI مصوب؛ دسترسی role+scope+field، read audit مستقل؛ تفکیک OWNER/ASSESSOR و جانشین",
+        "accept": "deny-by-default و cross-scope، no self-verify، audit replay؛ gate واقعی مسدود تا دسترسی"
+      },
+      "demoScope": "SIMPLIFY: سیاست نقش/عمل/scope ماشین‌خوان؛ انتخاب persona آموزشی از نشست سرور، منع گذار غیرمجاز، عدم خودتأییدی، audit append-only تراکنشی و نسخه پرونده؛ کنترل API واقعی در دمو.",
+      "deferredPilot": "نگاشت هویت و اختیار به کاربران واقعی، تفویض عملیاتی، آزمون مجوزها با داده مصوب.",
+      "deferredProduction": "SSO/AD، PKI و امضای واقعی، identity lifecycle، field masking سازمانی پیچیده، مدیریت کلید، لاگ خواندن متمرکز، hardening و ممیزی امنیت عملیاتی.",
+      "deliverable": "policy/schema؛ role/session guard module؛ migration پایدار audit؛ API contract؛ unit/integration test artifacts.",
+      "acceptance": "همه نقش‌ها در action matrix؛ actor جعلی/cross-scope/self-verify/stale revision رد؛ history بعد restart باقی؛ برچسب SIMULATED_ROLE.",
+      "demoDays": 4,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-13",
-      "phase": "F3",
+      "phase": "D3",
       "source": "3.9,5.5",
       "title": "Portfolio Optimizer",
       "owner": "Analytics/Planning",
       "depends": [
         "UVM-09",
         "UVM-10",
-        "UVM-12"
+        "UVM-12",
+        "UVM-17",
+        "UVM-18"
       ],
-      "days": 8,
-      "scope": "گزینه، مصوبه و رزرو مستقل؛ overlap بازه در سبد shared؛ بودجه/نقدینگی/موعد/کیفیت؛ lexicographic hard-gates سپس ارزش خالص؛ optimality یا gap صریح با timeout",
-      "accept": "۵ تست قیود و no feasible، tie، concurrency؛ benchmark ۵۰۰ با کیفیت گزارش‌شده",
+      "days": 5,
+      "scope": "SIMPLIFY: مقایسه deterministic چند گزینه و چند پرونده نماینده؛ no-action مستقل؛ hard gates قبل رتبه؛ ارزش خالص هم‌مبنا و بدون دوباره‌شماری؛ جداکردن پول، روز و نقدینگی؛ رزرو بازه‌ای shared تراکنشی، expiry؛ اثر بر پروژه اهداکننده و سایر تعهدات.",
+      "accept": "گزینه دارای قید نقض‌شده رد؛ انتخاب شدنی بین ≥۲؛ no feasible؛ tie deterministic؛ unknown not ranked؛ overlap conflict و adjacent allowed و expiry؛ عدم اقدام محفوظ.",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/16",
-      "issue": 16
+      "issue": 16,
+      "previous": {
+        "phase": "F3",
+        "days": 8,
+        "depends": [
+          "UVM-09",
+          "UVM-10",
+          "UVM-12"
+        ],
+        "scope": "گزینه، مصوبه و رزرو مستقل؛ overlap بازه در سبد shared؛ بودجه/نقدینگی/موعد/کیفیت؛ lexicographic hard-gates سپس ارزش خالص؛ optimality یا gap صریح با timeout",
+        "accept": "۵ تست قیود و no feasible، tie، concurrency؛ benchmark ۵۰۰ با کیفیت گزارش‌شده"
+      },
+      "demoScope": "SIMPLIFY: مقایسه deterministic چند گزینه و چند پرونده نماینده؛ no-action مستقل؛ hard gates قبل رتبه؛ ارزش خالص هم‌مبنا و بدون دوباره‌شماری؛ جداکردن پول، روز و نقدینگی؛ رزرو بازه‌ای shared تراکنشی، expiry؛ اثر بر پروژه اهداکننده و سایر تعهدات.",
+      "deferredPilot": "تطبیق قیدهای واقعی ظرفیت و نقدینگی و روش تصمیم با مالکان برنامه‌ریزی/مالی.",
+      "deferredProduction": "solver صنعتی/MILP، بهینه‌سازی کل سبد ۵۰۰ پرونده و SLA، مدل ریسک احتمالی کالیبره‌شده، همزمانی آنلاین سازمانی.",
+      "deliverable": "optimizer/feasibility module؛ schema ورودی/خروجی و trace explain؛ reservation persistence؛ fixtures آموزشی؛ unit/regression tests.",
+      "acceptance": "گزینه دارای قید نقض‌شده رد؛ انتخاب شدنی بین ≥۲؛ no feasible؛ tie deterministic؛ unknown not ranked؛ overlap conflict و adjacent allowed و expiry؛ عدم اقدام محفوظ.",
+      "demoDays": 5,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-14",
-      "phase": "F3",
+      "phase": "D3",
       "source": "2.1,3.1.2,3.4.3",
       "title": "UI سه سطح/چهار فضای کار",
       "owner": "Frontend",
       "depends": [
         "UVM-05",
         "UVM-08",
-        "UVM-09",
-        "UVM-11",
-        "UVM-12",
-        "UVM-13"
+        "UVM-09"
       ],
-      "days": 10,
-      "scope": "main design محافظت؛ read-model واحد و drilldown، چهار KPI مستقل، دو مسیر همان پرونده، فارسی/انگلیسی و تم‌ها، loading/error/unknown؛ عدم تغییر Main بدون allowlist",
-      "accept": "test browser desktop/mobile، DOM/visual baseline، refresh و role denial",
+      "days": 6,
+      "scope": "KEEP: shell و design system RTL/LTR, light/dark؛ نمای Project Performance با Plan/Actual/PP و EV/BAC/AC/BAC/CPI/EAC از همان projectId/asOf؛ نمودار و drilldown WBS/Order/Commitment، read-model مشترک؛ loading/empty/error/unknown؛ responsive؛ Main بدون تغییر.",
+      "accept": "دو دیدگاه همان projectId/period؛ تغییر ورودی KPI را واقعاً تغییر دهد؛ تفکیک PP,EV,AC,CPI؛ unknown≠0؛ drilldown همان caseId؛ states کامل؛ Main baseline unchanged.",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/17",
-      "issue": 17
+      "issue": 17,
+      "previous": {
+        "phase": "F3",
+        "days": 10,
+        "depends": [
+          "UVM-05",
+          "UVM-08",
+          "UVM-09",
+          "UVM-11",
+          "UVM-12",
+          "UVM-13"
+        ],
+        "scope": "main design محافظت؛ read-model واحد و drilldown، چهار KPI مستقل، دو مسیر همان پرونده، فارسی/انگلیسی و تم‌ها، loading/error/unknown؛ عدم تغییر Main بدون allowlist",
+        "accept": "test browser desktop/mobile، DOM/visual baseline، refresh و role denial"
+      },
+      "demoScope": "KEEP: shell و design system RTL/LTR, light/dark؛ نمای Project Performance با Plan/Actual/PP و EV/BAC/AC/BAC/CPI/EAC از همان projectId/asOf؛ نمودار و drilldown WBS/Order/Commitment، read-model مشترک؛ loading/empty/error/unknown؛ responsive؛ Main بدون تغییر.",
+      "deferredPilot": "بازخورد کاربران واقعی و اصلاح ناوبری در پایلوت.",
+      "deferredProduction": "BI و داشبورد حجیم، telemetry، personalization، ممیزی accessibility و سازگاری enterprise.",
+      "deliverable": "design tokens/locale؛ ProjectPerformance view؛ read-model adapter؛ نمودار/drilldown؛ route map؛ screenshots desktop/mobile چهار ترکیب زبان/تم.",
+      "acceptance": "دو دیدگاه همان projectId/period؛ تغییر ورودی KPI را واقعاً تغییر دهد؛ تفکیک PP,EV,AC,CPI؛ unknown≠0؛ drilldown همان caseId؛ states کامل؛ Main baseline unchanged.",
+      "demoDays": 6,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-15",
-      "phase": "F4",
+      "phase": "D4",
       "source": "7,8,9,11",
       "title": "آزمون یکپارچه و ممیزی مجدد",
       "owner": "QA",
       "depends": [
+        "UVM-01",
+        "UVM-02",
         "UVM-03",
         "UVM-04",
         "UVM-05",
@@ -264,32 +504,80 @@
         "UVM-19",
         "UVM-20"
       ],
-      "days": 8,
-      "scope": "۵ E2E مستقل، ۶ trigger، پوشش ≥۸۰٪ موتور، benchmark ۱۰۰ پروژه و ۵۰۰ issue؛ regression تاریخی و ثبات Main؛ ماتریس شواهد و امتیاز با rubric ثابت",
-      "accept": "تمام gateهای demo با شاهد؛ operational gate جدا؛ هیچ قبولی صوری",
+      "days": 6,
+      "scope": "QA مستقل دموی یکپارچه: ماتریس پذیرش تمام قابلیت‌های ضروری؛ آزمون E2E دو مسیر و سه سطح/چهار فضا؛ داده آموزشی و منطق پویا؛ حفظ Main و بانک؛ اجرای محلی و restart/reset امن؛ گزارش محدودیت و شواهد نسخه‌دار. QA از D0 همزمان، Gate نهایی پس از تحویل سایر بسته‌ها.",
+      "accept": "QA-01…06 شامل پروژه بدون چالش/دو view، مسیر bottom-up و top-down به caseId واحد، L1/L2/L3، feasibility و donor conflict، approval/execute/observe/lesson، unknown/denial/restart؛ همه Must با شواهد تازه PASS، هیچ demo FAIL/BLOCKED؛ source hash و Main ثابت؛ startup/reset/reload؛ browser desktop/mobile فارسی/انگلیسی light/dark. ارزیابی مستقل oracle، نه hardcode یا صرف شمار تست؛ ۲۲ آزمون blocked قبلی PASS نیستند.",
       "status": "PLANNED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/15",
-      "issue": 15
+      "issue": 15,
+      "previous": {
+        "phase": "F4",
+        "days": 8,
+        "depends": [
+          "UVM-03",
+          "UVM-04",
+          "UVM-05",
+          "UVM-06",
+          "UVM-07",
+          "UVM-08",
+          "UVM-09",
+          "UVM-10",
+          "UVM-11",
+          "UVM-12",
+          "UVM-13",
+          "UVM-14",
+          "UVM-17",
+          "UVM-18",
+          "UVM-19",
+          "UVM-20"
+        ],
+        "scope": "۵ E2E مستقل، ۶ trigger، پوشش ≥۸۰٪ موتور، benchmark ۱۰۰ پروژه و ۵۰۰ issue؛ regression تاریخی و ثبات Main؛ ماتریس شواهد و امتیاز با rubric ثابت",
+        "accept": "تمام gateهای demo با شاهد؛ operational gate جدا؛ هیچ قبولی صوری"
+      },
+      "disposition": "KEEP_SIMPLIFIED",
+      "demoScope": "QA مستقل دموی یکپارچه: ماتریس پذیرش تمام قابلیت‌های ضروری؛ آزمون E2E دو مسیر و سه سطح/چهار فضا؛ داده آموزشی و منطق پویا؛ حفظ Main و بانک؛ اجرای محلی و restart/reset امن؛ گزارش محدودیت و شواهد نسخه‌دار. QA از D0 همزمان، Gate نهایی پس از تحویل سایر بسته‌ها.",
+      "deferredPilot": "UAT سازمان با داده واقعی و تأیید منافع؛ benchmark ظرفیت هدف ۱۰۰ پروژه/۵۰۰ یا ۱۰۰۰ issue با dataset و محیط واقعی مصوب.",
+      "deferredProduction": "Stress/load و penetration حرفه‌ای، SLA/HA، DR، hardening و آزمون rollout سازمانی.",
+      "deliverable": "DEV/unified-value/qa/{feature-matrix.csv,scenario-manifest.json,oracle.json,release-report.md,evidence/index.json,demo-playbook.md,smoke-and-reset.md} + خروجی unit/integration/E2E/API/UI با screenshot و run metadata؛ path پیشنهادی آینده.",
+      "acceptance": "QA-01…06 شامل پروژه بدون چالش/دو view، مسیر bottom-up و top-down به caseId واحد، L1/L2/L3، feasibility و donor conflict، approval/execute/observe/lesson، unknown/denial/restart؛ همه Must با شواهد تازه PASS، هیچ demo FAIL/BLOCKED؛ source hash و Main ثابت؛ startup/reset/reload؛ browser desktop/mobile فارسی/انگلیسی light/dark. ارزیابی مستقل oracle، نه hardcode یا صرف شمار تست؛ ۲۲ آزمون blocked قبلی PASS نیستند.",
+      "demoDays": 6
     },
     {
       "id": "UVM-16",
-      "phase": "F5",
+      "phase": "P",
       "source": "3.8,8.5,9.4,11",
       "title": "اتصال SAP/مالی و پایلوت واقعی",
       "owner": "ERP/Finance/IT",
       "depends": [
         "UVM-15"
       ],
-      "days": 10,
-      "scope": "منبع SAP خواندنی و سند تأییدشده، mapping WBS/Order، reconcile FI/CO، SSO/AD/PKI و UAT؛ ثبت محدودیت و مالک؛ بدون posting",
-      "accept": "قبولی مستقل مالی و IT، اجرای واقعی با داده مصوب؛ blocked تا مجوز/داده",
-      "status": "PLANNED",
+      "days": 0,
+      "scope": "خارج از مسیر بحرانی دموی جامع؛ صفر کار connector و صفر شرط دسترسی سازمانی. قرارداد داده آموزشی Project/WBS/Order/confirmation/posting و mock هویت در بسته‌های 02/04/06/12؛ ثبت مرز و نیازهای آینده در گزارش release.",
+      "accept": "D4 مستقل از UVM-16؛ عدم نیاز credential و عدم write به SAP؛ واقعی‌نمایی ممنوع. پذیرش پایلوت پس از تأیید مستقل مالی و IT، source mapping و اجرای واقعی با داده مصوب.",
+      "status": "DEFERRED",
       "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/14",
-      "issue": 14
+      "issue": 14,
+      "previous": {
+        "phase": "F5",
+        "days": 10,
+        "depends": [
+          "UVM-15"
+        ],
+        "scope": "منبع SAP خواندنی و سند تأییدشده، mapping WBS/Order، reconcile FI/CO، SSO/AD/PKI و UAT؛ ثبت محدودیت و مالک؛ بدون posting",
+        "accept": "قبولی مستقل مالی و IT، اجرای واقعی با داده مصوب؛ blocked تا مجوز/داده"
+      },
+      "disposition": "DEFER_PILOT",
+      "demoScope": "خارج از مسیر بحرانی دموی جامع؛ صفر کار connector و صفر شرط دسترسی سازمانی. قرارداد داده آموزشی Project/WBS/Order/confirmation/posting و mock هویت در بسته‌های 02/04/06/12؛ ثبت مرز و نیازهای آینده در گزارش release.",
+      "deferredPilot": "مجوز و قرارداد منبع SAP خواندنی، extract، mapping واقعی WBS/Order، reconcile FI/CO، صاحبان داده، UAT محدود واقعی و تأیید مشترک مالی و IT؛ ۱۰ نفرروز برآورد مهندسی قدیمی نه تعهد؛ زمان مجوز/پاکسازی جدا.",
+      "deferredProduction": "SSO/AD/PKI واقعی، امضا، rollout، مهاجرت کامل و امنیت تولید؛ وابسته به policy سازمانی.",
+      "deliverable": "دمو: کارت محدودیت non-operational در release report، بدون connector. پایلوت: plan مجوز/read-only import، mapping و reconciliation report، UAT/decision evidence.",
+      "acceptance": "D4 مستقل از UVM-16؛ عدم نیاز credential و عدم write به SAP؛ واقعی‌نمایی ممنوع. پذیرش پایلوت پس از تأیید مستقل مالی و IT، source mapping و اجرای واقعی با داده مصوب.",
+      "demoDays": 0,
+      "pilotEstimateDaysLegacy": 10
     },
     {
       "id": "UVM-17",
-      "phase": "F2",
+      "phase": "D2",
       "source": "1,2,5,6",
       "title": "طبقه‌بندی، امتیازدهی و مسیر ارجاع",
       "owner": "Domain/Planning",
@@ -298,34 +586,70 @@
         "UVM-08",
         "UVM-10"
       ],
-      "days": 6,
-      "scope": "ISS/IS/SS نسخه‌دار، normalization و unknown، hard gates، سطح مستقل از state، override، escalation deadline؛ تست مرز 4/7.5 و cross-unit واقعی، اختلاف رأی و عدم اقدام",
-      "accept": "ISS/IS/SS نسخه‌دار، normalization و unknown، hard gates، سطح مستقل از state، override، escalation deadline؛ تست مرز 4/7.5 و cross-unit واقعی، اختلاف رأی و عدم اقدام",
+      "days": 3,
+      "scope": "policy نسخه‌دار ISS/IS/SS آموزشی، شدت مستقل از level/state، L1 واحد L2 چندواحد L3 خارج اختیار، hard gate پیش از رتبه، threshold 4 و 7.5 پیشنهادی، unknown range، ارجاع دستی/SLA زمان شبیه‌سازی، override و دلیل.",
+      "accept": "مرز 4/7.5، ISS بالا ولی L1 طبق اختیار؛ دو واحد کم‌امتیاز L2؛ hard L3؛ unknown نه صفر؛ infeasible نمره بالا مسدود؛ تعارض/عدم پاسخ بدون تصویب خودکار",
       "status": "PLANNED",
       "issue": 18,
-      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/18"
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/18",
+      "previous": {
+        "phase": "F2",
+        "days": 6,
+        "depends": [
+          "UVM-07",
+          "UVM-08",
+          "UVM-10"
+        ],
+        "scope": "ISS/IS/SS نسخه‌دار، normalization و unknown، hard gates، سطح مستقل از state، override، escalation deadline؛ تست مرز 4/7.5 و cross-unit واقعی، اختلاف رأی و عدم اقدام",
+        "accept": "ISS/IS/SS نسخه‌دار، normalization و unknown، hard gates، سطح مستقل از state، override، escalation deadline؛ تست مرز 4/7.5 و cross-unit واقعی، اختلاف رأی و عدم اقدام"
+      },
+      "demoScope": "policy نسخه‌دار ISS/IS/SS آموزشی، شدت مستقل از level/state، L1 واحد L2 چندواحد L3 خارج اختیار، hard gate پیش از رتبه، threshold 4 و 7.5 پیشنهادی، unknown range، ارجاع دستی/SLA زمان شبیه‌سازی، override و دلیل.",
+      "deferredPilot": "policy و آستانه مصوب، SLA و notification واقعی، آزمون اختیار مدیران",
+      "deferredProduction": "predictive routing و multi-criteria پیشرفته",
+      "deliverable": "policy JSON، scoring/level engine، escalation events/API و UI دلیل امتیاز",
+      "acceptance": "مرز 4/7.5، ISS بالا ولی L1 طبق اختیار؛ دو واحد کم‌امتیاز L2؛ hard L3؛ unknown نه صفر؛ infeasible نمره بالا مسدود؛ تعارض/عدم پاسخ بدون تصویب خودکار",
+      "demoDays": 3,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-18",
-      "phase": "F2",
+      "phase": "D2",
       "source": "1.2.9,5.3,7",
       "title": "مقایسه اقدام و عدم اقدام و ارزیابی اقتصادی",
       "owner": "Analytics/Finance",
       "depends": [
         "UVM-05",
-        "UVM-09",
+        "UVM-08",
         "UVM-10"
       ],
-      "days": 4,
-      "scope": "counterfactual واحد و اثر چندبعدی، هزینه و EAC/EV/CPI forecast، عدم دوباره‌شماری، نتیجه مستقل؛ تست اعداد نمونه و فقدان داده",
-      "accept": "counterfactual واحد و اثر چندبعدی، هزینه و EAC/EV/CPI forecast، عدم دوباره‌شماری، نتیجه مستقل؛ تست اعداد نمونه و فقدان داده",
+      "days": 3,
+      "scope": "محاسبه مقایسه no-action/action هم‌مبنا/نسخه، هر گزینه موعد/ETC/EAC/هزینه/اثرات جانبی/ریسک/زمان و نقدینگی، feasibility مقدم بر رتبه، تفکیک forecast از actual، dedupe رخداد، تحویل نتیجه engine به 09.",
+      "accept": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC فقط اگر SC در ETC نیست؛ پول/روز جدا؛ timing benefit با نرخ و مبلغ معلوم؛ رخداد مشترک وصول یک بار، unknown مالی صریح؛ donor infeasible",
       "status": "PLANNED",
       "issue": 21,
-      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/21"
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/21",
+      "previous": {
+        "phase": "F2",
+        "days": 4,
+        "depends": [
+          "UVM-05",
+          "UVM-09",
+          "UVM-10"
+        ],
+        "scope": "counterfactual واحد و اثر چندبعدی، هزینه و EAC/EV/CPI forecast، عدم دوباره‌شماری، نتیجه مستقل؛ تست اعداد نمونه و فقدان داده",
+        "accept": "counterfactual واحد و اثر چندبعدی، هزینه و EAC/EV/CPI forecast، عدم دوباره‌شماری، نتیجه مستقل؛ تست اعداد نمونه و فقدان داده"
+      },
+      "demoScope": "محاسبه مقایسه no-action/action هم‌مبنا/نسخه، هر گزینه موعد/ETC/EAC/هزینه/اثرات جانبی/ریسک/زمان و نقدینگی، feasibility مقدم بر رتبه، تفکیک forecast از actual، dedupe رخداد، تحویل نتیجه engine به 09.",
+      "deferredPilot": "ROI واقعی، نرخ تنزیل و جریمه/هزینه واقعی",
+      "deferredProduction": "Monte Carlo، AI optimization",
+      "deliverable": "pure evaluation engine، option schema/API و comparison table+evidence drill-down",
+      "acceptance": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC فقط اگر SC در ETC نیست؛ پول/روز جدا؛ timing benefit با نرخ و مبلغ معلوم؛ رخداد مشترک وصول یک بار، unknown مالی صریح؛ donor infeasible",
+      "demoDays": 3,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-19",
-      "phase": "F3",
+      "phase": "D3",
       "source": "2.3,4,6,7",
       "title": "اختیار چندواحدی و کمیته راهبری",
       "owner": "Backend/Security",
@@ -335,16 +659,35 @@
         "UVM-17",
         "UVM-18"
       ],
-      "days": 6,
-      "scope": "ماتریس اختیار و delegation، quorum، minutes و رأی مخالف، امضا mock/واقعی، SLA و ارجاع/تنزل با version؛ تست concurrent decision، timeout و non-member",
-      "accept": "ماتریس اختیار و delegation، quorum، minutes و رأی مخالف، امضا mock/واقعی، SLA و ارجاع/تنزل با version؛ تست concurrent decision، timeout و non-member",
+      "days": 3,
+      "scope": "SIMPLIFY: L1/L2/L3 مستقل از state؛ authority policy آموزشی، سقف و قید؛ ارجاع نسخه‌دار، پذیرش مسئولیت، مهلت/عدم پاسخ و تنزل؛ L2 حداقل دو ذی‌نفع، تصمیم سطح ۳ با دلیل و صورت‌جلسه آموزشی و رأی مخالف؛ تأیید mock با برچسب.",
+      "accept": "L1 واحد، L2 چندواحدی، L3 مستقیم؛ timeout؛ denial غیرعضو/خارج اختیار؛ downgrade و refusal؛ caseId ثابت؛ تصمیم بی‌شاهد/بی‌مقایسه مسدود؛ conflict همزمانی.",
       "status": "PLANNED",
       "issue": 20,
-      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/20"
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/20",
+      "previous": {
+        "phase": "F3",
+        "days": 6,
+        "depends": [
+          "UVM-08",
+          "UVM-12",
+          "UVM-17",
+          "UVM-18"
+        ],
+        "scope": "ماتریس اختیار و delegation، quorum، minutes و رأی مخالف، امضا mock/واقعی، SLA و ارجاع/تنزل با version؛ تست concurrent decision، timeout و non-member",
+        "accept": "ماتریس اختیار و delegation، quorum، minutes و رأی مخالف، امضا mock/واقعی، SLA و ارجاع/تنزل با version؛ تست concurrent decision، timeout و non-member"
+      },
+      "demoScope": "SIMPLIFY: L1/L2/L3 مستقل از state؛ authority policy آموزشی، سقف و قید؛ ارجاع نسخه‌دار، پذیرش مسئولیت، مهلت/عدم پاسخ و تنزل؛ L2 حداقل دو ذی‌نفع، تصمیم سطح ۳ با دلیل و صورت‌جلسه آموزشی و رأی مخالف؛ تأیید mock با برچسب.",
+      "deferredPilot": "سیاست اختیار، quorum و SLA واقعی سازمانی، تعیین جانشینی، تفویض تأیید رسمی و آزمون واقعی ارجاع.",
+      "deferredProduction": "PKI، امضای دیجیتال واقعی، یکپارچگی AD و ERP/اعلان ایمیل، حاکمیت رسمی کمیته.",
+      "deliverable": "authority policy؛ escalation/committee micro-workflow؛ assignment/SLA persistence؛ immutable decision snapshots؛ integration tests.",
+      "acceptance": "L1 واحد، L2 چندواحدی، L3 مستقیم؛ timeout؛ denial غیرعضو/خارج اختیار؛ downgrade و refusal؛ caseId ثابت؛ تصمیم بی‌شاهد/بی‌مقایسه مسدود؛ conflict همزمانی.",
+      "demoDays": 3,
+      "disposition": "KEEP_SIMPLIFIED"
     },
     {
       "id": "UVM-20",
-      "phase": "F3",
+      "phase": "D3",
       "source": "3,4,8,9",
       "title": "قرارداد UX سه کارتابل و چهار فضای کار",
       "owner": "Frontend/QA",
@@ -352,14 +695,43 @@
         "UVM-14",
         "UVM-17",
         "UVM-18",
-        "UVM-19"
+        "UVM-19",
+        "UVM-13",
+        "UVM-11"
       ],
-      "days": 5,
-      "scope": "سه route مستقل، مدیر دارای Owner/Assessor، inbox و داده scope، executive visibility≠authority، دو صفحه ثبت، autosave server، و drilldown؛ تست desktop/mobile و عدم تغییر Main",
-      "accept": "سه route مستقل، مدیر دارای Owner/Assessor، inbox و داده scope، executive visibility≠authority، دو صفحه ثبت، autosave server، و drilldown؛ تست desktop/mobile و عدم تغییر Main",
+      "days": 4,
+      "scope": "KEEP: سه کارتابل route/داشبورد نقش و چهار workspace Expert/Owner/Assessor/Executive؛ inbox همان read-model؛ ثبت ≤۲ صفحه و ذخیره سرور؛ فرم‌های ارزیابی/تصویب/اجرا/مشاهده/درس؛ action/no-action و drilldown؛ تغییر نقش ساده؛ اسکریپت نمایش ۱۰ گام.",
+      "accept": "Top-down و bottom-up همان caseId؛ چهار نقش و ۱۰ گام، پایدار پس reload/restart؛ مسیر ارجاع و رد؛ no self-approval؛ bilingual/dark-light desktop/mobile؛ Main unchanged.",
       "status": "PLANNED",
       "issue": 19,
-      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/19"
+      "url": "https://github.com/mtaghipourpars-dotcom/MANG_07/issues/19",
+      "previous": {
+        "phase": "F3",
+        "days": 5,
+        "depends": [
+          "UVM-14",
+          "UVM-17",
+          "UVM-18",
+          "UVM-19"
+        ],
+        "scope": "سه route مستقل، مدیر دارای Owner/Assessor، inbox و داده scope، executive visibility≠authority، دو صفحه ثبت، autosave server، و drilldown؛ تست desktop/mobile و عدم تغییر Main",
+        "accept": "سه route مستقل، مدیر دارای Owner/Assessor، inbox و داده scope، executive visibility≠authority، دو صفحه ثبت، autosave server، و drilldown؛ تست desktop/mobile و عدم تغییر Main"
+      },
+      "demoScope": "KEEP: سه کارتابل route/داشبورد نقش و چهار workspace Expert/Owner/Assessor/Executive؛ inbox همان read-model؛ ثبت ≤۲ صفحه و ذخیره سرور؛ فرم‌های ارزیابی/تصویب/اجرا/مشاهده/درس؛ action/no-action و drilldown؛ تغییر نقش ساده؛ اسکریپت نمایش ۱۰ گام.",
+      "deferredPilot": "آموزش کاربران واقعی و UAT رسمی، تطبیق تجربه کاربری با نقش و مسئولیت مصوب.",
+      "deferredProduction": "SSO و provisioning واقعی، اعلان و SLA سازمانی و پیام‌رسان‌ها.",
+      "deliverable": "route/UX contract؛ سه داشبورد و چهار فضای کار؛ inbox/forms/transitions؛ اسکریپت دو مسیر ارائه؛ UI E2E logs/video/screenshots.",
+      "acceptance": "Top-down و bottom-up همان caseId؛ چهار نقش و ۱۰ گام، پایدار پس reload/restart؛ مسیر ارجاع و رد؛ no self-approval؛ bilingual/dark-light desktop/mobile؛ Main unchanged.",
+      "demoDays": 4,
+      "disposition": "KEEP_SIMPLIFIED"
     }
-  ]
+  ],
+  "purpose": "Full-featured interactive demo; pilot and production segregated",
+  "estimate": {
+    "previousDemoDays": 122,
+    "demoDays": 73,
+    "demoCriticalPathDays": 39,
+    "pilotEstimateDaysLegacy": 10,
+    "assumption": "parallel dedicated resources; not delivery commitment; no elapsed estimate for data access"
+  }
 }
