@@ -28,6 +28,24 @@ export function createDemoHttp({dbPath=resolve(root,'.pvpt/uvm-v3.sqlite'),seed}
    const actor=bearer?sessions.get(bearer[1]):null;
    if(!actor)return json(res,401,{error:'Select demo role'});
    const snap=service.snapshot(), scope=getScope(snap,actor);
+   if(req.method==='GET'&&p==='/api/knowledge'){
+    const scoped=projectSnapshot(snap,scope), q=(u.searchParams.get('q')??'').trim().toLowerCase();
+    const field=u.searchParams.get('by'), id=u.searchParams.get('id');
+    const types={resource:'resource',project:'project',issue:'issue',commitment:'commitment',case:'case'};
+    if(field&&!Object.hasOwn(types,field))return json(res,400,{error:'Unknown knowledge filter'});
+    if(field&&(!id))return json(res,400,{error:'Missing knowledge filter id'});
+    if(field)authorizeRead(scope,types[field],id);
+    const matches=l=>!q||[l.id,l.title,l.text,l.applicability,l.topic,l.legacy?.scenario_id].filter(Boolean).some(x=>String(x).toLowerCase().includes(q));
+    const live=scoped.lessons.filter(l=>{
+      if(!field)return true;
+      if(field==='project')return scoped.issues.find(i=>i.id===l.issueId)?.projectId===id;
+      if(field==='commitment')return l.commitmentIds.includes(id);
+      return l[field+'Id']===id;
+    }).filter(matches);
+    // Archived lessons have no V3 identity mapping; only topical search, never inferred FK.
+    const historical=field?[]:store.historicalLessons().filter(matches);
+    return json(res,200,{live,historical});
+   }
    if(req.method==='GET'&&p==='/api/workspace')return json(res,200,workspace(snap,actor));
    if(req.method==='GET'&&p==='/api/snapshot')return json(res,200,projectSnapshot(snap,scope));
    if(req.method==='GET'&&p==='/api/graph')return json(res,200,projectGraph(service.currentGraph(),scope));

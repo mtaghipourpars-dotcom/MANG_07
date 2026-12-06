@@ -223,3 +223,6 @@ Implemented isolated demo core, seed, SQLite, economic/resource/workflow engines
 
 ## 2026-12-05 — V3 portfolio, role workspaces and D4 acceptance attempt
 Four specialist agents and coordinator expanded the labeled demo portfolio (105 project/work units, 24 products, 10 patterns), added read/write scope, bulk performance API, five screen routes with role workspaces, and an additive seed-1 upgrade. The legacy scenario bank was rebuilt separately (43,200; five unittests green); legacy Main and source files unchanged. Integrated suite: 1,480 PASS, 0 FAIL. Browser launch genuinely attempted; Chromium binary missing, eight browser specs BLOCKED. D4 remains HOLD. See DEV/unified-value/v3/finalization/RELEASE-STATUS.md and d4/D4-RELEASE-REPORT.md for evidence and limitations. No production sign-off.
+
+## 2026-12-06 — V3 architecture and historical learning audit
+Audit at commit 85f55aa; found archived S000325 lesson not present in V3 active seed. Imported exact archived record separately and idempotently with evidence; added scoped knowledge search and related lesson UI, applicability and source reference; no fake cross-version links or changes to legacy Main. Independent replay and failure/restart tests in DEV/unified-value/v3/audit-20261206. D4 remains HOLD; no new browser pass claimed.

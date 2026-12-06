@@ -269,8 +269,8 @@ export function applyCommand(snapshot,command,actor,context={}){
       const l=command.lesson;check(l&&txt(l.id)&&txt(l.title)&&txt(l.text),'BAD_INPUT','Lesson id, title and text required',400);
       check(!s.lessons.some(x=>x.id===l.id),'DUPLICATE_ID','Lesson exists');
       const issue=record(s.issues,c.issueId,'Issue');
-      s.lessons.push(dataClass({id:l.id,title:l.title,text:l.text,caseId:c.id,issueId:c.issueId,commitmentIds:[...c.commitmentIds],resourceId:issue.resourceId,
-        observationRevision:c.observation.revision,approvalRevision:c.approval.revision,authorId:actor.id,status:'PROPOSED'}));
+      s.lessons.push(dataClass({id:l.id,title:l.title,text:l.text,...(typeof l.applicability==='string'&&l.applicability.trim()?{applicability:l.applicability.trim()}:{}),caseId:c.id,issueId:c.issueId,commitmentIds:[...c.commitmentIds],resourceId:issue.resourceId,
+        observationRevision:c.observation.revision,approvalRevision:c.approval.revision,authorId:actor.id,source_reference:typeof c.observation.evidence==='string'?c.observation.evidence:JSON.stringify(c.observation.evidence),source_owner:actor.id,createdAt:new Date().toISOString(),status:'PROPOSED'}));
       c.lessonIds??=[];c.lessonIds.push(l.id);break;
     }
     case 'REVIEW_LESSON':{

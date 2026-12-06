@@ -1,0 +1,45 @@
+[
+  {
+    "id": "LEGACY-S000325-7",
+    "title": "درس تاریخی S000325",
+    "text": "گزینه جایگزین دو روز بازیافت؛ باقی‌ماندن یک روز تأخیر را جدا از بستن پرونده پایش کنید.",
+    "applicability": "فقط نمونه آموزشی FAT؛ نیازمند اهراز ظرفیت، کیفیت و موعد واقعی در پایلوت",
+    "source_reference": "DEV/board-demo/evidence/database/workspace.sqlite.gz",
+    "source_sha256": "60ba19b95d50bc1c0ec1292c91b8982793b66291c61e934e7c10713cf44f3172",
+    "data_class": "DEMO_SYNTHETIC",
+    "status": "ARCHIVED_LEGACY",
+    "legacy": {
+      "workspace_id": "259289f07a8526a3c08b2fde55675360310a00824d61e8306faa1ab247ff3916",
+      "scenario_id": "S000325",
+      "close_revision": 7,
+      "observation_revision": 6,
+      "decision_revision": 4,
+      "text": "گزینه جایگزین دو روز بازیافت؛ باقی‌ماندن یک روز تأخیر را جدا از بستن پرونده پایش کنید.",
+      "applicability": "فقط نمونه آموزشی FAT؛ نیازمند اهراز ظرفیت، کیفیت و موعد واقعی در پایلوت"
+    },
+    "observation": {
+      "workspace_id": "259289f07a8526a3c08b2fde55675360310a00824d61e8306faa1ab247ff3916",
+      "scenario_id": "S000325",
+      "revision": 6,
+      "decision_revision": 4,
+      "actor": "OWNER",
+      "verifier": "DEMO-REVIEWER",
+      "outcome": "VERIFIED",
+      "observed_effects": "[{\"node\":\"engineering\",\"baseline\":4,\"current_forecast\":4,\"observed\":4},{\"node\":\"procurement\",\"baseline\":8,\"current_forecast\":8,\"observed\":8},{\"node\":\"stock_release\",\"baseline\":12,\"current_forecast\":12,\"observed\":12},{\"node\":\"manufacturing\",\"baseline\":16,\"current_forecast\":16,\"observed\":16},{\"node\":\"quality_fat\",\"baseline\":20,\"current_forecast\":21,\"observed\":21},{\"node\":\"dispatch\",\"baseline\":24,\"current_forecast\":25,\"observed\":25},{\"node\":\"acceptance\",\"baseline\":28,\"current_forecast\":29,\"observed\":29},{\"node\":\"collection\",\"baseline\":32,\"current_forecast\":33,\"observed\":33},{\"node\":\"donor_delivery\",\"baseline\":24,\"current_forecast\":24,\"observed\":null}]",
+      "reason": "نتیجه مدل با پیش‌بینی مقایسه شد؛ یک روز تأخیر باقی ماند",
+      "at": "2026-12-03T16:14:19.969Z"
+    },
+    "approval": {
+      "workspace_id": "259289f07a8526a3c08b2fde55675360310a00824d61e8306faa1ab247ff3916",
+      "scenario_id": "S000325",
+      "decision_revision": 4,
+      "source": "ccb0780e407bd039cb9a8fd5540c5e8f990ef72c444073f4537ee7918a8806df",
+      "actor": "DECIDER",
+      "option_code": "alternate",
+      "reason": "تصویب آموزشی جایگزین؛ دو روز بازیابی، اثر مالی نامشخص",
+      "approved_effects": "[{\"node\":\"engineering\",\"baseline\":4,\"without_action\":4,\"proposed\":4,\"approved_forecast\":4},{\"node\":\"procurement\",\"baseline\":8,\"without_action\":8,\"proposed\":8,\"approved_forecast\":8},{\"node\":\"stock_release\",\"baseline\":12,\"without_action\":12,\"proposed\":12,\"approved_forecast\":12},{\"node\":\"manufacturing\",\"baseline\":16,\"without_action\":16,\"proposed\":16,\"approved_forecast\":16},{\"node\":\"quality_fat\",\"baseline\":20,\"without_action\":23,\"proposed\":21,\"approved_forecast\":21},{\"node\":\"dispatch\",\"baseline\":24,\"without_action\":27,\"proposed\":25,\"approved_forecast\":25},{\"node\":\"acceptance\",\"baseline\":28,\"without_action\":31,\"proposed\":29,\"approved_forecast\":29},{\"node\":\"collection\",\"baseline\":32,\"without_action\":35,\"proposed\":33,\"approved_forecast\":33},{\"node\":\"donor_delivery\",\"baseline\":24,\"without_action\":24,\"proposed\":24,\"approved_forecast\":24}]",
+      "at": "2026-12-03T16:14:19.953Z"
+    },
+    "topic": "FAT"
+  }
+]

@@ -1,0 +1,702 @@
+{
+  "class": "DEMO_SYNTHETIC",
+  "base": "85f55aa4477b48cd148bc16e064a918477ed3e10",
+  "scenarios": [
+    {
+      "id": "A1-FAT",
+      "start": {
+        "PP": 80,
+        "EV": 80,
+        "AC": 95,
+        "CPI": 0.8421052631578947,
+        "EAC": 118.75,
+        "commitments": [
+          {
+            "id": "C1-COMP",
+            "baseline": 20,
+            "forecast": 23,
+            "late": 3
+          },
+          {
+            "id": "C1-DEL",
+            "baseline": 24,
+            "forecast": 27,
+            "late": 3
+          },
+          {
+            "id": "C1-ACCEPT",
+            "baseline": 28,
+            "forecast": 31,
+            "late": 3
+          },
+          {
+            "id": "C1-CASH",
+            "baseline": 32,
+            "forecast": 35,
+            "late": 3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "who": "EXPERT",
+          "action": "REPORT",
+          "state": "REPORTED",
+          "revision": 1,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 23,
+              "late": 3
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 27,
+              "late": 3
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 31,
+              "late": 3
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 35,
+              "late": 3
+            }
+          ]
+        },
+        {
+          "who": "OWNER",
+          "action": "SCOPE",
+          "state": "SCOPED",
+          "revision": 2,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 23,
+              "late": 3
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 27,
+              "late": 3
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 31,
+              "late": 3
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 35,
+              "late": 3
+            }
+          ]
+        },
+        {
+          "who": "ASSESSOR",
+          "action": "ASSESS",
+          "state": "ASSESSED",
+          "revision": 3,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 23,
+              "late": 3
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 27,
+              "late": 3
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 31,
+              "late": 3
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 35,
+              "late": 3
+            }
+          ]
+        },
+        {
+          "who": "ASSESSOR",
+          "action": "ADDITIONAL_INFO",
+          "state": "ASSESSED",
+          "revision": 4,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 23,
+              "late": 3
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 27,
+              "late": 3
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 31,
+              "late": 3
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 35,
+              "late": 3
+            }
+          ]
+        },
+        {
+          "who": "FINANCE",
+          "action": "ADDITIONAL_INFO",
+          "state": "ASSESSED",
+          "revision": 5,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 23,
+              "late": 3
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 27,
+              "late": 3
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 31,
+              "late": 3
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 35,
+              "late": 3
+            }
+          ]
+        },
+        {
+          "who": "OWNER",
+          "action": "APPROVE",
+          "state": "APPROVED",
+          "revision": 6,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 21,
+              "late": 1
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 25,
+              "late": 1
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 29,
+              "late": 1
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 33,
+              "late": 1
+            }
+          ]
+        },
+        {
+          "who": "OWNER",
+          "action": "RESERVE",
+          "state": "APPROVED",
+          "revision": 7,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 21,
+              "late": 1
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 25,
+              "late": 1
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 29,
+              "late": 1
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 33,
+              "late": 1
+            }
+          ]
+        },
+        {
+          "who": "EXPERT",
+          "action": "EXECUTE",
+          "state": "EXECUTED",
+          "revision": 8,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 21,
+              "late": 1
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 25,
+              "late": 1
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 29,
+              "late": 1
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 33,
+              "late": 1
+            }
+          ]
+        },
+        {
+          "who": "EXPERT",
+          "action": "OBSERVE",
+          "state": "OBSERVED",
+          "revision": 9,
+          "PP": 80,
+          "EV": 80,
+          "AC": 95,
+          "CPI": 0.8421052631578947,
+          "EAC": 118.75,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 21,
+              "late": 1
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 25,
+              "late": 1
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 29,
+              "late": 1
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 33,
+              "late": 1
+            }
+          ]
+        },
+        {
+          "who": "FINANCE",
+          "action": "VERIFY",
+          "state": "OBSERVED",
+          "revision": 10,
+          "PP": 85,
+          "EV": 85,
+          "AC": 97,
+          "CPI": 0.8762886597938144,
+          "EAC": 114.11764705882354,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 21,
+              "late": 1
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 25,
+              "late": 1
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 29,
+              "late": 1
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 33,
+              "late": 1
+            }
+          ]
+        },
+        {
+          "who": "EXPERT",
+          "action": "LEARN",
+          "state": "OBSERVED",
+          "revision": 11,
+          "PP": 85,
+          "EV": 85,
+          "AC": 97,
+          "CPI": 0.8762886597938144,
+          "EAC": 114.11764705882354,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 21,
+              "late": 1
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 25,
+              "late": 1
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 29,
+              "late": 1
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 33,
+              "late": 1
+            }
+          ]
+        },
+        {
+          "who": "OWNER",
+          "action": "REVIEW_LESSON",
+          "state": "OBSERVED",
+          "revision": 12,
+          "PP": 85,
+          "EV": 85,
+          "AC": 97,
+          "CPI": 0.8762886597938144,
+          "EAC": 114.11764705882354,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 21,
+              "late": 1
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 25,
+              "late": 1
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 29,
+              "late": 1
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 33,
+              "late": 1
+            }
+          ]
+        },
+        {
+          "who": "OWNER",
+          "action": "CLOSE",
+          "state": "CLOSED",
+          "revision": 13,
+          "PP": 85,
+          "EV": 85,
+          "AC": 97,
+          "CPI": 0.8762886597938144,
+          "EAC": 114.11764705882354,
+          "commitments": [
+            {
+              "id": "C1-COMP",
+              "baseline": 20,
+              "forecast": 21,
+              "late": 1
+            },
+            {
+              "id": "C1-DEL",
+              "baseline": 24,
+              "forecast": 25,
+              "late": 1
+            },
+            {
+              "id": "C1-ACCEPT",
+              "baseline": 28,
+              "forecast": 29,
+              "late": 1
+            },
+            {
+              "id": "C1-CASH",
+              "baseline": 32,
+              "forecast": 33,
+              "late": 1
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "S-EXPEDITE",
+          "gate": "FEASIBLE",
+          "currency": "M_TOMAN",
+          "eacWithout": 119,
+          "eacWith": 118,
+          "costBenefit": 1,
+          "timingBenefit": 0.03287671232876712,
+          "netValue": 1.0328767123287672,
+          "solutionCost": 1,
+          "costIncluded": false,
+          "complete": true,
+          "issues": [],
+          "assumption": "Forecast only; common residual scope, as-of and currency required. Annual rate is decimal; principal is not a benefit.",
+          "donor": []
+        },
+        {
+          "id": "S-ALTERNATE",
+          "gate": "FEASIBLE",
+          "currency": "M_TOMAN",
+          "eacWithout": 119,
+          "eacWith": 116,
+          "costBenefit": 3,
+          "timingBenefit": 0.06575342465753424,
+          "netValue": 3.0657534246575344,
+          "solutionCost": 2,
+          "costIncluded": false,
+          "complete": true,
+          "issues": [],
+          "assumption": "Forecast only; common residual scope, as-of and currency required. Annual rate is decimal; principal is not a benefit.",
+          "donor": []
+        },
+        {
+          "id": "S-TRANSFER",
+          "gate": "BLOCKED",
+          "currency": "M_TOMAN",
+          "eacWithout": 119,
+          "eacWith": 115,
+          "costBenefit": 4,
+          "timingBenefit": 0.09863013698630137,
+          "netValue": 4.098630136986301,
+          "solutionCost": 3,
+          "costIncluded": false,
+          "complete": true,
+          "issues": [],
+          "assumption": "Forecast only; common residual scope, as-of and currency required. Annual rate is decimal; principal is not a benefit.",
+          "donor": [
+            {
+              "id": "C2-COMP",
+              "projectId": "P-DEMO-02",
+              "type": "COMPLETION",
+              "dueDay": 24,
+              "baselineFinish": 24,
+              "withoutActionFinish": 24,
+              "withActionFinish": 25,
+              "recoveredDays": -1,
+              "withoutActionLate": 0,
+              "withActionLate": 1,
+              "remainingDelay": 1
+            },
+            {
+              "id": "C2-DEL",
+              "projectId": "P-DEMO-02",
+              "type": "DELIVERY",
+              "dueDay": 24,
+              "baselineFinish": 24,
+              "withoutActionFinish": 24,
+              "withActionFinish": 25,
+              "recoveredDays": -1,
+              "withoutActionLate": 0,
+              "withActionLate": 1,
+              "remainingDelay": 1
+            },
+            {
+              "id": "C2-CASH",
+              "projectId": "P-DEMO-02",
+              "type": "COLLECTION",
+              "dueDay": 32,
+              "baselineFinish": 32,
+              "withoutActionFinish": 32,
+              "withActionFinish": 33,
+              "recoveredDays": -1,
+              "withoutActionLate": 0,
+              "withActionLate": 1,
+              "remainingDelay": 1
+            }
+          ]
+        }
+      ],
+      "lesson": {
+        "data_class": "DEMO_SYNTHETIC",
+        "source_system": "PVPT_DEMO",
+        "source_reference": "AUD-OBS",
+        "source_owner": "DEMO-EXPERT",
+        "as_of": "2026-12-01",
+        "confidence": null,
+        "quality_status": "TEST_FIXTURE",
+        "snapshot_id": "pvpt-uvm-v3-seed-2",
+        "id": "AUD-LESSON",
+        "title": "آزمون جایگزین FAT",
+        "text": "دو روز بازیابی شد اما یک روز تأخیر باقی ماند.",
+        "applicability": "فقط در صورت تأیید ظرفیت و صلاحیت آزمون جایگزین.",
+        "caseId": "C-FAT-01",
+        "issueId": "I-FAT-01",
+        "commitmentIds": [
+          "C1-COMP",
+          "C1-DEL",
+          "C1-ACCEPT",
+          "C1-CASH"
+        ],
+        "resourceId": "R-FAT",
+        "observationRevision": 9,
+        "approvalRevision": 6,
+        "authorId": "DEMO-EXPERT",
+        "createdAt": "2026-12-06T03:51:01.364Z",
+        "status": "VERIFIED",
+        "dataClass": "DEMO_SYNTHETIC",
+        "reviewerId": "DEMO-OWNER",
+        "reviewRevision": 12
+      },
+      "final": {
+        "PP": 85,
+        "EV": 85,
+        "AC": 97,
+        "CPI": 0.8762886597938144,
+        "EAC": 114.11764705882354,
+        "commitments": [
+          {
+            "id": "C1-COMP",
+            "baseline": 20,
+            "forecast": 21,
+            "late": 1
+          },
+          {
+            "id": "C1-DEL",
+            "baseline": 24,
+            "forecast": 25,
+            "late": 1
+          },
+          {
+            "id": "C1-ACCEPT",
+            "baseline": 28,
+            "forecast": 29,
+            "late": 1
+          },
+          {
+            "id": "C1-CASH",
+            "baseline": 32,
+            "forecast": 33,
+            "late": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "A2-DUAL-ENTRY",
+      "before": 20,
+      "after": 22,
+      "issueCase": "AUD-NEW-CASE",
+      "commitmentCase": "AUD-NEW-CASE"
+    },
+    {
+      "id": "A3-ARCHIVED-KNOWLEDGE",
+      "historical": [
+        {
+          "id": "LEGACY-S000325-7",
+          "scenario": "S000325",
+          "decision": 4,
+          "observation": 6,
+          "close": 7,
+          "text": "گزینه جایگزین دو روز بازیافت؛ باقی‌ماندن یک روز تأخیر را جدا از بستن پرونده پایش کنید.",
+          "applicability": "فقط نمونه آموزشی FAT؛ نیازمند اهراز ظرفیت، کیفیت و موعد واقعی در پایلوت",
+          "source": "DEV/board-demo/evidence/database/workspace.sqlite.gz"
+        }
+      ],
+      "liveCount": 1
+    }
+  ]
+}

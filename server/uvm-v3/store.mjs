@@ -1,4 +1,5 @@
 import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
 import {isDeepStrictEqual} from 'node:util';
 import {makeSeed, demo, SEED_VERSION} from './seed.mjs';
 
@@ -146,6 +147,13 @@ function migrate(db) {
     for(const [name,col,,target] of LINKS)db.exec('CREATE TABLE IF NOT EXISTS '+quoted(name)+'(owner_id TEXT NOT NULL REFERENCES '+quoted(col)+'(id) DEFERRABLE INITIALLY DEFERRED, target_id TEXT NOT NULL REFERENCES '+quoted(target)+'(id) DEFERRABLE INITIALLY DEFERRED, PRIMARY KEY(owner_id,target_id))');
     db.exec("INSERT OR IGNORE INTO uvm_meta(id,marker,version,revision) VALUES(1,'PVPT_UVM_V3_DEMO',1,0)");
     db.exec("CREATE TRIGGER IF NOT EXISTS uvm_history_update_guard BEFORE UPDATE ON uvm_history BEGIN SELECT RAISE(ABORT,'history immutable'); END; CREATE TRIGGER IF NOT EXISTS uvm_history_delete_guard BEFORE DELETE ON uvm_history BEGIN SELECT RAISE(ABORT,'history immutable'); END;");
+    db.exec("CREATE TABLE IF NOT EXISTS historical_lessons(id TEXT PRIMARY KEY, payload TEXT NOT NULL CHECK(json_valid(payload))); CREATE TRIGGER IF NOT EXISTS historical_lessons_no_update BEFORE UPDATE ON historical_lessons BEGIN SELECT RAISE(ABORT,'historical lesson immutable'); END; CREATE TRIGGER IF NOT EXISTS historical_lessons_no_delete BEFORE DELETE ON historical_lessons BEGIN SELECT RAISE(ABORT,'historical lesson immutable'); END;");
+    const archived=JSON.parse(readFileSync(new URL('./legacy-lessons.json',import.meta.url),'utf8'));
+    for(const row of archived){
+      const old=db.prepare('SELECT payload FROM historical_lessons WHERE id=?').get(row.id);
+      if(old&&!isDeepStrictEqual(JSON.parse(old.payload),row))fail('Historical lesson conflict '+row.id);
+      if(!old)db.prepare('INSERT INTO historical_lessons(id,payload) VALUES(?,?)').run(row.id,JSON.stringify(row));
+    }
     db.exec('COMMIT');
   }catch(error){ db.exec('ROLLBACK');throw error; }
 }
@@ -216,6 +224,7 @@ export function createStore(path=':memory:', seed) {
   };
   return {
     read,
+    historicalLessons(){return db.prepare('SELECT payload FROM historical_lessons ORDER BY id').all().map(r=>JSON.parse(r.payload));},
     history(){ return db.prepare('SELECT revision,at,meta,snapshot FROM uvm_history ORDER BY revision').all().map(r=>({...r,meta:JSON.parse(r.meta),snapshot:JSON.parse(r.snapshot)})); },
     transact(expectedRevision,mutate,meta={}){
       return atomic(()=>{
