@@ -1,0 +1,1356 @@
+[
+  {
+    "id": "UVM-01.01",
+    "requirement": "هسته واحد پروژه و ارزش",
+    "evidence_status": "service.mjs C",
+    "oracle": "P-DEMO-01→دو نما→projectId/asOf/revision یکسان",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-05",
+      "LC-06",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-04",
+      "QA-18"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-01.02",
+    "requirement": "هر دو مسیر یک پرونده",
+    "evidence_status": "topdown.mjs, workflow.mjs C",
+    "oracle": "آغاز بالا/پایین→trace-by همان caseId؛ تکرار بدون duplicate",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-05",
+      "LC-06",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-04",
+      "QA-18"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-01.03",
+    "requirement": "حفاظت Main و مرجع",
+    "evidence_status": "legacy-integrity C",
+    "oracle": "hash قبل/بعد 48 فایل برابر",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-05",
+      "LC-06",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-04",
+      "QA-18"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-01.04",
+    "requirement": "قرارداد API/ERD و traceability نسخه‌دار",
+    "evidence_status": "ARCHITECTURE.md P",
+    "oracle": "هر ID→entity/API/UI/test؛ API version explicit و backward compatibility",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-05",
+      "LC-06",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-04",
+      "QA-18"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-02.01",
+    "requirement": "schema افزایشی SQLite و FK یکتا",
+    "evidence_status": "store.mjs C",
+    "oracle": "seed→migration→restart→رد orphan/duplicate→rollback",
+    "lifecycle_scenarios": [
+      "LC-04",
+      "LC-27",
+      "LC-38",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-02.02",
+    "requirement": "پیوند WBS/Order/operation/confirmation/posting",
+    "evidence_status": "store.mjs C",
+    "oracle": "سند با operation و order موجود، FK معیوب رد؛ lineage تا project",
+    "lifecycle_scenarios": [
+      "LC-04",
+      "LC-27",
+      "LC-38",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-02.03",
+    "requirement": "پیوند challenge/solution/case/decision/observation/lesson",
+    "evidence_status": "store/workflow C",
+    "oracle": "ثبت→نسخه مستقل→trace→restart؛ شناسه بیگانه رد",
+    "lifecycle_scenarios": [
+      "LC-04",
+      "LC-27",
+      "LC-38",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-02.04",
+    "requirement": "history append-only، تراکنش و reset امن",
+    "evidence_status": "store.mjs C",
+    "oracle": "ثبت→قطع restart→audit→reset با archive درس؛ rollback خطا",
+    "lifecycle_scenarios": [
+      "LC-04",
+      "LC-27",
+      "LC-38",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-03.01",
+    "requirement": "وزن فیزیکی مستقل وزن بودجه",
+    "evidence_status": "economics calculateProgress C",
+    "oracle": "فعالیت با وزن 80/20 و بودجه 30/70؛ PP=80 و EV=30",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-03",
+      "LC-04",
+      "LC-18"
+    ],
+    "qa_scenarios": [
+      "QA-02",
+      "QA-03"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-03.02",
+    "requirement": "Plan/Actual as-of و scope",
+    "evidence_status": "economics C",
+    "oracle": "تاییدیه قبل/بعد تاریخ؛ آینده حذف؛ WBS والد/برگ دوباره‌شماری نشود",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-03",
+      "LC-04",
+      "LC-18"
+    ],
+    "qa_scenarios": [
+      "QA-02",
+      "QA-03"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-03.03",
+    "requirement": "reversal، تکرار و unknown",
+    "evidence_status": "economics C",
+    "oracle": "برگشت مستند→مقدار اصلاح؛ سند تکراری/ناقص→رد یا unknown؛ صفر مستقل",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-03",
+      "LC-04",
+      "LC-18"
+    ],
+    "qa_scenarios": [
+      "QA-02",
+      "QA-03"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-04.01",
+    "requirement": "AC اسناد verified و currency/period",
+    "evidence_status": "economics aggregateActualCost C",
+    "oracle": "سند 95 + verified 2→97؛ سند تأییدنشده بی‌اثر",
+    "lifecycle_scenarios": [
+      "LC-04",
+      "LC-18",
+      "LC-20"
+    ],
+    "qa_scenarios": [
+      "QA-03",
+      "QA-09"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-04.02",
+    "requirement": "انتقال داخلی matched و reversal",
+    "evidence_status": "economics C",
+    "oracle": "matched pair حذف اثر داخلی؛ unmatched مشخص؛ اختلاف ارز رد",
+    "lifecycle_scenarios": [
+      "LC-04",
+      "LC-18",
+      "LC-20"
+    ],
+    "qa_scenarios": [
+      "QA-03",
+      "QA-09"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-04.03",
+    "requirement": "actual جدا از committed و forecast",
+    "evidence_status": "economics/workflow C",
+    "oracle": "approve/reserve/execute→AC ثابت؛ verify posting→AC جدید",
+    "lifecycle_scenarios": [
+      "LC-04",
+      "LC-18",
+      "LC-20"
+    ],
+    "qa_scenarios": [
+      "QA-03",
+      "QA-09"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-05.01",
+    "requirement": "BAC,PV,EV,AC و PP/EVP/CP",
+    "evidence_status": "economics C",
+    "oracle": "Golden BAC100/PV80/EV80/AC95→PP/EVP=80, CP=95",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-03",
+      "LC-18",
+      "LC-30"
+    ],
+    "qa_scenarios": [
+      "QA-02",
+      "QA-03",
+      "QA-08"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-05.02",
+    "requirement": "CPI/SPI/CV/SV/ETC/EAC/VAC",
+    "evidence_status": "economics C",
+    "oracle": "CPI=.842105, SPI=1, CV=-15, SV=0, ETC=23.75, EAC=118.75, VAC=-18.75؛ مخرج صفر null",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-03",
+      "LC-18",
+      "LC-30"
+    ],
+    "qa_scenarios": [
+      "QA-02",
+      "QA-03",
+      "QA-08"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-05.03",
+    "requirement": "forecast immutable و نسخه/فرض",
+    "evidence_status": "forecast-version/store C",
+    "oracle": "revision n→n+1، snapshot قدیم عیناً ثابت؛ reconstructed label برای legacy",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-03",
+      "LC-18",
+      "LC-30"
+    ],
+    "qa_scenarios": [
+      "QA-02",
+      "QA-03",
+      "QA-08"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-06.01",
+    "requirement": "seed deterministic و provenance",
+    "evidence_status": "portfolio/seed C",
+    "oracle": "105 پروژه، 317 تعهد تازه، 6 خانواده؛ import دو بار بدون duplicate",
+    "lifecycle_scenarios": [
+      "LC-02",
+      "LC-27",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-06.02",
+    "requirement": "بانک مرجع تاریخی read-only",
+    "evidence_status": "scenario-lab/legacy-integrity C",
+    "oracle": "43200 سناریو حفظ؛ عدم واقعی‌نمایی داده‌های آموزشی",
+    "lifecycle_scenarios": [
+      "LC-02",
+      "LC-27",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-06.03",
+    "requirement": "پروژه سالم، منبع مشترک و تنوع نتیجه",
+    "evidence_status": "portfolio test C",
+    "oracle": "سالم بدون issue دیده؛ تضاد donor و outcome ناقص جدا",
+    "lifecycle_scenarios": [
+      "LC-02",
+      "LC-27",
+      "LC-39"
+    ],
+    "qa_scenarios": [
+      "QA-01",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-07.01",
+    "requirement": "تشخیص انحراف KPI/موعد از snapshot",
+    "evidence_status": "service.alerts C",
+    "oracle": "CPI=.8421→هشدار؛ >= آستانه→عدم هشدار؛ unknown→نیاز داده",
+    "lifecycle_scenarios": [
+      "LC-02",
+      "LC-03",
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-05"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-07.02",
+    "requirement": "trigger همه انواع و rule/version",
+    "evidence_status": "service.alerts P",
+    "oracle": "CV/موعد/عدم دسترسی/unknown→شناسه rule version و علت قابل ردیابی؛ تعریف policy پیش از کد",
+    "lifecycle_scenarios": [
+      "LC-02",
+      "LC-03",
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-05"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-07.03",
+    "requirement": "Draft پیشنهادی idempotent بدون علت جعلی",
+    "evidence_status": "topdown.mjs P",
+    "oracle": "تعهد C-TOPDOWN-01→پرونده provisional؛ خودکار trigger پیشنهاد همه هشدارها هنوز قرارداد لازم",
+    "lifecycle_scenarios": [
+      "LC-02",
+      "LC-03",
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-05"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-08.01",
+    "requirement": "lifecycle وضعیت و revision",
+    "evidence_status": "workflow C",
+    "oracle": "DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED",
+    "lifecycle_scenarios": [
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08",
+      "LC-10",
+      "LC-11",
+      "LC-17",
+      "LC-18",
+      "LC-20",
+      "LC-21",
+      "LC-22",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-05",
+      "QA-06",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-08.02",
+    "requirement": "شاخه رد/no-action/reopen",
+    "evidence_status": "workflow C",
+    "oracle": "ASSESSED→DECLINED→CLOSED؛ reopen تاریخچه قبلی را بازنویسی نکند",
+    "lifecycle_scenarios": [
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08",
+      "LC-10",
+      "LC-11",
+      "LC-17",
+      "LC-18",
+      "LC-20",
+      "LC-21",
+      "LC-22",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-05",
+      "QA-06",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-08.03",
+    "requirement": "ثبت چالش پایین به بالا با منبع",
+    "evidence_status": "workflow C",
+    "oracle": "operation/resource معتبر→ثبت→trace تعهد متأثر؛ منبع نامربوط رد",
+    "lifecycle_scenarios": [
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08",
+      "LC-10",
+      "LC-11",
+      "LC-17",
+      "LC-18",
+      "LC-20",
+      "LC-21",
+      "LC-22",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-05",
+      "QA-06",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-08.04",
+    "requirement": "مسیر تعهد در خطر با علت unknown",
+    "evidence_status": "topdown C",
+    "oracle": "C-TOPDOWN-01→UNCONFIRMED و delay/resource null→تأیید شاهد→همان caseId",
+    "lifecycle_scenarios": [
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08",
+      "LC-10",
+      "LC-11",
+      "LC-17",
+      "LC-18",
+      "LC-20",
+      "LC-21",
+      "LC-22",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-05",
+      "QA-06",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-08.05",
+    "requirement": "ارزیابی و guard اجرای مصوب/رزرو",
+    "evidence_status": "workflow C",
+    "oracle": "اجرای قبل approve یا رزرو لازم رد؛ revision stale رد",
+    "lifecycle_scenarios": [
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08",
+      "LC-10",
+      "LC-11",
+      "LC-17",
+      "LC-18",
+      "LC-20",
+      "LC-21",
+      "LC-22",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-05",
+      "QA-06",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-09.01",
+    "requirement": "مصوبه نسخه forecast بدون تغییر actual",
+    "evidence_status": "service/forecast C",
+    "oracle": "EAC پیش‌بینی و موعد نسخه‌دار؛ AC95 ثابت",
+    "lifecycle_scenarios": [
+      "LC-18",
+      "LC-19",
+      "LC-20",
+      "LC-21",
+      "LC-30"
+    ],
+    "qa_scenarios": [
+      "QA-03",
+      "QA-06",
+      "QA-08",
+      "QA-21"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-09.02",
+    "requirement": "verify مستقل و AC/EV/EAC جدید",
+    "evidence_status": "lifecycle C",
+    "oracle": "مشاهده هزینه2/تأییدیه5→پیش از verify ثابت، بعد AC97 EV85، ریسک باقی",
+    "lifecycle_scenarios": [
+      "LC-18",
+      "LC-19",
+      "LC-20",
+      "LC-21",
+      "LC-30"
+    ],
+    "qa_scenarios": [
+      "QA-03",
+      "QA-06",
+      "QA-08",
+      "QA-21"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-09.03",
+    "requirement": "اجرای جزئی/شکست/لغو/جایگزینی",
+    "evidence_status": "workflow P",
+    "oracle": "partial/failed سبب انحراف واقعی نه closure خودکار؛ cancel/supersede با حفظ نسخه و release رزرو؛ state transition contract تکمیل",
+    "lifecycle_scenarios": [
+      "LC-18",
+      "LC-19",
+      "LC-20",
+      "LC-21",
+      "LC-30"
+    ],
+    "qa_scenarios": [
+      "QA-03",
+      "QA-06",
+      "QA-08",
+      "QA-21"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-10.01",
+    "requirement": "DAG/CPM و float بحرانی",
+    "evidence_status": "resources graphImpact C",
+    "oracle": "مسیر موازی با float؛ cycle رد؛ تغییر downtime→موعد جدید",
+    "lifecycle_scenarios": [
+      "LC-07",
+      "LC-09",
+      "LC-28",
+      "LC-29",
+      "LC-34",
+      "LC-35"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-07",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-10.02",
+    "requirement": "منابع و ظرفیت مشترک donor",
+    "evidence_status": "resources C",
+    "oracle": "انتقال ظرفیت→تأخیر پروژه اهداکننده→مسدود",
+    "lifecycle_scenarios": [
+      "LC-07",
+      "LC-09",
+      "LC-28",
+      "LC-29",
+      "LC-34",
+      "LC-35"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-07",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-10.03",
+    "requirement": "همپوشان max، مستقل sum",
+    "evidence_status": "forecast C",
+    "oracle": "3/2 روز same eventGroup→3؛ independent→5؛ mixed legacy→unknown",
+    "lifecycle_scenarios": [
+      "LC-07",
+      "LC-09",
+      "LC-28",
+      "LC-29",
+      "LC-34",
+      "LC-35"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-07",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-10.04",
+    "requirement": "همبستگی تقویمی چند عملیات",
+    "evidence_status": "forecast P",
+    "oracle": "رخداد واقعی مشترک در دو عملیات سری/موازی باید فقط اثر مجاز شبکه داشته باشد؛ نیاز interval-event ID و قاعده calendar، عدم حدس",
+    "lifecycle_scenarios": [
+      "LC-07",
+      "LC-09",
+      "LC-28",
+      "LC-29",
+      "LC-34",
+      "LC-35"
+    ],
+    "qa_scenarios": [
+      "QA-04",
+      "QA-07",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-11.01",
+    "requirement": "ثبت درس مبتنی بر مشاهده و مصوبه",
+    "evidence_status": "workflow C",
+    "oracle": "verify→lesson draft→review independent→verified؛ پیش از verify رد",
+    "lifecycle_scenarios": [
+      "LC-19",
+      "LC-22",
+      "LC-23",
+      "LC-24",
+      "LC-25",
+      "LC-26",
+      "LC-27"
+    ],
+    "qa_scenarios": [
+      "QA-10",
+      "QA-11",
+      "QA-22"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-11.02",
+    "requirement": "بازیابی درس و شرط کاربرد",
+    "evidence_status": "knowledge C",
+    "oracle": "S000325→match موضوع FAT با provenance؛ عدم ادعای FK جعلی؛ query معکوس",
+    "lifecycle_scenarios": [
+      "LC-19",
+      "LC-22",
+      "LC-23",
+      "LC-24",
+      "LC-25",
+      "LC-26",
+      "LC-27"
+    ],
+    "qa_scenarios": [
+      "QA-10",
+      "QA-11",
+      "QA-22"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-11.03",
+    "requirement": "بررسی درس در گزینه امروز و freeze",
+    "evidence_status": "knowledge/workflow C",
+    "oracle": "ACCEPTED+plan یا REJECTED+rationale→approve selected option review snapshot؛ اثر مالی خودکار صفر",
+    "lifecycle_scenarios": [
+      "LC-19",
+      "LC-22",
+      "LC-23",
+      "LC-24",
+      "LC-25",
+      "LC-26",
+      "LC-27"
+    ],
+    "qa_scenarios": [
+      "QA-10",
+      "QA-11",
+      "QA-22"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-11.04",
+    "requirement": "آرشیو Reset و restart، حفظ شکست",
+    "evidence_status": "store/knowledge C",
+    "oracle": "failure→lesson verified→reset→archive→restart→reuse",
+    "lifecycle_scenarios": [
+      "LC-19",
+      "LC-22",
+      "LC-23",
+      "LC-24",
+      "LC-25",
+      "LC-26",
+      "LC-27"
+    ],
+    "qa_scenarios": [
+      "QA-10",
+      "QA-11",
+      "QA-22"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-11.05",
+    "requirement": "اثر استفاده مجدد و کاهش تکرار",
+    "evidence_status": "knowledge P",
+    "oracle": "baseline counterfactual و observation independent؛ عدم شواهد→null؛ KPI reuse≠saving",
+    "lifecycle_scenarios": [
+      "LC-19",
+      "LC-22",
+      "LC-23",
+      "LC-24",
+      "LC-25",
+      "LC-26",
+      "LC-27"
+    ],
+    "qa_scenarios": [
+      "QA-10",
+      "QA-11",
+      "QA-22"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-11.06",
+    "requirement": "یادگیری به عملکرد بازگردد",
+    "evidence_status": "three-cycles UI P",
+    "oracle": "درس→check/plan→تصمیم→verify→درس جدید و update forecast؛ automation پیشگیرانه هنوز تعهد نشده",
+    "lifecycle_scenarios": [
+      "LC-19",
+      "LC-22",
+      "LC-23",
+      "LC-24",
+      "LC-25",
+      "LC-26",
+      "LC-27"
+    ],
+    "qa_scenarios": [
+      "QA-10",
+      "QA-11",
+      "QA-22"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-12.01",
+    "requirement": "scope سرور و persona آموزشی",
+    "evidence_status": "access/contract/http C",
+    "oracle": "actor forged/role conflict/cross-scope→403/404؛ scope خواندن/نوشتن",
+    "lifecycle_scenarios": [
+      "LC-13",
+      "LC-14",
+      "LC-15",
+      "LC-20",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-12",
+      "QA-16",
+      "QA-17"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-12.02",
+    "requirement": "self approval/verification منع",
+    "evidence_status": "workflow C",
+    "oracle": "نقش/شناسه عامل قبلی→رد review مستقل",
+    "lifecycle_scenarios": [
+      "LC-13",
+      "LC-14",
+      "LC-15",
+      "LC-20",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-12",
+      "QA-16",
+      "QA-17"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-12.03",
+    "requirement": "revision و audit append-only",
+    "evidence_status": "store/workflow C",
+    "oracle": "stale revision رد، restart history ثابت",
+    "lifecycle_scenarios": [
+      "LC-13",
+      "LC-14",
+      "LC-15",
+      "LC-20",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-12",
+      "QA-16",
+      "QA-17"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-13.01",
+    "requirement": "no-action در رتبه‌بندی",
+    "evidence_status": "resources/portfolio-optimizer C",
+    "oracle": "بدون گزینه شدنی→no action، zero baseline نه صفر داده مفقود",
+    "lifecycle_scenarios": [
+      "LC-32",
+      "LC-33",
+      "LC-34",
+      "LC-35",
+      "LC-36"
+    ],
+    "qa_scenarios": [
+      "QA-13",
+      "QA-14",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-13.02",
+    "requirement": "قیود پیش از ranking و tie deterministic",
+    "evidence_status": "optimizer C",
+    "oracle": "high score infeasible رد؛ unknown not ranked؛ tie stable",
+    "lifecycle_scenarios": [
+      "LC-32",
+      "LC-33",
+      "LC-34",
+      "LC-35",
+      "LC-36"
+    ],
+    "qa_scenarios": [
+      "QA-13",
+      "QA-14",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-13.03",
+    "requirement": "shared capacity و expiry",
+    "evidence_status": "resources/governance C",
+    "oracle": "overlap reject، adjacent accept، deadline گذشته invalid؛ ISO و روز نسبی جدا",
+    "lifecycle_scenarios": [
+      "LC-32",
+      "LC-33",
+      "LC-34",
+      "LC-35",
+      "LC-36"
+    ],
+    "qa_scenarios": [
+      "QA-13",
+      "QA-14",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-13.04",
+    "requirement": "ترکیب چندپرونده بودجه/اثر donor",
+    "evidence_status": "portfolio optimizer C",
+    "oracle": "2 پرونده 16 ترکیب؛ سقف10، هزینه4، net6.1315 M_TOMAN پیش‌بینی",
+    "lifecycle_scenarios": [
+      "LC-32",
+      "LC-33",
+      "LC-34",
+      "LC-35",
+      "LC-36"
+    ],
+    "qa_scenarios": [
+      "QA-13",
+      "QA-14",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-13.05",
+    "requirement": "bounded search و هزینه مشترک",
+    "evidence_status": "optimizer C",
+    "oracle": "max8، truncate label؛ مشترک ETC پروژه بدون تفکیک رد؛ read-only",
+    "lifecycle_scenarios": [
+      "LC-32",
+      "LC-33",
+      "LC-34",
+      "LC-35",
+      "LC-36"
+    ],
+    "qa_scenarios": [
+      "QA-13",
+      "QA-14",
+      "QA-23"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-14.01",
+    "requirement": "دو نمای شاخص هم‌مبنا و drilldown",
+    "evidence_status": "index.html P",
+    "oracle": "projectId/asOf/revision یکسان؛ تغییر شاهد→نمای actual جدید؛ browser مسدود",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-02",
+      "LC-37"
+    ],
+    "qa_scenarios": [
+      "QA-15",
+      "QA-24"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-14.02",
+    "requirement": "loading/error/empty/unknown",
+    "evidence_status": "index.html P",
+    "oracle": "خطای server، نبود داده، null→label مناسب؛ browser مسدود",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-02",
+      "LC-37"
+    ],
+    "qa_scenarios": [
+      "QA-15",
+      "QA-24"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-14.03",
+    "requirement": "RTL/LTR/light/dark/responsive",
+    "evidence_status": "browser harness B",
+    "oracle": "ابعاد موبایل/دسکتاپ، زبان، تم، خوانایی؛ Main unchanged",
+    "lifecycle_scenarios": [
+      "LC-01",
+      "LC-02",
+      "LC-37"
+    ],
+    "qa_scenarios": [
+      "QA-15",
+      "QA-24"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-15.01",
+    "requirement": "Unit/Integration مستقل",
+    "evidence_status": "1510 historical C",
+    "oracle": "بازاجرای کامل و oracle مستقل؛ هیچ fail",
+    "lifecycle_scenarios": [
+      "LC-37",
+      "LC-38",
+      "LC-39",
+      "LC-40"
+    ],
+    "qa_scenarios": [
+      "QA-18",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-15.02",
+    "requirement": "D4 واقعی همه مسیرها",
+    "evidence_status": "QA 14 BLOCKED B",
+    "oracle": "Chromium نصب در محیط مجاز→B01..B08,C01..C06→PASS کامل، نه fallback fake",
+    "lifecycle_scenarios": [
+      "LC-37",
+      "LC-38",
+      "LC-39",
+      "LC-40"
+    ],
+    "qa_scenarios": [
+      "QA-18",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-15.03",
+    "requirement": "startup/restart/reset و source hash",
+    "evidence_status": "QA P",
+    "oracle": "یک فرمان اجرا، DB موقت، reset درس محفوظ، SHA هسته/UI یکسان",
+    "lifecycle_scenarios": [
+      "LC-37",
+      "LC-38",
+      "LC-39",
+      "LC-40"
+    ],
+    "qa_scenarios": [
+      "QA-18",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-16.01",
+    "requirement": "SAP/SSO/داده واقعی پایلوت",
+    "evidence_status": "charter D",
+    "oracle": "مستند اتصال آینده، هیچ credentials یا write ERP در دمو",
+    "lifecycle_scenarios": [],
+    "qa_scenarios": [
+      "QA-19"
+    ],
+    "scope": "PILOT_DEFERRED",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-17.01",
+    "requirement": "ISS/IS/SS و unknown",
+    "evidence_status": "workflow C",
+    "oracle": "حاشیه 4,7.5، unknown range؛ شدت مستقل از اختیار",
+    "lifecycle_scenarios": [
+      "LC-10",
+      "LC-11",
+      "LC-12",
+      "LC-16"
+    ],
+    "qa_scenarios": [
+      "QA-20",
+      "QA-06"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-17.02",
+    "requirement": "authority tier و override",
+    "evidence_status": "workflow/governance C",
+    "oracle": "ISS بالا L1 ممکن؛ دو واحد کم ISS L2؛ hard L3؛ دلیل override",
+    "lifecycle_scenarios": [
+      "LC-10",
+      "LC-11",
+      "LC-12",
+      "LC-16"
+    ],
+    "qa_scenarios": [
+      "QA-20",
+      "QA-06"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-18.01",
+    "requirement": "EAC no-action/action هم‌مبنا",
+    "evidence_status": "economics evaluateEconomicOption C",
+    "oracle": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC اگر جدا؛ SC دوباره نشود",
+    "lifecycle_scenarios": [
+      "LC-09",
+      "LC-18",
+      "LC-31",
+      "LC-32"
+    ],
+    "qa_scenarios": [
+      "QA-06",
+      "QA-09",
+      "QA-13"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-18.02",
+    "requirement": "منفعت زمان وصول نه اصل پول",
+    "evidence_status": "forecast collectionTiming C",
+    "oracle": "مبلغ40/نرخ.3/بازیابی2→0.065753 M_TOMAN؛ مشترک event یک بار، مستقل جمع، unknown صریح",
+    "lifecycle_scenarios": [
+      "LC-09",
+      "LC-18",
+      "LC-31",
+      "LC-32"
+    ],
+    "qa_scenarios": [
+      "QA-06",
+      "QA-09",
+      "QA-13"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-18.03",
+    "requirement": "جدایی forecast و realized",
+    "evidence_status": "economics/workflow C",
+    "oracle": "پیشنهاد/مصوبه اثر predicted؛ ثبت actual فقط verified؛ سود تحقق یافته نیاز شاهد",
+    "lifecycle_scenarios": [
+      "LC-09",
+      "LC-18",
+      "LC-31",
+      "LC-32"
+    ],
+    "qa_scenarios": [
+      "QA-06",
+      "QA-09",
+      "QA-13"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-19.01",
+    "requirement": "L1/L2/L3 و unit routing",
+    "evidence_status": "governance/workflow C",
+    "oracle": "تک واحد، چندواحد، خارج اختیار؛ scope تعیین مسیر؛ نه امتیاز صرف",
+    "lifecycle_scenarios": [
+      "LC-11",
+      "LC-12",
+      "LC-13",
+      "LC-14",
+      "LC-15",
+      "LC-16",
+      "LC-17"
+    ],
+    "qa_scenarios": [
+      "QA-12",
+      "QA-20"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-19.02",
+    "requirement": "delegation/successor/timeout",
+    "evidence_status": "governance C",
+    "oracle": "invite→ACK→expiry→جانشین یا escalation؛ revoked access؛ زمان server",
+    "lifecycle_scenarios": [
+      "LC-11",
+      "LC-12",
+      "LC-13",
+      "LC-14",
+      "LC-15",
+      "LC-16",
+      "LC-17"
+    ],
+    "qa_scenarios": [
+      "QA-12",
+      "QA-20"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-19.03",
+    "requirement": "کمیته و رأی/دلیل",
+    "evidence_status": "workflow C",
+    "oracle": "L3 quorum مستقل؛ رأی مخالف محفوظ؛ بدون quorum/دلیل/شاهد رد",
+    "lifecycle_scenarios": [
+      "LC-11",
+      "LC-12",
+      "LC-13",
+      "LC-14",
+      "LC-15",
+      "LC-16",
+      "LC-17"
+    ],
+    "qa_scenarios": [
+      "QA-12",
+      "QA-20"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-19.04",
+    "requirement": "scheduler مهلت",
+    "evidence_status": "governance P",
+    "oracle": "timeout فعلاً فرمان انسانی؛ طراحی future scheduler idempotent با clock server، خارج از شرط حداقلی دموی دستی",
+    "lifecycle_scenarios": [
+      "LC-11",
+      "LC-12",
+      "LC-13",
+      "LC-14",
+      "LC-15",
+      "LC-16",
+      "LC-17"
+    ],
+    "qa_scenarios": [
+      "QA-12",
+      "QA-20"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-20.01",
+    "requirement": "3 سطح کارتابل، 4 workspace",
+    "evidence_status": "access/index P",
+    "oracle": "Expert/Owner/Assessor/Executive، inbox scoped؛ UI browser باز",
+    "lifecycle_scenarios": [
+      "LC-05",
+      "LC-06",
+      "LC-13",
+      "LC-37",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-15",
+      "QA-24",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-20.02",
+    "requirement": "ثبت ساده و فرم‌های typed",
+    "evidence_status": "index P",
+    "oracle": "هر نقش گام مجاز، ثبت ≤2 صفحه، advanced JSON فقط استثنا؛ پذیرش کاربر",
+    "lifecycle_scenarios": [
+      "LC-05",
+      "LC-06",
+      "LC-13",
+      "LC-37",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-15",
+      "QA-24",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  },
+  {
+    "id": "UVM-20.03",
+    "requirement": "10 گام و دو ورودی یک شناسه و persistence",
+    "evidence_status": "browser B",
+    "oracle": "demo end-to-end هر نقش، reload/restart و evidence screenshot",
+    "lifecycle_scenarios": [
+      "LC-05",
+      "LC-06",
+      "LC-13",
+      "LC-37",
+      "LC-38"
+    ],
+    "qa_scenarios": [
+      "QA-15",
+      "QA-24",
+      "QA-16"
+    ],
+    "scope": "DEMO",
+    "acceptance": "DESIGN_ONLY_NOT_EXECUTED"
+  }
+]
