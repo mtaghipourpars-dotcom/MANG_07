@@ -7,6 +7,9 @@ import {createStore} from './store.mjs';
 import {createDemoService} from './service.mjs';
 import {PERSONAS,DATA_CLASS,AS_OF} from './contract.mjs';
 import {calculatePerformance} from './economics.mjs';
+import {knowledgeForCase,reviewKnowledge} from './knowledge.mjs';
+import {optimizePortfolio} from './portfolio-optimizer.mjs';
+import {openRiskInvestigation,confirmRiskCause} from './topdown.mjs';
 import {getScope,workspace,projectGraph,projectSnapshot,projectTrace,projectOptions,authorizeRead,authorizeCommand} from './access.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 export function createDemoHttp({dbPath=resolve(root,'.pvpt/uvm-v3.sqlite'),seed}={}){
@@ -28,6 +31,15 @@ export function createDemoHttp({dbPath=resolve(root,'.pvpt/uvm-v3.sqlite'),seed}
    const actor=bearer?sessions.get(bearer[1]):null;
    if(!actor)return json(res,401,{error:'Select demo role'});
    const snap=service.snapshot(), scope=getScope(snap,actor);
+   const knowledgeCase=p.match(/^\/api\/knowledge\/case\/([^/]+)$/);
+   if(req.method==='GET'&&knowledgeCase)return json(res,200,knowledgeForCase(store,actor,decodeURIComponent(knowledgeCase[1])));
+   if(req.method==='POST'&&p==='/api/knowledge/review')return json(res,200,reviewKnowledge(store,actor,await body(req)));
+   if(req.method==='POST'&&p==='/api/portfolio/optimize'){
+    if(actor.role!=='EXECUTIVE')return json(res,403,{error:'Executive portfolio scope required'});
+    const cfg=await body(req);return json(res,200,optimizePortfolio(service.snapshot(),{caseIds:cfg.caseIds,fundingBudget:cfg.fundingBudget??null,maxCombinations:cfg.maxCombinations??2000,now:cfg.simulationDay,nowUtc:new Date().toISOString()}));
+   }
+   const forecast=p.match(/^\/api\/forecast\/([^/]+)$/);
+   if(req.method==='GET'&&forecast){const id=decodeURIComponent(forecast[1]);authorizeRead(scope,'project',id);return json(res,200,service.forecastVersions(id));}
    if(req.method==='GET'&&p==='/api/knowledge'){
     const scoped=projectSnapshot(snap,scope), q=(u.searchParams.get('q')??'').trim().toLowerCase();
     const field=u.searchParams.get('by'), id=u.searchParams.get('id');
@@ -44,8 +56,11 @@ export function createDemoHttp({dbPath=resolve(root,'.pvpt/uvm-v3.sqlite'),seed}
     }).filter(matches);
     // Archived lessons have no V3 identity mapping; only topical search, never inferred FK.
     const historical=field?[]:store.historicalLessons().filter(matches);
-    return json(res,200,{live,historical});
+    const resetArchive=field?[]:(store.resetLessons?.()??[]).filter(r=>scope.global||scope.within(r.unit)).filter(r=>matches(r.lesson));
+    return json(res,200,{live,historical,resetArchive});
    }
+   if(req.method==='POST'&&p==='/api/topdown/open')return json(res,200,openRiskInvestigation(store,service,actor,await body(req)));
+   if(req.method==='POST'&&p==='/api/topdown/confirm')return json(res,200,confirmRiskCause(store,actor,await body(req)));
    if(req.method==='GET'&&p==='/api/workspace')return json(res,200,workspace(snap,actor));
    if(req.method==='GET'&&p==='/api/snapshot')return json(res,200,projectSnapshot(snap,scope));
    if(req.method==='GET'&&p==='/api/graph')return json(res,200,projectGraph(service.currentGraph(),scope));

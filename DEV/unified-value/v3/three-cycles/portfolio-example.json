@@ -1,0 +1,380 @@
+{
+  "policyVersion": "PVPT-PORTFOLIO-1",
+  "data_class": "DEMO_SYNTHETIC",
+  "sourceRevision": 0,
+  "asOf": "2026-12-01",
+  "currency": "M_TOMAN",
+  "status": "FEASIBLE_RECOMMENDATION",
+  "truncated": false,
+  "optimalWithinModeledSearch": true,
+  "optimalityScope": "KNOWN_FEASIBLE_RANKABLE_BUNDLES_ONLY",
+  "unresolvedUnknowns": true,
+  "counts": {
+    "evaluated": 16,
+    "feasible": 6,
+    "blocked": 7,
+    "waitEvidence": 3,
+    "rankedInterventions": 5
+  },
+  "totalCombinations": "16",
+  "maxCombinations": 2000,
+  "fundingBudget": 10,
+  "fundingBasis": "CALLER_ASSUMPTION_ADDITIONAL_BUDGET",
+  "now": null,
+  "nowUtc": null,
+  "caseIds": [
+    "C-FAT-01",
+    "CASE-P-1405"
+  ],
+  "recommendation": {
+    "choices": [
+      {
+        "caseId": "C-FAT-01",
+        "projectId": "P-DEMO-01",
+        "issueId": "I-FAT-01",
+        "solutionId": "S-ALTERNATE",
+        "action": "INTERVENE"
+      },
+      {
+        "caseId": "CASE-P-1405",
+        "projectId": "P-1405",
+        "issueId": "I-P-1405",
+        "solutionId": "S-P-1405-LOCAL",
+        "action": "INTERVENE"
+      }
+    ],
+    "selectedCount": 2,
+    "feasibility": "FEASIBLE",
+    "netValue": 6.131506849315069,
+    "costBenefit": 6,
+    "timingBenefit": 0.13150684931506848,
+    "solutionCost": 4,
+    "affectedCommitments": [
+      {
+        "id": "C1-COMP",
+        "projectId": "P-DEMO-01",
+        "type": "COMPLETION",
+        "dueDay": 20,
+        "withoutActionFinish": 23,
+        "withActionFinish": 21,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C1-DEL",
+        "projectId": "P-DEMO-01",
+        "type": "DELIVERY",
+        "dueDay": 24,
+        "withoutActionFinish": 27,
+        "withActionFinish": 25,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C1-ACCEPT",
+        "projectId": "P-DEMO-01",
+        "type": "DELIVERY",
+        "dueDay": 28,
+        "withoutActionFinish": 31,
+        "withActionFinish": 29,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C1-CASH",
+        "projectId": "P-DEMO-01",
+        "type": "COLLECTION",
+        "dueDay": 32,
+        "withoutActionFinish": 35,
+        "withActionFinish": 33,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C-P-1405-COMP",
+        "projectId": "P-1405",
+        "type": "COMPLETION",
+        "dueDay": 28,
+        "withoutActionFinish": 31,
+        "withActionFinish": 29,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C-P-1405-DEL",
+        "projectId": "P-1405",
+        "type": "DELIVERY",
+        "dueDay": 31,
+        "withoutActionFinish": 34,
+        "withActionFinish": 32,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C-P-1405-CASH",
+        "projectId": "P-1405",
+        "type": "COLLECTION",
+        "dueDay": 36,
+        "withoutActionFinish": 39,
+        "withActionFinish": 37,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      }
+    ],
+    "collectionEvents": [
+      {
+        "eventId": "C1-CASH",
+        "commitmentIds": [
+          "C1-CASH"
+        ],
+        "beforeDay": 35,
+        "afterDay": 33,
+        "recoveredDays": 2,
+        "principal": 40,
+        "annualRate": 0.3,
+        "timingBenefit": 0.06575342465753424
+      },
+      {
+        "eventId": "C-P-1405-CASH",
+        "commitmentIds": [
+          "C-P-1405-CASH"
+        ],
+        "beforeDay": 39,
+        "afterDay": 37,
+        "recoveredDays": 2,
+        "principal": 40,
+        "annualRate": 0.3,
+        "timingBenefit": 0.06575342465753424
+      }
+    ],
+    "blockers": [],
+    "unknowns": []
+  },
+  "bestIntervention": {
+    "choices": [
+      {
+        "caseId": "C-FAT-01",
+        "projectId": "P-DEMO-01",
+        "issueId": "I-FAT-01",
+        "solutionId": "S-ALTERNATE",
+        "action": "INTERVENE"
+      },
+      {
+        "caseId": "CASE-P-1405",
+        "projectId": "P-1405",
+        "issueId": "I-P-1405",
+        "solutionId": "S-P-1405-LOCAL",
+        "action": "INTERVENE"
+      }
+    ],
+    "selectedCount": 2,
+    "feasibility": "FEASIBLE",
+    "netValue": 6.131506849315069,
+    "costBenefit": 6,
+    "timingBenefit": 0.13150684931506848,
+    "solutionCost": 4,
+    "affectedCommitments": [
+      {
+        "id": "C1-COMP",
+        "projectId": "P-DEMO-01",
+        "type": "COMPLETION",
+        "dueDay": 20,
+        "withoutActionFinish": 23,
+        "withActionFinish": 21,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C1-DEL",
+        "projectId": "P-DEMO-01",
+        "type": "DELIVERY",
+        "dueDay": 24,
+        "withoutActionFinish": 27,
+        "withActionFinish": 25,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C1-ACCEPT",
+        "projectId": "P-DEMO-01",
+        "type": "DELIVERY",
+        "dueDay": 28,
+        "withoutActionFinish": 31,
+        "withActionFinish": 29,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C1-CASH",
+        "projectId": "P-DEMO-01",
+        "type": "COLLECTION",
+        "dueDay": 32,
+        "withoutActionFinish": 35,
+        "withActionFinish": 33,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C-P-1405-COMP",
+        "projectId": "P-1405",
+        "type": "COMPLETION",
+        "dueDay": 28,
+        "withoutActionFinish": 31,
+        "withActionFinish": 29,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C-P-1405-DEL",
+        "projectId": "P-1405",
+        "type": "DELIVERY",
+        "dueDay": 31,
+        "withoutActionFinish": 34,
+        "withActionFinish": 32,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      },
+      {
+        "id": "C-P-1405-CASH",
+        "projectId": "P-1405",
+        "type": "COLLECTION",
+        "dueDay": 36,
+        "withoutActionFinish": 39,
+        "withActionFinish": 37,
+        "withoutActionLate": 3,
+        "withActionLate": 1,
+        "recoveredDays": 2,
+        "donor": false
+      }
+    ],
+    "collectionEvents": [
+      {
+        "eventId": "C1-CASH",
+        "commitmentIds": [
+          "C1-CASH"
+        ],
+        "beforeDay": 35,
+        "afterDay": 33,
+        "recoveredDays": 2,
+        "principal": 40,
+        "annualRate": 0.3,
+        "timingBenefit": 0.06575342465753424
+      },
+      {
+        "eventId": "C-P-1405-CASH",
+        "commitmentIds": [
+          "C-P-1405-CASH"
+        ],
+        "beforeDay": 39,
+        "afterDay": 37,
+        "recoveredDays": 2,
+        "principal": 40,
+        "annualRate": 0.3,
+        "timingBenefit": 0.06575342465753424
+      }
+    ],
+    "blockers": [],
+    "unknowns": []
+  },
+  "noAction": [
+    {
+      "caseId": "C-FAT-01",
+      "projectId": "P-DEMO-01",
+      "issueId": "I-FAT-01",
+      "solutionId": null,
+      "action": "NO_ACTION"
+    },
+    {
+      "caseId": "CASE-P-1405",
+      "projectId": "P-1405",
+      "issueId": "I-P-1405",
+      "solutionId": null,
+      "action": "NO_ACTION"
+    }
+  ],
+  "excluded": [
+    {
+      "caseId": "C-FAT-01",
+      "solutionId": "S-TRANSFER",
+      "feasibility": "BLOCKED",
+      "blockers": [
+        {
+          "code": "BLOCKED_DONOR",
+          "detail": "donor lateness worsens: C2-COMP"
+        },
+        {
+          "code": "BLOCKED_DONOR",
+          "detail": "donor lateness worsens: C2-DEL"
+        },
+        {
+          "code": "BLOCKED_DONOR",
+          "detail": "donor lateness worsens: C2-CASH"
+        }
+      ],
+      "unknowns": []
+    },
+    {
+      "caseId": "CASE-P-1405",
+      "solutionId": "S-P-1405-FUND",
+      "feasibility": "WAIT_EVIDENCE",
+      "blockers": [],
+      "unknowns": [
+        {
+          "code": "UNKNOWN_CASH",
+          "detail": "funding evidence missing"
+        }
+      ]
+    },
+    {
+      "caseId": "CASE-P-1405",
+      "solutionId": "S-P-1405-UNQUAL",
+      "feasibility": "BLOCKED",
+      "blockers": [
+        {
+          "code": "BLOCKED_QUALITY",
+          "detail": "qualification not approved"
+        }
+      ],
+      "unknowns": []
+    }
+  ],
+  "exclusionCounts": {
+    "UNKNOWN_CASH": 3,
+    "BLOCKED_QUALITY": 4,
+    "BLOCKED_DONOR": 12
+  },
+  "requiresHumanApproval": true,
+  "assumptions": [
+    "Forecast-only delta versus the current no-additional-action portfolio; no approval or reservation is performed.",
+    "One option per case; concurrent project-wide ETC estimates for one project are rejected rather than added.",
+    "Distinct financial events counted once by commitment or explicit collection-event identity; principal is not benefit.",
+    "Individual feasibility, combined reservation and shared funding gates precede ranking. No-action retains existing forecasts.",
+    "Search enumerates sorted case and option IDs; when truncated, recommendation is best observed, not a proved optimum."
+  ]
+}

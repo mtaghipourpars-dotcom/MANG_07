@@ -2,6 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {isDeepStrictEqual} from 'node:util';
 import {makeSeed, demo, SEED_VERSION} from './seed.mjs';
+import {freezeForecast} from './forecast-version.mjs';
 
 export class StoreError extends Error {
   constructor(message, status=422, code='INVALID_MODEL') { super(message); this.name='StoreError'; this.status=status; this.code=code; }
@@ -102,9 +103,9 @@ export function validateSnapshot(snapshot) {
     if(row.reversalOf!=null&&ids.confirmations.get(row.reversalOf).operationId!==row.operationId)fail('Cross-operation reversal');
     if(row.reversalOf===row.id)fail('Confirmation reverses itself');
   }
-  for(const row of snapshot.commitments)sameProject('commitments',row,'operationId','operations');
+  for(const row of snapshot.commitments){sameProject('commitments',row,'operationId','operations');if(row.financialEventId!=null&&(typeof row.financialEventId!=='string'||!row.financialEventId.trim()||row.financialEventId.length>200))fail('Invalid financial event id');}
   const stages=new Set(['DRAFT','REPORTED','SCOPED','ASSESSED','APPROVED','EXECUTED','OBSERVED','CLOSED','DECLINED']);
-  for(const row of snapshot.issues){sameProject('issues',row,'operationId','operations');if(row.operationId&&row.resourceId&&!ids.operations.get(row.operationId).resourceIds.includes(row.resourceId))fail('Issue resource not used by affected operation');}
+  for(const row of snapshot.issues){if(row.eventGroup!=null&&(typeof row.eventGroup!=='string'||!row.eventGroup.trim()||row.eventGroup.length>200))fail('Invalid issue event group');sameProject('issues',row,'operationId','operations');if(row.operationId&&row.resourceId&&!ids.operations.get(row.operationId).resourceIds.includes(row.resourceId))fail('Issue resource not used by affected operation');}
   for(const row of snapshot.cases){
     if(!stages.has(row.state)||!Number.isSafeInteger(row.revision)||row.revision<0)fail('Invalid case state/revision '+row.id);
     for(const id of row.solutionIds??[])if(ids.solutions.get(id).issueId!==row.issueId)fail('Case/solution issue mismatch '+id);
@@ -123,9 +124,24 @@ function assertNoDeletionOrRewrite(before, after) {
     const map=new Map(after[col].map(row=>[row.id,row]));
     for(const row of before[col]){
       if(!map.has(row.id))fail('Delete/identity rewrite forbidden: '+col+'/'+row.id);
+      if(col==='cases'){const oldReviews=row.knowledgeReviews??[],newReviews=map.get(row.id).knowledgeReviews??[];if(!isDeepStrictEqual(oldReviews,newReviews.slice(0,oldReviews.length)))fail('Knowledge review history cannot be rewritten');}
       if(col==='lessons'){const strip=({status,reviewerId,reviewRevision,...rest})=>rest; if(!isDeepStrictEqual(strip(row),strip(map.get(row.id))))fail('Lesson content cannot be rewritten');}
       if(IMMUTABLE.includes(col)&&!isDeepStrictEqual(row,map.get(row.id)))fail('Append-only entity changed: '+col+'/'+row.id);
     }
+  }
+}
+// Preserve every reset snapshot. Old V3 databases already contain immutable reset
+// history; restore archived lessons from that history without guessing evidence.
+function archiveResetLessons(db,before,revision,archivedAt){
+  for(const lesson of before.lessons??[]){
+    const id=revision+':'+lesson.id;
+    if(db.prepare('SELECT id FROM reset_lessons WHERE id=?').get(id))continue;
+    const c=before.cases.find(c=>c.id===lesson.caseId);
+    if(!c)fail('Missing archived lesson case');
+    const issue=before.issues.find(i=>i.id===lesson.issueId);
+    const context=[c,...(c.history??[])].find(x=>x.approval?.revision===lesson.approvalRevision&&x.observation?.revision===lesson.observationRevision)??{};
+    const row={id,archivedAt,snapshotRevision:revision,unit:c.unit,projectId:issue?.projectId??null,lesson,approval:context.approval??null,observation:context.observation??null,verification:context.verification??null,data_class:'DEMO_SYNTHETIC'};
+    db.prepare('INSERT INTO reset_lessons(id,payload) VALUES(?,?)').run(id,JSON.stringify(row));
   }
 }
 function migrate(db) {
@@ -148,6 +164,8 @@ function migrate(db) {
     db.exec("INSERT OR IGNORE INTO uvm_meta(id,marker,version,revision) VALUES(1,'PVPT_UVM_V3_DEMO',1,0)");
     db.exec("CREATE TRIGGER IF NOT EXISTS uvm_history_update_guard BEFORE UPDATE ON uvm_history BEGIN SELECT RAISE(ABORT,'history immutable'); END; CREATE TRIGGER IF NOT EXISTS uvm_history_delete_guard BEFORE DELETE ON uvm_history BEGIN SELECT RAISE(ABORT,'history immutable'); END;");
     db.exec("CREATE TABLE IF NOT EXISTS historical_lessons(id TEXT PRIMARY KEY, payload TEXT NOT NULL CHECK(json_valid(payload))); CREATE TRIGGER IF NOT EXISTS historical_lessons_no_update BEFORE UPDATE ON historical_lessons BEGIN SELECT RAISE(ABORT,'historical lesson immutable'); END; CREATE TRIGGER IF NOT EXISTS historical_lessons_no_delete BEFORE DELETE ON historical_lessons BEGIN SELECT RAISE(ABORT,'historical lesson immutable'); END;");
+    db.exec("CREATE TABLE IF NOT EXISTS reset_lessons(id TEXT PRIMARY KEY, payload TEXT NOT NULL CHECK(json_valid(payload))); CREATE TRIGGER IF NOT EXISTS reset_lessons_no_update BEFORE UPDATE ON reset_lessons BEGIN SELECT RAISE(ABORT,'reset lesson immutable'); END; CREATE TRIGGER IF NOT EXISTS reset_lessons_no_delete BEFORE DELETE ON reset_lessons BEGIN SELECT RAISE(ABORT,'reset lesson immutable'); END;");
+    for(const row of db.prepare("SELECT r.at,p.revision,p.snapshot FROM uvm_history r JOIN uvm_history p ON p.revision=r.revision-1 WHERE json_extract(r.meta,'$.action')='RESET_DEMO'").all())archiveResetLessons(db,JSON.parse(row.snapshot),row.revision,row.at);
     const archived=JSON.parse(readFileSync(new URL('./legacy-lessons.json',import.meta.url),'utf8'));
     for(const row of archived){
       const old=db.prepare('SELECT payload FROM historical_lessons WHERE id=?').get(row.id);
@@ -187,7 +205,7 @@ export function createStore(path=':memory:', seed) {
   function save(snapshot,revision,meta){
     writeSnapshot(db,snapshot);
     db.prepare('UPDATE uvm_meta SET revision=? WHERE id=1').run(revision);
-    db.prepare('INSERT INTO uvm_history(revision,at,meta,snapshot) VALUES(?,?,?,?)').run(revision,new Date().toISOString(),JSON.stringify(meta??{}),JSON.stringify({...snapshot,revision}));
+    db.prepare('INSERT INTO uvm_history(revision,at,meta,snapshot) VALUES(?,?,?,?)').run(revision,new Date().toISOString(),JSON.stringify({...meta,forecast:freezeForecast(snapshot)}),JSON.stringify({...snapshot,revision}));
   }
   function atomic(fn){
     db.exec('BEGIN IMMEDIATE');
@@ -225,6 +243,7 @@ export function createStore(path=':memory:', seed) {
   return {
     read,
     historicalLessons(){return db.prepare('SELECT payload FROM historical_lessons ORDER BY id').all().map(r=>JSON.parse(r.payload));},
+    resetLessons(){return db.prepare('SELECT payload FROM reset_lessons ORDER BY id').all().map(r=>JSON.parse(r.payload));},
     history(){ return db.prepare('SELECT revision,at,meta,snapshot FROM uvm_history ORDER BY revision').all().map(r=>({...r,meta:JSON.parse(r.meta),snapshot:JSON.parse(r.snapshot)})); },
     transact(expectedRevision,mutate,meta={}){
       return atomic(()=>{
@@ -239,7 +258,12 @@ export function createStore(path=':memory:', seed) {
       });
     },
     reset(expectedRevision){
-      return atomic(()=>{expect(expectedRevision);save(seedSnapshot,expectedRevision+1,{action:'RESET_DEMO',data_class:'DEMO_SYNTHETIC'});return read();});
+      return atomic(()=>{
+        expect(expectedRevision);
+        const before=read();
+        archiveResetLessons(db,before,expectedRevision,new Date().toISOString());
+        save(seedSnapshot,expectedRevision+1,{action:'RESET_DEMO',data_class:'DEMO_SYNTHETIC'});return read();
+      });
     },
     close(){db.close();}
   };

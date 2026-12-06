@@ -34,3 +34,6 @@ erDiagram
 Node >=22.13 و SQLite محلی؛ سرویس واحد aggregate. موتورهای pure و محاسبه مجدد بر snapshot؛ storage مالک نسخه و قیود؛ workflow مالک transition، API فقط adapter. EVM از confirmations/postings؛ graph از operations/dependencies/resources؛ no-action در مقابل action از issue/solution؛ تصمیم انسانی بر اساس feasible، نسخه و دلیل. پیش‌بینی و actual مستقل، اثر donor کنترل، null نه صفر. نتیجه ثبت‌شده و درس به همان case/decision/observation. تمام مسیرهای تغییر فقط از service و store transaction.
 ## موارد پذیرش
 QA-01…06: PP در برابر EV/AC؛ پروژه بدون چالش؛ دو مسیر same case؛ تعارض منبع/donor؛ تأیید/اجرا/مشاهده و درس؛ داده ناقص/نقش غیرمجاز/نسخه تعارض و restart. شواهد تاریخی محفوظ. آزمون مرورگر فقط با محیط قابل اجرا؛ ادعای کامل بودن فقط در حد آزمون‌های واقعی.
+
+## معماری تکمیلی سه چرخه
+[چرخه هدف و بازگشت دانش به مدیریت عملکرد](three-cycles/ARCHITECTURE.md) قرارداد جاری تکمیل V3 است؛ مسیرهای قبلی و Main تاریخی حفظ می‌شوند.

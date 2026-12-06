@@ -67,7 +67,9 @@ for(const p of seed.projects)test('D4 portfolio: traceable baseline and cost cal
  assert.ok(performance.ev>=0&&performance.ev<=p.bac);
  assert.ok(Number.isFinite(performance.pv)&&Number.isFinite(performance.ac)&&Number.isFinite(performance.cpi)&&Number.isFinite(performance.eac));
  assert.ok(performance.issues.length===0,JSON.stringify(performance.issues));
- assert.ok(graph.commitments.filter(c=>c.projectId===p.id).every(c=>c.status==='ON_TRACK'));
+  // WP01 adds exactly one clearly synthetic deadline discrepancy to exercise Top-down.
+ assert.ok(graph.commitments.filter(c=>c.projectId===p.id&&c.id!=='C-TOPDOWN-01').every(c=>c.status==='ON_TRACK'));
+ if(p.id==='P-1395'){const td=graph.commitments.find(c=>c.id==='C-TOPDOWN-01');assert.equal(td.status,'AT_RISK');assert.equal(td.baselineLate,1);assert.equal(td.forecastFinish,43);assert.equal(td.dueDay,42);}
  assert.ok(graph.keyResources.some(r=>r.projectIds.includes(p.id)&&r.classification==='KEY'));
 });
 test('D4 portfolio: options derive schedule effects and same trace in both directions for each seed case',t=>{

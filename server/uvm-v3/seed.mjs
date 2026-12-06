@@ -89,5 +89,9 @@ export function makeSeed() {
     option('S-TRANSFER','انتقال ظرفیت پروژه دیگر',3,3,{resourceId:'R-FAT',start:20,end:24,quantity:1,etcWithout:24,etcWith:17,donorCommitmentId:'C2-DEL',donorDelayDays:1})
   ];
   const cases=[demo({id:'C-FAT-01',issueId:'I-FAT-01',commitmentIds:['C1-COMP','C1-DEL','C1-ACCEPT','C1-CASH'],solutionIds:solutions.map(x=>x.id),state:'DRAFT',revision:0,level:2,unit:'QUALITY',selectedSolutionId:null})];
-  return appendPortfolio({products,projects,wbs,orders,operations,confirmations,postings,resources,dependencies,commitments,issues,solutions,cases,events:[],reservations:[],lessons:[]},demo);
+  const seeded=appendPortfolio({products,projects,wbs,orders,operations,confirmations,postings,resources,dependencies,commitments,issues,solutions,cases,events:[],reservations:[],lessons:[]},demo);
+  // Explicit extra educational commitment; no historical contract/actual data changed.
+  // Baseline OP-P-1395-FAT completes day 43; illustrative deadline is day 42.
+  seeded.commitments.push(demo({id:'C-TOPDOWN-01',title:'نمونه آموزشی تعهد در معرض خطر بدون چالش',projectId:'P-1395',operationId:'OP-P-1395-FAT',type:'COMPLETION',dueDay:42,source_reference:'WP01 synthetic top-down demonstration; not a real contract'}));
+  return seeded;
 }

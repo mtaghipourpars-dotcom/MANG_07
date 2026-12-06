@@ -1,3 +1,4 @@
+import {assignmentActive,pendingAssignment,applyGovernance,dueDate,deadlinePassed,activeReservation} from './governance.mjs';
 // Educational workflow: independent state, governance level and option lifecycle.
 // No user-supplied calculation is accepted as an authoritative economic result.
 export const WORKFLOW_POLICY = Object.freeze({
@@ -79,7 +80,7 @@ function scope(actor,c) {
   const units=actor.units??(actor.unit?[actor.unit]:[]);
   if(units.includes('*'))return;
   // An actor without a unit is not privileged: assignments can explicitly grant access.
-  check(units.includes(c.unit)||c.assignments?.some(a=>a.actorId===actor.id&&a.status==='ACKNOWLEDGED'),
+  check(units.includes(c.unit)||c.assignments?.some(a=>assignmentActive(a,actor)),
     'FORBIDDEN','Outside assigned scope',403);
 }
 const version=c=>Number.isInteger(c.revision)?c.revision:0;
@@ -125,7 +126,7 @@ function assessment(s,c,context,command,actor) {
   const iss=issueSeverity(command.criteria);
   const routing=classifyLevel({score:iss,units:context.affectedUnits??[c.unit],hardL3:context.hardL3===true,outsideUnitAuthority:context.outsideUnitAuthority===true});
   c.level=Math.max(c.level??1,routing.minimumLevel);
-  return {revision:c.revision+1,basisRevision:s.revision??null,policyId:WORKFLOW_POLICY.id,reviewerId:actor.id,iss,routing,options};
+  return {revision:c.revision+1,basisRevision:s.revision??null,policyId:WORKFLOW_POLICY.id,reviewerId:actor.id,iss,routing,requiredReviewUnits:unique(context.requiredReviewUnits??[]),options};
 }
 function approvedOption(s,c,command,context,actor) {
   const id=command.solutionId;
@@ -148,8 +149,8 @@ function approvedOption(s,c,command,context,actor) {
     check(unique(support.map(v=>v.actorId)).length>=quorum,'QUORUM_REQUIRED','Committee quorum not met');
   }else if(c.level===2){
     role(actor,'OWNER','EXECUTIVE');
-    const required=unique(context.requiredReviewUnits??[]);
-    check(required.length>0&&required.every(u=>(c.additionalInfo??[]).some(v=>v.unit===u&&v.approved===true&&v.assessmentRevision===c.assessment.revision)),'STAKEHOLDER_REVIEW_REQUIRED','Cross-unit approval incomplete');
+    const required=unique([...(context.requiredReviewUnits??[]),...(c.assessment?.requiredReviewUnits??[])]);
+    check(required.length>0&&required.every(u=>(c.additionalInfo??[]).filter(v=>v.unit===u&&v.assessmentRevision===c.assessment.revision).at(-1)?.approved===true),'STAKEHOLDER_REVIEW_REQUIRED','Cross-unit approval incomplete');
   }else role(actor,'OWNER','EXECUTIVE');
   return {option:opt,reviewed};
 }
@@ -188,10 +189,14 @@ export function applyCommand(snapshot,command,actor,context={}){
     if(s.cases.length!==count)addEvent(s,c,actor,command,null,context);return s;
   }
   const c=record(s.cases,command.caseId,'Case');
-  scope(actor,c);reason(command);
+  const now=context.now??new Date().toISOString();
+  if(command.action!=='ACK_ASSIGNMENT'||!pendingAssignment(c,actor,command.assignmentId,now))scope(actor,c);reason(command);
   check(command.revision===version(c),'STALE_REVISION','Expected current case revision');
   const prev=c.state;
   switch(command.action){
+    case 'DELEGATE': case 'ACK_ASSIGNMENT': case 'REVOKE_ASSIGNMENT': case 'TIMEOUT_ASSIGNMENT':
+      state(c,'DRAFT','REPORTED','SCOPED','ASSESSED','APPROVED','EXECUTED','OBSERVED');
+      applyGovernance(c,command,actor,now,context);break;
     case 'REPORT':
       role(actor,'EXPERT','OWNER','ASSESSOR');state(c,'DRAFT');
       c.state='REPORTED';c.reporterId=actor.id;break;
@@ -201,6 +206,7 @@ export function applyCommand(snapshot,command,actor,context={}){
       check(c.commitmentIds.length>0,'COMMITMENT_REQUIRED','No affected commitments');
       c.state='SCOPED';break;
     case 'ADD_SOLUTION':{
+      check(record(s.issues,c.issueId,'Issue').causeStatus!=='UNCONFIRMED','CAUSE_REQUIRED','Confirm a causal resource and operation before proposing interventions');
       role(actor,'EXPERT','OWNER','ASSESSOR');state(c,'REPORTED','SCOPED','ASSESSED');
       const o=command.solution;
       check(o&&txt(o.id)&&txt(o.title)&&o.issueId===c.issueId,'INVALID_LINK','Solution must belong to this case issue',400);
@@ -224,12 +230,22 @@ export function applyCommand(snapshot,command,actor,context={}){
       if(target<c.level)role(actor,'EXECUTIVE');
       const min=c.assessment?.routing?.minimumLevel??1;
       check(target>=min,'INVALID_LEVEL','Cannot reduce below scope minimum');
-      c.escalations??=[];c.escalations.push({from:c.level,to:target,actorId:actor.id,reason:command.reason,revision:c.revision+1,at:context.now??null,due:command.due??null,status:'PENDING_ACK'});
+      c.escalations??=[];c.escalations.push({from:c.level,to:target,actorId:actor.id,reason:command.reason,revision:c.revision+1,at:now,due:dueDate(command.due,now,24),status:'PENDING_ACK'});
       c.level=target;break;
     }
     case 'ACK':
       role(actor,'OWNER','ASSESSOR','EXECUTIVE');check(c.escalations?.at(-1)?.status==='PENDING_ACK','INVALID_STATE','No pending escalation');
-      c.escalations.at(-1).status='ACKNOWLEDGED';c.escalations.at(-1).ackBy=actor.id;break;
+      const e=c.escalations.at(-1);if(e.to===3)role(actor,'EXECUTIVE');
+      check(e.actorId!==actor.id,'SELF_ACK','Independent routing acknowledgement required',403);
+      check(!deadlinePassed(e.due,now),'DEADLINE_EXPIRED','Escalation deadline elapsed');
+      e.status='ACKNOWLEDGED';e.ackBy=actor.id;e.ackAt=now;break;
+    case 'TIMEOUT_ESCALATION':{
+      role(actor,'OWNER','EXECUTIVE');const e=c.escalations?.at(-1);
+      check(e?.status==='PENDING_ACK'&&deadlinePassed(e.due,now),'INVALID_STATE','Escalation timeout not due');
+      e.status='TIMED_OUT';e.timeoutAt=now;e.timeoutBy=actor.id;
+      const to=Math.min(3,c.level+1);c.escalations.push({from:c.level,to,actorId:actor.id,reason:command.reason,revision:c.revision+1,at:now,due:dueDate(command.due,now,24),status:'PENDING_ACK'});c.level=to;
+      break;
+    }
     case 'VOTE':
       role(actor,'EXECUTIVE');state(c,'ASSESSED');check(c.level===3,'INVALID_LEVEL','No committee required');
       check((context.committeeMembers??[]).includes(actor.id),'FORBIDDEN','Not a committee member',403);
@@ -237,9 +253,12 @@ export function applyCommand(snapshot,command,actor,context={}){
       c.votes??=[];check(!c.votes.some(v=>v.actorId===actor.id&&v.assessmentRevision===c.assessment.revision),'DUPLICATE_VOTE','Already voted on this assessment');
       c.votes.push(dataClass({actorId:actor.id,solutionId:command.solutionId,vote:command.vote,reason:command.reason,assessmentRevision:c.assessment.revision,signatureStatus:'SIMULATED'}));break;
     case 'APPROVE':{
-      state(c,'ASSESSED');const {option,reviewed}=approvedOption(s,c,command,context,actor);
+      state(c,'ASSESSED');check(!['PENDING_ACK','TIMED_OUT'].includes(c.escalations?.at(-1)?.status),'ACK_REQUIRED','Acknowledge pending escalation before approval');const {option,reviewed}=approvedOption(s,c,command,context,actor);
+      // Freeze the latest explicit review per lesson for this option and assessment.
+      // Advisory evidence only: no auto-selection or change to hard feasibility gates.
+      const knowledgeReviews=[...new Map((c.knowledgeReviews??[]).filter(r=>r.assessmentRevision===c.assessment.revision&&r.solutionId===option.id).map(r=>[r.lessonKey,r])).values()];
       c.selectedSolutionId=option.id;
-      c.approval=dataClass({revision:c.revision+1,actorId:actor.id,assessmentRevision:c.assessment.revision,solutionId:option.id,option:structuredClone(option),evaluation:structuredClone(reviewed.evaluation),score:reviewed.score,scoreException:command.scoreException??null,reason:command.reason});
+      c.approval=dataClass({revision:c.revision+1,actorId:actor.id,assessmentRevision:c.assessment.revision,solutionId:option.id,option:structuredClone(option),evaluation:structuredClone(reviewed.evaluation),score:reviewed.score,scoreException:command.scoreException??null,reason:command.reason,knowledgeReviews:structuredClone(knowledgeReviews)});
       c.state='APPROVED';break;
     }
     case 'DECLINE':
@@ -251,7 +270,7 @@ export function applyCommand(snapshot,command,actor,context={}){
       const option=c.approval?.option;
       check(option&&c.selectedSolutionId===option.id,'APPROVAL_REQUIRED','Selected option not approved');
       const required=context.reservationRequired??Boolean(option.resourceId&&option.start!=null&&option.end!=null);
-      if(required)check(context.hasReservation===true||(s.reservations??[]).some(r=>r.caseId===c.id&&r.solutionId===option.id&&['RESERVED','ACTIVE','CONFIRMED'].includes(r.status??r.state)),'RESERVATION_REQUIRED','Capacity reservation not secured');
+      if(required)check(context.hasReservation===true||(s.reservations??[]).some(r=>r.caseId===c.id&&r.solutionId===option.id&&activeReservation(r,now)),'RESERVATION_REQUIRED','Capacity reservation not secured');
       c.execution=dataClass({revision:c.revision+1,actorId:actor.id,approvalRevision:c.approval.revision,solutionId:option.id,reason:command.reason});c.state='EXECUTED';break;
     }
     case 'OBSERVE':

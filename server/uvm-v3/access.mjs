@@ -1,20 +1,21 @@
 // Demo-only personas: authentic session lookup is enforced, while persona selection is intentionally open.
 // Central read and command scope. Calculations always run against the full portfolio, never a filtered graph.
 import {WorkflowError} from './workflow.mjs';
+import {assignmentActive,pendingAssignment} from './governance.mjs';
 const denied=()=>new WorkflowError('NOT_FOUND','Record not found in active workspace',404);
 const forbidden=()=>new WorkflowError('FORBIDDEN','Action outside authorized workspace',403);
 const ids=rows=>new Set(rows.map(x=>x.id));
-const all=['CREATE_CASE','REGISTER_ISSUE','OPEN_COMMITMENT','REPORT','SCOPE','ADD_SOLUTION','ASSESS','ADDITIONAL_INFO','ESCALATE','ACK','VOTE','APPROVE','DECLINE','RESERVE','EXECUTE','OBSERVE','VERIFY','LEARN','REVIEW_LESSON','CLOSE','REOPEN'];
+const all=['DELEGATE','ACK_ASSIGNMENT','REVOKE_ASSIGNMENT','TIMEOUT_ASSIGNMENT','TIMEOUT_ESCALATION','CREATE_CASE','REGISTER_ISSUE','OPEN_COMMITMENT','REPORT','SCOPE','ADD_SOLUTION','ASSESS','ADDITIONAL_INFO','ESCALATE','ACK','VOTE','APPROVE','DECLINE','RESERVE','EXECUTE','OBSERVE','VERIFY','LEARN','REVIEW_LESSON','CLOSE','REOPEN'];
 export const WORKSPACE_POLICY=Object.freeze({
- EXPERT:{workspace:'Expert',level:1,cartable:'Operations',actions:['CREATE_CASE','REGISTER_ISSUE','REPORT','ADD_SOLUTION','EXECUTE','OBSERVE','LEARN']},
- OWNER:{workspace:'Owner',level:2,cartable:'Management',actions:['CREATE_CASE','REGISTER_ISSUE','OPEN_COMMITMENT','REPORT','SCOPE','ADD_SOLUTION','ADDITIONAL_INFO','ESCALATE','ACK','APPROVE','DECLINE','RESERVE','EXECUTE','OBSERVE','VERIFY','LEARN','REVIEW_LESSON','CLOSE','REOPEN']},
- ASSESSOR:{workspace:'Assessor',level:2,cartable:'Management',actions:['CREATE_CASE','REGISTER_ISSUE','OPEN_COMMITMENT','REPORT','SCOPE','ADD_SOLUTION','ASSESS','ADDITIONAL_INFO','ESCALATE','ACK','VERIFY','REVIEW_LESSON']},
- EXECUTIVE:{workspace:'Executive',level:3,cartable:'Executive',actions:['CREATE_CASE','OPEN_COMMITMENT','ESCALATE','ACK','VOTE','APPROVE','DECLINE','VERIFY','REVIEW_LESSON','CLOSE','REOPEN']}
+ EXPERT:{workspace:'Expert',level:1,cartable:'Operations',actions:['ACK_ASSIGNMENT','CREATE_CASE','REGISTER_ISSUE','REPORT','ADD_SOLUTION','EXECUTE','OBSERVE','LEARN']},
+ OWNER:{workspace:'Owner',level:2,cartable:'Management',actions:['DELEGATE','ACK_ASSIGNMENT','REVOKE_ASSIGNMENT','TIMEOUT_ASSIGNMENT','TIMEOUT_ESCALATION','CREATE_CASE','REGISTER_ISSUE','OPEN_COMMITMENT','REPORT','SCOPE','ADD_SOLUTION','ADDITIONAL_INFO','ESCALATE','ACK','APPROVE','DECLINE','RESERVE','EXECUTE','OBSERVE','VERIFY','LEARN','REVIEW_LESSON','CLOSE','REOPEN']},
+ ASSESSOR:{workspace:'Assessor',level:2,cartable:'Management',actions:['ACK_ASSIGNMENT','CREATE_CASE','REGISTER_ISSUE','OPEN_COMMITMENT','REPORT','SCOPE','ADD_SOLUTION','ASSESS','ADDITIONAL_INFO','ESCALATE','ACK','VERIFY','REVIEW_LESSON']},
+ EXECUTIVE:{workspace:'Executive',level:3,cartable:'Executive',actions:['DELEGATE','REVOKE_ASSIGNMENT','TIMEOUT_ASSIGNMENT','TIMEOUT_ESCALATION','CREATE_CASE','OPEN_COMMITMENT','ESCALATE','ACK','VOTE','APPROVE','DECLINE','VERIFY','REVIEW_LESSON','CLOSE','REOPEN']}
 });
 export function getScope(s,actor) {
  const units=new Set(actor.units??[actor.unit]),global=actor.role==='EXECUTIVE';
  const within=u=>global||units.has('*')||units.has(u);
- const cases=s.cases.filter(c=>within(c.unit)||c.assignments?.some(a=>a.actorId===actor.id&&a.status==='ACKNOWLEDGED'));
+ const cases=s.cases.filter(c=>within(c.unit)||c.assignments?.some(a=>assignmentActive(a,actor)));
  const caseIds=ids(cases),caseIssueIds=new Set(cases.map(c=>c.issueId));
  const visibleCommitmentIds=new Set(cases.flatMap(c=>c.commitmentIds??[]));
  const ownedResources=ids(s.resources.filter(r=>within(r.owner)));
@@ -32,7 +33,7 @@ export function getScope(s,actor) {
 const visible=(set,id)=>set.has(id);
 export function workspace(s,actor) {
  const q=getScope(s,actor), p=WORKSPACE_POLICY[actor.role];
- return {actor,workspace:p.workspace,level:p.level,cartable:p.cartable,actions:p.actions,caseIds:[...q.caseIds],projectIds:[...q.projectIds],scope:q.global?'PORTFOLIO':'UNIT_AND_ASSIGNMENTS'};
+ return {actor,workspace:p.workspace,level:p.level,cartable:p.cartable,actions:p.actions,caseIds:[...q.caseIds],projectIds:[...q.projectIds],scope:q.global?'PORTFOLIO':'UNIT_AND_ASSIGNMENTS',pendingAssignments:s.cases.flatMap(c=>(c.assignments??[]).filter(a=>pendingAssignment(c,actor,a.id)).map(a=>({caseId:c.id,assignmentId:a.id,revision:c.revision,due:a.due,assignedBy:a.assignedBy})))};
 }
 // Remove other projects from nested scenario comparison, preserving the calculated blocker decision.
 // All financial details for in-scope projects are demo data and retained.
@@ -106,7 +107,9 @@ export function authorizeCommand(s,q,c){
  if(!c||typeof c.action!=='string'||!all.includes(c.action))throw new WorkflowError('BAD_INPUT','Unknown command',400);
  if(!WORKSPACE_POLICY[q.actor.role].actions.includes(c.action))throw forbidden();
  if(!Number.isSafeInteger(c.expectedRevision)&&c.expectedRevision!==undefined)throw new WorkflowError('BAD_INPUT','Invalid snapshot revision',400);
- if(c.action==='REGISTER_ISSUE'){
+ if(c.action==='ACK_ASSIGNMENT'){
+  const row=s.cases.find(x=>x.id===c.caseId);if(!row||!pendingAssignment(row,q.actor,c.assignmentId))throw denied();
+ }else if(c.action==='REGISTER_ISSUE'){
   if(!q.within(c.unit??c.issue?.unit))throw forbidden();
   for(const [col,id] of [['project',c.issue?.projectId],['operation',c.issue?.operationId],['resource',c.issue?.resourceId]])authorizeRead(q,col,id);
  }else if(c.action==='CREATE_CASE'){

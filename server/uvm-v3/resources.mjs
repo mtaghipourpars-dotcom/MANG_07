@@ -1,5 +1,6 @@
 // Pure deterministic resource/commitment model. Relative days and quantity units are explicit.
 // No persistence here: caller must perform feasibility check + reservation in one transaction.
+import {forecastDelays} from "./forecast.mjs";
 export const RESOURCE_TYPES = Object.freeze({
   MACHINE: { behavior: 'TIME_CAPACITY', description: 'machine/work-center capacity reserved in time intervals' },
   MATERIAL: { behavior: 'CONSUMABLE_STOCK', description: 'material availability consumed once across reservations' },
@@ -176,37 +177,13 @@ export function graphImpact(snapshot, { delays = {}, resourceDelays = {}, outage
   ];
   return { operations, commitments, keyResources, unknowns };
 }
-// An intervention's counterfactual combines overlapping delays on the same operation
-// by max, not sum; separate sequential events must be represented as separate operations
-// or explicitly supplied outage intervals. No financial arithmetic is done here.
+// Same multi-event contract as the current forecast. Both scenarios use the same
+// prior approved interventions; only the candidate's intervention changes.
 export function compareOption(snapshot, option) {
   const issue = (snapshot.issues ?? []).find(x => x.id === option.issueId);
   if (!issue) throw new Error('unknown issue: ' + option.issueId);
-  const delays = {}, withDelays = {};
-  const active = (snapshot.issues ?? []).filter(i => !['CLOSED', 'CANCELLED', 'RESOLVED'].includes(i.status));
-  const merge = (target, id, d) => {
-    if (!id) throw new Error('issue missing operation');
-    if (!Object.hasOwn(target, id)) target[id] = d;
-    else if (target[id] === null || d === null) target[id] = null;
-    else target[id] = Math.max(target[id], d);
-  };
-  for (const i of active.some(i => i.id === issue.id) ? active : [...active, issue]) {
-    const d = numOrNull(i.delayDays);
-    merge(delays, i.operationId, d);
-    const recovery = numOrNull(option.recoveryDays);
-    const reduced = i.id === issue.id ? (d === null || recovery === null ? null : Math.max(0, d - recovery)) : d;
-    merge(withDelays, i.operationId, reduced);
-  }
-  if (option.donorCommitmentId) {
-    const donor = (snapshot.commitments ?? []).find(c => c.id === option.donorCommitmentId);
-    if (!donor) throw new Error('unknown donor commitment: ' + option.donorCommitmentId);
-    const donorDelay = numOrNull(option.donorDelayDays);
-    // Donor penalty is incremental to the otherwise active issue delay, not a competing cause.
-    const existing = Object.hasOwn(withDelays, donor.operationId) ? withDelays[donor.operationId] : 0;
-    withDelays[donor.operationId] = donorDelay === null || existing === null ? null : existing + donorDelay;
-  }
-  const withoutAction = graphImpact(snapshot, { delays });
-  const withAction = graphImpact(snapshot, { delays: withDelays });
+  const withoutAction = graphImpact(snapshot, forecastDelays(snapshot,{candidate:option,withoutCandidate:true}));
+  const withAction = graphImpact(snapshot, forecastDelays(snapshot,{candidate:option}));
   const before = new Map(withoutAction.commitments.map(c => [c.id, c]));
   const affectedCommitments = withAction.commitments.map(a => {
     const b = before.get(a.id);

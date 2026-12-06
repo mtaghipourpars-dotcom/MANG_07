@@ -1,7 +1,7 @@
 // Executable real-browser acceptance harness. No mocked pass and no real data mutation.
 // Run after npm install + npx playwright install chromium, with Node >=22.13.
 import {createHash} from 'node:crypto';
-import {mkdtemp, readFile, writeFile, mkdir, rm} from 'node:fs/promises';
+import {mkdtemp, readFile, writeFile, mkdir, rm, readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -10,7 +10,7 @@ import {createDemoHttp} from '../server/uvm-v3/http.mjs';
 
 const out=resolve(process.env.PVPT_D4_EVIDENCE||'DEV/unified-value/v3/d4/runtime');
 const artifact=async (name,data)=>writeFile(join(out,name),typeof data==='string'?data:JSON.stringify(data,null,2));
-const sourceFiles=['demo/uvm-v3/index.html','server/uvm-v3/http.mjs','server/uvm-v3/service.mjs','server/uvm-v3/workflow.mjs','server/uvm-v3/seed.mjs','server/uvm-v3/store.mjs','server/uvm-v3/economics.mjs','server/uvm-v3/resources.mjs','server/uvm-v3/access.mjs','server/uvm-v3/portfolio.mjs','server/uvm-v3/contract.mjs'];
+const sourceFiles=['demo/uvm-v3/index.html',...(await readdir('server/uvm-v3')).filter(x=>/\.(mjs|json)$/.test(x)).sort().map(x=>'server/uvm-v3/'+x),'scripts/uvm-v3-browser-d4.mjs'];
 const manifest={version:'D4-browser-v1',runAt:new Date().toISOString(),node:process.version,platform:process.platform,command:'node scripts/uvm-v3-browser-d4.mjs',sources:{},tests:[]};
 const digest=x=>createHash('sha256').update(x).digest('hex');
 await mkdir(out,{recursive:true});
@@ -107,6 +107,79 @@ test('QA-B08-bottom-up-registration', ['UVM-07','UVM-08','UVM-10','UVM-20'],asyn
  const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/command')),click(page,'newIssue')]);assert.equal(r.status(),200);await page.waitForLoadState('networkidle');
  const ss=await read(base,'snapshot');const issue=ss.issues.find(x=>x.title==='D4 synthetic FAT obstruction');assert.ok(issue);assert.equal(issue.data_class,'DEMO_SYNTHETIC');const c=ss.cases.find(c=>c.issueId===issue.id);assert.ok(c);assert.equal(c.state,'REPORTED');assert.equal((await read(base,'graph')).commitments.find(x=>x.id==='C3-CASH').forecastFinish,22);
  await role(page,'OWNER');await nav(page,'case');await opt(page,'commitment','C3-CASH');await click(page,'byCommit');await page.waitForLoadState('networkidle');assert.equal(await control(page,'case').inputValue(),c.id);evidence.push(await screenshot(page,'B08-bottom-up'));
+});
+
+
+test('QA-C01-top-down-new-investigation', ['WP01','UVM-07','UVM-08'],async({page,base,evidence})=>{
+ await enter(page,base,'case');await role(page,'OWNER');
+ const snap=await read(base,'snapshot'), graph=await read(base,'graph');
+ const known=new Set(snap.cases.flatMap(c=>c.commitmentIds??[]));
+ const id=graph.commitments.find(c=>c.id==='C-TOPDOWN-01'&&c.status==='AT_RISK'&&!known.has(c.id))?.id;
+ assert.ok(id,'Training fixture for at-risk commitment without issue required');
+ await opt(page,'commitment',id);await click(page,'byCommit');await page.waitForLoadState('networkidle');
+ await visible(page,'topdownReason');await fill(page,'topdownReason','Independent D4 risk investigation');
+ const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/topdown/open')),click(page,'topdownOpen')]);assert.ok(r.ok());await page.waitForLoadState('networkidle');
+ const state=await read(base,'snapshot'),cases=state.cases.filter(c=>c.commitmentIds.includes(id));assert.equal(cases.length,1);
+ const issue=state.issues.find(x=>x.id===cases[0].issueId);assert.equal(issue.causeStatus,'UNCONFIRMED');assert.equal(issue.resourceId,null);assert.equal(issue.delayDays,null);
+ const next=await read(base,'graph');assert.equal(next.commitments.find(c=>c.id===id).forecastFinish,graph.commitments.find(c=>c.id===id).forecastFinish);
+ await opt(page,'commitment',id);await click(page,'byCommit');await page.waitForLoadState('networkidle');assert.equal(await control(page,'case').inputValue(),cases[0].id);
+ await visible(page,'causeOperation');await opt(page,'causeOperation','OP-P-1395-FAT');await opt(page,'causeResource','R-P-THERMAL-TEST');await fill(page,'causeDelay',2);await fill(page,'causeEvidence','D4 educational evidence');await fill(page,'causeReason','D4 confirms upstream resource');
+ const [confirmed]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/topdown/confirm')),click(page,'confirmRiskCause')]);assert.ok(confirmed.ok());await page.waitForLoadState('networkidle');
+ const final=await read(base,'snapshot'),afterIssue=final.issues.find(i=>i.id===issue.id);assert.equal(afterIssue.causeStatus,'CONFIRMED');assert.equal(afterIssue.resourceId,'R-P-THERMAL-TEST');assert.equal(afterIssue.delayDays,2);
+ assert.equal((await read(base,'graph')).commitments.find(c=>c.id===id).late,3);
+ evidence.push(await screenshot(page,'C01-topdown-provisional'));
+});
+
+test('QA-C02-lesson-informs-decision', ['WP03','UVM-11','UVM-18'],async({page,base,evidence})=>{
+ await enter(page,base,'case');await role(page,'EXPERT');await opt(page,'case','C-FAT-01');await page.waitForLoadState('networkidle');await command(page,'REPORT');await role(page,'OWNER');await command(page,'SCOPE');
+ await role(page,'ASSESSOR');await command(page,'ASSESS',{fields:Object.fromEntries(['completion','delivery','receipt','urgency','scope'].map(k=>['score-'+k,6]))});
+ await command(page,'ADDITIONAL_INFO',{fields:{reviewText:'quality checked',evidence:'D4-Q'},selects:{accepted:'true'}});
+ await role(page,'FINANCE');await command(page,'ADDITIONAL_INFO',{fields:{reviewText:'finance checked',evidence:'D4-F'},selects:{accepted:'true'}});
+ await role(page,'OWNER');await visible(page,'knowledgeReviewForm');await opt(page,'knowledgeKey','legacy:LEGACY-S000325-7');await opt(page,'knowledgeOption','S-ALTERNATE');await opt(page,'knowledgeVerdict','ACCEPTED');
+ await fill(page,'knowledgeRationale','Prior FAT case; matching topic but distinct identity');await fill(page,'knowledgePlan','Independently confirm capacity and maintain residual delay');
+ const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/knowledge/review')),control(page,'knowledgeReviewForm').locator('button[type="submit"]').click()]);assert.ok(r.ok());await page.waitForLoadState('networkidle');
+ const k=await read(base,'knowledge/case/C-FAT-01');assert.equal(k.reviews.at(-1).verdict,'ACCEPTED');assert.equal(k.reviews.at(-1).solutionId,'S-ALTERNATE');assert.equal((await read(base,'performance/P-DEMO-01')).ac,95);
+ await command(page,'APPROVE',{solution:'S-ALTERNATE',fields:{scoreException:'D4 independently documented preference'}});
+ const trace=await read(base,'trace/C-FAT-01');assert.ok(trace.case.approval.knowledgeReviews.some(x=>x.id===k.reviews.at(-1).id));assert.equal((await read(base,'performance/P-DEMO-01')).ac,95);
+ evidence.push(await screenshot(page,'C02-knowledge-review'));await page.reload();await page.waitForLoadState('networkidle');assert.equal((await read(base,'knowledge/case/C-FAT-01')).reviews.at(-1).id,k.reviews.at(-1).id);
+});
+
+test('QA-C03-forecast-version-view', ['WP04','UVM-05','UVM-09'],async({page,base,evidence})=>{
+ await enter(page,base);await role(page,'EXECUTIVE');await opt(page,'project','P-DEMO-01');await nav(page,'portfolio');await visible(page,'loadForecast');
+ const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/forecast/P-DEMO-01')),click(page,'loadForecast')]);assert.ok(r.ok());
+ const payload=await r.json();await page.waitForLoadState('networkidle');assert.deepEqual(JSON.parse(await control(page,'forecastHistory').innerText()),payload);
+ assert.equal((await read(base,'performance/P-DEMO-01')).ac,95);evidence.push(await screenshot(page,'C03-forecast-versions'));
+});
+
+test('QA-C04-delegation-and-ack', ['WP05','UVM-12','UVM-19'],async({page,base,evidence})=>{
+ await enter(page,base,'case');await role(page,'EXPERT');await opt(page,'case','C-FAT-01');await page.waitForLoadState('networkidle');await command(page,'REPORT');await role(page,'OWNER');
+ await command(page,'DELEGATE',{selects:{delegateActor:'DEMO-PRODUCTION-ASSESSOR',delegateSuccessor:'DEMO-PRODUCTION-ASSESSOR-SUCCESSOR'},fields:{delegateDue:new Date(Date.now()+24*3600000).toISOString().slice(0,16)}});
+ const assignment=(await read(base,'trace/C-FAT-01')).case.assignments.at(-1);assert.equal(assignment.status,'PENDING');assert.equal(assignment.actorId,'DEMO-PRODUCTION-ASSESSOR');
+ await role(page,'PRODUCTION_ASSESSOR');await nav(page,'workspace');await visible(page,'pendingAssignments');await fill(page,'assignmentAckReason','D4 independent acceptance');
+ const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/command')),page.locator('[data-ack-assignment="'+assignment.id+'"]').click()]);assert.ok(r.ok());await page.waitForLoadState('networkidle');
+ const result=(await read(base,'trace/C-FAT-01')).case.assignments.find(a=>a.id===assignment.id);assert.equal(result.status,'ACKNOWLEDGED');assert.equal((await read(base,'trace/C-FAT-01')).case.state,'REPORTED');
+ evidence.push(await screenshot(page,'C04-delegation'));
+});
+test('QA-C05-portfolio-recommendation-is-read-only', ['WP06','UVM-13','UVM-18'],async({page,base,evidence})=>{
+ await enter(page,base,'portfolio');await role(page,'EXECUTIVE');await visible(page,'portfolioOptimizer');
+ const initial=await read(base,'snapshot');const ids=(await control(page,'portfolioCases').locator('option').evaluateAll(xs=>xs.map(x=>x.value))).slice(0,2);assert.equal(ids.length,2);
+ await opt(page,'portfolioCases',ids);await fill(page,'portfolioBudget','100');
+ const [r]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/portfolio/optimize')),control(page,'portfolioForm').locator('button[type="submit"]').click()]);assert.ok(r.ok());
+ const payload=await r.json();await page.waitForLoadState('networkidle');assert.deepEqual(JSON.parse(await control(page,'portfolioResult').textContent()),payload);
+ const final=await read(base,'snapshot');assert.equal(final.revision,initial.revision);assert.deepEqual(final.cases,initial.cases);
+ evidence.push(await screenshot(page,'C05-portfolio-simulation'));
+});
+test('QA-C06-three-cycle-feedback', ['WP02','WP03','UVM-14','UVM-20'],async({page,base,evidence})=>{
+ await enter(page,base);await role(page,'EXECUTIVE');
+ for(const id of ['cyclePerformance','cycleIntervention','cycleLearning','feedbackLoop'])await visible(page,id);
+ const initial=await read(base,'performance/P-DEMO-01');
+ assert.equal(initial.ac,95);assert.equal(initial.ev,80);
+ await nav(page,'knowledge');await visible(page,'historicalLessons');
+ assert.match(await control(page,'historicalLessons').textContent(),/S000325/);
+ await nav(page,'case');await opt(page,'case','C-FAT-01');await page.waitForLoadState('networkidle');
+ await visible(page,'knowledgeCandidates');assert.match(await control(page,'knowledgeCandidates').textContent(),/S000325/);
+ assert.equal((await read(base,'performance/P-DEMO-01')).ac,initial.ac);
+ evidence.push(await screenshot(page,'C06-learning-feedback'));
 });
 
 let browser;
