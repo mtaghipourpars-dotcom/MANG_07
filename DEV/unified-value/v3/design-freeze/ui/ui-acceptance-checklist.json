@@ -1,0 +1,262 @@
+{
+  "status": "NOT_RUN",
+  "baselineBrowser": "14 BLOCKED last cycle; exact harness scripts/uvm-v3-browser-d4.mjs",
+  "tests": [
+    {
+      "id": "UI-01",
+      "requirements": [
+        "UVM-14.01"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B01"
+      ],
+      "oracle": "overview project P-DEMO-01 both conventional/economic same project/revision/asOf; pp80 evp80 cp95 CPI .842105 EAC118.75; project healthy visible",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "requirements": [
+        "UVM-01.02",
+        "UVM-08.03",
+        "UVM-08.04"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B02",
+        "QA-B08",
+        "QA-C01"
+      ],
+      "oracle": "case from I-FAT-01 and commitment → same C-FAT-01; new C-TOPDOWN-01 investigation preserves forecast until causal evidence, then same case ID",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-03",
+      "requirements": [
+        "UVM-20.01",
+        "UVM-19.01"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B03",
+        "QA-B04"
+      ],
+      "oracle": "12 personas map 4 workspaces/3 cartables; executive actionable L3, scoped read only; all 10 steps typed and verified",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-04",
+      "requirements": [
+        "UVM-14.03"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B04"
+      ],
+      "oracle": "viewport 320,390,768,1440 × Persian/English × light/dark; no document overflow; local table scroll; keyboard and focus; no color-only status",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-05",
+      "requirements": [
+        "UVM-14.02"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B05"
+      ],
+      "oracle": "network slow, 503, empty projects, null data; visible loading and disable risky action; status announced, recover refresh",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-06",
+      "requirements": [
+        "UVM-12.01",
+        "UVM-12.03"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B06",
+        "QA-B07"
+      ],
+      "oracle": "switch executive to Expert after history/optimizer results; old DOM cleared immediately; nested hidden IDs absent; stale 409 needs review; role reload uses new token; no non-authorized write",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-07",
+      "requirements": [
+        "UVM-13.01",
+        "UVM-13.04",
+        "UVM-18.01"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B07",
+        "QA-C05"
+      ],
+      "oracle": "options show no-action, blocked/unknown explanations, donor scope; optimize max8, valid budget, status/count/revision and read-only",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-08",
+      "requirements": [
+        "UVM-11.03",
+        "UVM-11.05",
+        "UVM-11.06"
+      ],
+      "existingBrowserCandidates": [
+        "QA-C02"
+      ],
+      "oracle": "prior knowledge candidate reasons, accepting with plan, rejecting with reason, version frozen at approval, result independently verified; attributable economic value null without evidence",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-09",
+      "requirements": [
+        "UVM-09.01",
+        "UVM-09.02",
+        "UVM-09.03"
+      ],
+      "existingBrowserCandidates": [
+        "QA-C03"
+      ],
+      "oracle": "forecast versions table; original vs reconstructed; actual unchanged before verify; explicit partial/failed/canceled/superseded outcome and reservation release",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-10",
+      "requirements": [
+        "UVM-19.02",
+        "UVM-19.03"
+      ],
+      "existingBrowserCandidates": [
+        "QA-C04"
+      ],
+      "oracle": "assignment invitation, accept with reason, successor/revoke/timeout; deadline server UTC; committee vote/quorum; independent guards",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-11",
+      "requirements": [
+        "UVM-01.03"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B04"
+      ],
+      "oracle": "all 48 protected files byte-identical; separate historical main screenshot compare expected visual baseline; not replaced by V3",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-12",
+      "requirements": [
+        "UVM-20.02",
+        "UVM-20.03"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B03"
+      ],
+      "oracle": "each task <=2 screens after inbox selection, no JSON input required on normal path; form labels, validation, successful submit plus audit and persistence",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-13",
+      "requirements": [
+        "UVM-07.02",
+        "UVM-07.03"
+      ],
+      "existingBrowserCandidates": [
+        "QA-B08"
+      ],
+      "oracle": "all recognized alert rules show version/source; proposed draft explicitly user initiated before effect; healthy commitment not create cause",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    },
+    {
+      "id": "UI-14",
+      "requirements": [
+        "UVM-11.04"
+      ],
+      "existingBrowserCandidates": [
+        "QA-C06"
+      ],
+      "oracle": "lesson search, restart/reset archived live/legacy distinct; no false links; test scope leakage",
+      "status": "NOT_RUN",
+      "evidence": [
+        "selector screenshot",
+        "network log/response",
+        "before-after scoped state/revision",
+        "command exit code"
+      ]
+    }
+  ]
+}

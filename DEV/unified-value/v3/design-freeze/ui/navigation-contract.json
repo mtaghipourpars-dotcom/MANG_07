@@ -1,0 +1,47 @@
+{
+  "links": [
+    {
+      "from": "overview",
+      "to": "portfolio",
+      "effect": "selected project retained; risk detail"
+    },
+    {
+      "from": "overview",
+      "to": "case",
+      "effect": "cycle card or commitment alert, scoped selection"
+    },
+    {
+      "from": "overview",
+      "to": "knowledge",
+      "effect": "cycle learning card"
+    },
+    {
+      "from": "portfolio",
+      "to": "case",
+      "effect": "data-open-commit -> trace-by/commitment then select one case; none risk -> provisional, none healthy -> empty"
+    },
+    {
+      "from": "workspace",
+      "to": "case",
+      "effect": "data-open-case or successful register or ACK; same identity"
+    },
+    {
+      "from": "knowledge",
+      "to": "case",
+      "effect": "only verified scoped case links; archived legacy has no false foreign-key"
+    },
+    {
+      "from": "case",
+      "to": "knowledge",
+      "effect": "related/reused lesson; view by scoped ID or search"
+    },
+    {
+      "from": "all",
+      "to": "workspace",
+      "effect": "role switch; purge all prior projected data first"
+    }
+  ],
+  "refresh": "bind project ID/case ID/persona/revision; if no longer scoped clear selection, no silent arbitrary substitution",
+  "backForward": "hash navigation, no replay of POST; preserve unsaved form only for identical scope/revision",
+  "source": "demo/uvm-v3/index.html:68-70,177-180,201-204"
+}

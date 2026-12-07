@@ -1,0 +1,98 @@
+{
+  "fixture_id": "DF-02",
+  "version": 1,
+  "title": "رخداد نامعلوم",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "preimplementation/DATA.md D-04"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-02-A",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "issues",
+          "id": "I-FAT-01",
+          "fields": {
+            "eventGroup": "OUTAGE-A"
+          }
+        },
+        {
+          "operation": "append",
+          "collection": "issues",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-01.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-01-1",
+            "id": "TEST-I-OVERLAP",
+            "resourceId": "R-FAT",
+            "operationId": "OP-01-FAT",
+            "delayDays": 5,
+            "title": "توقف فرضی ایستگاه مشترک FAT",
+            "projectId": "P-DEMO-01",
+            "description": "ورودی آموزشی قابل تغییر: مدت توقف سه روز",
+            "owner": "QUALITY",
+            "eventGroup": "OUTAGE-A"
+          }
+        },
+        {
+          "operation": "append",
+          "collection": "issues",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-01.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-01-1",
+            "id": "TEST-I-INDEPENDENT",
+            "resourceId": "R-FAT",
+            "operationId": "OP-01-FAT",
+            "delayDays": 2,
+            "title": "توقف فرضی ایستگاه مشترک FAT",
+            "projectId": "P-DEMO-01",
+            "description": "ورودی آموزشی قابل تغییر: مدت توقف سه روز",
+            "owner": "QUALITY",
+            "eventGroup": "SETUP-B"
+          }
+        },
+        {
+          "operation": "unset",
+          "collection": "issues",
+          "id": "TEST-I-OVERLAP",
+          "fields": [
+            "eventGroup"
+          ]
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "delayDays": null,
+        "forecastDays": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "ranking": "WAIT_EVIDENCE"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

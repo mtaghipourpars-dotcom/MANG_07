@@ -1,0 +1,256 @@
+{
+  "base": "fixtures/DF-00.json",
+  "sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "version": 1,
+  "fixtures": [
+    {
+      "fixture_id": "DF-01",
+      "path": "fixtures/DF-01.json",
+      "sha256": "fcd44984293d98ffd5cb3ccb56606bbdca5e7636e27785e9383890d5e6e13d6a",
+      "variants": [
+        "DF-01-A"
+      ]
+    },
+    {
+      "fixture_id": "DF-02",
+      "path": "fixtures/DF-02.json",
+      "sha256": "9b1664d592f2a96ed1fa1c368ce1fce507b52e8088b908a2667907bd83ff3b14",
+      "variants": [
+        "DF-02-A"
+      ]
+    },
+    {
+      "fixture_id": "DF-03",
+      "path": "fixtures/DF-03.json",
+      "sha256": "f7361d8fa388d08580850e203d140e12add953adcc494d466cdedb798b276a94",
+      "variants": [
+        "DF-03-A",
+        "DF-03-B",
+        "DF-03-C",
+        "DF-03-D"
+      ]
+    },
+    {
+      "fixture_id": "DF-04",
+      "path": "fixtures/DF-04.json",
+      "sha256": "25a04c0f41075543ee3596cd3f8c523af030f277c19a2c33af6c89c801101994",
+      "variants": [
+        "DF-04-A",
+        "DF-04-B",
+        "DF-04-C"
+      ]
+    },
+    {
+      "fixture_id": "DF-05",
+      "path": "fixtures/DF-05.json",
+      "sha256": "01b464dcce55854ffa0d4d0797615c60f7d2a7cc94901e6da16a0079ba573df4",
+      "variants": [
+        "DF-05-A",
+        "DF-05-B",
+        "DF-05-C",
+        "DF-05-D"
+      ]
+    },
+    {
+      "fixture_id": "DF-06",
+      "path": "fixtures/DF-06.json",
+      "sha256": "8f51e0bdbfc7578116ff54b8976cc9f8e06d73a25a7558f82eb21e13668cc5e5",
+      "variants": [
+        "DF-06-A",
+        "DF-06-B",
+        "DF-06-C",
+        "DF-06-D",
+        "DF-06-E"
+      ]
+    },
+    {
+      "fixture_id": "DF-07",
+      "path": "fixtures/DF-07.json",
+      "sha256": "1e2273506feaf8aa8747ae2487ff9cf869dea3a516a97af737e20d3fdc29e78f",
+      "variants": [
+        "DF-07-A",
+        "DF-07-B"
+      ]
+    },
+    {
+      "fixture_id": "DF-08",
+      "path": "fixtures/DF-08.json",
+      "sha256": "9ec84617b108a24e21614741118a01cce818ec0b1876a66c191d356946d9ef07",
+      "variants": [
+        "DF-08-A",
+        "DF-08-B"
+      ]
+    },
+    {
+      "fixture_id": "DF-09",
+      "path": "fixtures/DF-09.json",
+      "sha256": "34f041804f13292852799ded329e585400d474211618f14e0318d8f2a89d9164",
+      "variants": [
+        "DF-09-A"
+      ]
+    },
+    {
+      "fixture_id": "DF-10",
+      "path": "fixtures/DF-10.json",
+      "sha256": "0686f151693055c926a66df76ef2d262c9e696fbb9c602a64084089755232f84",
+      "variants": [
+        "DF-10-A"
+      ]
+    },
+    {
+      "fixture_id": "DF-11",
+      "path": "fixtures/DF-11.json",
+      "sha256": "f3004df2347ffa2e89caaf9608b233b7a235cc12328c84df948cc86813e99d32",
+      "variants": [
+        "DF-11-A",
+        "DF-11-B"
+      ]
+    },
+    {
+      "fixture_id": "DF-12",
+      "path": "fixtures/DF-12.json",
+      "sha256": "abe7efabc6e85da9a1b4ed1f678630425909281ea70d1367fe1fa0fdfecf2dc7",
+      "variants": [
+        "DF-12-A",
+        "DF-12-B",
+        "DF-12-C",
+        "DF-12-D",
+        "DF-12-E"
+      ]
+    },
+    {
+      "fixture_id": "DF-13",
+      "path": "fixtures/DF-13.json",
+      "sha256": "1e8e51a9b7166d64ce780fde75429530e5affaad8ce3eb9426245f6a91cec0fb",
+      "variants": [
+        "DF-13-A"
+      ]
+    },
+    {
+      "fixture_id": "DF-14",
+      "path": "fixtures/DF-14.json",
+      "sha256": "fbaac7131a2121e9228be68cb7d71f712497c913daf9dbae78044bf1fd730a7f",
+      "variants": [
+        "DF-14-A",
+        "DF-14-B"
+      ]
+    },
+    {
+      "fixture_id": "DF-15",
+      "path": "fixtures/DF-15.json",
+      "sha256": "d875def9f047058eb191351b08fad6fffe66e02f3619f88e53ac5e7f7ff0cca8",
+      "variants": [
+        "DF-15-A",
+        "DF-15-B",
+        "DF-15-C"
+      ]
+    },
+    {
+      "fixture_id": "DF-16",
+      "path": "fixtures/DF-16.json",
+      "sha256": "541df48c7fa383aa09cd44e084a62b9a0c46d4ef02e290869bc1a90e9c87d72d",
+      "variants": [
+        "DF-16-A"
+      ]
+    },
+    {
+      "fixture_id": "DF-17",
+      "path": "fixtures/DF-17.json",
+      "sha256": "ff9528cb22ef0d290176b9e2a7d297bfea7a6b4884088357405697aba8abc4aa",
+      "variants": [
+        "DF-17-A",
+        "DF-17-B"
+      ]
+    },
+    {
+      "fixture_id": "DF-18",
+      "path": "fixtures/DF-18.json",
+      "sha256": "aa3b9da15d50156eb5b85d78bfe77043fa9c480b5c0637d0905f3fdee0a13a7e",
+      "variants": [
+        "DF-18-A"
+      ]
+    },
+    {
+      "fixture_id": "DF-19",
+      "path": "fixtures/DF-19.json",
+      "sha256": "ebf01bb9bdf6a4364b3595a440e1d98fb0888d15592fbedac28e27a4cd15b138",
+      "variants": [
+        "DF-19-A"
+      ]
+    },
+    {
+      "fixture_id": "DF-20",
+      "path": "fixtures/DF-20.json",
+      "sha256": "7911ac6bf115dbf27a05e2f6cf35652afda90d7458b46900edbb9de907d4b3bb",
+      "variants": [
+        "DF-20-A",
+        "DF-20-B",
+        "DF-20-C",
+        "DF-20-D"
+      ]
+    },
+    {
+      "fixture_id": "DF-21",
+      "path": "fixtures/DF-21.json",
+      "sha256": "cfdd7f88cf80c55a3be57c3e56753229b12cbfdecd9fa94c6ec5cf2f7cdd7f92",
+      "variants": [
+        "DF-21-A",
+        "DF-21-B",
+        "DF-21-C",
+        "DF-21-D",
+        "DF-21-E"
+      ]
+    },
+    {
+      "fixture_id": "DF-22",
+      "path": "fixtures/DF-22.json",
+      "sha256": "72a82ede648c4d63e2215b1aaa567d55bdb8e34150751dee435aaa726659295b",
+      "variants": [
+        "DF-22-A",
+        "DF-22-B",
+        "DF-22-C",
+        "DF-22-D",
+        "DF-22-E",
+        "DF-22-F"
+      ]
+    },
+    {
+      "fixture_id": "DF-23",
+      "path": "fixtures/DF-23.json",
+      "sha256": "68fe255a0063cbcc1d310bf505978ffafda80825a6856e3820fab4b90ae2e3d8",
+      "variants": [
+        "DF-23-A",
+        "DF-23-B",
+        "DF-23-C",
+        "DF-23-D"
+      ]
+    },
+    {
+      "fixture_id": "DF-24",
+      "path": "fixtures/DF-24.json",
+      "sha256": "220d0eacb35236f8b269d787afbcd57e5889c566ab240653c2bd6c7afb73d3bb",
+      "variants": [
+        "DF-24-A",
+        "DF-24-B",
+        "DF-24-C",
+        "DF-24-D",
+        "DF-24-E",
+        "DF-24-F",
+        "DF-24-G",
+        "DF-24-H",
+        "DF-24-I"
+      ]
+    },
+    {
+      "fixture_id": "DF-25",
+      "path": "fixtures/DF-25.json",
+      "sha256": "92cf757384ec40ce0771c14fab31a300d63e8072ee1748bfedd6f6c34fb14094",
+      "variants": [
+        "DF-25-A",
+        "DF-25-B"
+      ]
+    }
+  ],
+  "variantCount": 72,
+  "materializationContract": "never load all variants together; clone DF-00 for every variant; patches keyed collection+id; stamp modified record provenance; expected is an oracle, never seed it; steps use latest revisions; command reset/restart are harness actions; no runtime tests run"
+}

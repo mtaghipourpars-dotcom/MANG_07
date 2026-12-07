@@ -1,0 +1,356 @@
+{
+  "source": "DEV/unified-value/v3/finalization/protected-files.json",
+  "protectedCount": 9,
+  "hashMatches": 9,
+  "files": [
+    {
+      "path": "demo/index.html",
+      "expected": "fdced8d60b4e0aa6437e63c07111c36c95fb45e85d7bf1642892d4f0b87c3b1d",
+      "observed": "fdced8d60b4e0aa6437e63c07111c36c95fb45e85d7bf1642892d4f0b87c3b1d",
+      "match": true
+    },
+    {
+      "path": "demo/main.png",
+      "expected": "24148d1d310fb09829fb2d4207c5990ecaf26679c39b7145c9cdf050e4c27d24",
+      "observed": "24148d1d310fb09829fb2d4207c5990ecaf26679c39b7145c9cdf050e4c27d24",
+      "match": true
+    },
+    {
+      "path": "demo/ui-redesign.css",
+      "expected": "f1bd16524ec0d793190ded3eb3d5b4cb0b5f4d07eb9a1c3bf4f8c4b3a3a06f84",
+      "observed": "f1bd16524ec0d793190ded3eb3d5b4cb0b5f4d07eb9a1c3bf4f8c4b3a3a06f84",
+      "match": true
+    },
+    {
+      "path": "demo/total-system/index.html",
+      "expected": "4de51ec357bc5d9fe6ea85d8840c6f33c87aebd2827289a5c6cd19759636c82b",
+      "observed": "4de51ec357bc5d9fe6ea85d8840c6f33c87aebd2827289a5c6cd19759636c82b",
+      "match": true
+    },
+    {
+      "path": "demo/total-system/style.css",
+      "expected": "c0e80560855b5b708188d832f6f02bf392838b04fec052064969dbdb35fb78e6",
+      "observed": "c0e80560855b5b708188d832f6f02bf392838b04fec052064969dbdb35fb78e6",
+      "match": true
+    },
+    {
+      "path": "demo/total-system/app.js",
+      "expected": "8cc18c8e8851b725805c739dc1efab8030d90d9a7acb2f9534b44ba735190193",
+      "observed": "8cc18c8e8851b725805c739dc1efab8030d90d9a7acb2f9534b44ba735190193",
+      "match": true
+    },
+    {
+      "path": "data/product-project-fixture.json",
+      "expected": "7d992f350ea00ab43572026ea389aee9baf24f8ddef08e632fb85f8c334f7ecd",
+      "observed": "7d992f350ea00ab43572026ea389aee9baf24f8ddef08e632fb85f8c334f7ecd",
+      "match": true
+    },
+    {
+      "path": "data/reference-datasets.json",
+      "expected": "7ce9a9f01cdbf621124d11e1db26f69aee540b5214323caff08c107c4e381a75",
+      "observed": "7ce9a9f01cdbf621124d11e1db26f69aee540b5214323caff08c107c4e381a75",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/evidence/summary.json",
+      "expected": "844c55a267e20200ae1356b3489fc15c4a5eca069ad2bd1b694481c28b2d1179",
+      "observed": "844c55a267e20200ae1356b3489fc15c4a5eca069ad2bd1b694481c28b2d1179",
+      "match": true
+    }
+  ],
+  "rule": "No direct/indirect change to historical Main UI, behavior, styles or assets; independent V3 only. No data updates authorized in design stage.",
+  "visualAcceptance": "future browser compare reference demo/main.png + functional smoke; static hash is not visual acceptance.",
+  "legacyScopeSource": "DEV/unified-value/v3/d4/runtime/legacy-integrity.json",
+  "legacyScopeCount": 48,
+  "legacyHashMatches": 48,
+  "legacyScopeFiles": [
+    {
+      "path": "data/product-project-fixture.json",
+      "expectedGitBlob": "c244d83814ab27111faa2d66d6e1ff8b940b3c56",
+      "observedGitBlob": "c244d83814ab27111faa2d66d6e1ff8b940b3c56",
+      "match": true
+    },
+    {
+      "path": "data/reference-datasets.json",
+      "expectedGitBlob": "999ddc0a2023263a4795b6c4e601c8b98bacf35c",
+      "observedGitBlob": "999ddc0a2023263a4795b6c4e601c8b98bacf35c",
+      "match": true
+    },
+    {
+      "path": "demo/app-engine.css",
+      "expectedGitBlob": "b240bb41759410b8b020636ea05dd7f2bb4496b9",
+      "observedGitBlob": "b240bb41759410b8b020636ea05dd7f2bb4496b9",
+      "match": true
+    },
+    {
+      "path": "demo/app-engine.js",
+      "expectedGitBlob": "09fb970b3d4a7c565f64d8718eaf94f892ee7c3c",
+      "observedGitBlob": "09fb970b3d4a7c565f64d8718eaf94f892ee7c3c",
+      "match": true
+    },
+    {
+      "path": "demo/assets/busduct.png",
+      "expectedGitBlob": "ff8a5ae7366101d0c54c906e4dda732ecff8d6c6",
+      "observedGitBlob": "ff8a5ae7366101d0c54c906e4dda732ecff8d6c6",
+      "match": true
+    },
+    {
+      "path": "demo/assets/hydro.png",
+      "expectedGitBlob": "c5a93195247a78d9836cbcfb78c4742a37821a38",
+      "observedGitBlob": "c5a93195247a78d9836cbcfb78c4742a37821a38",
+      "match": true
+    },
+    {
+      "path": "demo/assets/industrial.png",
+      "expectedGitBlob": "bd529635a3526dad2f75c7ef1e30d16a97d088e5",
+      "observedGitBlob": "bd529635a3526dad2f75c7ef1e30d16a97d088e5",
+      "match": true
+    },
+    {
+      "path": "demo/assets/motors.png",
+      "expectedGitBlob": "1ce036f78cb4628375d9702e3b2738fb20fddce5",
+      "observedGitBlob": "1ce036f78cb4628375d9702e3b2738fb20fddce5",
+      "match": true
+    },
+    {
+      "path": "demo/assets/prod-busduct.png",
+      "expectedGitBlob": "e7cc04e453c10cf1f9d72f157fa10769aec16510",
+      "observedGitBlob": "e7cc04e453c10cf1f9d72f157fa10769aec16510",
+      "match": true
+    },
+    {
+      "path": "demo/assets/prod-hydro.png",
+      "expectedGitBlob": "a7cc9888c5e3f8208971d9da258d50e12d95ed98",
+      "observedGitBlob": "a7cc9888c5e3f8208971d9da258d50e12d95ed98",
+      "match": true
+    },
+    {
+      "path": "demo/assets/prod-industrial.png",
+      "expectedGitBlob": "b06fab634049a23d27656a6ef711a97528d3e681",
+      "observedGitBlob": "b06fab634049a23d27656a6ef711a97528d3e681",
+      "match": true
+    },
+    {
+      "path": "demo/assets/prod-motors.png",
+      "expectedGitBlob": "eeabe47ad98bae270d93d116c4e81ae5a65d09a7",
+      "observedGitBlob": "eeabe47ad98bae270d93d116c4e81ae5a65d09a7",
+      "match": true
+    },
+    {
+      "path": "demo/assets/prod-thermal.png",
+      "expectedGitBlob": "56f33f9b7aa5dc619b24f978a009789a38909329",
+      "observedGitBlob": "56f33f9b7aa5dc619b24f978a009789a38909329",
+      "match": true
+    },
+    {
+      "path": "demo/assets/prod-wind.png",
+      "expectedGitBlob": "cbfcaef385bffbbce16c8b467c8baf5d1a38e8ad",
+      "observedGitBlob": "cbfcaef385bffbbce16c8b467c8baf5d1a38e8ad",
+      "match": true
+    },
+    {
+      "path": "demo/assets/thermal.png",
+      "expectedGitBlob": "ae17439c8089d5e5a5414af2ad4a53dbfb2ab9fd",
+      "observedGitBlob": "ae17439c8089d5e5a5414af2ad4a53dbfb2ab9fd",
+      "match": true
+    },
+    {
+      "path": "demo/assets/wind.png",
+      "expectedGitBlob": "ba5c1715ec205219d3e528ce79ca6291e8fe9d0d",
+      "observedGitBlob": "ba5c1715ec205219d3e528ce79ca6291e8fe9d0d",
+      "match": true
+    },
+    {
+      "path": "demo/case-governance.js",
+      "expectedGitBlob": "0d9d3a7eb6a1dc4b2ca43e0256eec6cfcbb9a495",
+      "observedGitBlob": "0d9d3a7eb6a1dc4b2ca43e0256eec6cfcbb9a495",
+      "match": true
+    },
+    {
+      "path": "demo/index.html",
+      "expectedGitBlob": "12a282a9b806db18cee250809abec43a4059ef2b",
+      "observedGitBlob": "12a282a9b806db18cee250809abec43a4059ef2b",
+      "match": true
+    },
+    {
+      "path": "demo/main.png",
+      "expectedGitBlob": "9cf1bae4b959ac66fac54f7823fb39b154f67310",
+      "observedGitBlob": "9cf1bae4b959ac66fac54f7823fb39b154f67310",
+      "match": true
+    },
+    {
+      "path": "demo/relationship-workbench.js",
+      "expectedGitBlob": "326776c66fee8b8d7289c90d13c325bd933d9ffd",
+      "observedGitBlob": "326776c66fee8b8d7289c90d13c325bd933d9ffd",
+      "match": true
+    },
+    {
+      "path": "demo/sap-commitments/index.html",
+      "expectedGitBlob": "34cc7884755310671edadd1948af80ad179752ed",
+      "observedGitBlob": "34cc7884755310671edadd1948af80ad179752ed",
+      "match": true
+    },
+    {
+      "path": "demo/sap-commitments/model.js",
+      "expectedGitBlob": "df358ea8dc036526eff4fd5367cb71991ced8da5",
+      "observedGitBlob": "df358ea8dc036526eff4fd5367cb71991ced8da5",
+      "match": true
+    },
+    {
+      "path": "demo/sap-commitments/style.css",
+      "expectedGitBlob": "ee9b4a3ff924c33af8c5fc894cc96cf4a9dfc330",
+      "observedGitBlob": "ee9b4a3ff924c33af8c5fc894cc96cf4a9dfc330",
+      "match": true
+    },
+    {
+      "path": "demo/sap-commitments/view.js",
+      "expectedGitBlob": "39c6be2d51acd299a8354db4a86433b751ce2fc0",
+      "observedGitBlob": "39c6be2d51acd299a8354db4a86433b751ce2fc0",
+      "match": true
+    },
+    {
+      "path": "demo/total-system/app.js",
+      "expectedGitBlob": "e7e3c43d5de34378ba9b5fc6b391389a09e95446",
+      "observedGitBlob": "e7e3c43d5de34378ba9b5fc6b391389a09e95446",
+      "match": true
+    },
+    {
+      "path": "demo/total-system/index.html",
+      "expectedGitBlob": "d30c028e7d89f1c3bc76047f0ac4674d86a1876b",
+      "observedGitBlob": "d30c028e7d89f1c3bc76047f0ac4674d86a1876b",
+      "match": true
+    },
+    {
+      "path": "demo/total-system/style.css",
+      "expectedGitBlob": "8ff798e9a7d7dedc2145e45ea03617fc5c22ad8b",
+      "observedGitBlob": "8ff798e9a7d7dedc2145e45ea03617fc5c22ad8b",
+      "match": true
+    },
+    {
+      "path": "demo/ui-redesign.css",
+      "expectedGitBlob": "2cfbd0af3b25ac7980d00d92f12a7381d0000a2c",
+      "observedGitBlob": "2cfbd0af3b25ac7980d00d92f12a7381d0000a2c",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/DECISION_FA.md",
+      "expectedGitBlob": "4d84730cf71271bd44a9873ddd130b8fba600f26",
+      "observedGitBlob": "4d84730cf71271bd44a9873ddd130b8fba600f26",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/EXECUTIVE_FA.md",
+      "expectedGitBlob": "ee020f24d7011bbb998d2019c8b124413931049b",
+      "observedGitBlob": "ee020f24d7011bbb998d2019c8b124413931049b",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/EXPERT_FA.md",
+      "expectedGitBlob": "5093ee950e63454e79264afa0b35949ce2291a66",
+      "observedGitBlob": "5093ee950e63454e79264afa0b35949ce2291a66",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/OWNER_FA.md",
+      "expectedGitBlob": "f8ea4d839a889cde1988c800a9fa121da41254e8",
+      "observedGitBlob": "f8ea4d839a889cde1988c800a9fa121da41254e8",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/README.md",
+      "expectedGitBlob": "64247c08699e996fc53a1587450b55fdb9797d18",
+      "observedGitBlob": "64247c08699e996fc53a1587450b55fdb9797d18",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/audit_analysis.py",
+      "expectedGitBlob": "7dba800d96925c98ca1c04f2bf29ca4667abbf56",
+      "observedGitBlob": "7dba800d96925c98ca1c04f2bf29ca4667abbf56",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/audit_oracle.py",
+      "expectedGitBlob": "f792ceab46ff4b07b53190494609dd086e35efd8",
+      "observedGitBlob": "f792ceab46ff4b07b53190494609dd086e35efd8",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/audit_store.py",
+      "expectedGitBlob": "7e8b168a1e5ab92a0f22620668950972c45019fe",
+      "observedGitBlob": "7e8b168a1e5ab92a0f22620668950972c45019fe",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/build_bank.py",
+      "expectedGitBlob": "5d6fb94577baeb5d5d2ce404185c120891c24905",
+      "observedGitBlob": "5d6fb94577baeb5d5d2ce404185c120891c24905",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/evidence/example.json",
+      "expectedGitBlob": "2cde29282e267fc4239a2358caf6a0c24ddb4477",
+      "observedGitBlob": "2cde29282e267fc4239a2358caf6a0c24ddb4477",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/evidence/executive.json",
+      "expectedGitBlob": "9338bfec773e529a5b6cecda98029a3636e01964",
+      "observedGitBlob": "9338bfec773e529a5b6cecda98029a3636e01964",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/evidence/summary.json",
+      "expectedGitBlob": "ec947758550f3be00ef6bee8c35c5c196a6a74fe",
+      "observedGitBlob": "ec947758550f3be00ef6bee8c35c5c196a6a74fe",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/executive.py",
+      "expectedGitBlob": "5692dbfbd9293ae81d72eb9c2b59342640cd9cf2",
+      "observedGitBlob": "5692dbfbd9293ae81d72eb9c2b59342640cd9cf2",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/finance.py",
+      "expectedGitBlob": "4befaaf6f14141c45769d3540fa0721c4474956a",
+      "observedGitBlob": "4befaaf6f14141c45769d3540fa0721c4474956a",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/governance.py",
+      "expectedGitBlob": "c8262d10f93d7049592dfeea0ce11960f0a40c86",
+      "observedGitBlob": "c8262d10f93d7049592dfeea0ce11960f0a40c86",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/reexecute.py",
+      "expectedGitBlob": "e89778679b948b32171de0e8fc5822ad75245d63",
+      "observedGitBlob": "e89778679b948b32171de0e8fc5822ad75245d63",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/reservation.py",
+      "expectedGitBlob": "795c6c9421513fbb151ac1f18104034603e0958b",
+      "observedGitBlob": "795c6c9421513fbb151ac1f18104034603e0958b",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/run.py",
+      "expectedGitBlob": "57accffb57605d6e40613e652f926683c8a561ee",
+      "observedGitBlob": "57accffb57605d6e40613e652f926683c8a561ee",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/test_build_bank.py",
+      "expectedGitBlob": "31394722323c4b61ab6e31ea270dcfa34fdbb0a3",
+      "observedGitBlob": "31394722323c4b61ab6e31ea270dcfa34fdbb0a3",
+      "match": true
+    },
+    {
+      "path": "scenario-lab/test_reservation.py",
+      "expectedGitBlob": "b7193f9700cc03141e3e2f1d24ba134e4160e915",
+      "observedGitBlob": "b7193f9700cc03141e3e2f1d24ba134e4160e915",
+      "match": true
+    }
+  ]
+}

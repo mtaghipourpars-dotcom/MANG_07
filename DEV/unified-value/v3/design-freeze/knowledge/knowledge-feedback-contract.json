@@ -1,0 +1,60 @@
+{
+  "source": [
+    "server/uvm-v3/knowledge.mjs",
+    "server/uvm-v3/workflow.mjs",
+    "server/uvm-v3/store.mjs#archiveResetLessons",
+    "server/uvm-v3/http.mjs"
+  ],
+  "cycle": {
+    "capture": "LEARN only after accepted observation verification; nonblank title/text/condition/source; outcome may be unsuccessful",
+    "validate": "independent reviewer confirms or declines before close; immutable lesson content, append review evidence",
+    "retrieve": {
+      "live": "VERIFIED, visible case, excluding same current episode",
+      "reset": "VERIFIED, visible origin unit",
+      "legacy": "ARCHIVED_LEGACY plus verified observation topic FAT and FAT operation; explicit TOPIC_FAT_NOT_IDENTITY"
+    },
+    "match_reasons": [
+      "SAME_ISSUE",
+      "SAME_RESOURCE",
+      "SHARED_COMMITMENT",
+      "SAME_PROJECT",
+      "TOPIC_FAT_NOT_IDENTITY"
+    ],
+    "evaluate": "OWNER/ASSESSOR/EXECUTIVE in ASSESSED; current case/snapshot revision, chosen evaluated option, scope, ACCEPTED requires applicationPlan and rationale; REJECTED requires rationale",
+    "freeze": "last review per lesson for same option and assessment revision only; copy sourceReference, lesson applicability/title, review actor/date, outcome plan into approval",
+    "apply": "human applies accepted plan via normal approved execution; no silent forecast/cost/option mutation; record plan action/evidence in observation",
+    "verify_application": "independent reviewer verifies plan evidence separately from outcome and cost postings; applicability verdict is not benefit",
+    "feedback": "new verified observation recomputes forecast and indicators; new lesson links predecessor review and plan evidence; update baseline only authorized revision, not historical replacement",
+    "retention": "immutable reset archive retains lesson and linked decision/observation/verifier; rebuild historical resets from immutable history; reopened same case new episode retains prior verified lesson"
+  },
+  "metrics": {
+    "reviewCount": "count recorded reviews",
+    "currentReviewedOptions": "distinct option IDs in current assessment",
+    "approvedAcceptedCount": "count frozen ACCEPTED",
+    "approvedRejectedCount": "count frozen REJECTED",
+    "verifiedOutcome": "latest accepted observation matched to approval, remainingDelayDays or null",
+    "valueAttributedToLesson": null,
+    "recurrenceReduction": null,
+    "attribution_rule": "No causal claim with single case or educational scenario; require comparable exposure, time window, counterfactual and independent verified outcome."
+  },
+  "gaps": [
+    {
+      "id": "KN-G01",
+      "requirement": "UVM-11.01",
+      "baseline": "LEARN applicability optional; review can overwrite status",
+      "target": "require applicability; preserve review history; verified content immutable"
+    },
+    {
+      "id": "KN-G02",
+      "requirement": "UVM-11.06",
+      "baseline": "approval records applicability review but observation lacks structured application proof",
+      "target": "optional plan evidence record keyed to frozen reviewId; verification records achieved/not/unknown; no new KPI without evidence"
+    },
+    {
+      "id": "KN-G03",
+      "requirement": "UVM-11.05",
+      "baseline": "recurrence and causation null",
+      "target": "keep null in demo unless independently supported comparable cohort; pilot measurement deferred"
+    }
+  ]
+}

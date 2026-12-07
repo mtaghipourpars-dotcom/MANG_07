@@ -1,0 +1,87 @@
+{
+  "fixture_id": "DF-05",
+  "version": 1,
+  "title": "بودجه مشترک",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "preimplementation/DATA.md D-04",
+    "unit/uvm-v3-portfolio-optimizer.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-05-A",
+      "mutations": [],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 2
+      },
+      "expected": {
+        "maxSelected": 1,
+        "solutionCost": 2
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-05-B",
+      "mutations": [],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": null
+      },
+      "expected": {
+        "status": "WAIT_EVIDENCE",
+        "recommendedSelected": 0
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-05-C",
+      "mutations": [],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 0
+      },
+      "expected": {
+        "recommendedSelected": 0
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-05-D",
+      "mutations": [],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "count": 16,
+        "feasible": 6,
+        "blocked": 7,
+        "waitEvidence": 3,
+        "net": 6.131506849315069,
+        "cost": 4
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

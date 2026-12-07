@@ -1,0 +1,225 @@
+{
+  "fixture_id": "DF-03",
+  "version": 1,
+  "title": "هویت وصول و دوباره‌شماری",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "preimplementation/DATA.md D-04",
+    "unit/uvm-v3-portfolio-optimizer.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-03-A",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "C1-CASH",
+          "fields": {
+            "financialEventId": "TEST-RECEIPT-A"
+          }
+        },
+        {
+          "operation": "append",
+          "collection": "commitments",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-03.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-03-1",
+            "id": "TEST-CASH-DUP",
+            "projectId": "P-DEMO-01",
+            "operationId": "OP-01-CASH",
+            "type": "COLLECTION",
+            "dueDay": 32,
+            "amount": 40,
+            "principal": 40,
+            "annualRate": 0.3,
+            "financialEventId": "TEST-RECEIPT-A"
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "timingBenefit": 0.06575342465753424,
+        "eventCount": 1,
+        "recoverDays": 2
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-03-B",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "C1-CASH",
+          "fields": {
+            "financialEventId": "TEST-RECEIPT-A"
+          }
+        },
+        {
+          "operation": "append",
+          "collection": "commitments",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-03.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-03-1",
+            "id": "TEST-CASH-DUP",
+            "projectId": "P-DEMO-01",
+            "operationId": "OP-01-CASH",
+            "type": "COLLECTION",
+            "dueDay": 32,
+            "amount": 40,
+            "principal": 40,
+            "annualRate": 0.3,
+            "financialEventId": "TEST-RECEIPT-A"
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "TEST-CASH-DUP",
+          "fields": {
+            "financialEventId": "TEST-RECEIPT-B"
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "timingBenefit": 0.13150684931506848,
+        "eventCount": 2
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-03-C",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "C1-CASH",
+          "fields": {
+            "financialEventId": "TEST-RECEIPT-A"
+          }
+        },
+        {
+          "operation": "append",
+          "collection": "commitments",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-03.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-03-1",
+            "id": "TEST-CASH-DUP",
+            "projectId": "P-DEMO-01",
+            "operationId": "OP-01-CASH",
+            "type": "COLLECTION",
+            "dueDay": 32,
+            "amount": 40,
+            "principal": 40,
+            "annualRate": 0.3,
+            "financialEventId": "TEST-RECEIPT-A"
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "TEST-CASH-DUP",
+          "fields": {
+            "amount": 41
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "timingBenefit": null,
+        "ranking": "WAIT_EVIDENCE"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-03-D",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "C1-CASH",
+          "fields": {
+            "financialEventId": "TEST-RECEIPT-A"
+          }
+        },
+        {
+          "operation": "append",
+          "collection": "commitments",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-03.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-03-1",
+            "id": "TEST-CASH-DUP",
+            "projectId": "P-DEMO-01",
+            "operationId": "OP-01-CASH",
+            "type": "COLLECTION",
+            "dueDay": 32,
+            "amount": 40,
+            "principal": 40,
+            "annualRate": 0.3,
+            "financialEventId": "TEST-RECEIPT-A"
+          }
+        },
+        {
+          "operation": "unset",
+          "collection": "commitments",
+          "id": "TEST-CASH-DUP",
+          "fields": [
+            "financialEventId"
+          ]
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "timingBenefit": null,
+        "ranking": "WAIT_EVIDENCE"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

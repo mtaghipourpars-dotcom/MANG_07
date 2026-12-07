@@ -1,0 +1,78 @@
+{
+  "scenarios": [
+    {
+      "id": "KN-S01",
+      "fixture": "DF-08",
+      "requirement": "UVM-11.02",
+      "steps": [
+        "load legacy:LEGACY-S000325-7",
+        "open C-FAT-01 case in qualified scope",
+        "match TOPIC_FAT_NOT_IDENTITY"
+      ],
+      "expected": "candidate with source and condition; no fabricated V3 FK"
+    },
+    {
+      "id": "KN-S02",
+      "fixture": "DF-08",
+      "requirement": "UVM-11.03",
+      "steps": [
+        "ASSESS current C-FAT-01",
+        "review ACCEPTED S-ALTERNATE with rationale/applicationPlan",
+        "review REJECTED S-EXPEDITE with rationale",
+        "APPROVE S-ALTERNATE using allowed independent actor"
+      ],
+      "expected": "only selected option current assessment review frozen; no automatic numerical effect"
+    },
+    {
+      "id": "KN-S03",
+      "fixture": "DF-09",
+      "requirement": "UVM-11.04",
+      "steps": [
+        "observe FAILED delay remains3",
+        "VERIFY accepted actual outcome",
+        "LEARN",
+        "REVIEW_LESSON accepted",
+        "CLOSE",
+        "REOPEN",
+        "reset and restart"
+      ],
+      "expected": "verified lesson survives as live prior episode then reset archive; failed result valid evidence; forecast not mislabeled success"
+    },
+    {
+      "id": "KN-S04",
+      "fixture": "DF-08",
+      "requirement": "UVM-11.03",
+      "steps": [
+        "wrong scope or role",
+        "stale revision",
+        "ACCEPTED without plan",
+        "REJECTED without reason"
+      ],
+      "expected": "403/404/409/400 respectively; domain snapshot hash unchanged"
+    },
+    {
+      "id": "KN-S05",
+      "fixture": "DF-09",
+      "requirement": "UVM-11.05",
+      "steps": [
+        "repeat same resource failure in subsequent case",
+        "record newly verified outcome linked to previous reviews"
+      ],
+      "expected": "reuse count known; recurrence reduction and causal financial attribution null without comparable evidence"
+    },
+    {
+      "id": "KN-S06",
+      "fixture": "DF-08",
+      "requirement": "UVM-11.06",
+      "steps": [
+        "accept archived verified lesson",
+        "approve option",
+        "execute corresponding plan",
+        "observe plan evidence tied to frozen review",
+        "independent verify application and outcome",
+        "refresh forecast/performance; learn new lesson linked to prior review"
+      ],
+      "expected": "plan review identity and evidence reachable both ways; forecast recalculated from actual witnesses only; implementation required for structured plan proof"
+    }
+  ]
+}

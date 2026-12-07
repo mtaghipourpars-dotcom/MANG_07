@@ -1,0 +1,824 @@
+{
+  "schemaVersion": "1.0",
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "stage": "DESIGN_ONLY",
+  "testExecution": "NOT_RUN",
+  "note": "Independent algebraic expectations from cited educational seed and document-derived examples. Portfolio counts historically sourced, not independently rerun in this design stage. For isolated mathematical micro-fixtures explicit input fields are design vectors, not claimed persisted rows.",
+  "oracles": [
+    {
+      "id": "EO-01",
+      "title": "P-DEMO-01 common-baseline performance",
+      "lifecycleIds": [
+        "LC-01"
+      ],
+      "qaIds": [
+        "QA-02"
+      ],
+      "fixtureRefs": [
+        "seed:P-DEMO-01"
+      ],
+      "inputs": {
+        "bac": 100,
+        "pv": 80,
+        "ev": 80,
+        "ac": 95,
+        "pp": 80
+      },
+      "expected": {
+        "cpi": 0.8421052631578947,
+        "spi": 1,
+        "evp": 80,
+        "cp": 95,
+        "cv": -15,
+        "sv": 0,
+        "etc": 23.75,
+        "eac": 118.75,
+        "vac": -18.75,
+        "tcpi": 4
+      },
+      "negative": {
+        "ac0": "CPI null",
+        "pv0": "SPI null",
+        "bac0": "EVP/CP null"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-02",
+      "title": "Independent physical/cost weights",
+      "lifecycleIds": [
+        "LC-01",
+        "LC-02"
+      ],
+      "qaIds": [
+        "QA-02"
+      ],
+      "fixtureRefs": [
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "plannedQty": [
+          100,
+          100
+        ],
+        "weight": [
+          80,
+          20
+        ],
+        "actualQty": [
+          100,
+          0
+        ],
+        "budget": [
+          30,
+          70
+        ],
+        "plan": [
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "pp": 80,
+        "ev": 30,
+        "pv": 30,
+        "evp": 30
+      },
+      "negative": {
+        "physicalDen0": "PP null",
+        "bacMismatch": "EV/PV null even PP known"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-03",
+      "title": "Discrete earned methods",
+      "lifecycleIds": [
+        "LC-03",
+        "LC-04"
+      ],
+      "qaIds": [
+        "QA-02"
+      ],
+      "fixtureRefs": [
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "actualFraction": 0.4,
+        "budget": 20,
+        "methods": [
+          "PERCENT",
+          "0/100",
+          "50/50"
+        ]
+      },
+      "expected": {
+        "earned": [
+          0.4,
+          0,
+          0.5
+        ],
+        "ev": [
+          8,
+          0,
+          10
+        ]
+      },
+      "negative": {
+        "unknownMethod": "EV null"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-04",
+      "title": "Reversal and cutoff",
+      "lifecycleIds": [
+        "LC-04"
+      ],
+      "qaIds": [
+        "QA-03"
+      ],
+      "fixtureRefs": [
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "original": 80,
+        "reversalMagnitude": 20,
+        "future": 10,
+        "duplicateOriginal": 80
+      },
+      "expected": {
+        "net": 60
+      },
+      "negative": {
+        "excessReversal": 81,
+        "result": "unknown or rejected before commit"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-05",
+      "title": "Cost internal transfer and period net",
+      "lifecycleIds": [
+        "LC-04"
+      ],
+      "qaIds": [
+        "QA-03"
+      ],
+      "fixtureRefs": [
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "original": 95,
+        "matchedInternal": 95,
+        "verifiedAdded": 2
+      },
+      "expected": {
+        "ac": 97
+      },
+      "negative": {
+        "unmatchedInternal": "AC null",
+        "currencyMismatch": "AC null"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-06",
+      "title": "Invalid observation posting",
+      "lifecycleIds": [
+        "LC-20"
+      ],
+      "qaIds": [
+        "QA-03"
+      ],
+      "fixtureRefs": [
+        "DF-07"
+      ],
+      "inputs": {
+        "postingAmount": 2,
+        "wrongOrder": true,
+        "baselineAC": 95
+      },
+      "expected": {
+        "write": "REJECTED",
+        "ac": 95,
+        "revisionChange": 0
+      },
+      "negative": {
+        "unverified": "no actual effect",
+        "duplicate": "idempotent or conflict; cannot inflate AC"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-07",
+      "title": "Independent VERIFY updates performance",
+      "lifecycleIds": [
+        "LC-18"
+      ],
+      "qaIds": [
+        "QA-03"
+      ],
+      "fixtureRefs": [
+        "DF-07"
+      ],
+      "inputs": {
+        "beforeAC": 95,
+        "afterAC": 97,
+        "beforeEV": 80,
+        "afterEV": 85,
+        "bac": 100,
+        "pv": 80
+      },
+      "expected": {
+        "pp": 85,
+        "cpi": 0.8762886597938144,
+        "spi": 1.0625,
+        "cp": 97,
+        "evp": 85,
+        "cv": -12,
+        "sv": 5,
+        "etc": 17.11764705882353,
+        "eac": 114.11764705882354,
+        "vac": -14.117647058823529,
+        "tcpi": 5
+      },
+      "negative": {
+        "selfVerify": "REJECTED",
+        "rejectedObservation": "AC95 EV80"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-08",
+      "title": "FAT issue forecast and alternate",
+      "lifecycleIds": [
+        "LC-05",
+        "LC-18"
+      ],
+      "qaIds": [
+        "QA-06"
+      ],
+      "fixtureRefs": [
+        "seed:I-FAT-01"
+      ],
+      "inputs": {
+        "baseline": [
+          20,
+          24,
+          28,
+          32
+        ],
+        "delay": 3,
+        "recovery": 2
+      },
+      "expected": {
+        "without": [
+          23,
+          27,
+          31,
+          35
+        ],
+        "withAction": [
+          21,
+          25,
+          29,
+          33
+        ],
+        "remainingDelay": 1
+      },
+      "negative": {
+        "unconfirmed": "no delay/option evaluation"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-09",
+      "title": "Local grouped delay",
+      "lifecycleIds": [
+        "LC-28",
+        "LC-29"
+      ],
+      "qaIds": [
+        "QA-07"
+      ],
+      "fixtureRefs": [
+        "DF-01",
+        "DF-02"
+      ],
+      "inputs": {
+        "residuals": [
+          3,
+          2
+        ]
+      },
+      "expected": {
+        "sameGroup": 3,
+        "independent": 5,
+        "mixed": null,
+        "DF01Residual": 7
+      },
+      "negative": {
+        "missingValue": "unknown"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-10",
+      "title": "Topdown commitment and donor",
+      "lifecycleIds": [
+        "LC-06",
+        "LC-07",
+        "LC-09"
+      ],
+      "qaIds": [
+        "QA-04",
+        "QA-06"
+      ],
+      "fixtureRefs": [
+        "seed:C-TOPDOWN-01",
+        "seed:C2-DEL"
+      ],
+      "inputs": {
+        "due": 42,
+        "baseline": 43,
+        "confirmedDelay": 2,
+        "donorDue": 24,
+        "donorDelay": 1
+      },
+      "expected": {
+        "beforeConfirm": 43,
+        "afterConfirm": 45,
+        "late": 3,
+        "donorLate": 1,
+        "donorGate": "BLOCKED_DONOR"
+      },
+      "negative": {},
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-11",
+      "title": "Cross-operation shared outage interval",
+      "lifecycleIds": [
+        "LC-28",
+        "LC-29"
+      ],
+      "qaIds": [
+        "QA-23"
+      ],
+      "fixtureRefs": [
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "serialOps": [
+          {
+            "duration": 4,
+            "uses": "R"
+          },
+          {
+            "duration": 2,
+            "uses": "R"
+          }
+        ],
+        "resourceOutage": [
+          2,
+          5
+        ],
+        "policy": "NONPREEMPTIVE"
+      },
+      "expected": {
+        "baselineFinish": [
+          4,
+          6
+        ],
+        "forecastStarts": [
+          5,
+          9
+        ],
+        "forecastFinish": [
+          9,
+          11
+        ],
+        "finalDelay": 5
+      },
+      "negative": {
+        "duplicateIssueCalendar": "reject overlapping representation",
+        "unknownEnd": "null forecast and downstream null"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-12",
+      "title": "DAG and missing duration",
+      "lifecycleIds": [
+        "LC-03",
+        "LC-29"
+      ],
+      "qaIds": [
+        "QA-23"
+      ],
+      "fixtureRefs": [
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "predecessors": [
+          4,
+          null
+        ],
+        "duration": 2,
+        "due": 9
+      },
+      "expected": {
+        "finish": null,
+        "late": null,
+        "status": "UNKNOWN"
+      },
+      "negative": {
+        "cycle": "INVALID_GRAPH"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-13",
+      "title": "Qualified and donor gate",
+      "lifecycleIds": [
+        "LC-09",
+        "LC-10",
+        "LC-35"
+      ],
+      "qaIds": [
+        "QA-06"
+      ],
+      "fixtureRefs": [
+        "seed:S-TRANSFER"
+      ],
+      "inputs": {
+        "donorDue": 24,
+        "before": 24,
+        "after": 25
+      },
+      "expected": {
+        "status": "BLOCKED",
+        "code": "BLOCKED_DONOR",
+        "lateIncrease": 1
+      },
+      "negative": {
+        "qualityFalse": "BLOCKED_QUALITY",
+        "qualityNull": "WAIT_EVIDENCE"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-14",
+      "title": "Capacity/time expiry/adjacency",
+      "lifecycleIds": [
+        "LC-17",
+        "LC-34"
+      ],
+      "qaIds": [
+        "QA-06",
+        "QA-14"
+      ],
+      "fixtureRefs": [
+        "DF-04",
+        "DF-06"
+      ],
+      "inputs": {
+        "capacity": 1,
+        "first": [
+          20,
+          21
+        ],
+        "secondOverlap": [
+          20.5,
+          22
+        ],
+        "secondAdjacent": [
+          21,
+          22
+        ],
+        "quantity": 1,
+        "expiresAt": "2026-12-05T09:00:00Z"
+      },
+      "expected": {
+        "overlap": "BLOCKED_CAPACITY",
+        "adjacent": "FEASIBLE",
+        "expiryAtEquality": "FEASIBLE",
+        "clockAbsent": "WAIT_EVIDENCE"
+      },
+      "negative": {
+        "wrongUnit": "UNIT_MISMATCH",
+        "invalidInterval": "INVALID_WINDOW"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-15",
+      "title": "Shared consumable and funding cap",
+      "lifecycleIds": [
+        "LC-33",
+        "LC-34"
+      ],
+      "qaIds": [
+        "QA-14"
+      ],
+      "fixtureRefs": [
+        "DF-05"
+      ],
+      "inputs": {
+        "available": 3,
+        "requests": [
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "sharedTotal": 4,
+        "blocked": true
+      },
+      "negative": {
+        "fundingNull": "WAIT_EVIDENCE",
+        "fundingZero": "no positive-cost intervention"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-16",
+      "title": "Alternate option economics",
+      "lifecycleIds": [
+        "LC-09",
+        "LC-31"
+      ],
+      "qaIds": [
+        "QA-06",
+        "QA-09"
+      ],
+      "fixtureRefs": [
+        "seed:S-ALTERNATE"
+      ],
+      "inputs": {
+        "ac": 95,
+        "etc0": 24,
+        "etc1": 19,
+        "solutionCost": 2,
+        "costIncluded": false,
+        "principal": 40,
+        "annualRate": 0.3,
+        "recovery": 2
+      },
+      "expected": {
+        "eac0": 119,
+        "eac1": 116,
+        "costBenefit": 3,
+        "timingBenefit": 0.06575342465753424,
+        "netValue": 3.0657534246575344
+      },
+      "negative": {
+        "costIncludedTrue": "EAC1=114 if evidence supports already included",
+        "missingETC": "costBenefit and net null"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-17",
+      "title": "One receipt, distinct prerequisites",
+      "lifecycleIds": [
+        "LC-31"
+      ],
+      "qaIds": [
+        "QA-09"
+      ],
+      "fixtureRefs": [
+        "DF-03",
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "principal": 40,
+        "annualRate": 0.3,
+        "before": [
+          35,
+          32
+        ],
+        "after": [
+          33,
+          31
+        ],
+        "financialEventId": "TEST-RECEIPT-A"
+      },
+      "expected": {
+        "beforeEvent": 35,
+        "afterEvent": 33,
+        "recoveredDays": 2,
+        "timingBenefit": 0.06575342465753424
+      },
+      "negative": {
+        "differentRate": "UNKNOWN",
+        "differentCurrency": "UNKNOWN",
+        "eventIdMissingMultiple": "UNKNOWN"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-18",
+      "title": "Negative or unknown timing benefit",
+      "lifecycleIds": [
+        "LC-31",
+        "LC-19"
+      ],
+      "qaIds": [
+        "QA-09"
+      ],
+      "fixtureRefs": [
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "principal": 40,
+        "annualRate": 0.3,
+        "recoveredDays": -1,
+        "costBenefit": 0
+      },
+      "expected": {
+        "timingBenefit": -0.03287671232876712,
+        "netValue": -0.03287671232876712
+      },
+      "negative": {
+        "noCashScope": "null unless verified not-applicable",
+        "unchangedEvent": "known zero",
+        "unknownDate": "null",
+        "actualCash": "not benefit"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-19",
+      "title": "Thresholds, alerts and routing",
+      "lifecycleIds": [
+        "LC-11",
+        "LC-12"
+      ],
+      "qaIds": [
+        "QA-20"
+      ],
+      "fixtureRefs": [
+        "isolated mathematical micro-fixture"
+      ],
+      "inputs": {
+        "cpi": 0.9,
+        "cv": -1,
+        "late": 0,
+        "impact": 2,
+        "tolerance": 4,
+        "scoreComponents": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "scopeUnits": [
+          "QUALITY"
+        ]
+      },
+      "expected": {
+        "cpiAlert": false,
+        "cvAlert": true,
+        "commitmentAlert": false,
+        "normalizedImpact": 5,
+        "severityScore": 4,
+        "severityProposal": 2,
+        "authorityLevel": 1
+      },
+      "negative": {
+        "score7_5": "severity proposal L3; authority independently determined",
+        "missingComponent": "WAIT_EVIDENCE",
+        "twoUnits": "at least L2"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-20",
+      "title": "Portfolio golden bounded search",
+      "lifecycleIds": [
+        "LC-32",
+        "LC-33",
+        "LC-35",
+        "LC-36"
+      ],
+      "qaIds": [
+        "QA-13",
+        "QA-14"
+      ],
+      "fixtureRefs": [
+        "seed:C-FAT-01",
+        "seed:CASE-P-1405",
+        "DF-04",
+        "DF-05",
+        "DF-10",
+        "DF-11"
+      ],
+      "inputs": {
+        "cases": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "budget": 10,
+        "optionsPerCase": [
+          3,
+          3
+        ],
+        "componentCosts": [
+          3,
+          3
+        ],
+        "receiptEvents": [
+          {
+            "principal": 40,
+            "annualRate": 0.3,
+            "recovery": 2
+          },
+          {
+            "principal": 40,
+            "annualRate": 0.3,
+            "recovery": 2
+          }
+        ]
+      },
+      "expected": {
+        "totalCombinations": 16,
+        "feasible": 6,
+        "blocked": 7,
+        "waitEvidence": 3,
+        "solutionCost": 4,
+        "netValue": 6.131506849315069,
+        "selected": [
+          "S-ALTERNATE",
+          "S-P-1405-LOCAL"
+        ],
+        "noActionNet": 0
+      },
+      "negative": {
+        "maxCombinations1": "SEARCH_LIMIT_REACHED",
+        "sameProjectETC": "BLOCKED",
+        "negativeNet": "NO_ACTION_PREFERRED"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    },
+    {
+      "id": "EO-21",
+      "title": "Outcome effectiveness and knowledge boundary",
+      "lifecycleIds": [
+        "LC-19",
+        "LC-24",
+        "LC-26"
+      ],
+      "qaIds": [
+        "QA-10",
+        "QA-11",
+        "QA-22"
+      ],
+      "fixtureRefs": [
+        "DF-08",
+        "DF-09"
+      ],
+      "inputs": {
+        "approvedRecovery": 2,
+        "verifiedRecovery": 2,
+        "acceptedFrozenDistinctReviewIds": 1,
+        "comparatorEvidence": null
+      },
+      "expected": {
+        "effectiveness": 1,
+        "reuseCount": 1,
+        "valueAttributedToLesson": null,
+        "recurrenceReduction": null
+      },
+      "negative": {
+        "zeroApprovedRecovery": "effectiveness null",
+        "verifiedRecovery0": "effectiveness 0; valid lesson",
+        "noIndependentComparator": "attribution null"
+      },
+      "status": "DESIGN_ORACLE_NOT_RUN",
+      "data_class": "DEMO_SYNTHETIC"
+    }
+  ]
+}

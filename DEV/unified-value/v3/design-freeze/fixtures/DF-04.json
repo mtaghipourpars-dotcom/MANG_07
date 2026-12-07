@@ -1,0 +1,146 @@
+{
+  "fixture_id": "DF-04",
+  "version": 1,
+  "title": "تعارض بازه و سبد",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "unit/uvm-v3-portfolio-optimizer.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-04-A",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-P-1405-LOCAL",
+          "fields": {
+            "resourceId": "R-FAT-ALT",
+            "start": 20,
+            "end": 21,
+            "quantity": 1,
+            "unit": "SLOT"
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "individual": "FEASIBLE",
+        "combined": "BLOCKED_CAPACITY",
+        "recommended": [
+          "S-EXPEDITE",
+          "S-P-1405-LOCAL"
+        ]
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-04-B",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-P-1405-LOCAL",
+          "fields": {
+            "resourceId": "R-FAT-ALT",
+            "start": 20,
+            "end": 21,
+            "quantity": 1,
+            "unit": "SLOT"
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-P-1405-LOCAL",
+          "fields": {
+            "start": 21,
+            "end": 22
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "combined": "FEASIBLE",
+        "recommended": [
+          "S-ALTERNATE",
+          "S-P-1405-LOCAL"
+        ]
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-04-C",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-ALTERNATE",
+          "fields": {
+            "reservations": [
+              {
+                "resourceId": "R-CASH",
+                "quantity": 12,
+                "unit": "M_TOMAN"
+              },
+              {
+                "resourceId": "R-COPPER",
+                "quantity": 60,
+                "unit": "KG"
+              }
+            ]
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-P-1405-LOCAL",
+          "fields": {
+            "reservations": [
+              {
+                "resourceId": "R-CASH",
+                "quantity": 12,
+                "unit": "M_TOMAN"
+              },
+              {
+                "resourceId": "R-COPPER",
+                "quantity": 60,
+                "unit": "KG"
+              }
+            ]
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "combined": "BLOCKED_STOCK"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

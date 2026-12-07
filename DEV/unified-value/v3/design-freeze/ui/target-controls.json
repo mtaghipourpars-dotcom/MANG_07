@@ -1,0 +1,312 @@
+{
+  "status": "PROPOSED_DESIGN_REQUIRES_CONTRACT_RECONCILIATION",
+  "items": [
+    {
+      "id": "uiContextStatus",
+      "selector": "#uiContextStatus",
+      "route": "all",
+      "labelFa": "وضعیت داده و نسخه",
+      "labelEn": "Data and revision status",
+      "type": "read badge",
+      "requirementIds": [
+        "UVM-12.01",
+        "UVM-14.02"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "session + all scoped reads",
+      "behavior": "scope/revision/asOf/status; purge previous role immediately",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-06",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "cycleLearningMetrics",
+      "selector": "#cycleLearningMetrics",
+      "route": "#overview",
+      "labelFa": "سابقه و کاربرد دانش",
+      "labelEn": "Knowledge history and reuse",
+      "type": "read metrics",
+      "requirementIds": [
+        "UVM-11.05",
+        "UVM-11.06"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/knowledge and scoped case reviews; A4 KPI contract",
+      "behavior": "liveVerified, historical topical count, reset archived verified, reviewCount, accepted in approval, verified applications, attributableValue nullable separate",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-08",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "performanceBasis",
+      "selector": "#performanceBasis",
+      "route": "#overview",
+      "labelFa": "مبنای محاسبه و پوشش",
+      "labelEn": "Calculation basis and coverage",
+      "type": "read provenance",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-05.01"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/performance and A3 aggregate contract",
+      "behavior": "projectId, asOf, baselineId, revision, currency, known/total; no client recomputation",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-01",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "alertEvidence",
+      "selector": "#alertEvidence",
+      "route": "#overview",
+      "labelFa": "منشأ هشدار و قاعده",
+      "labelEn": "Alert source and rule",
+      "type": "read table",
+      "requirementIds": [
+        "UVM-07.02",
+        "UVM-07.03"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/alerts",
+      "behavior": "type, policy version, threshold, observed, source evidence, missing reason; action starts investigation only authorized",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-13",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "forecastVersionTable",
+      "selector": "#forecastVersionTable",
+      "route": "#portfolio",
+      "labelFa": "تاریخچه پیش‌بینی",
+      "labelEn": "Forecast versions",
+      "type": "read table",
+      "requirementIds": [
+        "UVM-09.01"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/forecast/:projectId",
+      "behavior": "version, model, timestamp, basis, original/reconstructed, forecast dates and economic values; selected row evidence; clear on context change",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-09",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "confirmationEvidence",
+      "selector": "#confirmationEvidence",
+      "route": "#portfolio",
+      "labelFa": "تأییدیه‌های عملیات",
+      "labelEn": "Operation confirmations",
+      "type": "read table",
+      "requirementIds": [
+        "UVM-03.01",
+        "UVM-14.01"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/snapshot",
+      "behavior": "projectId, operationId, source confirmation ID/date/class/status/weight contribution, scope, period; no data changes",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-01",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "optimizerRunBasis",
+      "selector": "#optimizerRunBasis",
+      "route": "#portfolio",
+      "labelFa": "مبنای شبیه‌سازی سبد",
+      "labelEn": "Portfolio simulation basis",
+      "type": "read-only metrics/table",
+      "requirementIds": [
+        "UVM-13.04",
+        "UVM-13.05"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "POST /api/portfolio/optimize",
+      "behavior": "revision, decision horizon, budget, status, evaluated/feasible/blocked/unknown, truncated/exhaustive, choices/donor/gates; clear results if input changes; no automatic reservation",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-07",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "ownerCommitmentHorizon",
+      "selector": "#ownerCommitmentHorizon",
+      "route": "#workspace",
+      "labelFa": "تعهدات نزدیک",
+      "labelEn": "Upcoming commitments",
+      "type": "read table",
+      "requirementIds": [
+        "UVM-20.01",
+        "UVM-14.02"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/graph + A2 time basis",
+      "behavior": "scope Owner; show due/forecast/status; 24/72 hour grouping only from validated calendar mapping, else relative days/unknown",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-03",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "commandEligibility",
+      "selector": "#commandEligibility",
+      "route": "#case",
+      "labelFa": "اقدام و علت محدودیت",
+      "labelEn": "Action eligibility and reason",
+      "type": "read table",
+      "requirementIds": [
+        "UVM-12.01",
+        "UVM-19.02"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "A1/A4 read eligibility contract (target newer response; not present API)",
+      "behavior": "server lists eligible/not eligible actions with safe reasons and server clock, revision; local role map advisory only",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-10",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "choiceComparisonBasis",
+      "selector": "#choiceComparisonBasis",
+      "route": "#case",
+      "labelFa": "مقایسه اقتصادی عدم اقدام و گزینه",
+      "labelEn": "No-action versus economic option",
+      "type": "read table",
+      "requirementIds": [
+        "UVM-18.01",
+        "UVM-18.02",
+        "UVM-13.01"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/options/:id + A3 oracle",
+      "behavior": "separate no-action baseline row, predicted EAC/cost/timing/net, hard gate, unknown component, donor restricted detail; same basis",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-07",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "executionSubstate",
+      "selector": "#executionSubstate",
+      "route": "#case",
+      "labelFa": "نتیجه اجرای مصوبه",
+      "labelEn": "Approved execution outcome",
+      "type": "typed form",
+      "requirementIds": [
+        "UVM-09.03"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "A4 state contract; POST /api/command action defined by A4",
+      "behavior": "partial/failed/cancelled/superseded only per declared transition and role; reason/evidence required; show released reservation, historical decision immutable",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-09",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "observedConfirmation",
+      "selector": "#observedConfirmation",
+      "route": "#case",
+      "labelFa": "تأییدیه مشاهده‌شده",
+      "labelEn": "Observed confirmation",
+      "type": "typed form",
+      "requirementIds": [
+        "UVM-09.02"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "A4 command OBSERVE contract and A2 evidence schema",
+      "behavior": "operation/source ID, observed time, quantity/progress, evidence; only schema-approved fields; submitted as unverified until independent VERIFY",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-12",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "decisionHistoryTable",
+      "selector": "#decisionHistoryTable",
+      "route": "#case",
+      "labelFa": "سابقه تصمیم و نتیجه",
+      "labelEn": "Decision and outcome history",
+      "type": "read table",
+      "requirementIds": [
+        "UVM-09.01",
+        "UVM-12.03"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/trace/:id",
+      "behavior": "decision revision, selected option, forecast, observation, actual verified status, residual risk, audit link; distinct rows immutable",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-09",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    },
+    {
+      "id": "knowledgeApplicationTrace",
+      "selector": "#knowledgeApplicationTrace",
+      "route": "#knowledge",
+      "labelFa": "زنجیره کاربرد مجدد دانش",
+      "labelEn": "Knowledge reuse trace",
+      "type": "read table",
+      "requirementIds": [
+        "UVM-11.03",
+        "UVM-11.05",
+        "UVM-11.06"
+      ],
+      "source": "preimplementation/ARCHITECTURE-TARGET.md §D,E; UI gap report",
+      "apiBinding": "GET /api/knowledge/case/:id and A4 learning contract",
+      "behavior": "lesson key/version/topic, new case and option, verdict/rationale/plan, approval revision, verified observation, comparator and causal value null; scope projection",
+      "validation": "per upstream contract; no client inference, unknown explicitly visible; reject unauthorized/stale mutation",
+      "feedback": "loading/ready/empty/error/unknown/stale/denied",
+      "permissions": "server scope and actor; portfolio optimizer executive only; owner horizon Owner; actions per state guard",
+      "accessibility": "aria-live status, keyboard and visible bilingual labels, local table scroll",
+      "acceptance": "UI-08",
+      "status": "TARGET_NOT_IMPLEMENTED",
+      "dependency": "Use named A1/A2/A3/A4 contract fields after coordinator integration; do not guess missing endpoint or field."
+    }
+  ]
+}

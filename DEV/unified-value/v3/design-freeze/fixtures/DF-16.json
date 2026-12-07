@@ -1,0 +1,95 @@
+{
+  "fixture_id": "DF-16",
+  "version": 1,
+  "title": "تفویض و ساعت UTC",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "unit/uvm-v3-governance.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-16-A",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "resources",
+          "id": "R-FAT",
+          "fields": {
+            "owner": "PRODUCTION"
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "nowUtc": "2026-12-06T08:00:00Z",
+        "due": "2026-12-06T09:00:00Z",
+        "later": "2026-12-06T10:00:00Z",
+        "target": "DEMO-PRODUCTION-ASSESSOR",
+        "successor": "DEMO-PRODUCTION-ASSESSOR-SUCCESSOR"
+      },
+      "expected": {
+        "steps": [
+          "PENDING",
+          "ACKNOWLEDGED",
+          "TIMED_OUT",
+          "SUCCESSOR_PENDING",
+          "ACKNOWLEDGED",
+          "REVOKED"
+        ],
+        "atExactDueActive": false
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "OWNER",
+          "action": "DELEGATE",
+          "fields": {
+            "actorId": "DEMO-PRODUCTION-ASSESSOR",
+            "successorId": "DEMO-PRODUCTION-ASSESSOR-SUCCESSOR",
+            "due": "2026-12-06T09:00:00Z"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "PRODUCTION_ASSESSOR",
+          "action": "ACK_ASSIGNMENT",
+          "fields": {
+            "assignmentIdBinding": "lastAssignmentId"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "TIMEOUT_ASSIGNMENT",
+          "fields": {
+            "assignmentIdBinding": "lastAssignmentId",
+            "clockBinding": "later"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "PRODUCTION_ASSESSOR_SUCCESSOR",
+          "action": "ACK_ASSIGNMENT",
+          "fields": {
+            "assignmentIdBinding": "successorAssignmentId",
+            "clockBinding": "later"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "REVOKE_ASSIGNMENT",
+          "fields": {
+            "assignmentIdBinding": "successorAssignmentId",
+            "clockBinding": "later"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

@@ -1,0 +1,105 @@
+{
+  "fixture_id": "DF-25",
+  "version": 1,
+  "title": "میکروفیکسچر تقویم مشترک و رخداد وصول با پیش‌نیاز ناهمزمان",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "design-freeze/engines/calculation-oracles.json EO-11 and EO-17"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-25-A",
+      "mutations": [],
+      "inputs": {
+        "microGraph": {
+          "resource": {
+            "id": "TEST-R",
+            "type": "MACHINE",
+            "unit": "SLOT",
+            "capacity": 1
+          },
+          "operations": [
+            {
+              "id": "TEST-O1",
+              "duration": 4,
+              "resourceIds": [
+                "TEST-R"
+              ]
+            },
+            {
+              "id": "TEST-O2",
+              "duration": 2,
+              "resourceIds": [
+                "TEST-R"
+              ]
+            }
+          ],
+          "dependencies": [
+            {
+              "from": "TEST-O1",
+              "to": "TEST-O2"
+            }
+          ],
+          "unavailability": [
+            {
+              "resourceId": "TEST-R",
+              "start": 2,
+              "end": 5
+            }
+          ],
+          "nonpreemptive": true
+        }
+      },
+      "expected": {
+        "baselineFinish": [
+          4,
+          6
+        ],
+        "forecastFinish": [
+          9,
+          11
+        ]
+      },
+      "kind": "MICRO_ENGINE_VECTOR",
+      "steps": [],
+      "runtimeStatus": "TARGET_ONLY_NOT_RUN"
+    },
+    {
+      "variant_id": "DF-25-B",
+      "mutations": [],
+      "inputs": {
+        "collectionEvent": {
+          "financialEventId": "TEST-MULTI-PREREQ",
+          "amount": 40,
+          "annualRate": 0.3,
+          "currency": "M_TOMAN",
+          "prerequisites": [
+            {
+              "commitmentId": "TEST-C1",
+              "beforeDay": 35,
+              "afterDay": 33
+            },
+            {
+              "commitmentId": "TEST-C2",
+              "beforeDay": 32,
+              "afterDay": 31
+            }
+          ]
+        }
+      },
+      "expected": {
+        "beforeDay": 35,
+        "afterDay": 33,
+        "recoveredDays": 2,
+        "timingBenefit": 0.06575342465753424
+      },
+      "kind": "MICRO_ENGINE_VECTOR",
+      "steps": [],
+      "runtimeStatus": "TARGET_ONLY_NOT_RUN"
+    }
+  ],
+  "status": "DESIGN_TARGET_NOT_IMPLEMENTED"
+}

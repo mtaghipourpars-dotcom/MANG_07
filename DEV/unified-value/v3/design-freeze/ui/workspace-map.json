@@ -1,0 +1,137 @@
+{
+  "workspaces": [
+    {
+      "role": "EXPERT",
+      "workspace": "Expert",
+      "level": 1,
+      "cartable": "Operations",
+      "personas": [
+        "EXPERT"
+      ],
+      "commandCandidates": [
+        "ACK_ASSIGNMENT",
+        "CREATE_CASE",
+        "REGISTER_ISSUE",
+        "REPORT",
+        "ADD_SOLUTION",
+        "EXECUTE",
+        "OBSERVE",
+        "LEARN"
+      ],
+      "route": "#workspace",
+      "authority": "server session and case scope; action/state/revision/guard additionally enforced, not client role flags",
+      "source": "server/uvm-v3/access.mjs:9-14"
+    },
+    {
+      "role": "OWNER",
+      "workspace": "Owner",
+      "level": 2,
+      "cartable": "Management",
+      "personas": [
+        "OWNER",
+        "QUALITY_OWNER_SUCCESSOR"
+      ],
+      "commandCandidates": [
+        "DELEGATE",
+        "ACK_ASSIGNMENT",
+        "REVOKE_ASSIGNMENT",
+        "TIMEOUT_ASSIGNMENT",
+        "TIMEOUT_ESCALATION",
+        "CREATE_CASE",
+        "REGISTER_ISSUE",
+        "OPEN_COMMITMENT",
+        "REPORT",
+        "SCOPE",
+        "ADD_SOLUTION",
+        "ADDITIONAL_INFO",
+        "ESCALATE",
+        "ACK",
+        "APPROVE",
+        "DECLINE",
+        "RESERVE",
+        "EXECUTE",
+        "OBSERVE",
+        "VERIFY",
+        "LEARN",
+        "REVIEW_LESSON",
+        "CLOSE",
+        "REOPEN"
+      ],
+      "route": "#workspace",
+      "authority": "server session and case scope; action/state/revision/guard additionally enforced, not client role flags",
+      "source": "server/uvm-v3/access.mjs:9-14"
+    },
+    {
+      "role": "ASSESSOR",
+      "workspace": "Assessor",
+      "level": 2,
+      "cartable": "Management",
+      "personas": [
+        "ASSESSOR",
+        "FINANCE",
+        "PRODUCTION_ASSESSOR",
+        "PRODUCTION_ASSESSOR_SUCCESSOR",
+        "PROCUREMENT_ASSESSOR",
+        "PROCUREMENT_ASSESSOR_SUCCESSOR",
+        "ENGINEERING_ASSESSOR"
+      ],
+      "commandCandidates": [
+        "ACK_ASSIGNMENT",
+        "CREATE_CASE",
+        "REGISTER_ISSUE",
+        "OPEN_COMMITMENT",
+        "REPORT",
+        "SCOPE",
+        "ADD_SOLUTION",
+        "ASSESS",
+        "ADDITIONAL_INFO",
+        "ESCALATE",
+        "ACK",
+        "VERIFY",
+        "REVIEW_LESSON"
+      ],
+      "route": "#workspace",
+      "authority": "server session and case scope; action/state/revision/guard additionally enforced, not client role flags",
+      "source": "server/uvm-v3/access.mjs:9-14"
+    },
+    {
+      "role": "EXECUTIVE",
+      "workspace": "Executive",
+      "level": 3,
+      "cartable": "Executive",
+      "personas": [
+        "EXECUTIVE",
+        "COMMITTEE"
+      ],
+      "commandCandidates": [
+        "DELEGATE",
+        "REVOKE_ASSIGNMENT",
+        "TIMEOUT_ASSIGNMENT",
+        "TIMEOUT_ESCALATION",
+        "CREATE_CASE",
+        "OPEN_COMMITMENT",
+        "ESCALATE",
+        "ACK",
+        "VOTE",
+        "APPROVE",
+        "DECLINE",
+        "VERIFY",
+        "REVIEW_LESSON",
+        "CLOSE",
+        "REOPEN"
+      ],
+      "route": "#workspace",
+      "authority": "server session and case scope; action/state/revision/guard additionally enforced, not client role flags",
+      "source": "server/uvm-v3/access.mjs:9-14"
+    }
+  ],
+  "sharedScreens": [
+    "#overview",
+    "#portfolio",
+    "#case",
+    "#knowledge"
+  ],
+  "roleSwitch": "POST /api/session; invalidate all old state before request; render only next session projection; default #workspace",
+  "identityClass": "DEMO_SYNTHETIC",
+  "source": "server/uvm-v3/access.mjs:9-36, demo/uvm-v3/index.html:18,71-105"
+}

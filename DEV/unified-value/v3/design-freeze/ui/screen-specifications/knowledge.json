@@ -1,0 +1,43 @@
+{
+  "route": "#knowledge",
+  "source": "demo/uvm-v3/index.html",
+  "componentIds": [
+    "page-knowledge",
+    "lessonSearch",
+    "lessonList",
+    "historicalLessons",
+    "resetLessons",
+    "latestEvents"
+  ],
+  "bindings": [
+    {
+      "componentIds": [
+        "lessonSearch",
+        "lessonList",
+        "historicalLessons",
+        "resetLessons",
+        "latestEvents"
+      ],
+      "api": "GET /api/snapshot; /api/knowledge; /api/trace/:id",
+      "permission": "scoped",
+      "behavior": "search title/text/id/applicability; historical archive not FK; reset history distinct; case drilldown only visible"
+    }
+  ],
+  "states": [
+    "loading",
+    "ready",
+    "empty",
+    "error",
+    "unknown",
+    "access_denied",
+    "stale",
+    "submitting",
+    "success"
+  ],
+  "roleScope": "GET /api/workspace + server projection; no local authority",
+  "acceptance": "see ui-acceptance-checklist.json",
+  "status": "DESIGN_ONLY",
+  "targetControls": [
+    "knowledgeApplicationTrace"
+  ]
+}

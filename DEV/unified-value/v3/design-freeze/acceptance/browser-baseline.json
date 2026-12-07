@@ -1,0 +1,83 @@
+{
+  "historical_verdict": "BLOCKED",
+  "source": "DEV/unified-value/v3/cycles/qa/runtime/browser-results.json",
+  "totals": {
+    "PASS": 0,
+    "FAIL": 0,
+    "BLOCKED": 14,
+    "NOT_RUN": 0
+  },
+  "blocker": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     npx playwright install                                 ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+  "existing_tests": [
+    {
+      "test_id": "QA-B01-two-views",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-B02-shared-case-entry",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-B03-full-role-lifecycle",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-B04-shell-theme-locale-mobile",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-B05-empty-loading-error",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-B06-restart-reset",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-B07-quorum-and-blocked-option",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-B08-bottom-up-registration",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-C01-top-down-new-investigation",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-C02-lesson-informs-decision",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-C03-forecast-version-view",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-C04-delegation-and-ack",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-C05-portfolio-recommendation-is-read-only",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    },
+    {
+      "test_id": "QA-C06-three-cycle-feedback",
+      "historical_status": "BLOCKED",
+      "new_status": "NOT_RUN"
+    }
+  ]
+}

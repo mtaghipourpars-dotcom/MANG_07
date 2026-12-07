@@ -1,0 +1,83 @@
+{
+  "route": "#workspace",
+  "source": "demo/uvm-v3/index.html",
+  "componentIds": [
+    "page-workspace",
+    "workspaceTitle",
+    "workspaceSubtitle",
+    "cartable",
+    "caseSearch",
+    "caseState",
+    "inbox",
+    "registerPanel",
+    "issueForm",
+    "newOperation",
+    "newResource",
+    "newTitle",
+    "newDelay",
+    "newEventGroup",
+    "newIssueReason",
+    "newIssue",
+    "visibleCases",
+    "assignmentAckReason",
+    "pendingAssignments"
+  ],
+  "bindings": [
+    {
+      "componentIds": [
+        "workspaceTitle",
+        "workspaceSubtitle",
+        "cartable",
+        "caseSearch",
+        "caseState",
+        "inbox",
+        "visibleCases"
+      ],
+      "api": "GET /api/workspace; /api/snapshot",
+      "permission": "all",
+      "behavior": "filter visible cases; actionable inbox server-authorized; executive level3 decision queue"
+    },
+    {
+      "componentIds": [
+        "registerPanel",
+        "issueForm",
+        "newOperation",
+        "newResource",
+        "newTitle",
+        "newDelay",
+        "newEventGroup",
+        "newIssueReason",
+        "newIssue"
+      ],
+      "api": "POST /api/command REGISTER_ISSUE",
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case"
+    },
+    {
+      "componentIds": [
+        "assignmentAckReason",
+        "pendingAssignments"
+      ],
+      "api": "GET /api/workspace; POST /api/command ACK_ASSIGNMENT",
+      "permission": "invited persona",
+      "behavior": "ack reason required; invitation expires on server; no unauthorized details"
+    }
+  ],
+  "states": [
+    "loading",
+    "ready",
+    "empty",
+    "error",
+    "unknown",
+    "access_denied",
+    "stale",
+    "submitting",
+    "success"
+  ],
+  "roleScope": "GET /api/workspace + server projection; no local authority",
+  "acceptance": "see ui-acceptance-checklist.json",
+  "status": "DESIGN_ONLY",
+  "targetControls": [
+    "ownerCommitmentHorizon"
+  ]
+}

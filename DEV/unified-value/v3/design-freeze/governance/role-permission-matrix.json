@@ -1,0 +1,141 @@
+{
+  "roles": {
+    "EXPERT": {
+      "workspace": "Expert",
+      "level": 1,
+      "cartable": "Operations",
+      "actions": [
+        "ACK_ASSIGNMENT",
+        "ADD_SOLUTION",
+        "CREATE_CASE",
+        "EXECUTE",
+        "LEARN",
+        "OBSERVE",
+        "REGISTER_ISSUE",
+        "REPORT",
+        "REPORT_EXECUTION_OUTCOME",
+        "RESUBMIT_OBSERVATION"
+      ],
+      "scope": "unit and acknowledged unexpired assignment; project scope from owned resources and visible cases"
+    },
+    "OWNER": {
+      "workspace": "Owner",
+      "level": 2,
+      "cartable": "Management",
+      "actions": [
+        "ACK",
+        "ACK_ASSIGNMENT",
+        "ADDITIONAL_INFO",
+        "ADD_SOLUTION",
+        "APPROVE",
+        "CANCEL_APPROVAL",
+        "CLOSE",
+        "CONFIRM_RISK_CAUSE",
+        "CREATE_CASE",
+        "DECLINE",
+        "DELEGATE",
+        "ESCALATE",
+        "EXECUTE",
+        "KNOWLEDGE_REVIEW",
+        "LEARN",
+        "OBSERVE",
+        "OPEN_COMMITMENT",
+        "OPEN_RISK_INVESTIGATION",
+        "REGISTER_ISSUE",
+        "REOPEN",
+        "REPORT",
+        "REPORT_EXECUTION_OUTCOME",
+        "REQUEST_REASSESSMENT",
+        "RESERVE",
+        "RESUBMIT_OBSERVATION",
+        "REVIEW_LESSON",
+        "REVOKE_ASSIGNMENT",
+        "SCOPE",
+        "SUPERSEDE_DECISION",
+        "TIMEOUT_ASSIGNMENT",
+        "TIMEOUT_ESCALATION",
+        "VERIFY"
+      ],
+      "scope": "unit and acknowledged unexpired assignment; project scope from owned resources and visible cases"
+    },
+    "ASSESSOR": {
+      "workspace": "Assessor",
+      "level": 2,
+      "cartable": "Management",
+      "actions": [
+        "ACK",
+        "ACK_ASSIGNMENT",
+        "ADDITIONAL_INFO",
+        "ADD_SOLUTION",
+        "ASSESS",
+        "CONFIRM_RISK_CAUSE",
+        "CREATE_CASE",
+        "ESCALATE",
+        "KNOWLEDGE_REVIEW",
+        "OPEN_COMMITMENT",
+        "OPEN_RISK_INVESTIGATION",
+        "REGISTER_ISSUE",
+        "REPORT",
+        "REQUEST_REASSESSMENT",
+        "REVIEW_LESSON",
+        "SCOPE",
+        "VERIFY"
+      ],
+      "scope": "unit and acknowledged unexpired assignment; project scope from owned resources and visible cases"
+    },
+    "EXECUTIVE": {
+      "workspace": "Executive",
+      "level": 3,
+      "cartable": "Executive",
+      "actions": [
+        "ACK",
+        "APPROVE",
+        "CANCEL_APPROVAL",
+        "CLOSE",
+        "CREATE_CASE",
+        "DECLINE",
+        "DELEGATE",
+        "ESCALATE",
+        "KNOWLEDGE_REVIEW",
+        "OPEN_COMMITMENT",
+        "OPEN_RISK_INVESTIGATION",
+        "REOPEN",
+        "REQUEST_REASSESSMENT",
+        "REVIEW_LESSON",
+        "REVOKE_ASSIGNMENT",
+        "SUPERSEDE_DECISION",
+        "TIMEOUT_ASSIGNMENT",
+        "TIMEOUT_ESCALATION",
+        "VERIFY",
+        "VOTE"
+      ],
+      "scope": "PORTFOLIO"
+    }
+  },
+  "secondary_personas": {
+    "FINANCE": {
+      "role": "ASSESSOR",
+      "unit": "FINANCE",
+      "review": [
+        "cost/provenance/period/actual evidence"
+      ]
+    },
+    "COMMITTEE": {
+      "role": "EXECUTIVE",
+      "unit": "MANAGEMENT",
+      "review": [
+        "L3 vote"
+      ]
+    }
+  },
+  "invariants": [
+    "server actor from session not client payload",
+    "read ACL every endpoint and nested payload",
+    "read access does not imply write; action guard state, authority, scope and revision enforced independently",
+    "global portfolio computation then authorized projection, do not truncate graph before scoring",
+    "cross-scope 404 indistinguishable from missing",
+    "demo identity selection not real enterprise authentication",
+    "scope granted only after unexpired ACK"
+  ],
+  "source": "server/uvm-v3/access.mjs#WORKSPACE_POLICY/getScope/authorizeCommand; server/uvm-v3/http.mjs"
+}

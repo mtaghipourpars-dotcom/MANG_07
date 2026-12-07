@@ -1,0 +1,95 @@
+{
+  "MACHINE": {
+    "behavior": "TIME_CAPACITY",
+    "exampleUnit": "SLOT",
+    "rule": "half-open interval capacity, quality approval",
+    "example": "FAT machine",
+    "actualResources": [
+      "R-FAT",
+      "R-FAT-ALT",
+      "R-WIND",
+      "R-P-THERMAL-MACHINE",
+      "R-P-THERMAL-TEST",
+      "R-P-HYDRO-MACHINE",
+      "R-P-HYDRO-TEST",
+      "R-P-WIND-MACHINE",
+      "R-P-WIND-TEST",
+      "R-P-INDUSTRIAL-MACHINE",
+      "R-P-INDUSTRIAL-TEST",
+      "R-P-MOTOR-MACHINE",
+      "R-P-MOTOR-TEST",
+      "R-P-BUSDUCT-MACHINE",
+      "R-P-BUSDUCT-TEST"
+    ],
+    "unknown": "WAIT_EVIDENCE",
+    "source": "server/uvm-v3/resources.mjs RESOURCE_TYPES"
+  },
+  "MATERIAL": {
+    "behavior": "CONSUMABLE_STOCK",
+    "exampleUnit": "KG",
+    "rule": "total reservations <= available stock",
+    "example": "copper/strategic components",
+    "actualResources": [
+      "R-COPPER",
+      "R-P-THERMAL-MATERIAL",
+      "R-P-HYDRO-MATERIAL",
+      "R-P-WIND-MATERIAL",
+      "R-P-INDUSTRIAL-MATERIAL",
+      "R-P-MOTOR-MATERIAL",
+      "R-P-BUSDUCT-MATERIAL"
+    ],
+    "unknown": "WAIT_EVIDENCE",
+    "source": "server/uvm-v3/resources.mjs RESOURCE_TYPES"
+  },
+  "SKILL": {
+    "behavior": "TIME_CAPACITY",
+    "exampleUnit": "PERSON",
+    "rule": "qualified headcount per interval",
+    "example": "specialist test",
+    "actualResources": [
+      "R-QA",
+      "R-P-THERMAL-SKILL",
+      "R-P-HYDRO-SKILL",
+      "R-P-WIND-SKILL",
+      "R-P-INDUSTRIAL-SKILL",
+      "R-P-MOTOR-SKILL",
+      "R-P-BUSDUCT-SKILL"
+    ],
+    "unknown": "WAIT_EVIDENCE",
+    "source": "server/uvm-v3/resources.mjs RESOURCE_TYPES"
+  },
+  "METHOD": {
+    "behavior": "QUALIFIED_CAPACITY",
+    "exampleUnit": "QUALIFICATION",
+    "rule": "method qualification mandatory",
+    "example": "test method / engineering knowledge",
+    "actualResources": [
+      "R-METHOD",
+      "R-P-THERMAL-METHOD",
+      "R-P-HYDRO-METHOD",
+      "R-P-WIND-METHOD",
+      "R-P-INDUSTRIAL-METHOD",
+      "R-P-MOTOR-METHOD",
+      "R-P-BUSDUCT-METHOD"
+    ],
+    "unknown": "WAIT_EVIDENCE",
+    "source": "server/uvm-v3/resources.mjs RESOURCE_TYPES"
+  },
+  "CASH": {
+    "behavior": "CONSUMABLE_FUNDING",
+    "exampleUnit": "M_TOMAN",
+    "rule": "aggregate commitments <= funding",
+    "example": "funding",
+    "actualResources": [
+      "R-CASH",
+      "R-P-THERMAL-CASH",
+      "R-P-HYDRO-CASH",
+      "R-P-WIND-CASH",
+      "R-P-INDUSTRIAL-CASH",
+      "R-P-MOTOR-CASH",
+      "R-P-BUSDUCT-CASH"
+    ],
+    "unknown": "WAIT_EVIDENCE",
+    "source": "server/uvm-v3/resources.mjs RESOURCE_TYPES"
+  }
+}

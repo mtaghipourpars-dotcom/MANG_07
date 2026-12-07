@@ -1,0 +1,8 @@
+# ADR-002 — قواعد ادغام نهایی (طراحی هدف)
+- مرجع رفتار موجود code و تست همان SHA، مرجع الزام منشور و task-board و تغییرهای مصوب. طراحی هدف در این بسته بر پیش‌نویس قبلی مقدم است؛ هیچ تغییری در اجرا اعمال نشده است.
+- یک revision خوانش، asOf و baseline: هر response V3 scoped باید revision خوانده‌شده را به شکل metadata قراردادی برگرداند؛ UI هنگام تغییر session ابتدا همه داده و token قبلی را پاک کند، request generation تغییر کند، پاسخ دیررس discarded؛ مجموعه کارت‌های مقایسه‌ای تنها وقتی هم‌نسخه‌اند نمایش داده شوند. در اختلاف revision، refresh همه خوانش‌ها؛ عملیات با expectedRevision الزامی و تعارض 409 بدون mutation. backward-compatible alias جدا؛ guard سرور پیش از commit. Schema کامل همه پاسخ‌ها هنوز باید تکمیل شود.
+- دریافت وجه: financialEventId مشترک، تمام prerequisites در گراف، آخرین finish قبل و بعد، اصل و نرخ و ارز سازگار. پس از محاسبه دامنه نمایش scope شود؛ یک اثر مشترک فقط یک بار. missing/conflicting metadata = UNKNOWN. مصوبه هزینه و رزرو، actual نیست. posting تاییدشده فقط با order/WBS/project، period/currency و lineage معتبر و control مستقل. 
+- سناریوی pending observation هزینه رسمی را تغییر نمی‌دهد؛ سند نامعتبر واردشده در ledger ممکن است AC را UNKNOWN و partialAc را جدا کند؛ تست هر دو لازم.
+- پنج انتقال هدف A4 هنوز اجرا نشده‌اند. guard های هدف و error oracle در workflow مقدم بر UI proposed controls؛ اختلاف envelope/schema باید در contract registry حل شود. 
+- دانش تاریخی منشأ جدا، هیچ FK ساختگی؛ پذیرش با دلیل و برنامه، freeze decision، outcome independent؛ انتساب علی ارزش یا نرخ کاهش تکرار بدون cohort معتبر null.
+- ثبت fixture = داده طراحی، نه execution. 631 ردیف طراحی گذار به معنای 631 آزمون اجرا شده نیست. D4 جداگانه HOLD.

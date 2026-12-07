@@ -1,0 +1,54 @@
+{
+  "entry": "independent V3 server GET /",
+  "target": "#overview",
+  "historicalMain": "demo/index.html; do not alter",
+  "routes": [
+    {
+      "hash": "#overview",
+      "labelFa": "نمای اقتصادی",
+      "labelEn": "Economic overview",
+      "purpose": "cycle dashboards, risk alerts, dual performance",
+      "permissions": "scoped read; commands guarded independently",
+      "source": "demo/uvm-v3/index.html:19",
+      "spec": "screen-specifications/overview.json"
+    },
+    {
+      "hash": "#portfolio",
+      "labelFa": "سبد پروژه و تعهدات",
+      "labelEn": "Portfolio & commitments",
+      "purpose": "project details, evidence, versioned forecast, optimizer",
+      "permissions": "scoped read; commands guarded independently",
+      "source": "demo/uvm-v3/index.html:19",
+      "spec": "screen-specifications/portfolio.json"
+    },
+    {
+      "hash": "#workspace",
+      "labelFa": "کارتابل نقش فعال",
+      "labelEn": "Role inbox",
+      "purpose": "action queue, assignments, registration",
+      "permissions": "scoped read; commands guarded independently",
+      "source": "demo/uvm-v3/index.html:19",
+      "spec": "screen-specifications/workspace.json"
+    },
+    {
+      "hash": "#case",
+      "labelFa": "پرونده مشترک",
+      "labelEn": "Shared case",
+      "purpose": "issue and commitment entry, options, decision, execution, knowledge",
+      "permissions": "scoped read; commands guarded independently",
+      "source": "demo/uvm-v3/index.html:19",
+      "spec": "screen-specifications/case.json"
+    },
+    {
+      "hash": "#knowledge",
+      "labelFa": "دانش و شواهد",
+      "labelEn": "Knowledge & evidence",
+      "purpose": "verified and archived lessons, events",
+      "permissions": "scoped read; commands guarded independently",
+      "source": "demo/uvm-v3/index.html:19",
+      "spec": "screen-specifications/knowledge.json"
+    }
+  ],
+  "invalidHash": "#overview without acknowledging mutation",
+  "defaultRole": "EXECUTIVE demo persona only; selected role must not imply production authentication"
+}

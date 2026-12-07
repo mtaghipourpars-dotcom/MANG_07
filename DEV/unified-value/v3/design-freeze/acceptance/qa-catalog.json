@@ -1,0 +1,218 @@
+[
+  {
+    "qa_id": "QA-01",
+    "source": "preimplementation/QA.md::QA-01",
+    "requirement_family": "UVM01,02,06",
+    "preconditions_action": "seed مرجع، 105 پروژه، تعهدات تازه، شناسه یکتا",
+    "oracle": "107 یا هر عدد حدسی ممنوع؛ fixture تازه 317 تعهد، حفظ 316 قبلی، references/FK معتبر، منبع و برچسب",
+    "required_evidence": "hash، counts، FK check",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-02",
+    "source": "preimplementation/QA.md::QA-02",
+    "requirement_family": "UVM03-05",
+    "preconditions_action": "P-DEMO-01؛ BAC100 PV80 EV80 AC95",
+    "oracle": "PP80 EV80 CP95 CPI80/95=.842105؛ SPI1 CV-15 EAC118.75؛ پروژه سالم نیز دیده شود",
+    "required_evidence": "assert مستقل و drilldown",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-03",
+    "source": "preimplementation/QA.md::QA-03",
+    "requirement_family": "UVM03,04,09",
+    "preconditions_action": "سند هزینه +2 ثبت نشده/ثبت شده و تحقق FAT",
+    "oracle": "AC تا VERIFY مستقل 95، بعد 97؛ تایید عملیات EV85، CPI85/97 و EAC114.117647؛ forecast با actual یکی نیست",
+    "required_evidence": "before/after DB و اسناد",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-04",
+    "source": "preimplementation/QA.md::QA-04",
+    "requirement_family": "UVM07,08,10 WP01",
+    "preconditions_action": "تعهد C-TOPDOWN-01 موعد42، baseline43 بدون پرونده",
+    "oracle": "AT_RISK 1؛ ایجاد provisional یکبار، علت/منبع null؛ forecast43 ثابت؛ تایید علت با شاهد 2 روز →45 و late3؛ هر دو مسیر caseId واحد",
+    "required_evidence": "HTTP و browser C01",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-05",
+    "source": "preimplementation/QA.md::QA-05",
+    "requirement_family": "UVM07,08",
+    "preconditions_action": "پروژه سالم، نقش خارج دامنه، شاهد ناقص، عملیات نامرتبط",
+    "oracle": "ایجاد/تایید رد؛ snapshot بدون تغییر؛ پاسخ مجاز و بدون افشای منابع خارج scope",
+    "required_evidence": "negative synthetic",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-06",
+    "source": "preimplementation/QA.md::QA-06",
+    "requirement_family": "UVM08,09,12,17-19",
+    "preconditions_action": "FAT baseline20/24/28/32، توقف3، گزینه جایگزین",
+    "oracle": "forecast23/27/31/35؛ recovery2 →21/25/29/33؛ انتقال donor 24→25 مسدود؛ تصویب انسانی، رزرو، اجرا، مشاهده، VERIFY مستقل، درس و close",
+    "required_evidence": "B01..B08 و trace",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-07",
+    "source": "preimplementation/QA.md::QA-07",
+    "requirement_family": "UVM09,10 WP04",
+    "preconditions_action": "دو رخداد یک عملیات 3 و2 روز",
+    "oracle": "همگروه max=3، مستقل sum=5؛ مختلط ناشناخته UNKNOWN؛ عدم شمارش هر تعهد به عنوان رخداد مستقل",
+    "required_evidence": "ورودی‌های جدا و DAG",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-08",
+    "source": "preimplementation/QA.md::QA-08",
+    "requirement_family": "UVM05,09 WP04",
+    "preconditions_action": "چند revision، تغییر forecast و restart",
+    "oracle": "نسخه ایجادشده frozen؛ سابقه قدیم RECONSTRUCTED نه original؛ no-action فقط candidate را حذف می‌کند",
+    "required_evidence": "hash/read after restart",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-09",
+    "source": "preimplementation/QA.md::QA-09",
+    "requirement_family": "UVM18,13 WP04/06",
+    "preconditions_action": "دو ردیف وصول با یک eventId، اصل مبلغ همسان",
+    "oracle": "تاثیر زمانی یکبار؛ eventId متمایز جمع؛ داده متعارض یا شناسه نامعلوم UNKNOWN؛ مبلغ اصل درآمد را منفعت نگیر",
+    "required_evidence": "oracle دستی و distinct event",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-10",
+    "source": "preimplementation/QA.md::QA-10",
+    "requirement_family": "UVM11 WP03",
+    "preconditions_action": "درس تاریخی S000325، گزینه S-ALTERNATE در ASSESSED",
+    "oracle": "خودکار انتخاب/تغییر هزینه ممنوع؛ پذیرش نیاز به دلیل و برنامه؛ رد نیاز به دلیل؛ freeze review برای همان option/revision در approval",
+    "required_evidence": "C02 و audit row",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-11",
+    "source": "preimplementation/QA.md::QA-11",
+    "requirement_family": "UVM11 WP03",
+    "preconditions_action": "درس موفق/ناموفق، verify، reopen، reset/restart",
+    "oracle": "قبل VERIFY ثبت نامعتبر؛ قبل تایید درس close رد؛ آرشیو immutable و scoped؛ lesson VERIFIED فقط توصیه؛ بازگشایی context قبلی حفظ؛ KPI reuse شمار ثبت معتبر، منفعت علّی بدون شاهد null",
+    "required_evidence": "tests و DB",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-12",
+    "source": "preimplementation/QA.md::QA-12",
+    "requirement_family": "UVM12,19 WP05",
+    "preconditions_action": "محول‌کننده OWNER، ارزیاب Production",
+    "oracle": "pending فقط دعوت نه پرونده؛ ACK→دسترسی، revoke/expiry→قطع؛ جانشین هم‌نقش و هم‌واحد؛ عدم پاسخ→ارجاع بدون تصویب",
+    "required_evidence": "C04 و audit",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-13",
+    "source": "preimplementation/QA.md::QA-13",
+    "requirement_family": "UVM13,18 WP06",
+    "preconditions_action": "C-FAT-01 و CASE-P-1405 بودجه10",
+    "oracle": "16 ترکیب، 6 feasible،7 blocked،3 wait؛ انتخاب S-ALTERNATE + S-P-1405-LOCAL، cost4 net6.131506849 میلیون تومان؛ هیچ mutation",
+    "required_evidence": "C05 و brute force دستی",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-14",
+    "source": "preimplementation/QA.md::QA-14",
+    "requirement_family": "UVM13 WP06",
+    "preconditions_action": "بودجه صفر/null، رزرو همپوشان/مجاور، هزینه منفی",
+    "oracle": "no-action مجاز؛ null انتظار شاهد نه صفر؛ همپوشانی capacity رد، بازه مجاور مستقل؛ بودجه مشترک و actual ثابت",
+    "required_evidence": "boundary grid",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-15",
+    "source": "preimplementation/QA.md::QA-15",
+    "requirement_family": "UVM14,20",
+    "preconditions_action": "سه چرخه و چهار workspace در سه سطح",
+    "oracle": "داده زنده در هر کارت، مسیر drill-down واقعی؛ Owner/Assessor جدا؛ دو دیدگاه یک projectId/period؛ RTL/LTR، light/dark و موبایل",
+    "required_evidence": "C06 screenshot/trace",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-16",
+    "source": "preimplementation/QA.md::QA-16",
+    "requirement_family": "UVM02,08,12",
+    "preconditions_action": "restart، reset، stale revision، همزمانی و تراکنش شکست",
+    "oracle": "reload با همان ID/revision، stale رد، rollback، reset با تایید explicit و اختیار؛ حفظ lesson arch؛ no overwrite user DB",
+    "required_evidence": "file DB isolated",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-17",
+    "source": "preimplementation/QA.md::QA-17",
+    "requirement_family": "UVM12",
+    "preconditions_action": "session forged/بدون token، خارج scope، masked donor",
+    "oracle": "401،403،404،409 مطابق contract؛ بدون نشت مستقیم حتی trace/forecast/optimizer/knowledge؛ actor server-authenticated demo",
+    "required_evidence": "HTTP negative",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-18",
+    "source": "preimplementation/QA.md::QA-18",
+    "requirement_family": "UVM15 WP02",
+    "preconditions_action": "اجرای D4 روی نسخه واحد با fixture hash",
+    "oracle": "14 browser spec + سناریو‌های جدید لازم بدون FAIL/BLOCKED؛ Main 48/48 byte-identical، هیچ اثر غیرمجاز",
+    "required_evidence": "browser logs/screenshot",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-19",
+    "source": "preimplementation/QA.md::QA-19",
+    "requirement_family": "UVM16",
+    "preconditions_action": "پایلوت SAP",
+    "oracle": "DEFERRED، قبول demo نیست؛ بدون credential و write واقعی",
+    "required_evidence": "scope decision",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-20",
+    "source": "preimplementation/QA.md::QA-20",
+    "requirement_family": "UVM17,19",
+    "preconditions_action": "سطح1/2/3، امتیاز حدود4/7.5، اختلاف رأی",
+    "oracle": "شدت مستقل از اختیار؛ quorum و review لازم، ارجاع دستی بعد timeout، عدم self verify",
+    "required_evidence": "boundary/governance tests",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-21",
+    "source": "preimplementation/QA.md::QA-21",
+    "requirement_family": "UVM09",
+    "preconditions_action": "partial/failed/cancelled/superseded",
+    "oracle": "فقط observable states تاییدشده در مدل actual؛ وضعیت شکست ثبت مستقل، cancellation آزادسازی و پیش‌بینی نسخه جدید؛ وضعیت فاقد قرارداد صریح BLOCKED تا تصمیم طراحی",
+    "required_evidence": "transition matrix",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-22",
+    "source": "preimplementation/QA.md::QA-22",
+    "requirement_family": "UVM11",
+    "preconditions_action": "تکرار چالش بعد کاربرد درس",
+    "oracle": "ثبت مورد جدید و relation به متن/condition قبلی؛ نرخ recurrence فقط cohort/window/exposure همسان قابل محاسبه؛ عدم شاهد null",
+    "required_evidence": "پروتکل مقایسه",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-23",
+    "source": "preimplementation/QA.md::QA-23",
+    "requirement_family": "UVM10,13",
+    "preconditions_action": "ارتباط تقویمی توقف مشترک بین دو عملیات یا دو علت تاریخی",
+    "oracle": "عدم inference؛ UNKNOWN یا explicit dependency group؛ no false ranking",
+    "required_evidence": "fixture overlap cross-operation",
+    "execution_status": "NOT_RUN"
+  },
+  {
+    "qa_id": "QA-24",
+    "source": "preimplementation/QA.md::QA-24",
+    "requirement_family": "UVM14,20",
+    "preconditions_action": "فرم‌ها، empty/error/loading، refresh و بازگشت نقش",
+    "oracle": "هر دکمه عمل واقعی، حالت missing جدا از صفر؛ aria/keyboard، scroll محلی، overflow نه؛ refresh scope صحیح",
+    "required_evidence": "browser desktop/mobile",
+    "execution_status": "NOT_RUN"
+  }
+]

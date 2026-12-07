@@ -1,0 +1,58 @@
+[
+  {
+    "id": "A0",
+    "role": "Product Orchestrator",
+    "scope": "orchestration/",
+    "deliverable": "master, gate, manifest, future implementation prompt",
+    "status": "DESIGN_DELIVERED_REVIEW_HOLD",
+    "doneCriteria": "all artifacts valid and exact cross-contract coverage; no runtime changes"
+  },
+  {
+    "id": "A1",
+    "role": "Architecture & Requirements",
+    "scope": "requirements/",
+    "deliverable": "68 atomic rows, 132 clauses, object and API contracts",
+    "status": "DESIGN_DELIVERED_REVIEW_HOLD",
+    "doneCriteria": "all artifacts valid and exact cross-contract coverage; no runtime changes"
+  },
+  {
+    "id": "A2",
+    "role": "Industrial SAP & Data",
+    "scope": "data/",
+    "deliverable": "model, provenance, fixtures, static report",
+    "status": "DESIGN_DELIVERED_REVIEW_HOLD",
+    "doneCriteria": "all artifacts valid and exact cross-contract coverage; no runtime changes"
+  },
+  {
+    "id": "A3",
+    "role": "Economic Engines",
+    "scope": "engines/",
+    "deliverable": "10 engines, 22 formulas, 21 oracles",
+    "status": "DESIGN_DELIVERED_REVIEW_HOLD",
+    "doneCriteria": "all artifacts valid and exact cross-contract coverage; no runtime changes"
+  },
+  {
+    "id": "A4",
+    "role": "Workflow Governance Knowledge",
+    "scope": "workflows/",
+    "deliverable": "34 transitions, authority, knowledge",
+    "status": "DESIGN_DELIVERED_REVIEW_HOLD",
+    "doneCriteria": "all artifacts valid and exact cross-contract coverage; no runtime changes"
+  },
+  {
+    "id": "A5",
+    "role": "Product UX",
+    "scope": "ui/",
+    "deliverable": "159 current controls, 14 target, 5 screens",
+    "status": "DESIGN_DELIVERED_REVIEW_HOLD",
+    "doneCriteria": "all artifacts valid and exact cross-contract coverage; no runtime changes"
+  },
+  {
+    "id": "A6",
+    "role": "Independent Design Assurance",
+    "scope": "acceptance/",
+    "deliverable": "68 row verification, scenarios, finite guards and signoff",
+    "status": "DESIGN_DELIVERED_REVIEW_HOLD",
+    "doneCriteria": "all artifacts valid and exact cross-contract coverage; no runtime changes"
+  }
+]

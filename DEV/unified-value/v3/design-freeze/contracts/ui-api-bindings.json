@@ -1,0 +1,862 @@
+{
+  "source": [
+    "ui/interaction-contracts.json",
+    "ui/target-controls.json",
+    "workflows/transition-contracts.json",
+    "ADR/ADR-002-contract-integration.md"
+  ],
+  "writes": [
+    {
+      "ui_action": "REGISTER_ISSUE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_REGISTER_ISSUE",
+      "field_bindings": {
+        "newOperation": "issue.operationId + derive issue.projectId from scoped snapshot",
+        "newResource": "issue.resourceId",
+        "newTitle": "issue.title",
+        "newDelay": "issue.delayDays",
+        "newEventGroup": "issue.eventGroup omit when blank",
+        "newIssueReason": "reason",
+        "TARGET:newIssueEvidence": "issue.evidence",
+        "generated UUIDs": "issue.id + caseId",
+        "actor.unit": "unit; server independently validates"
+      },
+      "required_fields": [
+        "action",
+        "expectedRevision",
+        "reason",
+        "issue",
+        "caseId",
+        "unit"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "OPEN_COMMITMENT",
+      "endpoint": "POST /api/uvm/v1/topdown/open",
+      "schema": "#/$defs/Req_OPEN_RISK_INVESTIGATION",
+      "field_bindings": {
+        "commitment": "commitmentId",
+        "topdownReason": "reason"
+      },
+      "required_fields": [
+        "expectedRevision",
+        "reason",
+        "commitmentId"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "CONFIRM_CAUSE",
+      "endpoint": "POST /api/uvm/v1/topdown/confirm",
+      "schema": "#/$defs/Req_CONFIRM_RISK_CAUSE",
+      "field_bindings": {
+        "causeOperation": "operationId",
+        "causeResource": "resourceId",
+        "causeDelay": "delayDays",
+        "causeEvidence": "evidence",
+        "causeReason": "reason"
+      },
+      "required_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "operationId",
+        "resourceId",
+        "delayDays",
+        "evidence"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "ADD_SOLUTION",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_ADD_SOLUTION",
+      "field_bindings": {
+        "newOptionTitle": "solution.title",
+        "newRecovery": "solution.recoveryDays",
+        "newCost": "solution.cost",
+        "newEtc0": "solution.etcWithout",
+        "newEtc1": "solution.etcWith",
+        "newQuality": "solution.qualified",
+        "newCash": "solution.cashAvailable",
+        "newReserveResource": "solution.resourceId",
+        "newStart": "solution.start",
+        "newEnd": "solution.end",
+        "newQuantity": "solution.quantity",
+        "newOptionReason": "reason",
+        "generated UUID": "solution.id",
+        "trace.issue.id": "solution.issueId"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "solution"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "ASSESS",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_ASSESS",
+      "field_bindings": {
+        "score-completion": "criteria.completion",
+        "score-delivery": "criteria.delivery",
+        "score-receipt": "criteria.receipt",
+        "score-urgency": "criteria.urgency",
+        "score-scope": "criteria.scope",
+        "TARGET:typedOptionCriteria": "solutionCriteria keyed optionId; seven typed score fields"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "criteria"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "ADDITIONAL_INFO",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_ADDITIONAL_INFO",
+      "field_bindings": {
+        "evidence": "evidence",
+        "reviewText": "text",
+        "accepted": "approved"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "text",
+        "evidence",
+        "approved"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "APPROVE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_APPROVE",
+      "field_bindings": {
+        "solution": "solutionId",
+        "scoreException": "scoreException omit or null"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "solutionId"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "DECLINE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_DECLINE",
+      "field_bindings": {
+        "noAction": "noAction"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "noAction"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "RESERVE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_RESERVE",
+      "field_bindings": {
+        "reservationExpiry": "expiresAt UTC or null"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "EXECUTE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_EXECUTE",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "OBSERVE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_OBSERVE",
+      "field_bindings": {
+        "evidence": "observation.evidence",
+        "remaining": "observation.remainingDelayDays",
+        "observedCost": "observation.postings[0].amount",
+        "costDoc": "observation.postings[0].id",
+        "scoped operation": "observation.postings[0].projectId/wbsId/orderId",
+        "performance asOf": "observation.postings[0].date",
+        "performance currency": "observation.postings[0].currency",
+        "TARGET:costEvidence": "observation.postings[0].source_reference",
+        "TARGET:confirmationEvidence": "observation.confirmations[] typed input",
+        "TARGET:knowledgeApplicationEvidence": "observation.knowledgeApplicationEvidence[]"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "observation"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "VERIFY",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_VERIFY",
+      "field_bindings": {
+        "accepted": "accepted",
+        "evidence": "evidence",
+        "TARGET:knowledgeApplicationVerification": "knowledgeApplicationVerification[]"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "accepted",
+        "evidence"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "LEARN",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_LEARN",
+      "field_bindings": {
+        "generated UUID": "lesson.id",
+        "lessonTitle": "lesson.title",
+        "lessonText": "lesson.text",
+        "lessonApplicability": "lesson.applicability"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "lesson"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "REVIEW_LESSON",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_REVIEW_LESSON",
+      "field_bindings": {
+        "lessonId": "lessonId",
+        "accepted": "accepted",
+        "TARGET:reviewEvidence": "evidence"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "lessonId",
+        "accepted",
+        "evidence"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "REVIEW_KNOWLEDGE",
+      "endpoint": "POST /api/uvm/v1/knowledge/review",
+      "schema": "#/$defs/Req_KNOWLEDGE_REVIEW",
+      "field_bindings": {
+        "knowledgeKey": "lessonKey",
+        "knowledgeOption": "solutionId",
+        "knowledgeVerdict": "verdict",
+        "knowledgeRationale": "rationale",
+        "knowledgePlan": "applicationPlan"
+      },
+      "required_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "lessonKey",
+        "solutionId",
+        "verdict",
+        "rationale"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "DELEGATE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_DELEGATE",
+      "field_bindings": {
+        "delegateActor": "actorId (assignment target not caller)",
+        "delegateSuccessor": "successorId",
+        "delegateDue": "due UTC not null"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "actorId",
+        "due"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "ACK_ASSIGNMENT",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_ACK_ASSIGNMENT",
+      "field_bindings": {
+        "pending assignment": "assignmentId,caseId,revision",
+        "assignmentAckReason": "reason"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "assignmentId"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "REVOKE_ASSIGNMENT",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_REVOKE_ASSIGNMENT",
+      "field_bindings": {
+        "assignmentId": "assignmentId"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "assignmentId"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "TIMEOUT_ASSIGNMENT",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_TIMEOUT_ASSIGNMENT",
+      "field_bindings": {
+        "assignmentId": "assignmentId",
+        "successorDue": "due UTC or null"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "assignmentId"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "TIMEOUT_ESCALATION",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_TIMEOUT_ESCALATION",
+      "field_bindings": {
+        "successorDue": "due UTC or null"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "ESCALATE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_ESCALATE",
+      "field_bindings": {
+        "level": "level",
+        "due": "due UTC or null"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "level"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "VOTE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_VOTE",
+      "field_bindings": {
+        "solution": "solutionId",
+        "vote": "vote"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "solutionId",
+        "vote"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "ACK",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_ACK",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "REPORT",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_REPORT",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "SCOPE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_SCOPE",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "CLOSE",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_CLOSE",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "REOPEN",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_REOPEN",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "current meta.revision",
+        "caseId": "current trace.case.id except specialized creation/open",
+        "revision": "current trace.case.revision except create/open",
+        "reason": "localized reason form"
+      },
+      "status": "DESIGN_ONLY_NOT_RUN"
+    },
+    {
+      "ui_action": "REPORT_EXECUTION_OUTCOME",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_REPORT_EXECUTION_OUTCOME",
+      "field_bindings": {
+        "TARGET:observationOutcome": "observation.resultStatus plus typed OBSERVE fields"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "observation"
+      ],
+      "common_mapping": {
+        "expectedRevision": "meta.revision",
+        "caseId": "trace.case.id",
+        "revision": "trace.case.revision",
+        "reason": "action form"
+      },
+      "status": "TARGET_NEW_CONTROL_NOT_IMPLEMENTED"
+    },
+    {
+      "ui_action": "RESUBMIT_OBSERVATION",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_RESUBMIT_OBSERVATION",
+      "field_bindings": {
+        "TARGET:observationOutcome": "observation.resultStatus plus typed OBSERVE fields"
+      },
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "observation"
+      ],
+      "common_mapping": {
+        "expectedRevision": "meta.revision",
+        "caseId": "trace.case.id",
+        "revision": "trace.case.revision",
+        "reason": "action form"
+      },
+      "status": "TARGET_NEW_CONTROL_NOT_IMPLEMENTED"
+    },
+    {
+      "ui_action": "CANCEL_APPROVAL",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_CANCEL_APPROVAL",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "meta.revision",
+        "caseId": "trace.case.id",
+        "revision": "trace.case.revision",
+        "reason": "action form"
+      },
+      "status": "TARGET_NEW_CONTROL_NOT_IMPLEMENTED"
+    },
+    {
+      "ui_action": "SUPERSEDE_DECISION",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_SUPERSEDE_DECISION",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "meta.revision",
+        "caseId": "trace.case.id",
+        "revision": "trace.case.revision",
+        "reason": "action form"
+      },
+      "status": "TARGET_NEW_CONTROL_NOT_IMPLEMENTED"
+    },
+    {
+      "ui_action": "REQUEST_REASSESSMENT",
+      "endpoint": "POST /api/uvm/v1/command",
+      "schema": "#/$defs/Req_REQUEST_REASSESSMENT",
+      "field_bindings": {},
+      "required_fields": [
+        "action",
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ],
+      "common_mapping": {
+        "expectedRevision": "meta.revision",
+        "caseId": "trace.case.id",
+        "revision": "trace.case.revision",
+        "reason": "action form"
+      },
+      "status": "TARGET_NEW_CONTROL_NOT_IMPLEMENTED"
+    }
+  ],
+  "reads": [
+    {
+      "componentId": "uiContextStatus",
+      "endpoint": "all scoped reads",
+      "response_paths": "meta.scope/meta.revision/meta.asOf/meta.sessionActorId/meta.serverNow"
+    },
+    {
+      "componentId": "cycleLearningMetrics",
+      "endpoint": "GET /api/uvm/v1/knowledge",
+      "response_paths": "data.metrics.liveVerified/historicalTopicalCount/resetArchivedVerified/reviewCount/approvedAcceptedCount/verifiedApplications/valueAttributedToLesson"
+    },
+    {
+      "componentId": "performanceBasis",
+      "endpoint": "GET /api/uvm/v1/performance",
+      "response_paths": "data[].projectId/asOf/baselineId/revision/currency/coverage.known/coverage.total"
+    },
+    {
+      "componentId": "alertEvidence",
+      "endpoint": "GET /api/uvm/v1/alerts",
+      "response_paths": "data[].ruleId/policyVersion/threshold/value/sourceRefs/unknownReasons/status"
+    },
+    {
+      "componentId": "forecastVersionTable",
+      "endpoint": "GET /api/uvm/v1/forecast/:projectId",
+      "response_paths": "data[].revision/asOf/at/assumption/versionStatus/commitments/performance"
+    },
+    {
+      "componentId": "confirmationEvidence",
+      "endpoint": "GET /api/uvm/v1/snapshot",
+      "response_paths": "data.confirmations[] linked operation; GET /api/uvm/v1/performance/:id data.progress.details[].sourceRefs/weight/actualWeight"
+    },
+    {
+      "componentId": "optimizerRunBasis",
+      "endpoint": "POST /api/uvm/v1/portfolio/optimize",
+      "response_paths": "data.sourceRevision/now/fundingBudget/status/counts/truncated/recommendation/assumptions"
+    },
+    {
+      "componentId": "ownerCommitmentHorizon",
+      "endpoint": "GET /api/uvm/v1/graph",
+      "response_paths": "data.commitments[].dueDay/forecastFinish/status; relative simulation days only, no clock calendar supplied"
+    },
+    {
+      "componentId": "commandEligibility",
+      "endpoint": "GET /api/uvm/v1/eligibility/:caseId",
+      "response_paths": "data.actions[].action/eligible/reasonCodes; data.serverNow/caseRevision/snapshotRevision"
+    },
+    {
+      "componentId": "choiceComparisonBasis",
+      "endpoint": "GET /api/uvm/v1/options/:id",
+      "response_paths": "data[].economic.eacWithout/eacWith/costBenefit/timingBenefit/netValue; feasibility.status/blockers/unknowns/comparison"
+    },
+    {
+      "componentId": "executionSubstate",
+      "endpoint": "GET /api/uvm/v1/trace/:id",
+      "response_paths": "data.case.observation.resultStatus; approval and verification; POST outcome commands per A4"
+    },
+    {
+      "componentId": "observedConfirmation",
+      "endpoint": "POST /api/uvm/v1/command",
+      "response_paths": "Req_OBSERVE / Req_REPORT_EXECUTION_OUTCOME / Req_RESUBMIT_OBSERVATION"
+    },
+    {
+      "componentId": "decisionHistoryTable",
+      "endpoint": "GET /api/uvm/v1/trace/:id",
+      "response_paths": "data.case.history/approval/observation/verification; data.events[]"
+    },
+    {
+      "componentId": "knowledgeApplicationTrace",
+      "endpoint": "GET /api/uvm/v1/knowledge/case/:caseId",
+      "response_paths": "data.candidates/reviews/metrics; frozen approval and application evidence in trace"
+    }
+  ],
+  "session_purge": {
+    "beforeRoleSwitch": "increment request generation; clear token, actor, snapshot, trace, graph, performance, workspace, alerts, options, forecasts, portfolios, knowledge lists, draft forms, pending UI, selections and cache before new session request; abort old requests if possible",
+    "afterRoleSwitch": "authenticate new persona; new token and actor returned, fetch scoped reads; discard responses with prior generation or mismatched actor; render comparison only if revision and asOf match",
+    "mismatch": "refresh entire scoped read group; no optimistic mutation; error 409 requires new reading and explicit operator re-evaluation; no auto retry",
+    "server": "single fixture snapshot revision and one server UTC each request; metadata derived from exact read rather than separate read afterward; scoped projection on every nested response before serializing."
+  }
+}

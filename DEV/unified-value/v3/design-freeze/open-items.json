@@ -1,0 +1,98 @@
+[
+  {
+    "id": "OI-01",
+    "wp": "WP-01",
+    "title": "Atomic traceability",
+    "status": "PARTIAL",
+    "resolution_or_residual": "68/68 IDs; 631 mapped, 482 composed prefixes not independently materialized; exact row evidence pending",
+    "evidence": "requirements/atomic-traceability.json"
+  },
+  {
+    "id": "OI-02",
+    "wp": "WP-01",
+    "title": "Shared case and API",
+    "status": "DESIGN_DELIVERED_REVIEW",
+    "resolution_or_residual": "GS01 16 steps; typed API, shared revision and session purge documented; response coverage review pending",
+    "evidence": "contracts/contract-registry.json"
+  },
+  {
+    "id": "OI-03",
+    "wp": "WP-02",
+    "title": "Fixtures",
+    "status": "PARTIAL",
+    "resolution_or_residual": "26 fixture files/72 variants; 149 direct and 482 composed guard bindings; execution not authorized",
+    "evidence": "data/fixture-manifest.json"
+  },
+  {
+    "id": "OI-04",
+    "wp": "WP-02",
+    "title": "Acceptance/D4",
+    "status": "DESIGN_DELIVERED_RUNTIME_HOLD",
+    "resolution_or_residual": "planned tests; 14 prior blocked; no new runtime test",
+    "evidence": "acceptance/browser-acceptance-plan.md"
+  },
+  {
+    "id": "OI-05",
+    "wp": "WP-03",
+    "title": "Goal/knowledge feedback",
+    "status": "DESIGN_DELIVERED",
+    "resolution_or_residual": "three-cycle architecture and feedback contract",
+    "evidence": "knowledge/knowledge-feedback-contract.json"
+  },
+  {
+    "id": "OI-06",
+    "wp": "WP-03",
+    "title": "Knowledge reuse",
+    "status": "DESIGN_DELIVERED",
+    "resolution_or_residual": "six reuse scenarios; no causal attribution without evidence",
+    "evidence": "knowledge/knowledge-reuse-scenarios.json"
+  },
+  {
+    "id": "OI-07",
+    "wp": "WP-04",
+    "title": "Economic engines",
+    "status": "DESIGN_DELIVERED",
+    "resolution_or_residual": "22 formulas and 21 oracles; 12 independent checks; source gap resolutions target",
+    "evidence": "engines/formula-registry.json"
+  },
+  {
+    "id": "OI-08",
+    "wp": "WP-04",
+    "title": "States/version/shared events",
+    "status": "PARTIAL",
+    "resolution_or_residual": "34 transitions; 631 bindings; exact error precedence and composed prefix reachability remain unverified",
+    "evidence": "workflows/transition-contracts.json"
+  },
+  {
+    "id": "OI-09",
+    "wp": "WP-05",
+    "title": "Authority",
+    "status": "DESIGN_DELIVERED",
+    "resolution_or_residual": "scope, quorum, time and manual escalation design",
+    "evidence": "governance/authority-matrix.json"
+  },
+  {
+    "id": "OI-10",
+    "wp": "WP-05",
+    "title": "UI",
+    "status": "DESIGN_DELIVERED_REVIEW",
+    "resolution_or_residual": "UI/API binding 32 writes/14 reads; nested response completeness independently unverified",
+    "evidence": "ui/component-registry.json"
+  },
+  {
+    "id": "OI-11",
+    "wp": "WP-06",
+    "title": "Portfolio",
+    "status": "DESIGN_DELIVERED",
+    "resolution_or_residual": "independent 16 combinations classified and net value calculated",
+    "evidence": "acceptance/portfolio-16-combination-oracle.json"
+  },
+  {
+    "id": "OI-12",
+    "wp": "WP-06",
+    "title": "Integration/release",
+    "status": "OPEN",
+    "resolution_or_residual": "Independent final signoff not updated; contracts require end-to-end static review of composed fixtures and nested responses",
+    "evidence": "acceptance/design-signoff.json"
+  }
+]

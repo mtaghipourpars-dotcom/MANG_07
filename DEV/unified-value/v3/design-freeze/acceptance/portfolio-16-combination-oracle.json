@@ -1,0 +1,389 @@
+{
+  "sourceFixture": "DF-00",
+  "sourceSha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "asOf": "2026-12-01",
+  "scope": "design oracle independent of program execution; clone fixed educational fixture DF-05-D; full finite modeled combinations, not solver implementation validation",
+  "currency": "M_TOMAN",
+  "fundingBudget": 10,
+  "facts": {
+    "sourceOptions": {
+      "S-EXPEDITE": {
+        "cost": 1,
+        "recoveryDays": 1,
+        "etcWithout": 24,
+        "etcWith": 22,
+        "resourceId": "R-FAT",
+        "start": 16,
+        "end": 18,
+        "quantity": 1,
+        "qualified": true,
+        "cashAvailable": true,
+        "donorCommitmentId": null,
+        "donorDelayDays": null
+      },
+      "S-ALTERNATE": {
+        "cost": 2,
+        "recoveryDays": 2,
+        "etcWithout": 24,
+        "etcWith": 19,
+        "resourceId": "R-FAT-ALT",
+        "start": 20,
+        "end": 21,
+        "quantity": 1,
+        "qualified": true,
+        "cashAvailable": true,
+        "donorCommitmentId": null,
+        "donorDelayDays": null
+      },
+      "S-TRANSFER": {
+        "cost": 3,
+        "recoveryDays": 3,
+        "etcWithout": 24,
+        "etcWith": 17,
+        "resourceId": "R-FAT",
+        "start": 20,
+        "end": 24,
+        "quantity": 1,
+        "qualified": true,
+        "cashAvailable": true,
+        "donorCommitmentId": "C2-DEL",
+        "donorDelayDays": 1
+      },
+      "S-P-1405-LOCAL": {
+        "cost": 2,
+        "recoveryDays": 2,
+        "etcWithout": 76.2,
+        "etcWith": 71.2,
+        "resourceId": "R-P-THERMAL-MATERIAL",
+        "start": 3,
+        "end": 4,
+        "quantity": 1,
+        "qualified": true,
+        "cashAvailable": true,
+        "donorCommitmentId": null,
+        "donorDelayDays": null
+      },
+      "S-P-1405-UNQUAL": {
+        "cost": 1,
+        "recoveryDays": 3,
+        "etcWithout": 76.2,
+        "etcWith": 70.2,
+        "resourceId": "R-P-THERMAL-MATERIAL",
+        "start": 3,
+        "end": 4,
+        "quantity": 1,
+        "qualified": false,
+        "cashAvailable": true,
+        "donorCommitmentId": null,
+        "donorDelayDays": null
+      },
+      "S-P-1405-FUND": {
+        "cost": 3,
+        "recoveryDays": 3,
+        "etcWithout": 76.2,
+        "etcWith": 71.2,
+        "resourceId": "R-P-THERMAL-MATERIAL",
+        "start": 3,
+        "end": 4,
+        "quantity": 1,
+        "qualified": true,
+        "cashAvailable": null,
+        "donorCommitmentId": null,
+        "donorDelayDays": null
+      }
+    },
+    "resources": {
+      "R-FAT": {
+        "capacity": 1,
+        "available": 1,
+        "availableDay": 0,
+        "unit": "SLOT",
+        "qualityApproved": true
+      },
+      "R-FAT-ALT": {
+        "capacity": 1,
+        "available": 1,
+        "availableDay": 0,
+        "unit": "SLOT",
+        "qualityApproved": true
+      },
+      "R-P-THERMAL-MATERIAL": {
+        "capacity": 800,
+        "available": 800,
+        "availableDay": 0,
+        "unit": "KG",
+        "qualityApproved": true
+      }
+    },
+    "baselineReservations": 0,
+    "donorDueDays": {
+      "C2-COMP": 24,
+      "C2-DEL": 24,
+      "C2-CASH": 32
+    },
+    "donorChainDurations": {
+      "OP-02-MFG": 20,
+      "OP-02-FAT": 4,
+      "OP-02-CASH": 8
+    },
+    "independentReceipts": {
+      "C1-CASH": 40,
+      "C-P-1405-CASH": 40
+    }
+  },
+  "rationale": [
+    "Donor P-DEMO-02 chain MFG20+FAT4+CASH8 produces 24 and32; selected donor delay1 makes all three commitments late by1; S-TRANSFER excluded.",
+    "S-P-1405-UNQUAL qualification false blocks. S-P-1405-FUND missing cash evidence waits.",
+    "Remaining valid interventions use distinct resources R-FAT/R-FAT-ALT versus material R-P-THERMAL-MATERIAL; available 1 SLOT or800 KG; no prior reservation in baseline, cost<=10, no cross-project donor and independent project ETC bases.",
+    "Blocker dominates unknown; count by cartesian matrix, not copied historical output.",
+    "Net for eligible bundle sums independent cost savings and time-value of distinct receipts, no principal double counting."
+  ],
+  "classificationCounts": {
+    "FEASIBLE": 6,
+    "BLOCKED": 7,
+    "WAIT_EVIDENCE": 3
+  },
+  "recommendation": {
+    "id": "PORT-10",
+    "choices": [
+      "S-ALTERNATE",
+      "S-P-1405-LOCAL"
+    ],
+    "status": "FEASIBLE",
+    "reasons": [
+      "all individual gates known, distinct resources/projects, cost <= 10, no donor harm, no reservation in baseline"
+    ],
+    "cost": 4,
+    "netValueFraction": "2238/365",
+    "netValue": 6.131506849315069
+  },
+  "rows": [
+    {
+      "id": "PORT-01",
+      "choices": [
+        "NO_ACTION",
+        "NO_ACTION"
+      ],
+      "status": "FEASIBLE",
+      "reasons": [
+        "all individual gates known, distinct resources/projects, cost <= 10, no donor harm, no reservation in baseline"
+      ],
+      "cost": 0,
+      "netValueFraction": "0",
+      "netValue": 0.0
+    },
+    {
+      "id": "PORT-02",
+      "choices": [
+        "NO_ACTION",
+        "S-P-1405-LOCAL"
+      ],
+      "status": "FEASIBLE",
+      "reasons": [
+        "all individual gates known, distinct resources/projects, cost <= 10, no donor harm, no reservation in baseline"
+      ],
+      "cost": 2,
+      "netValueFraction": "1119/365",
+      "netValue": 3.0657534246575344
+    },
+    {
+      "id": "PORT-03",
+      "choices": [
+        "NO_ACTION",
+        "S-P-1405-UNQUAL"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "BLOCKED_QUALITY: qualified=false"
+      ],
+      "cost": 1,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-04",
+      "choices": [
+        "NO_ACTION",
+        "S-P-1405-FUND"
+      ],
+      "status": "WAIT_EVIDENCE",
+      "reasons": [
+        "UNKNOWN_CASH: cashAvailable=null, cost3"
+      ],
+      "cost": 3,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-05",
+      "choices": [
+        "S-EXPEDITE",
+        "NO_ACTION"
+      ],
+      "status": "FEASIBLE",
+      "reasons": [
+        "all individual gates known, distinct resources/projects, cost <= 10, no donor harm, no reservation in baseline"
+      ],
+      "cost": 1,
+      "netValueFraction": "377/365",
+      "netValue": 1.0328767123287672
+    },
+    {
+      "id": "PORT-06",
+      "choices": [
+        "S-EXPEDITE",
+        "S-P-1405-LOCAL"
+      ],
+      "status": "FEASIBLE",
+      "reasons": [
+        "all individual gates known, distinct resources/projects, cost <= 10, no donor harm, no reservation in baseline"
+      ],
+      "cost": 3,
+      "netValueFraction": "1496/365",
+      "netValue": 4.098630136986301
+    },
+    {
+      "id": "PORT-07",
+      "choices": [
+        "S-EXPEDITE",
+        "S-P-1405-UNQUAL"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "BLOCKED_QUALITY: qualified=false"
+      ],
+      "cost": 2,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-08",
+      "choices": [
+        "S-EXPEDITE",
+        "S-P-1405-FUND"
+      ],
+      "status": "WAIT_EVIDENCE",
+      "reasons": [
+        "UNKNOWN_CASH: cashAvailable=null, cost3"
+      ],
+      "cost": 4,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-09",
+      "choices": [
+        "S-ALTERNATE",
+        "NO_ACTION"
+      ],
+      "status": "FEASIBLE",
+      "reasons": [
+        "all individual gates known, distinct resources/projects, cost <= 10, no donor harm, no reservation in baseline"
+      ],
+      "cost": 2,
+      "netValueFraction": "1119/365",
+      "netValue": 3.0657534246575344
+    },
+    {
+      "id": "PORT-10",
+      "choices": [
+        "S-ALTERNATE",
+        "S-P-1405-LOCAL"
+      ],
+      "status": "FEASIBLE",
+      "reasons": [
+        "all individual gates known, distinct resources/projects, cost <= 10, no donor harm, no reservation in baseline"
+      ],
+      "cost": 4,
+      "netValueFraction": "2238/365",
+      "netValue": 6.131506849315069
+    },
+    {
+      "id": "PORT-11",
+      "choices": [
+        "S-ALTERNATE",
+        "S-P-1405-UNQUAL"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "BLOCKED_QUALITY: qualified=false"
+      ],
+      "cost": 3,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-12",
+      "choices": [
+        "S-ALTERNATE",
+        "S-P-1405-FUND"
+      ],
+      "status": "WAIT_EVIDENCE",
+      "reasons": [
+        "UNKNOWN_CASH: cashAvailable=null, cost3"
+      ],
+      "cost": 5,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-13",
+      "choices": [
+        "S-TRANSFER",
+        "NO_ACTION"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "BLOCKED_DONOR: C2-COMP 24→25, C2-DEL 24→25, C2-CASH 32→33 at their due dates"
+      ],
+      "cost": 3,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-14",
+      "choices": [
+        "S-TRANSFER",
+        "S-P-1405-LOCAL"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "BLOCKED_DONOR: C2-COMP 24→25, C2-DEL 24→25, C2-CASH 32→33 at their due dates"
+      ],
+      "cost": 5,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-15",
+      "choices": [
+        "S-TRANSFER",
+        "S-P-1405-UNQUAL"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "BLOCKED_DONOR: C2-COMP 24→25, C2-DEL 24→25, C2-CASH 32→33 at their due dates",
+        "BLOCKED_QUALITY: qualified=false"
+      ],
+      "cost": 4,
+      "netValueFraction": null,
+      "netValue": null
+    },
+    {
+      "id": "PORT-16",
+      "choices": [
+        "S-TRANSFER",
+        "S-P-1405-FUND"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "BLOCKED_DONOR: C2-COMP 24→25, C2-DEL 24→25, C2-CASH 32→33 at their due dates",
+        "UNKNOWN_CASH: cashAvailable=null, cost3"
+      ],
+      "cost": 6,
+      "netValueFraction": null,
+      "netValue": null
+    }
+  ],
+  "runtime": "NOT_RUN"
+}

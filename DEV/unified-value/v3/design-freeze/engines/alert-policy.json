@@ -1,0 +1,74 @@
+{
+  "stage": "DESIGN_PROPOSED_NOT_EXECUTED",
+  "policyVersion": "DEMO-ALERT-2",
+  "basis": "same immutable snapshot revision, baselineId, asOf, M_TOMAN, projected after full calculation",
+  "rules": [
+    {
+      "ruleId": "CPI_LOW",
+      "measure": "CPI",
+      "threshold": 0.9,
+      "predicate": "finite CPI < 0.9",
+      "subjectType": "PROJECT"
+    },
+    {
+      "ruleId": "CV_NEGATIVE",
+      "measure": "CV",
+      "threshold": 0,
+      "predicate": "finite CV < 0",
+      "subjectType": "PROJECT"
+    },
+    {
+      "ruleId": "COMMITMENT_LATE",
+      "measure": "late",
+      "threshold": 0,
+      "predicate": "finite late > 0",
+      "subjectType": "COMMITMENT"
+    },
+    {
+      "ruleId": "KEY_RESOURCE_UNAVAILABLE",
+      "measure": "available",
+      "threshold": 0,
+      "predicate": "classification KEY and available equals false or numeric 0",
+      "subjectType": "RESOURCE"
+    },
+    {
+      "ruleId": "DATA_REQUIRED",
+      "measure": "unknown basis",
+      "predicate": "null CPI/CV or null commitment late or KEY unknown availability or unknown key classification on a resource linked to an affected commitment",
+      "subjectType": "PROJECT|COMMITMENT|RESOURCE"
+    }
+  ],
+  "recordFields": [
+    "alertId",
+    "ruleId",
+    "policyVersion",
+    "subjectType",
+    "subjectId",
+    "baselineId",
+    "asOf",
+    "revision",
+    "value",
+    "threshold",
+    "status",
+    "sourceRefs",
+    "unknownReasons",
+    "caseIds",
+    "data_class"
+  ],
+  "identity": "canonical tuple policyVersion,ruleId,subjectType,subjectId,baselineId; immutable occurrence/revision separately",
+  "states": {
+    "ACTIVE": "predicate true",
+    "CLEARED": "predicate false with sufficient evidence",
+    "UNKNOWN": "predicate outcome unknown, emit DATA_REQUIRED separately"
+  },
+  "deduplicate": "Each identity emitted at most one time per snapshot. CPI and CV alerts can both refer to same project; no automatic duplicate issue or case.",
+  "action": "For confirmed at-risk commitment, expose authorized OPEN_INVESTIGATION action with current revision; leave resource, delay and cause null until confirmed. For project CPI/CV and resource availability alerts present suggestion only; human registers or scopes issue using evidence. No auto-approval/reservation/execution or guessed delay.",
+  "priority": "DATA_REQUIRED distinct from green, red reflects actual rule crossing, no unsupported monetary ranking; executive sorting by available policy severity, missing last with dedicated flag",
+  "oracle": "EO-19",
+  "sources": [
+    "server/uvm-v3/service.mjs:29",
+    "server/uvm-v3/topdown.mjs",
+    "DEV/unified-value/v3/preimplementation/REQUIREMENTS.md#UVM-07.02"
+  ],
+  "note": "CPI .9 existing demo policy, CV and key-resource rules target proposed for acceptance. No real PARS thresholds claimed."
+}

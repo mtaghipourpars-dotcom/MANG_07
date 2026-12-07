@@ -1,0 +1,338 @@
+[
+  {
+    "path": "data/product-project-fixture.json",
+    "expected_git_blob": "c244d83814ab27111faa2d66d6e1ff8b940b3c56",
+    "actual_git_blob": "c244d83814ab27111faa2d66d6e1ff8b940b3c56",
+    "sha256": "7d992f350ea00ab43572026ea389aee9baf24f8ddef08e632fb85f8c334f7ecd",
+    "identical": true
+  },
+  {
+    "path": "data/reference-datasets.json",
+    "expected_git_blob": "999ddc0a2023263a4795b6c4e601c8b98bacf35c",
+    "actual_git_blob": "999ddc0a2023263a4795b6c4e601c8b98bacf35c",
+    "sha256": "7ce9a9f01cdbf621124d11e1db26f69aee540b5214323caff08c107c4e381a75",
+    "identical": true
+  },
+  {
+    "path": "demo/app-engine.css",
+    "expected_git_blob": "b240bb41759410b8b020636ea05dd7f2bb4496b9",
+    "actual_git_blob": "b240bb41759410b8b020636ea05dd7f2bb4496b9",
+    "sha256": "c6a3a703bc2fd64556e910e0a97e44b58678820b0386e717bdfc25a82eede16d",
+    "identical": true
+  },
+  {
+    "path": "demo/app-engine.js",
+    "expected_git_blob": "09fb970b3d4a7c565f64d8718eaf94f892ee7c3c",
+    "actual_git_blob": "09fb970b3d4a7c565f64d8718eaf94f892ee7c3c",
+    "sha256": "3512749468ddf2e9ef9dfaf8f1d5326358d0735cc365700b91ec3075d776f6c9",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/busduct.png",
+    "expected_git_blob": "ff8a5ae7366101d0c54c906e4dda732ecff8d6c6",
+    "actual_git_blob": "ff8a5ae7366101d0c54c906e4dda732ecff8d6c6",
+    "sha256": "07cafc8e85c783b80b948afac71f7be922aa3989c6b550982064be1937003d71",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/hydro.png",
+    "expected_git_blob": "c5a93195247a78d9836cbcfb78c4742a37821a38",
+    "actual_git_blob": "c5a93195247a78d9836cbcfb78c4742a37821a38",
+    "sha256": "86e76c6170eeb41417d07cd9bbb8e821b53b4ed248e879a62db63b73f4ec1e61",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/industrial.png",
+    "expected_git_blob": "bd529635a3526dad2f75c7ef1e30d16a97d088e5",
+    "actual_git_blob": "bd529635a3526dad2f75c7ef1e30d16a97d088e5",
+    "sha256": "f08da90cfb4c19bd2cb7cbb1ebb57530a605a5f2516229b4f493beda7891312a",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/motors.png",
+    "expected_git_blob": "1ce036f78cb4628375d9702e3b2738fb20fddce5",
+    "actual_git_blob": "1ce036f78cb4628375d9702e3b2738fb20fddce5",
+    "sha256": "3b1d7811b44e33334e3b7477b3db34adda63fd207d83e80a93d3acacb7900985",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/prod-busduct.png",
+    "expected_git_blob": "e7cc04e453c10cf1f9d72f157fa10769aec16510",
+    "actual_git_blob": "e7cc04e453c10cf1f9d72f157fa10769aec16510",
+    "sha256": "20d88862fa10a633177161c0bbd9f32e1fdd73e787f0cbf46f71404cf88d2ae5",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/prod-hydro.png",
+    "expected_git_blob": "a7cc9888c5e3f8208971d9da258d50e12d95ed98",
+    "actual_git_blob": "a7cc9888c5e3f8208971d9da258d50e12d95ed98",
+    "sha256": "d3a1908abe7f5a5ac7559b5f60bd2ef3c65f40fe2e88fa6566ac9532cd55442e",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/prod-industrial.png",
+    "expected_git_blob": "b06fab634049a23d27656a6ef711a97528d3e681",
+    "actual_git_blob": "b06fab634049a23d27656a6ef711a97528d3e681",
+    "sha256": "08261f94e3ab0764575004518e83c159327cdd37488a781aceaa386ea9d5cd2f",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/prod-motors.png",
+    "expected_git_blob": "eeabe47ad98bae270d93d116c4e81ae5a65d09a7",
+    "actual_git_blob": "eeabe47ad98bae270d93d116c4e81ae5a65d09a7",
+    "sha256": "48dc85964ba38143a8ef87104513f67e20360abe12e252d2b61f61274a9c4fbe",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/prod-thermal.png",
+    "expected_git_blob": "56f33f9b7aa5dc619b24f978a009789a38909329",
+    "actual_git_blob": "56f33f9b7aa5dc619b24f978a009789a38909329",
+    "sha256": "db15f8323acd6d60ef797a9c8b81461e8c630865d998a3d22d1be42e2227511a",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/prod-wind.png",
+    "expected_git_blob": "cbfcaef385bffbbce16c8b467c8baf5d1a38e8ad",
+    "actual_git_blob": "cbfcaef385bffbbce16c8b467c8baf5d1a38e8ad",
+    "sha256": "472ccfb6562e07589d50cf10d2de28731adf2c7cb8fdc2e854cf8eeb60ba7593",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/thermal.png",
+    "expected_git_blob": "ae17439c8089d5e5a5414af2ad4a53dbfb2ab9fd",
+    "actual_git_blob": "ae17439c8089d5e5a5414af2ad4a53dbfb2ab9fd",
+    "sha256": "f7592a070f5f34a3ddc6cfbc5a7a75229c48b686585791fe01855d47119f25be",
+    "identical": true
+  },
+  {
+    "path": "demo/assets/wind.png",
+    "expected_git_blob": "ba5c1715ec205219d3e528ce79ca6291e8fe9d0d",
+    "actual_git_blob": "ba5c1715ec205219d3e528ce79ca6291e8fe9d0d",
+    "sha256": "2e5e2641cc5166db729a186712fe507c58a961d7d1456dd41836bda6b677f13d",
+    "identical": true
+  },
+  {
+    "path": "demo/case-governance.js",
+    "expected_git_blob": "0d9d3a7eb6a1dc4b2ca43e0256eec6cfcbb9a495",
+    "actual_git_blob": "0d9d3a7eb6a1dc4b2ca43e0256eec6cfcbb9a495",
+    "sha256": "238bd210071976395a53aa623d4b4978e45f2c102f83c05359994ce5a692b4e0",
+    "identical": true
+  },
+  {
+    "path": "demo/index.html",
+    "expected_git_blob": "12a282a9b806db18cee250809abec43a4059ef2b",
+    "actual_git_blob": "12a282a9b806db18cee250809abec43a4059ef2b",
+    "sha256": "fdced8d60b4e0aa6437e63c07111c36c95fb45e85d7bf1642892d4f0b87c3b1d",
+    "identical": true
+  },
+  {
+    "path": "demo/main.png",
+    "expected_git_blob": "9cf1bae4b959ac66fac54f7823fb39b154f67310",
+    "actual_git_blob": "9cf1bae4b959ac66fac54f7823fb39b154f67310",
+    "sha256": "24148d1d310fb09829fb2d4207c5990ecaf26679c39b7145c9cdf050e4c27d24",
+    "identical": true
+  },
+  {
+    "path": "demo/relationship-workbench.js",
+    "expected_git_blob": "326776c66fee8b8d7289c90d13c325bd933d9ffd",
+    "actual_git_blob": "326776c66fee8b8d7289c90d13c325bd933d9ffd",
+    "sha256": "084cdc1fe3414b30425a02a1fac6a2ff298d7ba97a2a76d1ed61f55fc5453454",
+    "identical": true
+  },
+  {
+    "path": "demo/sap-commitments/index.html",
+    "expected_git_blob": "34cc7884755310671edadd1948af80ad179752ed",
+    "actual_git_blob": "34cc7884755310671edadd1948af80ad179752ed",
+    "sha256": "2846c53ffdec98d51d88e77a7ab091fc628afb6ee0915f94a3defc1dff7e30ef",
+    "identical": true
+  },
+  {
+    "path": "demo/sap-commitments/model.js",
+    "expected_git_blob": "df358ea8dc036526eff4fd5367cb71991ced8da5",
+    "actual_git_blob": "df358ea8dc036526eff4fd5367cb71991ced8da5",
+    "sha256": "9d909ced1bf7360dea58bc945259d48e38827288141594c45a2895f66d9edce3",
+    "identical": true
+  },
+  {
+    "path": "demo/sap-commitments/style.css",
+    "expected_git_blob": "ee9b4a3ff924c33af8c5fc894cc96cf4a9dfc330",
+    "actual_git_blob": "ee9b4a3ff924c33af8c5fc894cc96cf4a9dfc330",
+    "sha256": "1e5e2f6b9854bdad0ebc40db9243ea2f060157036c8611f1d3e708a2e63e98e7",
+    "identical": true
+  },
+  {
+    "path": "demo/sap-commitments/view.js",
+    "expected_git_blob": "39c6be2d51acd299a8354db4a86433b751ce2fc0",
+    "actual_git_blob": "39c6be2d51acd299a8354db4a86433b751ce2fc0",
+    "sha256": "76664cbf4f075f39614a21c0d281176c43e77936094e2ca7c36c6974a9959de6",
+    "identical": true
+  },
+  {
+    "path": "demo/total-system/app.js",
+    "expected_git_blob": "e7e3c43d5de34378ba9b5fc6b391389a09e95446",
+    "actual_git_blob": "e7e3c43d5de34378ba9b5fc6b391389a09e95446",
+    "sha256": "8cc18c8e8851b725805c739dc1efab8030d90d9a7acb2f9534b44ba735190193",
+    "identical": true
+  },
+  {
+    "path": "demo/total-system/index.html",
+    "expected_git_blob": "d30c028e7d89f1c3bc76047f0ac4674d86a1876b",
+    "actual_git_blob": "d30c028e7d89f1c3bc76047f0ac4674d86a1876b",
+    "sha256": "4de51ec357bc5d9fe6ea85d8840c6f33c87aebd2827289a5c6cd19759636c82b",
+    "identical": true
+  },
+  {
+    "path": "demo/total-system/style.css",
+    "expected_git_blob": "8ff798e9a7d7dedc2145e45ea03617fc5c22ad8b",
+    "actual_git_blob": "8ff798e9a7d7dedc2145e45ea03617fc5c22ad8b",
+    "sha256": "c0e80560855b5b708188d832f6f02bf392838b04fec052064969dbdb35fb78e6",
+    "identical": true
+  },
+  {
+    "path": "demo/ui-redesign.css",
+    "expected_git_blob": "2cfbd0af3b25ac7980d00d92f12a7381d0000a2c",
+    "actual_git_blob": "2cfbd0af3b25ac7980d00d92f12a7381d0000a2c",
+    "sha256": "f1bd16524ec0d793190ded3eb3d5b4cb0b5f4d07eb9a1c3bf4f8c4b3a3a06f84",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/DECISION_FA.md",
+    "expected_git_blob": "4d84730cf71271bd44a9873ddd130b8fba600f26",
+    "actual_git_blob": "4d84730cf71271bd44a9873ddd130b8fba600f26",
+    "sha256": "c1f7032c1e7052221e791fd737c81909838225d7b977052640bd21be4d9d0a3d",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/EXECUTIVE_FA.md",
+    "expected_git_blob": "ee020f24d7011bbb998d2019c8b124413931049b",
+    "actual_git_blob": "ee020f24d7011bbb998d2019c8b124413931049b",
+    "sha256": "d7ca02286506ddc208df4ff00df1449aebaf84f4e3319431168659f53c5b588c",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/EXPERT_FA.md",
+    "expected_git_blob": "5093ee950e63454e79264afa0b35949ce2291a66",
+    "actual_git_blob": "5093ee950e63454e79264afa0b35949ce2291a66",
+    "sha256": "026628cc7c37b09f5730297a43d38c661d49b2dab2a1fe0e673698f00a0e9b0c",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/OWNER_FA.md",
+    "expected_git_blob": "f8ea4d839a889cde1988c800a9fa121da41254e8",
+    "actual_git_blob": "f8ea4d839a889cde1988c800a9fa121da41254e8",
+    "sha256": "77c2fa3d7e7241162186097fded907368144a54b7b216267a67dc2203be98fcf",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/README.md",
+    "expected_git_blob": "64247c08699e996fc53a1587450b55fdb9797d18",
+    "actual_git_blob": "64247c08699e996fc53a1587450b55fdb9797d18",
+    "sha256": "d0e457ffafa2856e8888ede53c9325b587e27a71d8567397545179f1252b04dc",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/audit_analysis.py",
+    "expected_git_blob": "7dba800d96925c98ca1c04f2bf29ca4667abbf56",
+    "actual_git_blob": "7dba800d96925c98ca1c04f2bf29ca4667abbf56",
+    "sha256": "d82f2ba3cce34b74f0a21e584a8fa3a9b00b805d10d83592dd7238311267177c",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/audit_oracle.py",
+    "expected_git_blob": "f792ceab46ff4b07b53190494609dd086e35efd8",
+    "actual_git_blob": "f792ceab46ff4b07b53190494609dd086e35efd8",
+    "sha256": "88c48027442165cff1cc622ce1f8a20615be62bd32ecd09943ca802a142d7147",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/audit_store.py",
+    "expected_git_blob": "7e8b168a1e5ab92a0f22620668950972c45019fe",
+    "actual_git_blob": "7e8b168a1e5ab92a0f22620668950972c45019fe",
+    "sha256": "f65a553dfe62aab17c7d6bf1a8c88dfc98c0edc23f948e8fdcda092873abdade",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/build_bank.py",
+    "expected_git_blob": "5d6fb94577baeb5d5d2ce404185c120891c24905",
+    "actual_git_blob": "5d6fb94577baeb5d5d2ce404185c120891c24905",
+    "sha256": "3aa6815525665a31ebe206ffeda1a3d214052fd7012ac3851e7d7dcdd22edc31",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/evidence/example.json",
+    "expected_git_blob": "2cde29282e267fc4239a2358caf6a0c24ddb4477",
+    "actual_git_blob": "2cde29282e267fc4239a2358caf6a0c24ddb4477",
+    "sha256": "d45a7fce881790e419baa54f970efc304f38fc0f7651d8dffab1f4325af65809",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/evidence/executive.json",
+    "expected_git_blob": "9338bfec773e529a5b6cecda98029a3636e01964",
+    "actual_git_blob": "9338bfec773e529a5b6cecda98029a3636e01964",
+    "sha256": "62877b7897f6781555ba9ce3633544b77983ebba4a9e489fbde14268dae14089",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/evidence/summary.json",
+    "expected_git_blob": "ec947758550f3be00ef6bee8c35c5c196a6a74fe",
+    "actual_git_blob": "ec947758550f3be00ef6bee8c35c5c196a6a74fe",
+    "sha256": "844c55a267e20200ae1356b3489fc15c4a5eca069ad2bd1b694481c28b2d1179",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/executive.py",
+    "expected_git_blob": "5692dbfbd9293ae81d72eb9c2b59342640cd9cf2",
+    "actual_git_blob": "5692dbfbd9293ae81d72eb9c2b59342640cd9cf2",
+    "sha256": "adc39d680995d5c76cda7c2a16b1713ffae631d27f985eece08d8ddabd48a8de",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/finance.py",
+    "expected_git_blob": "4befaaf6f14141c45769d3540fa0721c4474956a",
+    "actual_git_blob": "4befaaf6f14141c45769d3540fa0721c4474956a",
+    "sha256": "c6b6855f01292f23a7047a4644ff0a6092d564d369fbd0a31fdf1744b9dd478a",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/governance.py",
+    "expected_git_blob": "c8262d10f93d7049592dfeea0ce11960f0a40c86",
+    "actual_git_blob": "c8262d10f93d7049592dfeea0ce11960f0a40c86",
+    "sha256": "de8be3956d292dd599a1dac75d17912cb9a4677c3eca08cc9a1a35c9a5ff0a8e",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/reexecute.py",
+    "expected_git_blob": "e89778679b948b32171de0e8fc5822ad75245d63",
+    "actual_git_blob": "e89778679b948b32171de0e8fc5822ad75245d63",
+    "sha256": "a346e72bc6f374d418ff929dc82a2da3c26fad5c2a5ca2c9a0ed6a22bed21600",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/reservation.py",
+    "expected_git_blob": "795c6c9421513fbb151ac1f18104034603e0958b",
+    "actual_git_blob": "795c6c9421513fbb151ac1f18104034603e0958b",
+    "sha256": "171f285701f0ac119497e21b0bdeb039a8cfb706f8a5703c37ef28bec253c76d",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/run.py",
+    "expected_git_blob": "57accffb57605d6e40613e652f926683c8a561ee",
+    "actual_git_blob": "57accffb57605d6e40613e652f926683c8a561ee",
+    "sha256": "7dab7f28e73fb74e64d71115cbfb634e3f583cbe964f708a64e1c7695012c8cb",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/test_build_bank.py",
+    "expected_git_blob": "31394722323c4b61ab6e31ea270dcfa34fdbb0a3",
+    "actual_git_blob": "31394722323c4b61ab6e31ea270dcfa34fdbb0a3",
+    "sha256": "af9e7ba8401135cd96b10b86b154f548a83e205974e54d5fe17069dbffe4a85a",
+    "identical": true
+  },
+  {
+    "path": "scenario-lab/test_reservation.py",
+    "expected_git_blob": "b7193f9700cc03141e3e2f1d24ba134e4160e915",
+    "actual_git_blob": "b7193f9700cc03141e3e2f1d24ba134e4160e915",
+    "sha256": "405f2bce433a01195f8698896ae727d8895c9b28a09396153b318cadef9b085a",
+    "identical": true
+  }
+]

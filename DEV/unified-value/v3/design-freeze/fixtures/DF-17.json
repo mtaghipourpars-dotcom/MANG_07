@@ -1,0 +1,50 @@
+{
+  "fixture_id": "DF-17",
+  "version": 1,
+  "title": "پیشرفت فیزیکی و ارزشی",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "server/uvm-v3/seed.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-17-A",
+      "mutations": [],
+      "inputs": {
+        "projectId": "P-DEMO-01"
+      },
+      "expected": {
+        "bac": 100,
+        "pv": 80,
+        "ev": 80,
+        "ac": 95,
+        "physicalPercent": 80,
+        "cpi": 0.8421052631578947,
+        "spi": 1,
+        "eac": 118.75
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-17-B",
+      "mutations": [],
+      "inputs": {
+        "projectId": "P-DEMO-03"
+      },
+      "expected": {
+        "bac": 60,
+        "ev": 20,
+        "ac": 18,
+        "physicalPercent": 50,
+        "earnedPercent": 33.333333333333336
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

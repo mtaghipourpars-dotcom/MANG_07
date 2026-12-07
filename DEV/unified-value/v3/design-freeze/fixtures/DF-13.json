@@ -1,0 +1,69 @@
+{
+  "fixture_id": "DF-13",
+  "version": 1,
+  "title": "تعهد در معرض خطر بدون علت",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "server/uvm-v3/topdown.mjs",
+    "unit/uvm-v3-topdown.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-13-A",
+      "mutations": [],
+      "inputs": {
+        "commitmentId": "C-TOPDOWN-01",
+        "operationId": "OP-P-1395-FAT",
+        "resourceId": "R-P-THERMAL-TEST",
+        "delayDays": 2,
+        "evidence": "TEST-CAUSE"
+      },
+      "expected": {
+        "baselineFinish": 43,
+        "dueDay": 42,
+        "afterOpen": 43,
+        "afterConfirm": 45,
+        "late": 3,
+        "caseId": "TD:C-TOPDOWN-01"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "EXECUTIVE",
+          "action": "OPEN_RISK_INVESTIGATION",
+          "fields": {
+            "commitmentId": "C-TOPDOWN-01",
+            "reason": "TEST"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "EXECUTIVE",
+          "action": "OPEN_RISK_INVESTIGATION",
+          "fields": {
+            "commitmentId": "C-TOPDOWN-01",
+            "reason": "Retry"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "CONFIRM_RISK_CAUSE",
+          "fields": {
+            "caseId": "TD:C-TOPDOWN-01",
+            "operationId": "OP-P-1395-FAT",
+            "resourceId": "R-P-THERMAL-TEST",
+            "delayDays": 2,
+            "evidence": "TEST-CAUSE",
+            "reason": "TEST"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

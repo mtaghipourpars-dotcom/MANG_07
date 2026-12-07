@@ -1,0 +1,25 @@
+{
+  "agent": "A6",
+  "scope": "independent design assurance",
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "verdict": "NOT_READY",
+  "reason": "Reference and arithmetic consistency checks passed; all actions have at least one candidate fixture. Exact per-state guard materialization, fully composed GS01 lifecycle, and independent portfolio feasibility classification still need complete design contracts before sign-off. D4 runtime remains separately HOLD.",
+  "historicalUnitPass": 1510,
+  "historicalBrowser": {
+    "passed": 0,
+    "failed": 0,
+    "blocked": 14
+  },
+  "newRuntimeTestExecutions": 0,
+  "D4": "HOLD",
+  "pilot": "DEFERRED",
+  "staticChecks": {
+    "requirements": 68,
+    "lifecycle": 40,
+    "qa": 24,
+    "golden": 10,
+    "transitions": 631,
+    "numericChecksPassed": 12,
+    "actionFixturesMissing": 0
+  }
+}

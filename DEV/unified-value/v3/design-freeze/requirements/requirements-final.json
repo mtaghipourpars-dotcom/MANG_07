@@ -1,0 +1,1059 @@
+[
+  {
+    "requirement_id": "UVM-01.01",
+    "description": "هسته واحد پروژه و ارزش",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-01",
+      "UVM-01-R02"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Architect",
+    "priority": "MUST",
+    "acceptance_oracle": "P-DEMO-01→دو نما→projectId/asOf/revision یکسان",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "service.mjs C"
+  },
+  {
+    "requirement_id": "UVM-01.02",
+    "description": "هر دو مسیر یک پرونده",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-01",
+      "UVM-01-R02"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Architect",
+    "priority": "MUST",
+    "acceptance_oracle": "آغاز بالا/پایین→trace-by همان caseId؛ تکرار بدون duplicate",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "topdown.mjs, workflow.mjs C"
+  },
+  {
+    "requirement_id": "UVM-01.03",
+    "description": "حفاظت Main و مرجع",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-01",
+      "UVM-01-R03"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Architect",
+    "priority": "MUST",
+    "acceptance_oracle": "hash قبل/بعد 48 فایل برابر",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "legacy-integrity C"
+  },
+  {
+    "requirement_id": "UVM-01.04",
+    "description": "قرارداد API/ERD و traceability نسخه‌دار",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-01",
+      "UVM-01-R01"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Architect",
+    "priority": "MUST",
+    "acceptance_oracle": "هر ID→entity/API/UI/test؛ API version explicit و backward compatibility",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "ARCHITECTURE.md P"
+  },
+  {
+    "requirement_id": "UVM-02.01",
+    "description": "schema افزایشی SQLite و FK یکتا",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-02",
+      "UVM-02-R01",
+      "UVM-02-R02",
+      "UVM-02-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/DB",
+    "priority": "MUST",
+    "acceptance_oracle": "seed→migration→restart→رد orphan/duplicate→rollback",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store.mjs C"
+  },
+  {
+    "requirement_id": "UVM-02.02",
+    "description": "پیوند WBS/Order/operation/confirmation/posting",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-02",
+      "UVM-02-R02",
+      "UVM-02-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/DB",
+    "priority": "MUST",
+    "acceptance_oracle": "سند با operation و order موجود، FK معیوب رد؛ lineage تا project",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store.mjs C"
+  },
+  {
+    "requirement_id": "UVM-02.03",
+    "description": "پیوند challenge/solution/case/decision/observation/lesson",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-02",
+      "UVM-02-R02",
+      "UVM-02-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/DB",
+    "priority": "MUST",
+    "acceptance_oracle": "ثبت→نسخه مستقل→trace→restart؛ شناسه بیگانه رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store/workflow C"
+  },
+  {
+    "requirement_id": "UVM-02.04",
+    "description": "history append-only، تراکنش و reset امن",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-02",
+      "UVM-02-R03",
+      "UVM-02-R04",
+      "UVM-02-R05",
+      "UVM-02-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/DB",
+    "priority": "MUST",
+    "acceptance_oracle": "ثبت→قطع restart→audit→reset با archive درس؛ rollback خطا",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store.mjs C"
+  },
+  {
+    "requirement_id": "UVM-03.01",
+    "description": "وزن فیزیکی مستقل وزن بودجه",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-03",
+      "UVM-03-R01",
+      "UVM-03-R02",
+      "UVM-03-R10"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "فعالیت با وزن 80/20 و بودجه 30/70؛ PP=80 و EV=30",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics calculateProgress C"
+  },
+  {
+    "requirement_id": "UVM-03.02",
+    "description": "Plan/Actual as-of و scope",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-03",
+      "UVM-03-R05",
+      "UVM-03-R07",
+      "UVM-03-R08",
+      "UVM-03-R09",
+      "UVM-03-R10"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "تاییدیه قبل/بعد تاریخ؛ آینده حذف؛ WBS والد/برگ دوباره‌شماری نشود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C"
+  },
+  {
+    "requirement_id": "UVM-03.03",
+    "description": "reversal، تکرار و unknown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-03",
+      "UVM-03-R03",
+      "UVM-03-R04",
+      "UVM-03-R06",
+      "UVM-03-R09",
+      "UVM-03-R10"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "برگشت مستند→مقدار اصلاح؛ سند تکراری/ناقص→رد یا unknown؛ صفر مستقل",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C"
+  },
+  {
+    "requirement_id": "UVM-04.01",
+    "description": "AC اسناد verified و currency/period",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-04",
+      "UVM-04-R01",
+      "UVM-04-R03",
+      "UVM-04-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Finance/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "سند 95 + verified 2→97؛ سند تأییدنشده بی‌اثر",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics aggregateActualCost C"
+  },
+  {
+    "requirement_id": "UVM-04.02",
+    "description": "انتقال داخلی matched و reversal",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-04",
+      "UVM-04-R02",
+      "UVM-04-R03",
+      "UVM-04-R04",
+      "UVM-04-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Finance/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "matched pair حذف اثر داخلی؛ unmatched مشخص؛ اختلاف ارز رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C"
+  },
+  {
+    "requirement_id": "UVM-04.03",
+    "description": "actual جدا از committed و forecast",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-04",
+      "UVM-04-R05",
+      "UVM-04-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Finance/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "approve/reserve/execute→AC ثابت؛ verify posting→AC جدید",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics/workflow C"
+  },
+  {
+    "requirement_id": "UVM-05.01",
+    "description": "BAC,PV,EV,AC و PP/EVP/CP",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-05",
+      "UVM-05-R01",
+      "UVM-05-R02",
+      "UVM-05-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "Golden BAC100/PV80/EV80/AC95→PP/EVP=80, CP=95",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C"
+  },
+  {
+    "requirement_id": "UVM-05.02",
+    "description": "CPI/SPI/CV/SV/ETC/EAC/VAC",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-05",
+      "UVM-05-R01",
+      "UVM-05-R03",
+      "UVM-05-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "CPI=.842105, SPI=1, CV=-15, SV=0, ETC=23.75, EAC=118.75, VAC=-18.75؛ مخرج صفر null",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C"
+  },
+  {
+    "requirement_id": "UVM-05.03",
+    "description": "forecast immutable و نسخه/فرض",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-05",
+      "UVM-05-R04",
+      "UVM-05-R05",
+      "UVM-05-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "revision n→n+1، snapshot قدیم عیناً ثابت؛ reconstructed label برای legacy",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "forecast-version/store C"
+  },
+  {
+    "requirement_id": "UVM-06.01",
+    "description": "seed deterministic و provenance",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-06",
+      "UVM-06-R01",
+      "UVM-06-R02",
+      "UVM-06-R03",
+      "UVM-06-R04",
+      "UVM-06-R06"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "Data Steward",
+    "priority": "MUST",
+    "acceptance_oracle": "105 پروژه، 317 تعهد تازه، 6 خانواده؛ import دو بار بدون duplicate",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "portfolio/seed C"
+  },
+  {
+    "requirement_id": "UVM-06.02",
+    "description": "بانک مرجع تاریخی read-only",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-06",
+      "UVM-06-R04",
+      "UVM-06-R05"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "Data Steward",
+    "priority": "MUST",
+    "acceptance_oracle": "43200 سناریو حفظ؛ عدم واقعی‌نمایی داده‌های آموزشی",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "scenario-lab/legacy-integrity C"
+  },
+  {
+    "requirement_id": "UVM-06.03",
+    "description": "پروژه سالم، منبع مشترک و تنوع نتیجه",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-06",
+      "UVM-06-R07"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "Data Steward",
+    "priority": "MUST",
+    "acceptance_oracle": "سالم بدون issue دیده؛ تضاد donor و outcome ناقص جدا",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "portfolio test C"
+  },
+  {
+    "requirement_id": "UVM-07.01",
+    "description": "تشخیص انحراف KPI/موعد از snapshot",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-07",
+      "UVM-07-R01",
+      "UVM-07-R02",
+      "UVM-07-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "CPI=.8421→هشدار؛ >= آستانه→عدم هشدار؛ unknown→نیاز داده",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "service.alerts C"
+  },
+  {
+    "requirement_id": "UVM-07.02",
+    "description": "trigger همه انواع و rule/version",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-07",
+      "UVM-07-R02",
+      "UVM-07-R03"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "CV/موعد/عدم دسترسی/unknown→شناسه rule version و علت قابل ردیابی؛ تعریف policy پیش از کد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "service.alerts P"
+  },
+  {
+    "requirement_id": "UVM-07.03",
+    "description": "Draft پیشنهادی idempotent بدون علت جعلی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-07",
+      "UVM-07-R04",
+      "UVM-07-R05"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "تعهد C-TOPDOWN-01→پرونده provisional؛ خودکار trigger پیشنهاد همه هشدارها هنوز قرارداد لازم",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "topdown.mjs P"
+  },
+  {
+    "requirement_id": "UVM-08.01",
+    "description": "lifecycle وضعیت و revision",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R04",
+      "UVM-08-R05"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C"
+  },
+  {
+    "requirement_id": "UVM-08.02",
+    "description": "شاخه رد/no-action/reopen",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "ASSESSED→DECLINED→CLOSED؛ reopen تاریخچه قبلی را بازنویسی نکند",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C"
+  },
+  {
+    "requirement_id": "UVM-08.03",
+    "description": "ثبت چالش پایین به بالا با منبع",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R01"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "operation/resource معتبر→ثبت→trace تعهد متأثر؛ منبع نامربوط رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C"
+  },
+  {
+    "requirement_id": "UVM-08.04",
+    "description": "مسیر تعهد در خطر با علت unknown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R01"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "C-TOPDOWN-01→UNCONFIRMED و delay/resource null→تأیید شاهد→همان caseId",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "topdown C"
+  },
+  {
+    "requirement_id": "UVM-08.05",
+    "description": "ارزیابی و guard اجرای مصوب/رزرو",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R02",
+      "UVM-08-R03"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "اجرای قبل approve یا رزرو لازم رد؛ revision stale رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C"
+  },
+  {
+    "requirement_id": "UVM-09.01",
+    "description": "مصوبه نسخه forecast بدون تغییر actual",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-09",
+      "UVM-09-R01",
+      "UVM-09-R02",
+      "UVM-09-R03",
+      "UVM-09-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "EAC پیش‌بینی و موعد نسخه‌دار؛ AC95 ثابت",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "service/forecast C"
+  },
+  {
+    "requirement_id": "UVM-09.02",
+    "description": "verify مستقل و AC/EV/EAC جدید",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-09",
+      "UVM-09-R01",
+      "UVM-09-R04"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "مشاهده هزینه2/تأییدیه5→پیش از verify ثابت، بعد AC97 EV85، ریسک باقی",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "lifecycle C"
+  },
+  {
+    "requirement_id": "UVM-09.03",
+    "description": "اجرای جزئی/شکست/لغو/جایگزینی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-09",
+      "UVM-09-R05",
+      "UVM-09-R06",
+      "UVM-09-R07"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "partial/failed سبب انحراف واقعی نه closure خودکار؛ cancel/supersede با حفظ نسخه و release رزرو؛ state transition contract تکمیل",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow P"
+  },
+  {
+    "requirement_id": "UVM-10.01",
+    "description": "DAG/CPM و float بحرانی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-10",
+      "UVM-10-R01",
+      "UVM-10-R02",
+      "UVM-10-R03"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Planning/Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "مسیر موازی با float؛ cycle رد؛ تغییر downtime→موعد جدید",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "resources graphImpact C"
+  },
+  {
+    "requirement_id": "UVM-10.02",
+    "description": "منابع و ظرفیت مشترک donor",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-10",
+      "UVM-10-R05"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Planning/Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "انتقال ظرفیت→تأخیر پروژه اهداکننده→مسدود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "resources C"
+  },
+  {
+    "requirement_id": "UVM-10.03",
+    "description": "همپوشان max، مستقل sum",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-10",
+      "UVM-10-R04"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Planning/Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "3/2 روز same eventGroup→3؛ independent→5؛ mixed legacy→unknown",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "forecast C"
+  },
+  {
+    "requirement_id": "UVM-10.04",
+    "description": "همبستگی تقویمی چند عملیات",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-10",
+      "UVM-10-R04",
+      "UVM-10-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Planning/Analytics",
+    "priority": "MUST",
+    "acceptance_oracle": "رخداد واقعی مشترک در دو عملیات سری/موازی باید فقط اثر مجاز شبکه داشته باشد؛ نیاز interval-event ID و قاعده calendar، عدم حدس",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "forecast P"
+  },
+  {
+    "requirement_id": "UVM-11.01",
+    "description": "ثبت درس مبتنی بر مشاهده و مصوبه",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R01",
+      "UVM-11-R03",
+      "UVM-11-R04"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "verify→lesson draft→review independent→verified؛ پیش از verify رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C"
+  },
+  {
+    "requirement_id": "UVM-11.02",
+    "description": "بازیابی درس و شرط کاربرد",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R02"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "S000325→match موضوع FAT با provenance؛ عدم ادعای FK جعلی؛ query معکوس",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "knowledge C"
+  },
+  {
+    "requirement_id": "UVM-11.03",
+    "description": "بررسی درس در گزینه امروز و freeze",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "DEV/unified-value/v3/three-cycles/ARCHITECTURE.md#انتقال دانش به تصمیم امروز"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "ACCEPTED+plan یا REJECTED+rationale→approve selected option review snapshot؛ اثر مالی خودکار صفر",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "knowledge/workflow C"
+  },
+  {
+    "requirement_id": "UVM-11.04",
+    "description": "آرشیو Reset و restart، حفظ شکست",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R05"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "failure→lesson verified→reset→archive→restart→reuse",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store/knowledge C"
+  },
+  {
+    "requirement_id": "UVM-11.05",
+    "description": "اثر استفاده مجدد و کاهش تکرار",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R05"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "baseline counterfactual و observation independent؛ عدم شواهد→null؛ KPI reuse≠saving",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "knowledge P"
+  },
+  {
+    "requirement_id": "UVM-11.06",
+    "description": "یادگیری به عملکرد بازگردد",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R05"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "درس→check/plan→تصمیم→verify→درس جدید و update forecast؛ automation پیشگیرانه هنوز تعهد نشده",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "three-cycles UI P"
+  },
+  {
+    "requirement_id": "UVM-12.01",
+    "description": "scope سرور و persona آموزشی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-12",
+      "UVM-12-R01",
+      "UVM-12-R02",
+      "UVM-12-R04"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Security/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "actor forged/role conflict/cross-scope→403/404؛ scope خواندن/نوشتن",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "access/contract/http C"
+  },
+  {
+    "requirement_id": "UVM-12.02",
+    "description": "self approval/verification منع",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-12",
+      "UVM-12-R02"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Security/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "نقش/شناسه عامل قبلی→رد review مستقل",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C"
+  },
+  {
+    "requirement_id": "UVM-12.03",
+    "description": "revision و audit append-only",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-12",
+      "UVM-12-R02",
+      "UVM-12-R03"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Security/Backend",
+    "priority": "MUST",
+    "acceptance_oracle": "stale revision رد، restart history ثابت",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store/workflow C"
+  },
+  {
+    "requirement_id": "UVM-13.01",
+    "description": "no-action در رتبه‌بندی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "UVM-13-R03",
+      "UVM-13-R07"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "priority": "MUST",
+    "acceptance_oracle": "بدون گزینه شدنی→no action، zero baseline نه صفر داده مفقود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "resources/portfolio-optimizer C"
+  },
+  {
+    "requirement_id": "UVM-13.02",
+    "description": "قیود پیش از ranking و tie deterministic",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "UVM-13-R01",
+      "UVM-13-R02",
+      "UVM-13-R04",
+      "UVM-13-R05"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "priority": "MUST",
+    "acceptance_oracle": "high score infeasible رد؛ unknown not ranked؛ tie stable",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "optimizer C"
+  },
+  {
+    "requirement_id": "UVM-13.03",
+    "description": "shared capacity و expiry",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "UVM-13-R06"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "priority": "MUST",
+    "acceptance_oracle": "overlap reject، adjacent accept، deadline گذشته invalid؛ ISO و روز نسبی جدا",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "resources/governance C"
+  },
+  {
+    "requirement_id": "UVM-13.04",
+    "description": "ترکیب چندپرونده بودجه/اثر donor",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "UVM-13-R02"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "priority": "MUST",
+    "acceptance_oracle": "2 پرونده 16 ترکیب؛ سقف10، هزینه4، net6.1315 M_TOMAN پیش‌بینی",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "portfolio optimizer C"
+  },
+  {
+    "requirement_id": "UVM-13.05",
+    "description": "bounded search و هزینه مشترک",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "DEV/unified-value/v3/three-cycles/RELEASE.md#محدودیت"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "priority": "MUST",
+    "acceptance_oracle": "max8، truncate label؛ مشترک ETC پروژه بدون تفکیک رد؛ read-only",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "optimizer C"
+  },
+  {
+    "requirement_id": "UVM-14.01",
+    "description": "دو نمای شاخص هم‌مبنا و drilldown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-14",
+      "UVM-14-R01",
+      "UVM-14-R02",
+      "UVM-14-R03",
+      "UVM-14-R05"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend",
+    "priority": "MUST",
+    "acceptance_oracle": "projectId/asOf/revision یکسان؛ تغییر شاهد→نمای actual جدید؛ browser مسدود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "index.html P"
+  },
+  {
+    "requirement_id": "UVM-14.02",
+    "description": "loading/error/empty/unknown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-14",
+      "UVM-14-R04",
+      "UVM-14-R06"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend",
+    "priority": "MUST",
+    "acceptance_oracle": "خطای server، نبود داده، null→label مناسب؛ browser مسدود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "index.html P"
+  },
+  {
+    "requirement_id": "UVM-14.03",
+    "description": "RTL/LTR/light/dark/responsive",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-14",
+      "UVM-14-R07"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend",
+    "priority": "MUST",
+    "acceptance_oracle": "ابعاد موبایل/دسکتاپ، زبان، تم، خوانایی؛ Main unchanged",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "browser harness B"
+  },
+  {
+    "requirement_id": "UVM-15.01",
+    "description": "Unit/Integration مستقل",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-15",
+      "UVM-15-R01",
+      "UVM-15-R04",
+      "UVM-15-R06",
+      "UVM-15-R07",
+      "UVM-15-R12"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "QA",
+    "priority": "MUST",
+    "acceptance_oracle": "بازاجرای کامل و oracle مستقل؛ هیچ fail",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "1510 historical C"
+  },
+  {
+    "requirement_id": "UVM-15.02",
+    "description": "D4 واقعی همه مسیرها",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-15",
+      "UVM-15-R02",
+      "UVM-15-R03",
+      "UVM-15-R05",
+      "UVM-15-R06",
+      "UVM-15-R07",
+      "UVM-15-R08",
+      "UVM-15-R11",
+      "UVM-15-R13"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "QA",
+    "priority": "MUST",
+    "acceptance_oracle": "Chromium نصب در محیط مجاز→B01..B08,C01..C06→PASS کامل، نه fallback fake",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "QA 14 BLOCKED B"
+  },
+  {
+    "requirement_id": "UVM-15.03",
+    "description": "startup/restart/reset و source hash",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-15",
+      "UVM-15-R09",
+      "UVM-15-R10"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "QA",
+    "priority": "MUST",
+    "acceptance_oracle": "یک فرمان اجرا، DB موقت، reset درس محفوظ، SHA هسته/UI یکسان",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "QA P"
+  },
+  {
+    "requirement_id": "UVM-16.01",
+    "description": "SAP/SSO/داده واقعی پایلوت",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-16",
+      "UVM-16-R01",
+      "UVM-16-R02",
+      "UVM-16-R03",
+      "UVM-16-R04"
+    ],
+    "work_package_id": "PILOT",
+    "owner": "ERP/Finance/IT",
+    "priority": "DEFERRED",
+    "acceptance_oracle": "مستند اتصال آینده، هیچ credentials یا write ERP در دمو",
+    "verification_status": "DEFERRED_PILOT",
+    "implementation_observation": "charter D"
+  },
+  {
+    "requirement_id": "UVM-17.01",
+    "description": "ISS/IS/SS و unknown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-17",
+      "UVM-17-R01",
+      "UVM-17-R05",
+      "UVM-17-R06"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Domain/Planning",
+    "priority": "MUST",
+    "acceptance_oracle": "حاشیه 4,7.5، unknown range؛ شدت مستقل از اختیار",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C"
+  },
+  {
+    "requirement_id": "UVM-17.02",
+    "description": "authority tier و override",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-17",
+      "UVM-17-R02",
+      "UVM-17-R03",
+      "UVM-17-R04",
+      "UVM-17-R06",
+      "UVM-17-R07"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Domain/Planning",
+    "priority": "MUST",
+    "acceptance_oracle": "ISS بالا L1 ممکن؛ دو واحد کم ISS L2؛ hard L3؛ دلیل override",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow/governance C"
+  },
+  {
+    "requirement_id": "UVM-18.01",
+    "description": "EAC no-action/action هم‌مبنا",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-18",
+      "UVM-18-R01",
+      "UVM-18-R02",
+      "UVM-18-R05",
+      "UVM-18-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Finance",
+    "priority": "MUST",
+    "acceptance_oracle": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC اگر جدا؛ SC دوباره نشود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics evaluateEconomicOption C"
+  },
+  {
+    "requirement_id": "UVM-18.02",
+    "description": "منفعت زمان وصول نه اصل پول",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-18",
+      "UVM-18-R02",
+      "UVM-18-R03",
+      "UVM-18-R04",
+      "UVM-18-R05"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Finance",
+    "priority": "MUST",
+    "acceptance_oracle": "مبلغ40/نرخ.3/بازیابی2→0.065753 M_TOMAN؛ مشترک event یک بار، مستقل جمع، unknown صریح",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "forecast collectionTiming C"
+  },
+  {
+    "requirement_id": "UVM-18.03",
+    "description": "جدایی forecast و realized",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-18",
+      "UVM-18-R05"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Finance",
+    "priority": "MUST",
+    "acceptance_oracle": "پیشنهاد/مصوبه اثر predicted؛ ثبت actual فقط verified؛ سود تحقق یافته نیاز شاهد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics/workflow C"
+  },
+  {
+    "requirement_id": "UVM-19.01",
+    "description": "L1/L2/L3 و unit routing",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-19",
+      "UVM-19-R01",
+      "UVM-19-R02",
+      "UVM-19-R03",
+      "UVM-19-R05",
+      "UVM-19-R06",
+      "UVM-19-R07"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Backend/Security",
+    "priority": "MUST",
+    "acceptance_oracle": "تک واحد، چندواحد، خارج اختیار؛ scope تعیین مسیر؛ نه امتیاز صرف",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "governance/workflow C"
+  },
+  {
+    "requirement_id": "UVM-19.02",
+    "description": "delegation/successor/timeout",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-19",
+      "UVM-19-R04",
+      "UVM-19-R09"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Backend/Security",
+    "priority": "MUST",
+    "acceptance_oracle": "invite→ACK→expiry→جانشین یا escalation؛ revoked access؛ زمان server",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "governance C"
+  },
+  {
+    "requirement_id": "UVM-19.03",
+    "description": "کمیته و رأی/دلیل",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-19",
+      "UVM-19-R06",
+      "UVM-19-R08",
+      "UVM-19-R09"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Backend/Security",
+    "priority": "MUST",
+    "acceptance_oracle": "L3 quorum مستقل؛ رأی مخالف محفوظ؛ بدون quorum/دلیل/شاهد رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C"
+  },
+  {
+    "requirement_id": "UVM-19.04",
+    "description": "scheduler مهلت",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-19",
+      "UVM-19-R04"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Backend/Security",
+    "priority": "MUST",
+    "acceptance_oracle": "timeout فعلاً فرمان انسانی؛ طراحی future scheduler idempotent با clock server، خارج از شرط حداقلی دموی دستی",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "governance P"
+  },
+  {
+    "requirement_id": "UVM-20.01",
+    "description": "3 سطح کارتابل، 4 workspace",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-20",
+      "UVM-20-R02",
+      "UVM-20-R05",
+      "UVM-20-R06"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend/QA",
+    "priority": "MUST",
+    "acceptance_oracle": "Expert/Owner/Assessor/Executive، inbox scoped؛ UI browser باز",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "access/index P"
+  },
+  {
+    "requirement_id": "UVM-20.02",
+    "description": "ثبت ساده و فرم‌های typed",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-20",
+      "UVM-20-R02",
+      "UVM-20-R05"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend/QA",
+    "priority": "MUST",
+    "acceptance_oracle": "هر نقش گام مجاز، ثبت ≤2 صفحه، advanced JSON فقط استثنا؛ پذیرش کاربر",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "index P"
+  },
+  {
+    "requirement_id": "UVM-20.03",
+    "description": "10 گام و دو ورودی یک شناسه و persistence",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-20",
+      "UVM-20-R01",
+      "UVM-20-R02",
+      "UVM-20-R03",
+      "UVM-20-R04",
+      "UVM-20-R06",
+      "UVM-20-R07"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend/QA",
+    "priority": "MUST",
+    "acceptance_oracle": "demo end-to-end هر نقش، reload/restart و evidence screenshot",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "browser B"
+  }
+]

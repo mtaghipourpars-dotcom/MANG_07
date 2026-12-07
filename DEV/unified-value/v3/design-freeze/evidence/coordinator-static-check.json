@@ -1,0 +1,10 @@
+{
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "json_parse": 83,
+  "fixture_hash_match": true,
+  "requirement_ids": 68,
+  "qa_ids_match": true,
+  "missing_fixture_ids": [],
+  "protected_matches": 48,
+  "runtime": "NOT_RUN"
+}

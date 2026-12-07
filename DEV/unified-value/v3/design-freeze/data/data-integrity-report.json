@@ -1,0 +1,473 @@
+{
+  "status": "PASS_STATIC",
+  "results": [
+    {
+      "id": "DF-00",
+      "errors": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "DF-01-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-02-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-03-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-03-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-03-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-03-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-04-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-04-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-04-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-05-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-05-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-05-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-05-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-06-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-06-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-06-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-06-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-06-E",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-07-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-07-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-08-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-08-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-09-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-10-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-11-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-11-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-12-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-12-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-12-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-12-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-12-E",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-13-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-14-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-14-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-15-A",
+      "errors": [
+        "dependency cycle"
+      ],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-15-B",
+      "errors": [
+        "operations project mismatch"
+      ],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-15-C",
+      "errors": [
+        "cross-operation reversal"
+      ],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-16-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-17-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-17-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-18-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-19-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-20-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-20-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-20-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-20-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-21-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-21-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-21-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-21-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-21-E",
+      "errors": [
+        "postings duplicate"
+      ],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-22-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-22-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-22-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-22-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-22-E",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-22-F",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-23-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-23-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-23-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-23-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-C",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-D",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-E",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-F",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-G",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-H",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-24-I",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-25-A",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    },
+    {
+      "id": "DF-25-B",
+      "errors": [],
+      "verdict": "PASS",
+      "testScope": "static snapshot graph only; steps/oracles NOT_RUN"
+    }
+  ],
+  "counts": {
+    "products": 24,
+    "projects": 105,
+    "wbs": 615,
+    "orders": 615,
+    "operations": 623,
+    "confirmations": 623,
+    "postings": 105,
+    "resources": 43,
+    "dependencies": 518,
+    "commitments": 317,
+    "issues": 26,
+    "solutions": 78,
+    "cases": 26,
+    "events": 0,
+    "reservations": 0,
+    "lessons": 0
+  },
+  "limitations": [
+    "does not execute application, workflow, engines, or browser",
+    "no financial or actual evidence certification",
+    "command envelope binding and pending state contracts belong to workflow agent"
+  ]
+}

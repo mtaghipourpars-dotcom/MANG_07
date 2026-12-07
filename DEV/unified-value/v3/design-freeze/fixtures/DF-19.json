@@ -1,0 +1,150 @@
+{
+  "fixture_id": "DF-19",
+  "version": 1,
+  "title": "نقش و تم صفحه",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "server/uvm-v3/contract.mjs",
+    "preimplementation/QA.md"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-19-A",
+      "mutations": [],
+      "inputs": {
+        "personas": {
+          "EXPERT": {
+            "id": "DEMO-EXPERT",
+            "role": "EXPERT",
+            "unit": "QUALITY",
+            "units": [
+              "QUALITY"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "OWNER": {
+            "id": "DEMO-OWNER",
+            "role": "OWNER",
+            "unit": "QUALITY",
+            "units": [
+              "QUALITY"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "ASSESSOR": {
+            "id": "DEMO-ASSESSOR",
+            "role": "ASSESSOR",
+            "unit": "QUALITY",
+            "units": [
+              "QUALITY"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "EXECUTIVE": {
+            "id": "DEMO-EXECUTIVE",
+            "role": "EXECUTIVE",
+            "unit": "QUALITY",
+            "units": [
+              "QUALITY"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "QUALITY_OWNER_SUCCESSOR": {
+            "id": "DEMO-QUALITY-OWNER-SUCCESSOR",
+            "role": "OWNER",
+            "unit": "QUALITY",
+            "units": [
+              "QUALITY"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "PRODUCTION_ASSESSOR": {
+            "id": "DEMO-PRODUCTION-ASSESSOR",
+            "role": "ASSESSOR",
+            "unit": "PRODUCTION",
+            "units": [
+              "PRODUCTION"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "PRODUCTION_ASSESSOR_SUCCESSOR": {
+            "id": "DEMO-PRODUCTION-ASSESSOR-SUCCESSOR",
+            "role": "ASSESSOR",
+            "unit": "PRODUCTION",
+            "units": [
+              "PRODUCTION"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "PROCUREMENT_ASSESSOR": {
+            "id": "DEMO-PROCUREMENT-ASSESSOR",
+            "role": "ASSESSOR",
+            "unit": "PROCUREMENT",
+            "units": [
+              "PROCUREMENT"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "PROCUREMENT_ASSESSOR_SUCCESSOR": {
+            "id": "DEMO-PROCUREMENT-ASSESSOR-SUCCESSOR",
+            "role": "ASSESSOR",
+            "unit": "PROCUREMENT",
+            "units": [
+              "PROCUREMENT"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "ENGINEERING_ASSESSOR": {
+            "id": "DEMO-ENGINEERING-ASSESSOR",
+            "role": "ASSESSOR",
+            "unit": "ENGINEERING",
+            "units": [
+              "ENGINEERING"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "FINANCE": {
+            "id": "DEMO-FINANCE",
+            "role": "ASSESSOR",
+            "unit": "FINANCE",
+            "units": [
+              "FINANCE",
+              "QUALITY"
+            ],
+            "data_class": "DEMO_SYNTHETIC"
+          },
+          "COMMITTEE": {
+            "id": "DEMO-COMMITTEE",
+            "role": "EXECUTIVE",
+            "unit": "MANAGEMENT",
+            "data_class": "DEMO_SYNTHETIC"
+          }
+        },
+        "languages": [
+          "fa",
+          "en"
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "viewportWidths": [
+          320,
+          768,
+          1440
+        ]
+      },
+      "expected": {
+        "mainHashUnchanged": true,
+        "noHorizontalOverflow": true,
+        "scopeCorrect": true
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

@@ -1,0 +1,81 @@
+{
+  "route": "#portfolio",
+  "source": "demo/uvm-v3/index.html",
+  "componentIds": [
+    "page-portfolio",
+    "projects",
+    "products",
+    "portfolioProject",
+    "commitments",
+    "resources",
+    "operations",
+    "postings",
+    "loadForecast",
+    "forecastHistory",
+    "portfolioOptimizer",
+    "portfolioForm",
+    "portfolioCases",
+    "portfolioBudget",
+    "portfolio:button:29:38",
+    "portfolioSummary",
+    "portfolio:summary:29:40",
+    "portfolioResult"
+  ],
+  "bindings": [
+    {
+      "componentIds": [
+        "projects",
+        "products",
+        "portfolioProject",
+        "commitments",
+        "resources",
+        "operations",
+        "postings"
+      ],
+      "api": "GET /api/snapshot; /api/graph; /api/performance",
+      "permission": "all",
+      "behavior": "table drilldown by project/commitment, read-only"
+    },
+    {
+      "componentIds": [
+        "loadForecast",
+        "forecastHistory"
+      ],
+      "api": "GET /api/forecast/:projectId",
+      "permission": "scoped",
+      "behavior": "load current project versions; no cross-scope display"
+    },
+    {
+      "componentIds": [
+        "portfolioOptimizer",
+        "portfolioForm",
+        "portfolioCases",
+        "portfolioBudget",
+        "portfolioSummary",
+        "portfolioResult"
+      ],
+      "api": "POST /api/portfolio/optimize",
+      "permission": "EXECUTIVE",
+      "behavior": "1..8 distinct visible cases, nullable budget >=0; read-only simulation; no approval"
+    }
+  ],
+  "states": [
+    "loading",
+    "ready",
+    "empty",
+    "error",
+    "unknown",
+    "access_denied",
+    "stale",
+    "submitting",
+    "success"
+  ],
+  "roleScope": "GET /api/workspace + server projection; no local authority",
+  "acceptance": "see ui-acceptance-checklist.json",
+  "status": "DESIGN_ONLY",
+  "targetControls": [
+    "forecastVersionTable",
+    "confirmationEvidence",
+    "optimizerRunBasis"
+  ]
+}

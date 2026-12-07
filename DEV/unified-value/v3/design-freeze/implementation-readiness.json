@@ -1,0 +1,69 @@
+{
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "verdict": "NOT_READY",
+  "phase": "DESIGN_ONLY",
+  "implementation_authorized": false,
+  "gates": [
+    {
+      "id": "DG-0",
+      "status": "PASS_STATIC",
+      "evidence": "baseline and 48 protected hashes"
+    },
+    {
+      "id": "DG-1",
+      "status": "PASS_STATIC",
+      "evidence": "68 unique requirements, 132 source clauses, valid references; not implementation acceptance"
+    },
+    {
+      "id": "DG-2",
+      "status": "HOLD",
+      "evidence": "typed schemas exist; exhaustive nested response and cross-contract review not independently closed"
+    },
+    {
+      "id": "DG-3",
+      "status": "HOLD",
+      "evidence": "72 variants static; 631 bindings, 482 composed prefixes not proven reachable"
+    },
+    {
+      "id": "DG-4",
+      "status": "HOLD",
+      "evidence": "12 algebra checks and 16 combination oracle; target guards/financial semantics not independently fully integrated"
+    },
+    {
+      "id": "DG-5",
+      "status": "HOLD",
+      "evidence": "five page contracts, 32 write/14 read bindings; exact target payload/render verification open"
+    },
+    {
+      "id": "DG-6",
+      "status": "HOLD",
+      "evidence": "A6 last signoff NOT_READY; follow-up artifacts independently reviewed only in part"
+    },
+    {
+      "id": "DG-7",
+      "status": "HOLD",
+      "evidence": "design not frozen; runtime authorization prohibited"
+    }
+  ],
+  "followup_checks": {
+    "transition_bindings": {
+      "EXACT_EXISTING_ACTION_PREFIX": 149,
+      "COMPOSED_CANONICAL_PREFIX": 482
+    },
+    "schema_checks": 23,
+    "portfolio_combinations": {
+      "FEASIBLE": 6,
+      "BLOCKED": 7,
+      "WAIT_EVIDENCE": 3
+    },
+    "GS01_steps": 16
+  },
+  "runtime": "NOT_RUN",
+  "D4": "HOLD",
+  "residual": [
+    "482 composed guard prefixes not independently shown reachable and specialized guard/error precedence not fully fixed",
+    "Nested response schemas and cross-contract binding completeness not independently accepted",
+    "Exact step-level implementation file/function allowlist pending design signoff"
+  ],
+  "next": "review remaining design contracts only; separate owner authorization for implementation"
+}

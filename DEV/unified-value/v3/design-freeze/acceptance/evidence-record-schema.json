@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PVPT independent evidence record",
+  "type": "object",
+  "required": ["requirementId","scenarioId","fixtureId","fixtureSha256","sourceCommit","runId","environment","command","timeUtc","expected","observed","verdict","artifactPaths","exitCode"],
+  "properties": {
+    "requirementId":{"type":"string"},
+    "scenarioId":{"type":"string"},
+    "fixtureId":{"type":"string"},
+    "fixtureSha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "sourceCommit":{"type":"string","pattern":"^[a-f0-9]{40}$"},
+    "runId":{"type":"string"},
+    "environment":{"type":"object"},
+    "command":{"type":"string"},
+    "timeUtc":{"type":"string","format":"date-time"},
+    "actor":{"type":["string","null"]},
+    "beforeRevision":{"type":["integer","null"]},
+    "afterRevision":{"type":["integer","null"]},
+    "expected":{},
+    "observed":{},
+    "verdict":{"enum":["PASS","FAIL","BLOCKED","NOT_RUN","DEFERRED_PILOT"]},
+    "artifactPaths":{"type":"array","items":{"type":"string"}},
+    "artifactHashes":{"type":"array","items":{"type":"string","pattern":"^[a-f0-9]{64}$"}},
+    "exitCode":{"type":["integer","null"]},
+    "defectId":{"type":["string","null"]},
+    "retestRunId":{"type":["string","null"]}
+  },
+  "allOf":[{"if":{"properties":{"verdict":{"const":"PASS"}}},"then":{"properties":{"exitCode":{"const":0},"artifactPaths":{"minItems":1},"observed":{"not":{"type":"null"}}}}}]
+}

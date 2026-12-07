@@ -1,0 +1,97 @@
+{
+  "fixture_id": "DF-11",
+  "version": 1,
+  "title": "نبود راهکار قابل اجرا",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "unit/uvm-v3-portfolio-optimizer.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-11-A",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-EXPEDITE",
+          "fields": {
+            "qualified": false
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-ALTERNATE",
+          "fields": {
+            "qualified": false
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-TRANSFER",
+          "fields": {
+            "qualified": false
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "status": "NO_FEASIBLE_INTERVENTION",
+        "selectedCount": 0
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-11-B",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-EXPEDITE",
+          "fields": {
+            "qualified": null
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-ALTERNATE",
+          "fields": {
+            "qualified": null
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-TRANSFER",
+          "fields": {
+            "qualified": null
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "status": "WAIT_EVIDENCE",
+        "selectedCount": 0
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

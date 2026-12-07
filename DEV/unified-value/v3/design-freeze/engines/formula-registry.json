@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.0",
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "numericPolicy": {
+    "internal": "finite IEEE754 binary64; no intermediate display rounding; reject NaN/Infinity",
+    "comparison": "abs(actual-expected)<=1e-9*max(1,abs(actual),abs(expected)); exact ID/status",
+    "display": "percentage/ratios currency 2 decimals except CPI/SPI optionally 3; days up to 2; never use displayed rounded numbers as calculation input; stakeholder weighted score rounds to 9 decimals per baseline"
+  },
+  "formulas": [
+    {
+      "id": "F-01",
+      "engineId": "EN-01",
+      "expression": "actual_i = sum(unique verified original confirmations qty) - sum(valid linked reversal magnitudes)",
+      "unit": "operation quantity",
+      "guards": [
+        "date<=asOf",
+        "cross-reference operation exists",
+        "0<=actual<=plannedQty",
+        "complete flag permits known zero only when scope certified complete"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:47"
+    },
+    {
+      "id": "F-02",
+      "engineId": "EN-01",
+      "expression": "PP=100*sum(actual_i*weight_i)/sum(plannedQty_i*weight_i); plannedPP=100*sum(plannedQty_i*weight_i*planFraction_i)/same denominator",
+      "unit": "percent",
+      "guards": [
+        "leaf operations only",
+        "plannedQty>0",
+        "weights>=0",
+        "denominator>0",
+        "no cross-unit sum without normalized weight"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:93"
+    },
+    {
+      "id": "F-03",
+      "engineId": "EN-01",
+      "expression": "actualFraction=actualQty/plannedQty; PERCENT=actualFraction; 0/100=I(fraction=1); 50/50=0 if no start, .5 if 0<fraction<1, else 1",
+      "unit": "fraction 0..1",
+      "guards": [
+        "valid method enum",
+        "plan fraction latest date <=asOf or immutable as-of snapshot"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:93"
+    },
+    {
+      "id": "F-04",
+      "engineId": "EN-01",
+      "expression": "PV=sum(budget_i*planFraction_i); EV=sum(budget_i*earnedFraction_i); BAC=sum(leaf budget_i) reconciled against project.bac",
+      "unit": "M_TOMAN",
+      "guards": [
+        "same baseline and date",
+        "each budget valid",
+        "no parent rollup double count",
+        "BAC reconciliation tolerance 1e-9 relative"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:93"
+    },
+    {
+      "id": "F-05",
+      "engineId": "EN-02",
+      "expression": "AC=sum(eligible original signed monetary postings) minus sign(original)*linked reversal magnitude; exclude matched duplicate internal transfers",
+      "unit": "M_TOMAN",
+      "guards": [
+        "same project/WBS/order/currency/date scope",
+        "verified",
+        "future/non-actual excluded",
+        "unmatched internal or conflict => null; partialAc diagnostic only",
+        "period reversal opening basis verified"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:144"
+    },
+    {
+      "id": "F-06",
+      "engineId": "EN-03",
+      "expression": "EVP=100*EV/BAC; CP=100*AC/BAC; CPI=EV/AC; SPI=EV/PV; CV=EV-AC; SV=EV-PV",
+      "unit": "percent, dimensionless ratios, M_TOMAN differences",
+      "guards": [
+        "positive denominators",
+        "same cumulative scope"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:197"
+    },
+    {
+      "id": "F-07",
+      "engineId": "EN-03",
+      "expression": "ETC=explicit approved engineering estimate if supplied; else 0 when EV=BAC; else (BAC-EV)/CPI; EAC=AC+ETC; VAC=BAC-EAC; TCPI=(BAC-EV)/(BAC-AC)",
+      "unit": "M_TOMAN except TCPI ratio",
+      "guards": [
+        "ETC>=0",
+        "EV<=BAC",
+        "CPI>0 for extrapolation",
+        "TCPI denominator>0",
+        "explicit invalid estimate cannot silently fall back"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:197"
+    },
+    {
+      "id": "F-08",
+      "engineId": "EN-04",
+      "expression": "D(operation)=sum over independent event groups of max residual delay among records in group",
+      "unit": "relative day",
+      "guards": [
+        "all groups explicit or all legacy (compatibility max only, labeled)",
+        "mixed explicit/legacy => null",
+        "no duplicated calendar event representation"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/forecast.mjs:20"
+    },
+    {
+      "id": "F-09",
+      "engineId": "EN-04",
+      "expression": "earliestStart=max(0,releaseDay,max predecessor finish); F=S+duration+D; nonpreemptive calendar closure shifts start to latest overlapping outage end, repeat to fixed point",
+      "unit": "relative day",
+      "guards": [
+        "DAG; finite duration and delay; missing predecessor finish propagates null",
+        "half-open outage interval",
+        "known startDay missing uses 0 only documented default in demo"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/resources.mjs:65"
+    },
+    {
+      "id": "F-10",
+      "engineId": "EN-04",
+      "expression": "latestFinish=min(dueDay at operation, successor latestStart); float=latestFinish-baselineFinish; late=max(0,forecastFinish-dueDay)",
+      "unit": "relative day",
+      "guards": [
+        "baseline stable; due unknown=>null; slack<=0 critical; late>0 AT_RISK, zero ON_TRACK"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/resources.mjs:101"
+    },
+    {
+      "id": "F-11",
+      "engineId": "EN-05",
+      "expression": "residualDelay=max(0, issueDelay-recoveryDays) in candidate or approved forecast; verified remainingDelay overrides",
+      "unit": "relative day",
+      "guards": [
+        "unconfirmed causes excluded",
+        "cancelled/resolved excluded",
+        "same starting snapshot",
+        "no comparison actual injection before verification"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/forecast.mjs:48"
+    },
+    {
+      "id": "F-12",
+      "engineId": "EN-05",
+      "expression": "recoveredDays=withoutActionFinish-withActionFinish; donorImpact difference same schedule",
+      "unit": "signed relative day",
+      "guards": [
+        "other approved actions retained",
+        "candidate replaces only evaluated issue",
+        "donor worsening lateness blocked; unknown not rankable"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/resources.mjs:182"
+    },
+    {
+      "id": "F-13",
+      "engineId": "EN-06",
+      "expression": "capacityEff=capacity if available=true else min(capacity,available); timeUsage(t)=sum(active requests and holds with start<=t<end); consumableUsage=sum(all active and requested quantities)",
+      "unit": "resource native units",
+      "guards": [
+        "available=false/0 blocked",
+        "explicit units match",
+        "expire at clock>=expiry same time domain",
+        "missing expiry clock => WAIT_EVIDENCE",
+        "quality and cash gates precede ranking"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/resources.mjs:205"
+    },
+    {
+      "id": "F-14",
+      "engineId": "EN-07",
+      "expression": "EAC0=AC+ETC0; EAC1=AC+ETC1+(costIncluded?0:solutionCost); costBenefit=EAC0-EAC1",
+      "unit": "M_TOMAN",
+      "guards": [
+        "finite nonnegative cost basis",
+        "same period baseline residual scope and currency",
+        "positive benefit favors intervention; negative valid"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:222"
+    },
+    {
+      "id": "F-15",
+      "engineId": "EN-07",
+      "expression": "eventDay=max(forecastFinish of all prerequisite commitments linked to receipt); recovery=eventDay0-eventDay1; timingBenefit=principal*annualRate*recovery/365; total=sum distinct financialEventId timing benefit",
+      "unit": "M_TOMAN",
+      "guards": [
+        "annualRate decimal nonnegative",
+        "principal nonnegative; never principal itself benefit",
+        "explicit event identity when multiple cash rows; same amount/rate/currency across event",
+        "negative recovery valid",
+        "unknown schedule => null"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/portfolio-optimizer.mjs:36"
+    },
+    {
+      "id": "F-16",
+      "engineId": "EN-07",
+      "expression": "netForecastValue=costBenefit+timingBenefit; independently documented actual estimate is distinct",
+      "unit": "M_TOMAN",
+      "guards": [
+        "both known; no cash requested => null unless explicitly evidenced non-applicability; known unchanged event =>0",
+        "no double counting financing cost embedded in ETC"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:222"
+    },
+    {
+      "id": "F-17",
+      "engineId": "EN-08",
+      "expression": "normalizedImpact=clamp(10*value/tolerance,0,10); for interval calculate both bounds; severity/score=sum(weight*component)",
+      "unit": "0..10",
+      "guards": [
+        "tolerance>0",
+        "all required components known; ranges ordered",
+        "weights positive and sum1",
+        "score missing => WAIT_EVIDENCE"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/workflow.mjs:17"
+    },
+    {
+      "id": "F-18",
+      "engineId": "EN-08",
+      "expression": "ISS weights completion .25 delivery .25 receipt .25 urgency .15 scope .10; IS severity .20 urgency .20 financial .20 scope .15 strategic .15 irreversibility .10; SS effectiveness .25 costUtility .20 feasibility .15 speed .15 riskUtility .10 sideEffectUtility .10 strategicFit .05",
+      "unit": "0..10",
+      "guards": [
+        "SS feasible=true only; blocked false, unknown null; scores not money"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/workflow.mjs:4"
+    },
+    {
+      "id": "F-19",
+      "engineId": "EN-08",
+      "expression": "weightedMean=sum(score_i*weight_i)/sum(weight_i); variance=sum(weight_i*(score_i-mean)^2)/sum(weight_i)",
+      "unit": "score and score²",
+      "guards": [
+        "required unique reviewers; scores0..10; weights>0; no missing"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/workflow.mjs:53"
+    },
+    {
+      "id": "F-20",
+      "engineId": "EN-08",
+      "expression": "scopeLevel=3 if hardL3 else 2 if >=2 units or outside authority else 1; severityProposal=3 if score>=7.5 else 2 if score>=4 else1",
+      "unit": "level",
+      "guards": [
+        "severity suggests review not substitute authority",
+        "missing score=>PENDING_REVIEW and hard L3 stays3"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/workflow.mjs:44"
+    },
+    {
+      "id": "F-21",
+      "engineId": "EN-10",
+      "expression": "effectiveness=observedRecovery/approvedRecovery; observedRecovery=baselineNoActionFinish-observedFinish if same verified scope",
+      "unit": "dimensionless ratio",
+      "guards": [
+        "approvedRecovery>0",
+        "observed may be negative",
+        "verified result only; neither success nor lesson attribution implied"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/economics.mjs:240"
+    },
+    {
+      "id": "F-22",
+      "engineId": "EN-10",
+      "expression": "reuseCount=distinct accepted lesson review IDs frozen in approved options; recurrenceRate=verified recurrenceEvents / eligible exposureCount",
+      "unit": "count, decimal ratio",
+      "guards": [
+        "same cohort/window/event definition/exposure and independent evidence; count only valid version; absent denominator or comparator=>null",
+        "attributableBenefit null without credible documented counterfactual"
+      ],
+      "unknown": "null with specific data reason",
+      "baselineSource": "server/uvm-v3/knowledge.mjs:27"
+    }
+  ]
+}

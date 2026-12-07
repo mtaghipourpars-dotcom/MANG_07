@@ -1,0 +1,99 @@
+{
+  "policy_id": "DEMO-POLICY-1",
+  "data_class": "DEMO_SYNTHETIC",
+  "severity": {
+    "scale": [
+      0,
+      10
+    ],
+    "bands": [
+      {
+        "lower": 0,
+        "upper_exclusive": 4,
+        "proposed_level": 1
+      },
+      {
+        "lower": 4,
+        "upper_exclusive": 7.5,
+        "proposed_level": 2
+      },
+      {
+        "lower": 7.5,
+        "upper_inclusive": 10,
+        "proposed_level": 3
+      }
+    ],
+    "missing": "WAIT_EVIDENCE; unknown never zero; range no point proposal",
+    "independent_from_authority": true
+  },
+  "authority": [
+    {
+      "level": 1,
+      "scope": "one unit and no outside-authority/hard L3",
+      "decision_roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "conditions": [
+        "reviewer != approver",
+        "feasible true",
+        "current assessment exact match"
+      ]
+    },
+    {
+      "level": 2,
+      "scope": "two or more implicated units or outside unit authority",
+      "decision_roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "conditions": [
+        "latest approved independent unit review for each derived requiredReviewUnit; all same assessment revision",
+        "level cannot reduce below scope minimum"
+      ]
+    },
+    {
+      "level": 3,
+      "scope": "hard L3 or explicit escalation with reason",
+      "decision_roles": [
+        "EXECUTIVE"
+      ],
+      "conditions": [
+        "two distinct eligible executive YES on selected option and current assessment",
+        "no pending acknowledgement",
+        "severity is review proposal, not automatic escalation"
+      ]
+    }
+  ],
+  "committee": {
+    "personas": [
+      "DEMO-EXECUTIVE",
+      "DEMO-COMMITTEE"
+    ],
+    "quorum": 2,
+    "votes": [
+      "YES",
+      "NO",
+      "ABSTAIN"
+    ],
+    "per_member_per_assessment": 1,
+    "signature": "SIMULATED"
+  },
+  "review_units": {
+    "basis": "case unit + source resource owner + feasible option resources/donor unit + FINANCE if positive cost, level>=2 or collection commitment",
+    "exclude": [
+      "blocked options",
+      "unknown options"
+    ],
+    "unknown_required_unit": "WAIT_EVIDENCE"
+  },
+  "open_decision": {
+    "id": "ADR-WF-02",
+    "baseline": "hardL3/outsideUnitAuthority exist in policy API but service does not derive them",
+    "target": "For demo preserve explicit escalation to L3 and deterministic derived cross-unit L2. Do not invent company monetary or severity threshold for L3; hardL3/outsideUnitAuthority only if documented educational policy fixture supplied. Production limits deferred."
+  },
+  "source": [
+    "server/uvm-v3/workflow.mjs#classifyLevel/#approvedOption",
+    "server/uvm-v3/governance.mjs#deriveGovernanceContext"
+  ]
+}

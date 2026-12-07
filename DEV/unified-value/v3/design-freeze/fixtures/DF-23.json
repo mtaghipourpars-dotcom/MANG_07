@@ -1,0 +1,349 @@
+{
+  "fixture_id": "DF-23",
+  "version": 1,
+  "title": "گیت ساخت پرونده و افزودن راهکار و timeout",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "server/uvm-v3/workflow.mjs",
+    "unit/uvm-v3-governance.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-23-A",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "issues",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-23.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-23-1",
+            "id": "TEST-ISSUE-UNCASE",
+            "resourceId": "R-FAT-ALT",
+            "operationId": "OP-03-FAT",
+            "delayDays": 2,
+            "title": "توقف فرضی ایستگاه مشترک FAT",
+            "projectId": "P-DEMO-03",
+            "description": "ورودی آموزشی قابل تغییر: مدت توقف سه روز",
+            "owner": "QUALITY"
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "TEST-CASE-CREATE"
+      },
+      "expected": {
+        "caseId": "TEST-CASE-CREATE",
+        "state": "DRAFT",
+        "eventCount": 1
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "OWNER",
+          "action": "CREATE_CASE",
+          "fields": {
+            "id": "TEST-CASE-CREATE",
+            "issueId": "TEST-ISSUE-UNCASE",
+            "unit": "QUALITY",
+            "commitmentIds": [
+              "C3-COMP",
+              "C3-DEL",
+              "C3-CASH"
+            ]
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "CREATE_CASE",
+          "fields": {
+            "id": "TEST-CASE-CREATE",
+            "issueId": "TEST-ISSUE-UNCASE",
+            "unit": "QUALITY",
+            "commitmentIds": [
+              "C3-COMP",
+              "C3-DEL",
+              "C3-CASH"
+            ]
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    },
+    {
+      "variant_id": "DF-23-B",
+      "mutations": [],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "state": "SCOPED",
+        "newSolution": "TEST-SOL-ADD",
+        "previousAssessmentNotApprovable": true
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "EXPERT",
+          "action": "REPORT",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "SCOPE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ASSESS",
+          "fields": {
+            "criteria": {
+              "completion": 6,
+              "delivery": 6,
+              "receipt": 6,
+              "urgency": 6,
+              "scope": 6
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "quality checked",
+            "approved": true,
+            "evidence": "TEST-Q"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "FINANCE",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "finance checked",
+            "approved": true,
+            "evidence": "TEST-F"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "ADD_SOLUTION",
+          "fields": {
+            "solution": {
+              "data_class": "DEMO_SYNTHETIC",
+              "source_system": "PVPT_DEMO",
+              "source_reference": "server/uvm-v3/seed.mjs",
+              "source_owner": "PVPT Demo Dataset",
+              "as_of": "2026-12-01",
+              "confidence": null,
+              "quality_status": "TEST_FIXTURE",
+              "snapshot_id": "pvpt-uvm-v3-seed-2",
+              "id": "TEST-SOL-ADD",
+              "issueId": "I-FAT-01",
+              "title": "آزمون جایگزین",
+              "recoveryDays": 2,
+              "cost": 2,
+              "qualified": true,
+              "cashAvailable": true,
+              "resourceId": "R-FAT-ALT",
+              "start": 20,
+              "end": 21,
+              "quantity": 1,
+              "etcWithout": 24,
+              "etcWith": 19
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    },
+    {
+      "variant_id": "DF-23-C",
+      "mutations": [],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "reject": "INVALID_LINK",
+        "noMutation": true
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "EXPERT",
+          "action": "REPORT",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "SCOPE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ASSESS",
+          "fields": {
+            "criteria": {
+              "completion": 6,
+              "delivery": 6,
+              "receipt": 6,
+              "urgency": 6,
+              "scope": 6
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "quality checked",
+            "approved": true,
+            "evidence": "TEST-Q"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "FINANCE",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "finance checked",
+            "approved": true,
+            "evidence": "TEST-F"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "ADD_SOLUTION",
+          "fields": {
+            "solution": {
+              "data_class": "DEMO_SYNTHETIC",
+              "source_system": "PVPT_DEMO",
+              "source_reference": "server/uvm-v3/seed.mjs",
+              "source_owner": "PVPT Demo Dataset",
+              "as_of": "2026-12-01",
+              "confidence": null,
+              "quality_status": "TEST_FIXTURE",
+              "snapshot_id": "pvpt-uvm-v3-seed-2",
+              "id": "TEST-SOL-ADD",
+              "issueId": "I-P-1405",
+              "title": "آزمون جایگزین",
+              "recoveryDays": 2,
+              "cost": 2,
+              "qualified": true,
+              "cashAvailable": true,
+              "resourceId": "R-FAT-ALT",
+              "start": 20,
+              "end": 21,
+              "quantity": 1,
+              "etcWithout": 24,
+              "etcWith": 19
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    },
+    {
+      "variant_id": "DF-23-D",
+      "mutations": [],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE",
+        "nowUtc": "2026-12-06T08:00:00Z",
+        "due": "2026-12-06T09:00:00Z",
+        "later": "2026-12-06T10:00:00Z"
+      },
+      "expected": {
+        "priorEscalation": "TIMED_OUT",
+        "newEscalation": "PENDING_ACK",
+        "level": 3
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "EXPERT",
+          "action": "REPORT",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "SCOPE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ASSESS",
+          "fields": {
+            "criteria": {
+              "completion": 6,
+              "delivery": 6,
+              "receipt": 6,
+              "urgency": 6,
+              "scope": 6
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "quality checked",
+            "approved": true,
+            "evidence": "TEST-Q"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "FINANCE",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "finance checked",
+            "approved": true,
+            "evidence": "TEST-F"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "ESCALATE",
+          "fields": {
+            "level": 3,
+            "due": "2026-12-06T09:00:00Z"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "TIMEOUT_ESCALATION",
+          "fields": {
+            "clockBinding": "later"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

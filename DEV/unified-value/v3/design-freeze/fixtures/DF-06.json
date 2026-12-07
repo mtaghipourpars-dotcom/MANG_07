@@ -1,0 +1,220 @@
+{
+  "fixture_id": "DF-06",
+  "version": 1,
+  "title": "ساعت انقضای رزرو",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "preimplementation/DATA.md D-04",
+    "unit/uvm-v3-portfolio-optimizer.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-06-A",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "reservations",
+          "row": {
+            "id": "TEST-RES-EXPIRE",
+            "caseId": "CASE-P-1398",
+            "resourceId": "R-FAT-ALT",
+            "quantity": 1,
+            "unit": "SLOT",
+            "start": 20,
+            "end": 21,
+            "status": "RESERVED",
+            "expiresAt": "2026-12-05T09:00:00Z",
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-06.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "quality_status": "TEST_FIXTURE",
+            "confidence": null,
+            "snapshot_id": "DF-06-1"
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10,
+        "nowUtc": "2026-12-05T08:59:59Z"
+      },
+      "expected": {
+        "S-ALTERNATE": "BLOCKED_CAPACITY"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-06-B",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "reservations",
+          "row": {
+            "id": "TEST-RES-EXPIRE",
+            "caseId": "CASE-P-1398",
+            "resourceId": "R-FAT-ALT",
+            "quantity": 1,
+            "unit": "SLOT",
+            "start": 20,
+            "end": 21,
+            "status": "RESERVED",
+            "expiresAt": "2026-12-05T09:00:00Z",
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-06.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "quality_status": "TEST_FIXTURE",
+            "confidence": null,
+            "snapshot_id": "DF-06-1"
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10,
+        "nowUtc": "2026-12-05T09:00:00Z"
+      },
+      "expected": {
+        "S-ALTERNATE": "FEASIBLE"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-06-C",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "reservations",
+          "row": {
+            "id": "TEST-RES-EXPIRE",
+            "caseId": "CASE-P-1398",
+            "resourceId": "R-FAT-ALT",
+            "quantity": 1,
+            "unit": "SLOT",
+            "start": 20,
+            "end": 21,
+            "status": "RESERVED",
+            "expiresAt": "2026-12-05T09:00:00Z",
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-06.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "quality_status": "TEST_FIXTURE",
+            "confidence": null,
+            "snapshot_id": "DF-06-1"
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "S-ALTERNATE": "WAIT_EVIDENCE"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-06-D",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "reservations",
+          "row": {
+            "id": "TEST-RES-EXPIRE",
+            "caseId": "CASE-P-1398",
+            "resourceId": "R-FAT-ALT",
+            "quantity": 1,
+            "unit": "SLOT",
+            "start": 20,
+            "end": 21,
+            "status": "RESERVED",
+            "expiresAt": 9,
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-06.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "quality_status": "TEST_FIXTURE",
+            "confidence": null,
+            "snapshot_id": "DF-06-1"
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10,
+        "now": 8
+      },
+      "expected": {
+        "S-ALTERNATE": "BLOCKED_CAPACITY"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-06-E",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "reservations",
+          "row": {
+            "id": "TEST-RES-EXPIRE",
+            "caseId": "CASE-P-1398",
+            "resourceId": "R-FAT-ALT",
+            "quantity": 1,
+            "unit": "SLOT",
+            "start": 20,
+            "end": 21,
+            "status": "RESERVED",
+            "expiresAt": 9,
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-06.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "quality_status": "TEST_FIXTURE",
+            "confidence": null,
+            "snapshot_id": "DF-06-1"
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10,
+        "now": 9
+      },
+      "expected": {
+        "S-ALTERNATE": "FEASIBLE"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

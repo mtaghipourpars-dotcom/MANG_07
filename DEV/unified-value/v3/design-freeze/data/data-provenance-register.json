@@ -1,0 +1,54 @@
+{
+  "baselineSha": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "baseFile": "fixtures/DF-00.json",
+  "baseSha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "byCollection": {
+    "products": {
+      "PUBLIC_VERIFIED": 3,
+      "DEMO_SYNTHETIC": 21
+    },
+    "projects": {
+      "DEMO_SYNTHETIC": 105
+    },
+    "wbs": {
+      "DEMO_SYNTHETIC": 615
+    },
+    "orders": {
+      "DEMO_SYNTHETIC": 615
+    },
+    "operations": {
+      "DEMO_SYNTHETIC": 623
+    },
+    "confirmations": {
+      "DEMO_SYNTHETIC": 623
+    },
+    "postings": {
+      "DEMO_SYNTHETIC": 105
+    },
+    "resources": {
+      "DEMO_SYNTHETIC": 43
+    },
+    "dependencies": {
+      "DEMO_SYNTHETIC": 518
+    },
+    "commitments": {
+      "DEMO_SYNTHETIC": 317
+    },
+    "issues": {
+      "DEMO_SYNTHETIC": 26
+    },
+    "solutions": {
+      "DEMO_SYNTHETIC": 78
+    },
+    "cases": {
+      "DEMO_SYNTHETIC": 26
+    },
+    "events": {},
+    "reservations": {},
+    "lessons": {}
+  },
+  "sourceOriginal": "makeSeed() read only",
+  "historicalLessonSource": "server/uvm-v3/legacy-lessons.json",
+  "allNewRecords": "DEMO_SYNTHETIC / PVPT_DESIGN_TEST",
+  "noRealDataImport": true
+}

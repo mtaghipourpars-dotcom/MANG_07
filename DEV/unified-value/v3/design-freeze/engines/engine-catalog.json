@@ -1,0 +1,520 @@
+{
+  "schemaVersion": "1.0",
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "stage": "DESIGN_ONLY",
+  "commonInput": [
+    "snapshotRevision",
+    "sourceRefs",
+    "data_class",
+    "asOf",
+    "baselineId",
+    "currency",
+    "method/modelVersion"
+  ],
+  "commonRules": [
+    "functions deterministic for same explicit inputs and clocks",
+    "unknown null with reason; never substitute zero",
+    "no mutation except named transactional verification/reservation/approval services",
+    "full-scope calculation before role projection",
+    "units M_TOMAN, relative day, decimal rate, exact UTC asOf date; no mixing",
+    "cumulative EVM only; period drill-down independent",
+    "loss or gain may be signed; delays nonnegative; no unsupported currency conversion"
+  ],
+  "engines": [
+    {
+      "id": "EN-01",
+      "name": "Physical and earned progress",
+      "baselineSource": [
+        "server/uvm-v3/economics.mjs:93"
+      ],
+      "requirementIds": [
+        "UVM-03.01",
+        "UVM-03.02",
+        "UVM-03.03",
+        "UVM-05.01"
+      ],
+      "inputs": [
+        "snapshot.projects",
+        "operations",
+        "confirmations",
+        "projectId",
+        "asOf"
+      ],
+      "outputs": [
+        "pp",
+        "plannedPp",
+        "pv",
+        "ev",
+        "bac",
+        "sourceRefs",
+        "details",
+        "issues"
+      ],
+      "dependencies": [],
+      "trigger": "verified confirmation/reversal; approved baseline or asOf change",
+      "errorCodes": [
+        "INVALID_AS_OF",
+        "UNKNOWN_PROJECT",
+        "BAD_PP_BASIS",
+        "MISSING_CONFIRMATION",
+        "BAC_NOT_RECONCILED",
+        "QUANTITY_OUT_OF_BOUNDS",
+        "CONFLICTING_ID"
+      ],
+      "oracles": [
+        "EO-01",
+        "EO-02",
+        "EO-03",
+        "EO-04"
+      ]
+    },
+    {
+      "id": "EN-02",
+      "name": "Actual cost aggregation",
+      "baselineSource": [
+        "server/uvm-v3/economics.mjs:144",
+        "server/uvm-v3/service.mjs:35"
+      ],
+      "requirementIds": [
+        "UVM-02.02",
+        "UVM-04.01",
+        "UVM-04.02",
+        "UVM-04.03"
+      ],
+      "inputs": [
+        "snapshot.postings",
+        "orders",
+        "wbs",
+        "projectId",
+        "asOf",
+        "currency",
+        "period optional"
+      ],
+      "outputs": [
+        "ac",
+        "partialAc",
+        "complete",
+        "issues",
+        "sourceRefs",
+        "excluded"
+      ],
+      "dependencies": [],
+      "trigger": "valid independently verified posting/reversal; asOf or drilldown period change",
+      "errorCodes": [
+        "INVALID_PERIOD",
+        "UNVERIFIED",
+        "UNMATCHED_CURRENCY",
+        "INVALID_REVERSAL",
+        "UNMATCHED_INTERNAL_TRANSFER",
+        "MISSING_ACTUAL_COST",
+        "INVALID_LINEAGE"
+      ],
+      "oracles": [
+        "EO-04",
+        "EO-05",
+        "EO-06"
+      ]
+    },
+    {
+      "id": "EN-03",
+      "name": "Earned value and cost performance",
+      "baselineSource": [
+        "server/uvm-v3/economics.mjs:197"
+      ],
+      "requirementIds": [
+        "UVM-05.01",
+        "UVM-05.02",
+        "UVM-14.01"
+      ],
+      "inputs": [
+        "EN-01 progress",
+        "EN-02 cumulative cost",
+        "explicit ETC optional"
+      ],
+      "outputs": [
+        "bac",
+        "pv",
+        "ev",
+        "ac",
+        "pp",
+        "plannedPp",
+        "evp",
+        "cp",
+        "cpi",
+        "spi",
+        "cv",
+        "sv",
+        "etc",
+        "eac",
+        "vac",
+        "tcpi",
+        "forecastMethod",
+        "forecastAssumption"
+      ],
+      "dependencies": [
+        "EN-01",
+        "EN-02"
+      ],
+      "trigger": "inputs revised on same project/baseline/asOf",
+      "errorCodes": [
+        "USE_CUMULATIVE_COST_FOR_EVM",
+        "DATA_REQUIRED",
+        "METHOD_UNKNOWN"
+      ],
+      "oracles": [
+        "EO-01",
+        "EO-02",
+        "EO-07"
+      ]
+    },
+    {
+      "id": "EN-04",
+      "name": "Commitment graph and forecast",
+      "baselineSource": [
+        "server/uvm-v3/resources.mjs:101",
+        "server/uvm-v3/forecast.mjs:20",
+        "server/uvm-v3/forecast.mjs:48",
+        "server/uvm-v3/forecast-version.mjs:9"
+      ],
+      "requirementIds": [
+        "UVM-05.03",
+        "UVM-10.01",
+        "UVM-10.03",
+        "UVM-10.04",
+        "UVM-09.01"
+      ],
+      "inputs": [
+        "operations",
+        "resources",
+        "dependencies",
+        "commitments",
+        "issues",
+        "cases",
+        "candidate options optional",
+        "outage calendar optional"
+      ],
+      "outputs": [
+        "operation start/finish/float",
+        "commitment baselineFinish/forecastFinish/late/status",
+        "keyResources",
+        "unknowns",
+        "immutable forecastVersion"
+      ],
+      "dependencies": [],
+      "trigger": "verified baseline/input change; issue confirm; approval or outcome verify; candidate analysis ephemeral",
+      "errorCodes": [
+        "INVALID_GRAPH",
+        "UNKNOWN_SCHEDULE",
+        "UNKNOWN_OCCURRENCE",
+        "DUPLICATE_OCCURRENCE_REPRESENTATION"
+      ],
+      "oracles": [
+        "EO-08",
+        "EO-09",
+        "EO-10",
+        "EO-11",
+        "EO-12"
+      ]
+    },
+    {
+      "id": "EN-05",
+      "name": "Issue and solution counterfactual impacts",
+      "baselineSource": [
+        "server/uvm-v3/resources.mjs:182",
+        "server/uvm-v3/forecast.mjs:48"
+      ],
+      "requirementIds": [
+        "UVM-08.04",
+        "UVM-09.01",
+        "UVM-10.02",
+        "UVM-18.01"
+      ],
+      "inputs": [
+        "snapshot",
+        "caseId",
+        "issueId",
+        "solutionId",
+        "revision"
+      ],
+      "outputs": [
+        "withoutAction",
+        "withAction",
+        "affectedCommitments",
+        "donorImpact"
+      ],
+      "dependencies": [
+        "EN-04"
+      ],
+      "trigger": "option assessment/reassessment; latest revision only",
+      "errorCodes": [
+        "UNKNOWN_ISSUE",
+        "UNCONFIRMED_CAUSE",
+        "MULTIPLE_OPTIONS_FOR_ISSUE",
+        "UNKNOWN_DONOR"
+      ],
+      "oracles": [
+        "EO-08",
+        "EO-10",
+        "EO-13"
+      ]
+    },
+    {
+      "id": "EN-06",
+      "name": "Resource/cash/quality feasibility",
+      "baselineSource": [
+        "server/uvm-v3/resources.mjs:205",
+        "server/uvm-v3/resources.mjs:266"
+      ],
+      "requirementIds": [
+        "UVM-10.02",
+        "UVM-13.02",
+        "UVM-13.03"
+      ],
+      "inputs": [
+        "resource type/capacity/available/unit",
+        "time windows",
+        "reservations",
+        "option cost/quality/cash",
+        "EN-05 comparison",
+        "server clock"
+      ],
+      "outputs": [
+        "status",
+        "blockers",
+        "unknowns",
+        "violations",
+        "reservations",
+        "comparison"
+      ],
+      "dependencies": [
+        "EN-05"
+      ],
+      "trigger": "assessment; recheck transactionally before RESERVE and EXECUTE",
+      "errorCodes": [
+        "BLOCKED_CAPACITY",
+        "BLOCKED_STOCK",
+        "BLOCKED_QUALITY",
+        "BLOCKED_CASH",
+        "BLOCKED_DONOR",
+        "WAIT_EVIDENCE",
+        "UNIT_MISMATCH"
+      ],
+      "oracles": [
+        "EO-13",
+        "EO-14",
+        "EO-15"
+      ]
+    },
+    {
+      "id": "EN-07",
+      "name": "Economic value of intervention",
+      "baselineSource": [
+        "server/uvm-v3/economics.mjs:222",
+        "server/uvm-v3/forecast.mjs:87",
+        "server/uvm-v3/portfolio-optimizer.mjs:36",
+        "server/uvm-v3/service.mjs:9"
+      ],
+      "requirementIds": [
+        "UVM-18.01",
+        "UVM-18.02",
+        "UVM-18.03"
+      ],
+      "inputs": [
+        "AC common scope",
+        "ETC without/with",
+        "solutionCost",
+        "costIncluded",
+        "financial events and comparison",
+        "currency"
+      ],
+      "outputs": [
+        "eacWithout",
+        "eacWith",
+        "costBenefit",
+        "timingBenefit",
+        "netValue",
+        "financialEvents",
+        "complete",
+        "issues"
+      ],
+      "dependencies": [
+        "EN-03",
+        "EN-05"
+      ],
+      "trigger": "option/bundle evaluation; never affect actual ledger",
+      "errorCodes": [
+        "COST_BASIS_REQUIRED",
+        "CASH_BASIS_REQUIRED",
+        "AMBIGUOUS_COLLECTION_IDENTITY",
+        "UNKNOWN_OR_CONFLICTING_COLLECTION_BASIS"
+      ],
+      "oracles": [
+        "EO-16",
+        "EO-17",
+        "EO-18"
+      ]
+    },
+    {
+      "id": "EN-08",
+      "name": "Intervention alerts, scoring and authority",
+      "baselineSource": [
+        "server/uvm-v3/service.mjs:29",
+        "server/uvm-v3/workflow.mjs:17",
+        "server/uvm-v3/workflow.mjs:22",
+        "server/uvm-v3/workflow.mjs:44",
+        "server/uvm-v3/governance.mjs:19"
+      ],
+      "requirementIds": [
+        "UVM-07.01",
+        "UVM-07.02",
+        "UVM-07.03",
+        "UVM-17.01",
+        "UVM-17.02",
+        "UVM-19.01"
+      ],
+      "inputs": [
+        "performance",
+        "commitment forecast",
+        "resource status",
+        "policy version",
+        "score components",
+        "stakeholders",
+        "units",
+        "hardL3",
+        "outsideUnitAuthority"
+      ],
+      "outputs": [
+        "alerts",
+        "issueSeverity",
+        "solutionScore",
+        "weighted stakeholder mean/variance",
+        "minimumLevel",
+        "severityProposal",
+        "investigation suggestion"
+      ],
+      "dependencies": [
+        "EN-03",
+        "EN-04",
+        "EN-06"
+      ],
+      "trigger": "new revision; criteria/review changed; no auto case or action",
+      "errorCodes": [
+        "WAIT_EVIDENCE",
+        "INVALID_POLICY",
+        "DUPLICATE_REVIEW",
+        "UNKNOWN_AUTHORITY"
+      ],
+      "oracles": [
+        "EO-19"
+      ]
+    },
+    {
+      "id": "EN-09",
+      "name": "Portfolio intervention optimization",
+      "baselineSource": [
+        "server/uvm-v3/portfolio-optimizer.mjs:136",
+        "server/uvm-v3/portfolio-optimizer.mjs:75",
+        "server/uvm-v3/portfolio-optimizer.mjs:124"
+      ],
+      "requirementIds": [
+        "UVM-13.01",
+        "UVM-13.02",
+        "UVM-13.03",
+        "UVM-13.04",
+        "UVM-13.05"
+      ],
+      "inputs": [
+        "snapshot",
+        "1..8 caseIds",
+        "fundingBudget",
+        "now",
+        "nowUtc",
+        "maxCombinations"
+      ],
+      "outputs": [
+        "counts",
+        "recommendation",
+        "bestIntervention",
+        "noAction",
+        "excluded",
+        "exclusionCounts",
+        "truncated",
+        "optimalityScope",
+        "unresolvedUnknowns",
+        "sourceRevision"
+      ],
+      "dependencies": [
+        "EN-04",
+        "EN-05",
+        "EN-06",
+        "EN-07"
+      ],
+      "trigger": "explicit executive simulation request, read-only",
+      "errorCodes": [
+        "DUPLICATE_ISSUE",
+        "OVERLAPPING_PROJECT_COST_BASIS",
+        "SHARED_FUNDING_BUDGET_REQUIRED",
+        "SHARED_FUNDING_BUDGET_EXCEEDED",
+        "SEARCH_LIMIT_REACHED"
+      ],
+      "oracles": [
+        "EO-20"
+      ]
+    },
+    {
+      "id": "EN-10",
+      "name": "Verification and knowledge feedback",
+      "baselineSource": [
+        "server/uvm-v3/economics.mjs:240",
+        "server/uvm-v3/knowledge.mjs:27",
+        "server/uvm-v3/knowledge.mjs:36",
+        "server/uvm-v3/knowledge.mjs:41",
+        "server/uvm-v3/service.mjs:35"
+      ],
+      "requirementIds": [
+        "UVM-09.02",
+        "UVM-11.01",
+        "UVM-11.02",
+        "UVM-11.03",
+        "UVM-11.04",
+        "UVM-11.05",
+        "UVM-11.06",
+        "UVM-18.03"
+      ],
+      "inputs": [
+        "approved snapshot",
+        "observed outcome",
+        "independent verification",
+        "lesson/review",
+        "counterfactual optional"
+      ],
+      "outputs": [
+        "new verified actuals",
+        "remainingDelayDays",
+        "execution effectiveness",
+        "lesson review metrics",
+        "attribution nullable"
+      ],
+      "dependencies": [
+        "EN-01",
+        "EN-02",
+        "EN-03",
+        "EN-04",
+        "EN-07"
+      ],
+      "trigger": "VERIFY and lesson review commands; optimistic transaction then freeze forecast",
+      "errorCodes": [
+        "SELF_VERIFICATION",
+        "INVALID_EVIDENCE",
+        "INVALID_LINEAGE",
+        "STALE_REVISION",
+        "INSUFFICIENT_HISTORY"
+      ],
+      "oracles": [
+        "EO-07",
+        "EO-18",
+        "EO-21"
+      ]
+    }
+  ]
+}

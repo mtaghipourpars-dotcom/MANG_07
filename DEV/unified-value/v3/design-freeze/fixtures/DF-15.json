@@ -1,0 +1,94 @@
+{
+  "fixture_id": "DF-15",
+  "version": 1,
+  "title": "ورودی نامعتبر گراف و FK",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "server/uvm-v3/store.mjs",
+    "unit/uvm-v3-lifecycle.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-15-A",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "dependencies",
+          "row": {
+            "id": "TEST-CYCLE",
+            "from": "OP-01-CASH",
+            "to": "OP-01-MFG",
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-15.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "quality_status": "TEST_FIXTURE",
+            "confidence": null,
+            "snapshot_id": "DF-15-1"
+          }
+        }
+      ],
+      "inputs": {},
+      "expected": {
+        "reject": "DEPENDENCY_CYCLE"
+      },
+      "kind": "INVALID_PROBE",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-15-B",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "operations",
+          "id": "OP-01-MFG",
+          "fields": {
+            "wbsId": "WBS-02"
+          }
+        }
+      ],
+      "inputs": {},
+      "expected": {
+        "reject": "PROJECT_WBS_MISMATCH"
+      },
+      "kind": "INVALID_PROBE",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-15-C",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "confirmations",
+          "row": {
+            "id": "TEST-CROSS-REVERSE",
+            "operationId": "OP-01-FAT",
+            "reversalOf": "CONF-01-MFG",
+            "quantity": -25,
+            "date": "2026-12-01",
+            "verified": true,
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-15.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "quality_status": "TEST_FIXTURE",
+            "confidence": null,
+            "snapshot_id": "DF-15-1"
+          }
+        }
+      ],
+      "inputs": {},
+      "expected": {
+        "reject": "CROSS_OPERATION_REVERSAL"
+      },
+      "kind": "INVALID_PROBE",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

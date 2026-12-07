@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "policyVersion": "PVPT-PORTFOLIO-1",
+  "mode": "READ_ONLY_FORECAST",
+  "inputs": {
+    "caseIds": "1..8 unique valid open IDs sorted lexicographic",
+    "fundingBudget": "finite >=0 M_TOMAN or null, additional shared cap",
+    "now": "optional finite nonnegative relative day",
+    "nowUtc": "optional strict ISO UTC",
+    "maxCombinations": "integer 1..10000 default 2000"
+  },
+  "preconditions": [
+    "each case state DRAFT/REPORTED/SCOPED/ASSESSED",
+    "active confirmed issue (unconfirmed candidate unavailable)",
+    "no current active reservation for chosen case",
+    "one option per case, no-action always included",
+    "linked option belongs to same case/issue"
+  ],
+  "enumeration": {
+    "algorithm": "deterministic DFS over sorted case IDs and per-case [no_action, sorted candidate IDs]",
+    "count": "product(1+linked option count); report exact total as decimal string, evaluated<=maxCombinations",
+    "candidateOrder": "evaluate all option gates individually from one frozen input revision; for each bundle combine demands once and rerun common forecast",
+    "noAction": "zero incremental projected benefit/cost with current approved interventions retained; does not imply healthy baseline"
+  },
+  "hardGates": [
+    "confirmed scope/operation graph",
+    "quality/method/skill",
+    "positive quantity/unit/half-open window",
+    "same clock expiry handling",
+    "shared capacity at every event boundary, stock/funding cumulative",
+    "additional budget cap",
+    "donor commitment lateness cannot increase",
+    "same project-wide ETC cannot be added; block even if marginal estimates quoted until separability contract approved",
+    "same issue cannot occur twice"
+  ],
+  "gatesPrecedence": "BLOCKED for any hard violation; WAIT_EVIDENCE for incomplete decision basis; FEASIBLE rankable only if economic objective known",
+  "objective": {
+    "maximize": "sum costBenefit of non-overlapping project scopes + distinct collection-event timingBenefit",
+    "tieBreak": [
+      "higher netValue (epsilon 1e-9 M_TOMAN)",
+      "lower solutionCost",
+      "fewer interventions",
+      "lexicographic canonical ordered choice key"
+    ],
+    "uncertainPolicy": "do not rank unknown; report unknown count and unresolvedUnknowns; never imply global optimum over unknowns",
+    "noNegativeInterventionPreferred": "bestIntervention may be negative, recommendation remains noAction if value<=0 and tie-break favors noAction"
+  },
+  "outputs": [
+    "status",
+    "truncated",
+    "optimalWithinModeledSearch",
+    "optimalityScope",
+    "unresolvedUnknowns",
+    "counts",
+    "totalCombinations",
+    "maxCombinations",
+    "fundingBudget",
+    "fundingBasis",
+    "sourceRevision",
+    "caseIds",
+    "asOf",
+    "recommendation",
+    "bestIntervention",
+    "noAction",
+    "excluded",
+    "exclusionCounts",
+    "requiresHumanApproval"
+  ],
+  "status": [
+    "SEARCH_LIMIT_REACHED",
+    "WAIT_EVIDENCE",
+    "NO_FEASIBLE_INTERVENTION",
+    "FEASIBLE_RECOMMENDATION",
+    "NO_ACTION_PREFERRED"
+  ],
+  "gates": [
+    "reservation recomputed in actual workflow after approval",
+    "no mutation or auto-approval; audit simulation run only via explicitly separately authorized command",
+    "if truncated, return best observed and no claim exhaustive",
+    "known-only optimum scope disclosed",
+    "funding missing positive bundle=>WAIT_EVIDENCE; budget zero allows only cost-free options; no-action always rankable"
+  ],
+  "oracle": "EO-20"
+}

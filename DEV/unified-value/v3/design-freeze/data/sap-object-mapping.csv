@@ -1,0 +1,17 @@
+﻿local_object,sap_concept,candidate_key,status
+products,MM material master / product catalog,MATNR,catalogue reference only
+projects,PS project definition,PSPID,demo identity
+wbs,PS WBS element,POSID,demo identity
+orders,PP production order / PM maintenance order,AUFNR,demo identity
+operations,PP/PM operation or PS network activity,AUFPL/APLZL,not a real SAP key
+confirmations,PP/PM/PS confirmation,RUECK/RMZHL,demo quantities only
+postings,"FI/CO accounting line, S/4 universal journal",company code + fiscal year + document + line,no connection or posting
+resources,PP work center; MM stock; PM equipment; HCM skills; FI funds,resource class + native ID,synthetic
+dependencies,PS network relationship,activity predecessors,synthetic
+commitments,"milestone, delivery/acceptance; FI receivable",contract milestone / receivable document,business commitment not SAP CO commitment
+issues,QM notification / PM notification,notification ID,conceptual only
+solutions,decision alternatives,case/solution ID,PVPT native
+cases,shared value management case,case ID,PVPT native
+events,audit event,event ID,PVPT native
+reservations,MM/PP reservation / capacity assignment,RSNUM/RSPOS or capacity assignment,simulation only
+lessons,knowledge record,lesson ID,PVPT native

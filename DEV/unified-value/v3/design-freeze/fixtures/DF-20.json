@@ -1,0 +1,172 @@
+{
+  "fixture_id": "DF-20",
+  "version": 1,
+  "title": "اثر تجمیعی اهداکننده، رتبه و حد جستجو",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "unit/uvm-v3-portfolio-optimizer.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-20-A",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "C2-COMP",
+          "fields": {
+            "dueDay": 26
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "C2-DEL",
+          "fields": {
+            "dueDay": 26
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "C2-CASH",
+          "fields": {
+            "dueDay": 34
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-ALTERNATE",
+          "fields": {
+            "donorCommitmentId": "C2-DEL",
+            "donorDelayDays": 1.5
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-P-1405-LOCAL",
+          "fields": {
+            "donorCommitmentId": "C2-DEL",
+            "donorDelayDays": 1.5
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "each": "FEASIBLE",
+        "combined": "BLOCKED_DONOR:C2-DEL"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-20-B",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-EXPEDITE",
+          "fields": {
+            "etcWith": 1000
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-ALTERNATE",
+          "fields": {
+            "etcWith": 1000
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-TRANSFER",
+          "fields": {
+            "etcWith": 1000
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "status": "NO_ACTION_PREFERRED",
+        "selectedCount": 0
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-20-C",
+      "mutations": [],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10,
+        "maxCombinations": 1
+      },
+      "expected": {
+        "status": "SEARCH_LIMIT_REACHED",
+        "evaluated": 1,
+        "optimalWithinModeledSearch": false
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-20-D",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "solutions",
+          "id": "S-EXPEDITE",
+          "fields": {
+            "issueId": "I-FAT-01",
+            "title": "آزمون جایگزین",
+            "recoveryDays": 2,
+            "cost": 2,
+            "qualified": true,
+            "cashAvailable": true,
+            "resourceId": "R-FAT-ALT",
+            "start": 20,
+            "end": 21,
+            "quantity": 1,
+            "etcWithout": 24,
+            "etcWith": 19
+          }
+        }
+      ],
+      "inputs": {
+        "caseIds": [
+          "C-FAT-01"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": {
+        "recommended": [
+          "S-ALTERNATE"
+        ]
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

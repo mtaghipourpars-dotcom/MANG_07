@@ -1,0 +1,2 @@
+# ADR-001 — مرز طراحی و اجرا
+تصمیم: مسیر design-freeze تنها قرارداد و fixture مستقل و گزارش است. اجرای برنامه، migration واقعی، تغییر UI، API و بانک جاری ممنوع. این تصمیم به دستور صریح مالک و DESIGN-MASTER مربوط است. SQLite stack دمو حفظ؛ PostgreSQL و SAP read-only واقعی در پایلوت (UVM16). داده آموزشی با DEMO_SYNTHETIC، نه واقعیت پارس. 48 فایل تاریخی ثابت. سند design readiness از runtime acceptance مستقل است. اگر قرارداد دقیق قابل تثبیت نیست، HOLD به جای حدس. 

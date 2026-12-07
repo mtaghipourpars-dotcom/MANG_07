@@ -1,0 +1,87 @@
+{
+  "fixture_id": "DF-14",
+  "version": 1,
+  "title": "پروژه سالم و ثبت از پایین",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "unit/uvm-v3-lifecycle.test.mjs",
+    "unit/uvm-v3-cycle-qa.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-14-A",
+      "mutations": [],
+      "inputs": {
+        "projectId": "P-DEMO-03"
+      },
+      "expected": {
+        "initialCollection": 20,
+        "afterIssue": 22,
+        "caseId": "TEST-CASE-HEALTH"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "EXPERT",
+          "action": "REGISTER_ISSUE",
+          "fields": {
+            "issue": {
+              "id": "TEST-ISSUE-HEALTH",
+              "title": "آزمون آموزشی بادی",
+              "projectId": "P-DEMO-03",
+              "operationId": "OP-03-FAT",
+              "resourceId": "R-FAT-ALT",
+              "delayDays": 2
+            },
+            "caseId": "TEST-CASE-HEALTH",
+            "unit": "QUALITY",
+            "commitmentIds": [
+              "C3-COMP",
+              "C3-DEL",
+              "C3-CASH"
+            ],
+            "reason": "TEST"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "OPEN_COMMITMENT",
+          "fields": {
+            "commitmentId": "C3-CASH",
+            "reason": "TEST"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    },
+    {
+      "variant_id": "DF-14-B",
+      "mutations": [],
+      "inputs": {
+        "projectId": "P-DEMO-03",
+        "actor": "EXPERT"
+      },
+      "expected": {
+        "reject": "403",
+        "noMutation": true
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "EXPERT",
+          "action": "OPEN_RISK_INVESTIGATION",
+          "fields": {
+            "commitmentId": "C-TOPDOWN-01",
+            "reason": "TEST"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

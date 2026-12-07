@@ -1,0 +1,97 @@
+{
+  "result": "PASS_STATIC_REFERENCES_AND_12_ALGEBRA_CHECKS_ONLY",
+  "runtime": "NOT_RUN",
+  "requirement_rows": 68,
+  "lifecycle_rows": 40,
+  "golden_rows": 10,
+  "qa_rows": 24,
+  "fixture_ids_and_variants_including_base": 80,
+  "checks": [
+    {
+      "oracle_id": "EO-01",
+      "field": "cpi",
+      "independent_fraction": "16/19",
+      "a3_target": 0.8421052631578947,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-01",
+      "field": "eac",
+      "independent_fraction": "475/4",
+      "a3_target": 118.75,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-01",
+      "field": "tcpi",
+      "independent_fraction": "4",
+      "a3_target": 4,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-07",
+      "field": "eac",
+      "independent_fraction": "1940/17",
+      "a3_target": 114.11764705882354,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-07",
+      "field": "cpi",
+      "independent_fraction": "85/97",
+      "a3_target": 0.8762886597938144,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-07",
+      "field": "tcpi",
+      "independent_fraction": "5",
+      "a3_target": 5,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-16",
+      "field": "eac0",
+      "independent_fraction": "119",
+      "a3_target": 119,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-16",
+      "field": "eac1",
+      "independent_fraction": "116",
+      "a3_target": 116,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-16",
+      "field": "netValue",
+      "independent_fraction": "1119/365",
+      "a3_target": 3.0657534246575344,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-17",
+      "field": "timingBenefit",
+      "independent_fraction": "24/365",
+      "a3_target": 0.06575342465753424,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-20",
+      "field": "totalCombinations",
+      "independent_fraction": "16",
+      "a3_target": 16,
+      "matches": true
+    },
+    {
+      "oracle_id": "EO-20",
+      "field": "netValue",
+      "independent_fraction": "2238/365",
+      "a3_target": 6.131506849315069,
+      "matches": true
+    }
+  ],
+  "missing_refs": [],
+  "limits": "Static reference checks and exact fraction comparison only; no proof of full input/guard materialization, runtime state transitions, UAT, portfolio fee/feasibility classifications or D4."
+}

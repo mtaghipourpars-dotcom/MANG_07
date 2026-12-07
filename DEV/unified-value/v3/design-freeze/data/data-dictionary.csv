@@ -1,0 +1,292 @@
+﻿collection,field,types,seedPresentCount,physicalRequired,fkTarget,source
+products,as_of,string,24,False,,seed/read model
+products,confidence,null,24,False,,seed/read model
+products,data_class,string,24,False,,seed/read model
+products,familyId,string,24,False,,seed/read model
+products,id,string,24,True,,seed/read model
+products,modelCode,string,18,False,,seed/read model
+products,name,string,24,False,,seed/read model
+products,nameEn,string,18,False,,seed/read model
+products,quality_status,string,24,False,,seed/read model
+products,referenceStatus,string,18,False,,seed/read model
+products,scope,string,18,False,,seed/read model
+products,snapshot_id,string,24,False,,seed/read model
+products,source_owner,string,24,False,,seed/read model
+products,source_reference,string,24,False,,seed/read model
+products,source_system,string,24,False,,seed/read model
+projects,as_of,string,105,False,,seed/read model
+projects,bac,number,105,False,,seed/read model
+projects,baselineId,string,105,False,,seed/read model
+projects,confidence,null,105,False,,seed/read model
+projects,confirmationsComplete,boolean,105,False,,seed/read model
+projects,currency,string,105,False,,seed/read model
+projects,data_class,string,105,False,,seed/read model
+projects,date,string,105,False,,seed/read model
+projects,id,string,105,True,,seed/read model
+projects,name,string,105,False,,seed/read model
+projects,nameEn,string,102,False,,seed/read model
+projects,patternId,string,102,False,,seed/read model
+projects,patternVariant,null|string,102,False,,seed/read model
+projects,postingsComplete,boolean,105,False,,seed/read model
+projects,productId,string,105,True,products,seed/read model
+projects,quality_status,string,105,False,,seed/read model
+projects,referenceId,string,102,False,,seed/read model
+projects,referenceKind,string,102,False,,seed/read model
+projects,referenceMonth,null|string,102,False,,seed/read model
+projects,referenceProgress,null|number,102,False,,seed/read model
+projects,referenceSource,string,102,False,,seed/read model
+projects,referenceStatus,string,102,False,,seed/read model
+projects,scope,string,105,False,,seed/read model
+projects,snapshot_id,string,105,False,,seed/read model
+projects,source_owner,string,105,False,,seed/read model
+projects,source_reference,string,105,False,,seed/read model
+projects,source_system,string,105,False,,seed/read model
+projects,unit,string,105,False,,seed/read model
+wbs,as_of,string,615,False,,seed/read model
+wbs,confidence,null,615,False,,seed/read model
+wbs,data_class,string,615,False,,seed/read model
+wbs,id,string,615,True,,seed/read model
+wbs,name,string,615,False,,seed/read model
+wbs,nameEn,string,612,False,,seed/read model
+wbs,projectId,string,615,True,projects,seed/read model
+wbs,quality_status,string,615,False,,seed/read model
+wbs,snapshot_id,string,615,False,,seed/read model
+wbs,source_owner,string,615,False,,seed/read model
+wbs,source_reference,string,615,False,,seed/read model
+wbs,source_system,string,615,False,,seed/read model
+orders,as_of,string,615,False,,seed/read model
+orders,confidence,null,615,False,,seed/read model
+orders,data_class,string,615,False,,seed/read model
+orders,id,string,615,True,,seed/read model
+orders,name,string,615,False,,seed/read model
+orders,nameEn,string,612,False,,seed/read model
+orders,projectId,string,615,True,projects,seed/read model
+orders,quality_status,string,615,False,,seed/read model
+orders,snapshot_id,string,615,False,,seed/read model
+orders,source_owner,string,615,False,,seed/read model
+orders,source_reference,string,615,False,,seed/read model
+orders,source_system,string,615,False,,seed/read model
+orders,wbsId,string,615,True,wbs,seed/read model
+resources,as_of,string,43,False,,seed/read model
+resources,available,number,43,False,,seed/read model
+resources,availableDay,number,43,False,,seed/read model
+resources,capacity,number,43,False,,seed/read model
+resources,confidence,null,43,False,,seed/read model
+resources,data_class,string,43,False,,seed/read model
+resources,familyId,string,36,False,,seed/read model
+resources,id,string,43,True,,seed/read model
+resources,name,string,43,False,,seed/read model
+resources,nameEn,string,36,False,,seed/read model
+resources,owner,string,43,False,,seed/read model
+resources,patternId,string,36,False,,seed/read model
+resources,qualityApproved,boolean,43,False,,seed/read model
+resources,quality_status,string,43,False,,seed/read model
+resources,snapshot_id,string,43,False,,seed/read model
+resources,source_owner,string,43,False,,seed/read model
+resources,source_reference,string,43,False,,seed/read model
+resources,source_system,string,43,False,,seed/read model
+resources,type,string,43,False,,seed/read model
+resources,unit,string,43,False,,seed/read model
+operations,as_of,string,623,False,,seed/read model
+operations,budget,number,623,False,,seed/read model
+operations,confidence,null,623,False,,seed/read model
+operations,data_class,string,623,False,,seed/read model
+operations,duration,number,623,False,,seed/read model
+operations,earnedMethod,string,623,False,,seed/read model
+operations,id,string,623,True,,seed/read model
+operations,orderId,string,623,True,orders,seed/read model
+operations,patternId,string,612,False,,seed/read model
+operations,plannedFraction,number,623,False,,seed/read model
+operations,plannedQty,number,623,False,,seed/read model
+operations,projectId,string,623,True,projects,seed/read model
+operations,quality_status,string,623,False,,seed/read model
+operations,resourceIds,array,623,False,resources,seed/read model
+operations,snapshot_id,string,623,False,,seed/read model
+operations,source_owner,string,623,False,,seed/read model
+operations,source_reference,string,623,False,,seed/read model
+operations,source_system,string,623,False,,seed/read model
+operations,startDay,number,612,False,,seed/read model
+operations,title,string,623,False,,seed/read model
+operations,titleEn,string,612,False,,seed/read model
+operations,wbsId,string,623,True,wbs,seed/read model
+operations,weight,number,623,False,,seed/read model
+confirmations,as_of,string,623,False,,seed/read model
+confirmations,confidence,null,623,False,,seed/read model
+confirmations,data_class,string,623,False,,seed/read model
+confirmations,date,string,623,False,,seed/read model
+confirmations,id,string,623,True,,seed/read model
+confirmations,operationId,string,623,True,operations,seed/read model
+confirmations,quality_status,string,623,False,,seed/read model
+confirmations,quantity,number,623,False,,seed/read model
+confirmations,snapshot_id,string,623,False,,seed/read model
+confirmations,source_owner,string,623,False,,seed/read model
+confirmations,source_reference,string,623,False,,seed/read model
+confirmations,source_system,string,623,False,,seed/read model
+confirmations,verified,boolean,623,False,,seed/read model
+postings,amount,number,105,False,,seed/read model
+postings,as_of,string,105,False,,seed/read model
+postings,confidence,null,105,False,,seed/read model
+postings,currency,string,105,False,,seed/read model
+postings,data_class,string,105,False,,seed/read model
+postings,date,string,105,False,,seed/read model
+postings,id,string,105,True,,seed/read model
+postings,kind,string,105,False,,seed/read model
+postings,orderId,string,105,True,orders,seed/read model
+postings,projectId,string,105,True,projects,seed/read model
+postings,quality_status,string,105,False,,seed/read model
+postings,snapshot_id,string,105,False,,seed/read model
+postings,source_owner,string,105,False,,seed/read model
+postings,source_reference,string,105,False,,seed/read model
+postings,source_system,string,105,False,,seed/read model
+postings,verified,boolean,105,False,,seed/read model
+postings,wbsId,string,105,True,wbs,seed/read model
+dependencies,as_of,string,518,False,,seed/read model
+dependencies,confidence,null,518,False,,seed/read model
+dependencies,data_class,string,518,False,,seed/read model
+dependencies,from,string,518,True,operations,seed/read model
+dependencies,fromId,string,518,False,,seed/read model
+dependencies,id,string,518,True,,seed/read model
+dependencies,quality_status,string,518,False,,seed/read model
+dependencies,snapshot_id,string,518,False,,seed/read model
+dependencies,source_owner,string,518,False,,seed/read model
+dependencies,source_reference,string,518,False,,seed/read model
+dependencies,source_system,string,518,False,,seed/read model
+dependencies,to,string,518,True,operations,seed/read model
+dependencies,toId,string,518,False,,seed/read model
+commitments,amount,number,105,False,,seed/read model
+commitments,annualRate,number,105,False,,seed/read model
+commitments,as_of,string,317,False,,seed/read model
+commitments,confidence,null,317,False,,seed/read model
+commitments,data_class,string,317,False,,seed/read model
+commitments,dueDay,number,317,False,,seed/read model
+commitments,id,string,317,True,,seed/read model
+commitments,operationId,string,317,True,operations,seed/read model
+commitments,principal,number,103,False,,seed/read model
+commitments,projectId,string,317,True,projects,seed/read model
+commitments,quality_status,string,317,False,,seed/read model
+commitments,referenceLinks,array,306,False,,seed/read model
+commitments,snapshot_id,string,317,False,,seed/read model
+commitments,source_owner,string,317,False,,seed/read model
+commitments,source_reference,string,317,False,,seed/read model
+commitments,source_system,string,317,False,,seed/read model
+commitments,title,string,1,False,,seed/read model
+commitments,type,string,317,False,,seed/read model
+issues,as_of,string,26,False,,seed/read model
+issues,confidence,null,26,False,,seed/read model
+issues,data_class,string,26,False,,seed/read model
+issues,delayDays,number,26,False,,seed/read model
+issues,description,string,26,False,,seed/read model
+issues,id,string,26,True,,seed/read model
+issues,operationId,string,26,False,operations,seed/read model
+issues,owner,string,26,False,,seed/read model
+issues,patternId,string,25,False,,seed/read model
+issues,projectId,string,26,True,projects,seed/read model
+issues,quality_status,string,26,False,,seed/read model
+issues,referenceLinks,array,25,False,,seed/read model
+issues,resourceId,string,26,False,resources,seed/read model
+issues,snapshot_id,string,26,False,,seed/read model
+issues,source_owner,string,26,False,,seed/read model
+issues,source_reference,string,26,False,,seed/read model
+issues,source_system,string,26,False,,seed/read model
+issues,title,string,26,False,,seed/read model
+issues,titleEn,string,25,False,,seed/read model
+issues,unit,string,25,False,,seed/read model
+solutions,as_of,string,78,False,,seed/read model
+solutions,cashAvailable,boolean|null,78,False,,seed/read model
+solutions,confidence,null,78,False,,seed/read model
+solutions,cost,number,78,False,,seed/read model
+solutions,data_class,string,78,False,,seed/read model
+solutions,donorCommitmentId,string,1,False,commitments,seed/read model
+solutions,donorDelayDays,number,1,False,,seed/read model
+solutions,end,number,78,False,,seed/read model
+solutions,etcWith,number,78,False,,seed/read model
+solutions,etcWithout,number,78,False,,seed/read model
+solutions,id,string,78,True,,seed/read model
+solutions,issueId,string,78,True,issues,seed/read model
+solutions,qualified,boolean,78,False,,seed/read model
+solutions,quality_status,string,78,False,,seed/read model
+solutions,quantity,number,78,False,,seed/read model
+solutions,recoveryDays,number,78,False,,seed/read model
+solutions,resourceId,string,78,False,resources,seed/read model
+solutions,snapshot_id,string,78,False,,seed/read model
+solutions,source_owner,string,78,False,,seed/read model
+solutions,source_reference,string,78,False,,seed/read model
+solutions,source_system,string,78,False,,seed/read model
+solutions,start,number,78,False,,seed/read model
+solutions,title,string,78,False,,seed/read model
+solutions,titleEn,string,75,False,,seed/read model
+solutions,unit,string,75,False,,seed/read model
+cases,as_of,string,26,False,,seed/read model
+cases,commitmentIds,array,26,False,commitments,seed/read model
+cases,confidence,null,26,False,,seed/read model
+cases,data_class,string,26,False,,seed/read model
+cases,id,string,26,True,,seed/read model
+cases,issueId,string,26,True,issues,seed/read model
+cases,level,number,26,False,,seed/read model
+cases,patternId,string,25,False,,seed/read model
+cases,quality_status,string,26,False,,seed/read model
+cases,revision,number,26,False,,seed/read model
+cases,selectedSolutionId,null,26,False,solutions,seed/read model
+cases,snapshot_id,string,26,False,,seed/read model
+cases,solutionIds,array,26,False,solutions,seed/read model
+cases,source_owner,string,26,False,,seed/read model
+cases,source_reference,string,26,False,,seed/read model
+cases,source_system,string,26,False,,seed/read model
+cases,state,string,26,False,,seed/read model
+cases,unit,string,26,False,,seed/read model
+events,action,string,0,False,,workflow/design; verify contract
+events,actorId,string,0,False,,workflow/design; verify contract
+events,actorRole,string,0,False,,workflow/design; verify contract
+events,as_of,string,0,False,,workflow/design; verify contract
+events,at,string,0,False,,workflow/design; verify contract
+events,caseId,string,0,False,cases,workflow/design; verify contract
+events,confidence,unspecified,0,False,,workflow/design; verify contract
+events,data_class,string,0,False,,workflow/design; verify contract
+events,id,string,0,True,,workflow/design; verify contract
+events,previousState,unspecified,0,False,,workflow/design; verify contract
+events,quality_status,string,0,False,,workflow/design; verify contract
+events,reason,string,0,False,,workflow/design; verify contract
+events,revision,number,0,False,,workflow/design; verify contract
+events,snapshot_id,string,0,False,,workflow/design; verify contract
+events,source_owner,string,0,False,,workflow/design; verify contract
+events,source_reference,string,0,False,,workflow/design; verify contract
+events,source_system,string,0,False,,workflow/design; verify contract
+events,state,unspecified,0,False,,workflow/design; verify contract
+reservations,as_of,string,0,False,,workflow/design; verify contract
+reservations,caseId,string,0,True,cases,workflow/design; verify contract
+reservations,confidence,unspecified,0,False,,workflow/design; verify contract
+reservations,data_class,string,0,False,,workflow/design; verify contract
+reservations,end,number,0,False,,workflow/design; verify contract
+reservations,expiresAt,string|null,0,False,,workflow/design; verify contract
+reservations,id,string,0,True,,workflow/design; verify contract
+reservations,quality_status,string,0,False,,workflow/design; verify contract
+reservations,quantity,number,0,False,,workflow/design; verify contract
+reservations,resourceId,string,0,True,resources,workflow/design; verify contract
+reservations,snapshot_id,string,0,False,,workflow/design; verify contract
+reservations,source_owner,string,0,False,,workflow/design; verify contract
+reservations,source_reference,string,0,False,,workflow/design; verify contract
+reservations,source_system,string,0,False,,workflow/design; verify contract
+reservations,start,number,0,False,,workflow/design; verify contract
+reservations,status,string,0,False,,workflow/design; verify contract
+reservations,unit,string,0,False,,workflow/design; verify contract
+lessons,applicability,string,0,False,,workflow/design; verify contract
+lessons,approvalRevision,number,0,False,,workflow/design; verify contract
+lessons,as_of,string,0,False,,workflow/design; verify contract
+lessons,caseId,string,0,True,cases,workflow/design; verify contract
+lessons,commitmentIds,array,0,False,commitments,workflow/design; verify contract
+lessons,confidence,unspecified,0,False,,workflow/design; verify contract
+lessons,data_class,string,0,False,,workflow/design; verify contract
+lessons,id,string,0,True,,workflow/design; verify contract
+lessons,issueId,string,0,False,issues,workflow/design; verify contract
+lessons,observationRevision,number,0,False,,workflow/design; verify contract
+lessons,quality_status,string,0,False,,workflow/design; verify contract
+lessons,resourceId,string,0,False,resources,workflow/design; verify contract
+lessons,reviewRevision,number,0,False,,workflow/design; verify contract
+lessons,reviewerId,unspecified,0,False,,workflow/design; verify contract
+lessons,snapshot_id,string,0,False,,workflow/design; verify contract
+lessons,source_owner,string,0,False,,workflow/design; verify contract
+lessons,source_reference,string,0,False,,workflow/design; verify contract
+lessons,source_system,string,0,False,,workflow/design; verify contract
+lessons,status,string,0,False,,workflow/design; verify contract
+lessons,text,string,0,False,,workflow/design; verify contract
+lessons,title,string,0,False,,workflow/design; verify contract

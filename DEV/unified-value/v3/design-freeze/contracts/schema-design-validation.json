@@ -1,0 +1,308 @@
+{
+  "method": "jsonschema Draft202012Validator.check_schema / is_valid; static design test only",
+  "meta_schema": "PASS",
+  "fixture_data_class": "DEMO_SYNTHETIC",
+  "test_results": [
+    {
+      "schema": "Req_OPEN_RISK_INVESTIGATION",
+      "payload": {
+        "commitmentId": "C-TOPDOWN-01",
+        "reason": "investigation",
+        "expectedRevision": 0
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_OPEN_RISK_INVESTIGATION",
+      "payload": {
+        "commitmentId": "C-TOPDOWN-01",
+        "reason": "investigation"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_CONFIRM_RISK_CAUSE",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "revision": 1,
+        "expectedRevision": 1,
+        "reason": "confirm",
+        "operationId": "OP-P-1395-FAT",
+        "resourceId": "R-P-THERMAL-TEST",
+        "delayDays": 2,
+        "evidence": "TEST-EVIDENCE"
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_CONFIRM_RISK_CAUSE",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "revision": 1,
+        "reason": "confirm",
+        "operationId": "OP-P-1395-FAT",
+        "resourceId": "R-P-THERMAL-TEST",
+        "delayDays": 2,
+        "evidence": "TEST-EVIDENCE"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_KNOWLEDGE_REVIEW",
+      "payload": {
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "expectedRevision": 5,
+        "lessonKey": "legacy:LEGACY-S000325-7",
+        "solutionId": "S-ALTERNATE",
+        "verdict": "ACCEPTED",
+        "rationale": "same FAT topic",
+        "applicationPlan": "check qualification"
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_KNOWLEDGE_REVIEW",
+      "payload": {
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "lessonKey": "legacy:LEGACY-S000325-7",
+        "solutionId": "S-ALTERNATE",
+        "verdict": "ACCEPTED",
+        "rationale": "same FAT topic",
+        "applicationPlan": "check qualification"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "CANCEL_APPROVAL",
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "expectedRevision": 5,
+        "reason": "new evidence"
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "CANCEL_APPROVAL",
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "reason": "new evidence"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "REPORT_EXECUTION_OUTCOME",
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "expectedRevision": 5,
+        "reason": "observe",
+        "observation": {
+          "resultStatus": "PARTIAL",
+          "evidence": "TEST-FAT",
+          "remainingDelayDays": 1
+        }
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "REPORT_EXECUTION_OUTCOME",
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "reason": "observe",
+        "observation": {
+          "resultStatus": "PARTIAL",
+          "evidence": "TEST-FAT",
+          "remainingDelayDays": 1
+        }
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "REGISTER_ISSUE",
+        "expectedRevision": 0,
+        "reason": "test",
+        "issue": {
+          "id": "TEST",
+          "title": "FAT",
+          "projectId": "P-DEMO-01",
+          "operationId": "OP-01-FAT",
+          "resourceId": "R-FAT",
+          "delayDays": null,
+          "evidence": "TEST-REF"
+        },
+        "caseId": "TEST-CASE",
+        "unit": "QUALITY"
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "REGISTER_ISSUE",
+        "reason": "test",
+        "issue": {
+          "id": "TEST",
+          "title": "FAT",
+          "projectId": "P-DEMO-01",
+          "operationId": "OP-01-FAT",
+          "resourceId": "R-FAT",
+          "delayDays": null,
+          "evidence": "TEST-REF"
+        },
+        "caseId": "TEST-CASE",
+        "unit": "QUALITY"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_Optimize",
+      "payload": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": 10
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_Optimize",
+      "payload": {
+        "caseIds": [
+          "C-FAT-01",
+          "CASE-P-1405"
+        ],
+        "fundingBudget": -1
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "DELEGATE",
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "expectedRevision": 5,
+        "reason": "review",
+        "actorId": "DEMO-PRODUCTION-ASSESSOR",
+        "due": "2026-12-06T12:00:00Z"
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "DELEGATE",
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "reason": "review",
+        "actorId": "DEMO-PRODUCTION-ASSESSOR",
+        "due": "2026-12-06T12:00:00Z"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "VERIFY",
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "expectedRevision": 5,
+        "reason": "review",
+        "accepted": true,
+        "evidence": "TEST-EVIDENCE"
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_Command",
+      "payload": {
+        "action": "VERIFY",
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "reason": "review",
+        "accepted": true,
+        "evidence": "TEST-EVIDENCE"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_Reset",
+      "payload": {
+        "confirm": true,
+        "revision": 5
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_Reset",
+      "payload": {
+        "confirm": false,
+        "revision": 5
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_Session",
+      "payload": {
+        "role": "OWNER"
+      },
+      "expected": "VALID",
+      "observed": "VALID"
+    },
+    {
+      "schema": "Req_Session",
+      "payload": {
+        "role": "UNKNOWN"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    },
+    {
+      "schema": "Req_KNOWLEDGE_REVIEW",
+      "payload": {
+        "caseId": "C-FAT-01",
+        "revision": 3,
+        "expectedRevision": 5,
+        "lessonKey": "legacy:LEGACY-S000325-7",
+        "solutionId": "S-ALTERNATE",
+        "verdict": "ACCEPTED",
+        "rationale": "same FAT topic"
+      },
+      "expected": "INVALID",
+      "observed": "INVALID"
+    }
+  ],
+  "count": 23
+}

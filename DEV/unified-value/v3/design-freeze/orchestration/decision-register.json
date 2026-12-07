@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ADR-001",
+    "path": "ADR/ADR-001-scope.md"
+  },
+  {
+    "id": "ADR-002",
+    "path": "ADR/ADR-002-contract-integration.md"
+  }
+]

@@ -1,0 +1,3360 @@
+{
+  "version": 1,
+  "source": "server/uvm-v3/store.mjs TABLES/LINKS; seed.mjs makeSeed; workflow.mjs generated objects",
+  "physicalCurrent": {
+    "database": "SQLite node:sqlite",
+    "collections": {
+      "products": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "familyId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "modelCode",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 18,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "name",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "nameEn",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 18,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceStatus",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 18,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "scope",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 18,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 24,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": []
+      },
+      "projects": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "productId TEXT NOT NULL REFERENCES products(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "bac",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "baselineId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confirmationsComplete",
+            "typesObserved": [
+              "boolean"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "currency",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "date",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "name",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "nameEn",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "patternId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "patternVariant",
+            "typesObserved": [
+              "null",
+              "string"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "postingsComplete",
+            "typesObserved": [
+              "boolean"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "productId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": true,
+            "fkTarget": "products",
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceKind",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceMonth",
+            "typesObserved": [
+              "null",
+              "string"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceProgress",
+            "typesObserved": [
+              "null",
+              "number"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceSource",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceStatus",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 102,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "scope",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "unit",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "productId",
+            "target": "products",
+            "required": true
+          }
+        ]
+      },
+      "wbs": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "projectId TEXT NOT NULL REFERENCES projects(id)",
+          "parentId TEXT REFERENCES wbs(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "name",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "nameEn",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 612,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "projectId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": true,
+            "fkTarget": "projects",
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "projectId",
+            "target": "projects",
+            "required": true
+          },
+          {
+            "field": "parentId",
+            "target": "wbs",
+            "required": false
+          }
+        ]
+      },
+      "orders": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "projectId TEXT NOT NULL REFERENCES projects(id)",
+          "wbsId TEXT NOT NULL REFERENCES wbs(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "name",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "nameEn",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 612,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "projectId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": true,
+            "fkTarget": "projects",
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "wbsId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 615,
+            "physicalRequired": true,
+            "fkTarget": "wbs",
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "projectId",
+            "target": "projects",
+            "required": true
+          },
+          {
+            "field": "wbsId",
+            "target": "wbs",
+            "required": true
+          }
+        ]
+      },
+      "resources": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "available",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "availableDay",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "capacity",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "familyId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 36,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "name",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "nameEn",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 36,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "patternId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 36,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "qualityApproved",
+            "typesObserved": [
+              "boolean"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "type",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "unit",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 43,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": []
+      },
+      "operations": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "projectId TEXT NOT NULL REFERENCES projects(id)",
+          "wbsId TEXT NOT NULL REFERENCES wbs(id)",
+          "orderId TEXT NOT NULL REFERENCES orders(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "budget",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "duration",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "earnedMethod",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "orderId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": true,
+            "fkTarget": "orders",
+            "source": "seed/read model"
+          },
+          {
+            "field": "patternId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 612,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "plannedFraction",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "plannedQty",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "projectId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": true,
+            "fkTarget": "projects",
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "resourceIds",
+            "typesObserved": [
+              "array"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": "resources",
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "startDay",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 612,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "title",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "titleEn",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 612,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "wbsId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": true,
+            "fkTarget": "wbs",
+            "source": "seed/read model"
+          },
+          {
+            "field": "weight",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "projectId",
+            "target": "projects",
+            "required": true
+          },
+          {
+            "field": "wbsId",
+            "target": "wbs",
+            "required": true
+          },
+          {
+            "field": "orderId",
+            "target": "orders",
+            "required": true
+          }
+        ]
+      },
+      "confirmations": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "operationId TEXT NOT NULL REFERENCES operations(id)",
+          "reversalOf TEXT REFERENCES confirmations(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "date",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "operationId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": true,
+            "fkTarget": "operations",
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "quantity",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "verified",
+            "typesObserved": [
+              "boolean"
+            ],
+            "seedPresentCount": 623,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "operationId",
+            "target": "operations",
+            "required": true
+          },
+          {
+            "field": "reversalOf",
+            "target": "confirmations",
+            "required": false
+          }
+        ]
+      },
+      "postings": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "projectId TEXT NOT NULL REFERENCES projects(id)",
+          "wbsId TEXT NOT NULL REFERENCES wbs(id)",
+          "orderId TEXT NOT NULL REFERENCES orders(id)",
+          "reversalOf TEXT REFERENCES postings(id)"
+        ],
+        "fields": [
+          {
+            "field": "amount",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "currency",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "date",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "kind",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "orderId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": true,
+            "fkTarget": "orders",
+            "source": "seed/read model"
+          },
+          {
+            "field": "projectId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": true,
+            "fkTarget": "projects",
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "verified",
+            "typesObserved": [
+              "boolean"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "wbsId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": true,
+            "fkTarget": "wbs",
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "projectId",
+            "target": "projects",
+            "required": true
+          },
+          {
+            "field": "wbsId",
+            "target": "wbs",
+            "required": true
+          },
+          {
+            "field": "orderId",
+            "target": "orders",
+            "required": true
+          },
+          {
+            "field": "reversalOf",
+            "target": "postings",
+            "required": false
+          }
+        ]
+      },
+      "dependencies": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "from TEXT NOT NULL REFERENCES operations(id)",
+          "to TEXT NOT NULL REFERENCES operations(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "from",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": true,
+            "fkTarget": "operations",
+            "source": "seed/read model"
+          },
+          {
+            "field": "fromId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "to",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": true,
+            "fkTarget": "operations",
+            "source": "seed/read model"
+          },
+          {
+            "field": "toId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 518,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "from",
+            "target": "operations",
+            "required": true
+          },
+          {
+            "field": "to",
+            "target": "operations",
+            "required": true
+          }
+        ]
+      },
+      "commitments": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "projectId TEXT NOT NULL REFERENCES projects(id)",
+          "operationId TEXT NOT NULL REFERENCES operations(id)"
+        ],
+        "fields": [
+          {
+            "field": "amount",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "annualRate",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 105,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "dueDay",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "operationId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": true,
+            "fkTarget": "operations",
+            "source": "seed/read model"
+          },
+          {
+            "field": "principal",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 103,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "projectId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": true,
+            "fkTarget": "projects",
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceLinks",
+            "typesObserved": [
+              "array"
+            ],
+            "seedPresentCount": 306,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "title",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 1,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "type",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 317,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "projectId",
+            "target": "projects",
+            "required": true
+          },
+          {
+            "field": "operationId",
+            "target": "operations",
+            "required": true
+          }
+        ]
+      },
+      "issues": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "projectId TEXT NOT NULL REFERENCES projects(id)",
+          "resourceId TEXT REFERENCES resources(id)",
+          "operationId TEXT REFERENCES operations(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "delayDays",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "description",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "operationId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": "operations",
+            "source": "seed/read model"
+          },
+          {
+            "field": "owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "patternId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 25,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "projectId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": true,
+            "fkTarget": "projects",
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "referenceLinks",
+            "typesObserved": [
+              "array"
+            ],
+            "seedPresentCount": 25,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "resourceId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": "resources",
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "title",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "titleEn",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 25,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "unit",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 25,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "projectId",
+            "target": "projects",
+            "required": true
+          },
+          {
+            "field": "resourceId",
+            "target": "resources",
+            "required": false
+          },
+          {
+            "field": "operationId",
+            "target": "operations",
+            "required": false
+          }
+        ]
+      },
+      "solutions": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "issueId TEXT NOT NULL REFERENCES issues(id)",
+          "resourceId TEXT REFERENCES resources(id)",
+          "donorCommitmentId TEXT REFERENCES commitments(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "cashAvailable",
+            "typesObserved": [
+              "boolean",
+              "null"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "cost",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "donorCommitmentId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 1,
+            "physicalRequired": false,
+            "fkTarget": "commitments",
+            "source": "seed/read model"
+          },
+          {
+            "field": "donorDelayDays",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 1,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "end",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "etcWith",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "etcWithout",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "issueId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": true,
+            "fkTarget": "issues",
+            "source": "seed/read model"
+          },
+          {
+            "field": "qualified",
+            "typesObserved": [
+              "boolean"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "quantity",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "recoveryDays",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "resourceId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": "resources",
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "start",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "title",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 78,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "titleEn",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 75,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "unit",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 75,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "issueId",
+            "target": "issues",
+            "required": true
+          },
+          {
+            "field": "resourceId",
+            "target": "resources",
+            "required": false
+          },
+          {
+            "field": "donorCommitmentId",
+            "target": "commitments",
+            "required": false
+          }
+        ]
+      },
+      "cases": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "issueId TEXT NOT NULL REFERENCES issues(id)",
+          "selectedSolutionId TEXT REFERENCES solutions(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "commitmentIds",
+            "typesObserved": [
+              "array"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": "commitments",
+            "source": "seed/read model"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "issueId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": true,
+            "fkTarget": "issues",
+            "source": "seed/read model"
+          },
+          {
+            "field": "level",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "patternId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 25,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "revision",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "selectedSolutionId",
+            "typesObserved": [
+              "null"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": "solutions",
+            "source": "seed/read model"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "solutionIds",
+            "typesObserved": [
+              "array"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": "solutions",
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "state",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          },
+          {
+            "field": "unit",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 26,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "seed/read model"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "issueId",
+            "target": "issues",
+            "required": true
+          },
+          {
+            "field": "selectedSolutionId",
+            "target": "solutions",
+            "required": false
+          }
+        ]
+      },
+      "events": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "caseId TEXT REFERENCES cases(id)"
+        ],
+        "fields": [
+          {
+            "field": "action",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "actorId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "actorRole",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "at",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "caseId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": "cases",
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "unspecified"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "previousState",
+            "typesObserved": [
+              "unspecified"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "reason",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "revision",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "state",
+            "typesObserved": [
+              "unspecified"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "caseId",
+            "target": "cases",
+            "required": false
+          }
+        ]
+      },
+      "reservations": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "caseId TEXT NOT NULL REFERENCES cases(id)",
+          "resourceId TEXT NOT NULL REFERENCES resources(id)"
+        ],
+        "fields": [
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "caseId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": true,
+            "fkTarget": "cases",
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "unspecified"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "end",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "expiresAt",
+            "typesObserved": [
+              "string",
+              "null"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "quantity",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "resourceId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": true,
+            "fkTarget": "resources",
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "start",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "unit",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "caseId",
+            "target": "cases",
+            "required": true
+          },
+          {
+            "field": "resourceId",
+            "target": "resources",
+            "required": true
+          }
+        ]
+      },
+      "lessons": {
+        "columns": [
+          "id TEXT PRIMARY KEY",
+          "payload TEXT CHECK json_valid",
+          "position INTEGER",
+          "caseId TEXT NOT NULL REFERENCES cases(id)",
+          "issueId TEXT REFERENCES issues(id)",
+          "resourceId TEXT REFERENCES resources(id)"
+        ],
+        "fields": [
+          {
+            "field": "applicability",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "approvalRevision",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "as_of",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "caseId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": true,
+            "fkTarget": "cases",
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "commitmentIds",
+            "typesObserved": [
+              "array"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": "commitments",
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "confidence",
+            "typesObserved": [
+              "unspecified"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "data_class",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": true,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "issueId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": "issues",
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "observationRevision",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "quality_status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "resourceId",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": "resources",
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "reviewRevision",
+            "typesObserved": [
+              "number"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "reviewerId",
+            "typesObserved": [
+              "unspecified"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "snapshot_id",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_owner",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_reference",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "source_system",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "status",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "text",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          },
+          {
+            "field": "title",
+            "typesObserved": [
+              "string"
+            ],
+            "seedPresentCount": 0,
+            "physicalRequired": false,
+            "fkTarget": null,
+            "source": "workflow/design; verify contract"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "field": "caseId",
+            "target": "cases",
+            "required": true
+          },
+          {
+            "field": "issueId",
+            "target": "issues",
+            "required": false
+          },
+          {
+            "field": "resourceId",
+            "target": "resources",
+            "required": false
+          }
+        ]
+      }
+    },
+    "links": [
+      {
+        "table": "operation_resources",
+        "source": "operations",
+        "array": "resourceIds",
+        "target": "resources",
+        "pk": [
+          "owner_id",
+          "target_id"
+        ]
+      },
+      {
+        "table": "case_commitments",
+        "source": "cases",
+        "array": "commitmentIds",
+        "target": "commitments",
+        "pk": [
+          "owner_id",
+          "target_id"
+        ]
+      },
+      {
+        "table": "case_solutions",
+        "source": "cases",
+        "array": "solutionIds",
+        "target": "solutions",
+        "pk": [
+          "owner_id",
+          "target_id"
+        ]
+      },
+      {
+        "table": "lesson_commitments",
+        "source": "lessons",
+        "array": "commitmentIds",
+        "target": "commitments",
+        "pk": [
+          "owner_id",
+          "target_id"
+        ]
+      },
+      {
+        "table": "case_lessons",
+        "source": "cases",
+        "array": "lessonIds",
+        "target": "lessons",
+        "pk": [
+          "owner_id",
+          "target_id"
+        ]
+      }
+    ],
+    "meta": [
+      "uvm_meta",
+      "uvm_history",
+      "historical_lessons",
+      "reset_lessons"
+    ],
+    "history": "append-only revision, at, meta, snapshot; archived lesson records immutable"
+  },
+  "targetAdditionalConstraints": [
+    "DAG operations and WBS",
+    "revision consistency",
+    "event identity explicitly evidenced",
+    "roles and independent witness",
+    "interval half-open, UTC separate from relative date",
+    "exact provenance",
+    "currency M_TOMAN; unknown null; no coercion",
+    "no rewrite/delete historical objects except explicit reset with archive"
+  ],
+  "notPhysicalSchemaMigration": true
+}

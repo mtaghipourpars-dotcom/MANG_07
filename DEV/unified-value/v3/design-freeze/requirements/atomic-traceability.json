@@ -1,0 +1,5381 @@
+[
+  {
+    "requirement_id": "UVM-01.01",
+    "description": "هسته واحد پروژه و ارزش",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-01",
+      "UVM-01-R02"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Architect",
+    "business_object_ids": [
+      "projects",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "پروژه سالم P-DEMO-03 بدون چالش"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-14"
+    ],
+    "scenario_id": "AR-01.01",
+    "existing_lifecycle_ids": [
+      "LC-01",
+      "LC-02"
+    ],
+    "existing_qa_ids": [
+      "QA-02",
+      "QA-15"
+    ],
+    "initial_state": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "پروژه سالم P-DEMO-03 بدون چالش"
+    ],
+    "trigger": "P-DEMO-01→دو نما→projectId/asOf/revision یکسان",
+    "input": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "پروژه سالم P-DEMO-03 بدون چالش"
+    ],
+    "business_rules": "هسته واحد پروژه و ارزش",
+    "engine_contract": "service.createDemoService",
+    "contract_id": "OC-01",
+    "interface": "GET /api/performance/:id; GET /api/trace-by/:kind/:id",
+    "expected_state_transitions": [
+      "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast",
+      "پایش و drilldown → موعد سالم و KPI مستقل؛ عدم الزام به ایجاد پرونده"
+    ],
+    "expected_economic_result": "P-DEMO-01→دو نما→projectId/asOf/revision یکسان",
+    "expected_database_effect": "no mutation during both reads; same snapshot revision",
+    "expected_ui_effect": "PP, EVP, CP label and identical project/period",
+    "expected_audit_evidence": [
+      "snapshot گراف و KPI همراه source ID و asOf",
+      "UI/API پروژه سالم"
+    ],
+    "negative_paths": [
+      "project id missing or mismatched => reject cross-project drill"
+    ],
+    "boundary_cases": [
+      "as-of date equal to evidence cut-off included"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-01.02",
+      "UVM-01.03",
+      "UVM-01.04"
+    ],
+    "acceptance_oracle": "P-DEMO-01→دو نما→projectId/asOf/revision یکسان",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "service.mjs C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-01.02",
+    "description": "هر دو مسیر یک پرونده",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-01",
+      "UVM-01-R02"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Architect",
+    "business_object_ids": [
+      "projects",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-13"
+    ],
+    "scenario_id": "AR-01.02",
+    "existing_lifecycle_ids": [
+      "LC-05",
+      "LC-06",
+      "LC-07"
+    ],
+    "existing_qa_ids": [
+      "QA-04",
+      "QA-06"
+    ],
+    "initial_state": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2"
+    ],
+    "trigger": "آغاز بالا/پایین→trace-by همان caseId؛ تکرار بدون duplicate",
+    "input": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2"
+    ],
+    "business_rules": "هر دو مسیر یک پرونده",
+    "engine_contract": "service.createDemoService",
+    "contract_id": "OC-01",
+    "interface": "GET /api/performance/:id; GET /api/trace-by/:kind/:id",
+    "expected_state_transitions": [
+      "bottom-up: REPORT → SCOPE → پرونده C-FAT-01 و چهار تعهد پایین‌دست؛ همان شناسه از مسیر top-down",
+      "مالک درخواست بازکردن investigation؛ cause=UNCONFIRMED و resource/delay=null؛ forecast=43 باقی؛ همان درخواست دوباره ID یکسان؛ بدون علت تأییدشده راهکار ممنوع",
+      "همان caseId، SCOPED، پیش‌بینی=45، lateness=3؛ گراف تعهدات پایین‌دست محاسبه می‌شود"
+    ],
+    "expected_economic_result": "آغاز بالا/پایین→trace-by همان caseId؛ تکرار بدون duplicate",
+    "expected_database_effect": "one case ID reachable from both relations",
+    "expected_ui_effect": "same case timeline from issue and commitment",
+    "expected_audit_evidence": [
+      "trace-by-issue/commit و version",
+      "HTTP open و trace",
+      "HTTP confirm، forecast before/after"
+    ],
+    "negative_paths": [
+      "two active causes => explicit ambiguous selection not silent duplicate"
+    ],
+    "boundary_cases": [
+      "same request replay returns existing ID"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-01.01",
+      "UVM-01.03",
+      "UVM-01.04"
+    ],
+    "acceptance_oracle": "آغاز بالا/پایین→trace-by همان caseId؛ تکرار بدون duplicate",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "topdown.mjs, workflow.mjs C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-01.03",
+    "description": "حفاظت Main و مرجع",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-01",
+      "UVM-01-R03"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Architect",
+    "business_object_ids": [
+      "projects",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "fixture_ids": [
+      "DF-00"
+    ],
+    "scenario_id": "AR-01.03",
+    "existing_lifecycle_ids": [
+      "LC-39"
+    ],
+    "existing_qa_ids": [
+      "QA-18"
+    ],
+    "initial_state": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "trigger": "hash قبل/بعد 48 فایل برابر",
+    "input": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "business_rules": "حفاظت Main و مرجع",
+    "engine_contract": "service.createDemoService",
+    "contract_id": "OC-01",
+    "interface": "GET /api/performance/:id; GET /api/trace-by/:kind/:id",
+    "expected_state_transitions": [
+      "hash ثابت و بدون تغییر seed تاریخی؛ fixture جدید آموزشی به صورت additive؛ مهاجرت بانک قدیم بدون reset مخرب"
+    ],
+    "expected_economic_result": "hash قبل/بعد 48 فایل برابر",
+    "expected_database_effect": "no historical file write",
+    "expected_ui_effect": "main pixel/interaction acceptance pending browser",
+    "expected_audit_evidence": [
+      "git diff, integrity script"
+    ],
+    "negative_paths": [
+      "any protected digest mismatch => gate fail"
+    ],
+    "boundary_cases": [
+      "compare all 48 protected paths including moved/deleted"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-01.01",
+      "UVM-01.02",
+      "UVM-01.04"
+    ],
+    "acceptance_oracle": "hash قبل/بعد 48 فایل برابر",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "legacy-integrity C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-01.04",
+    "description": "قرارداد API/ERD و traceability نسخه‌دار",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-01",
+      "UVM-01-R01"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Architect",
+    "business_object_ids": [
+      "projects",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "fixture_ids": [
+      "DF-00"
+    ],
+    "scenario_id": "AR-01.04",
+    "existing_lifecycle_ids": [
+      "LC-40"
+    ],
+    "existing_qa_ids": [
+      "QA-18"
+    ],
+    "initial_state": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "trigger": "هر ID→entity/API/UI/test؛ API version explicit و backward compatibility",
+    "input": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "business_rules": "قرارداد API/ERD و traceability نسخه‌دار",
+    "engine_contract": "service.createDemoService",
+    "contract_id": "OC-01",
+    "interface": "GET /api/performance/:id; GET /api/trace-by/:kind/:id",
+    "expected_state_transitions": [
+      "PASS فقط بر اساس نتایج تازه، 14 مرورگر فعلی BLOCKED تا اجرای واقعی؛ production gate و SAP pilot جدا"
+    ],
+    "expected_economic_result": "هر ID→entity/API/UI/test؛ API version explicit و backward compatibility",
+    "expected_database_effect": "no DB mutation in contract validation",
+    "expected_ui_effect": "contract version and compatibility documented not new visible widget",
+    "expected_audit_evidence": [
+      "rubric و release HOLD/GO"
+    ],
+    "negative_paths": [
+      "missing source, route or oracle mapping => gate hold"
+    ],
+    "boundary_cases": [
+      "old unversioned client behavior preserved when new version introduced"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-01.01",
+      "UVM-01.02",
+      "UVM-01.03"
+    ],
+    "acceptance_oracle": "هر ID→entity/API/UI/test؛ API version explicit و backward compatibility",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "ARCHITECTURE.md P",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-02.01",
+    "description": "schema افزایشی SQLite و FK یکتا",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-02",
+      "UVM-02-R01",
+      "UVM-02-R02",
+      "UVM-02-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/DB",
+    "business_object_ids": [
+      "projects",
+      "wbs",
+      "orders",
+      "operations",
+      "confirmations",
+      "postings",
+      "cases",
+      "events",
+      "reservations",
+      "lessons"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-15"
+    ],
+    "scenario_id": "AR-02.01",
+    "existing_lifecycle_ids": [
+      "LC-38",
+      "LC-39"
+    ],
+    "existing_qa_ids": [
+      "QA-01",
+      "QA-16"
+    ],
+    "initial_state": [
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "trigger": "seed→migration→restart→رد orphan/duplicate→rollback",
+    "input": [
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "business_rules": "schema افزایشی SQLite و FK یکتا",
+    "engine_contract": "store.validateSnapshot; store.createStore",
+    "contract_id": "OC-02",
+    "interface": "store transaction, GET /api/snapshot",
+    "expected_state_transitions": [
+      "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ",
+      "hash ثابت و بدون تغییر seed تاریخی؛ fixture جدید آموزشی به صورت additive؛ مهاجرت بانک قدیم بدون reset مخرب"
+    ],
+    "expected_economic_result": "seed→migration→restart→رد orphan/duplicate→rollback",
+    "expected_database_effect": "same schema after migration re-run and failed transaction",
+    "expected_ui_effect": "start/reload returns valid snapshot not blank state",
+    "expected_audit_evidence": [
+      "database hash + integrity/FK",
+      "git diff, integrity script"
+    ],
+    "negative_paths": [
+      "orphan FK and duplicate ID rejected, rollback"
+    ],
+    "boundary_cases": [
+      "empty and upgraded V3 DB both valid; wrong marker rejected"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-02.02",
+      "UVM-02.03",
+      "UVM-02.04"
+    ],
+    "acceptance_oracle": "seed→migration→restart→رد orphan/duplicate→rollback",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store.mjs C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-02.02",
+    "description": "پیوند WBS/Order/operation/confirmation/posting",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-02",
+      "UVM-02-R02",
+      "UVM-02-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/DB",
+    "business_object_ids": [
+      "projects",
+      "wbs",
+      "orders",
+      "operations",
+      "confirmations",
+      "postings",
+      "cases",
+      "events",
+      "reservations",
+      "lessons"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-15"
+    ],
+    "scenario_id": "AR-02.02",
+    "existing_lifecycle_ids": [
+      "LC-04",
+      "LC-38"
+    ],
+    "existing_qa_ids": [
+      "QA-03",
+      "QA-16"
+    ],
+    "initial_state": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "trigger": "سند با operation و order موجود، FK معیوب رد؛ lineage تا project",
+    "input": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "business_rules": "پیوند WBS/Order/operation/confirmation/posting",
+    "engine_contract": "store.validateSnapshot; store.createStore",
+    "contract_id": "OC-02",
+    "interface": "store transaction, GET /api/snapshot",
+    "expected_state_transitions": [
+      "رد ورودی ناسازگار؛ تکرار idempotent یا تعارض؛ as-of و حذف گردش داخلی؛ عدم بازنویسی baseline",
+      "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ"
+    ],
+    "expected_economic_result": "سند با operation و order موجود، FK معیوب رد؛ lineage تا project",
+    "expected_database_effect": "valid ownership relations retained, invalid records not persisted",
+    "expected_ui_effect": "cost detail traces document/order/WBS/project",
+    "expected_audit_evidence": [
+      "آزمون اقتصاد و audit",
+      "database hash + integrity/FK"
+    ],
+    "negative_paths": [
+      "posting WBS/order from other project rejected"
+    ],
+    "boundary_cases": [
+      "nullable reversal ref versus wrong id"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-02.01",
+      "UVM-02.03",
+      "UVM-02.04"
+    ],
+    "acceptance_oracle": "سند با operation و order موجود، FK معیوب رد؛ lineage تا project",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store.mjs C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-02.03",
+    "description": "پیوند challenge/solution/case/decision/observation/lesson",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-02",
+      "UVM-02-R02",
+      "UVM-02-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/DB",
+    "business_object_ids": [
+      "projects",
+      "wbs",
+      "orders",
+      "operations",
+      "confirmations",
+      "postings",
+      "cases",
+      "events",
+      "reservations",
+      "lessons"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-09"
+    ],
+    "scenario_id": "AR-02.03",
+    "existing_lifecycle_ids": [
+      "LC-05",
+      "LC-18",
+      "LC-22",
+      "LC-38"
+    ],
+    "existing_qa_ids": [
+      "QA-06",
+      "QA-11",
+      "QA-16"
+    ],
+    "initial_state": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "trigger": "ثبت→نسخه مستقل→trace→restart؛ شناسه بیگانه رد",
+    "input": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "business_rules": "پیوند challenge/solution/case/decision/observation/lesson",
+    "engine_contract": "store.validateSnapshot; store.createStore",
+    "contract_id": "OC-02",
+    "interface": "store transaction, GET /api/snapshot",
+    "expected_state_transitions": [
+      "bottom-up: REPORT → SCOPE → پرونده C-FAT-01 و چهار تعهد پایین‌دست؛ همان شناسه از مسیر top-down",
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+      "رد؛ پس از VERIFY درس پیشنهادی با شرط کاربرد و decision/observation refs؛ REVIEW مستقل؛ CLOSE، سپس REOPEN حفظ history",
+      "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ"
+    ],
+    "expected_economic_result": "ثبت→نسخه مستقل→trace→restart؛ شناسه بیگانه رد",
+    "expected_database_effect": "valid references survive restart; no dangling links",
+    "expected_ui_effect": "case detail shows correct options, decision, observation and lessons",
+    "expected_audit_evidence": [
+      "trace-by-issue/commit و version",
+      "timeline نسخه، actual/forecast جدا",
+      "negative+positive",
+      "database hash + integrity/FK"
+    ],
+    "negative_paths": [
+      "solution belonging to another issue rejected"
+    ],
+    "boundary_cases": [
+      "case with multiple affected commitments and zero prior lessons"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-02.01",
+      "UVM-02.02",
+      "UVM-02.04"
+    ],
+    "acceptance_oracle": "ثبت→نسخه مستقل→trace→restart؛ شناسه بیگانه رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store/workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-02.04",
+    "description": "history append-only، تراکنش و reset امن",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-02",
+      "UVM-02-R03",
+      "UVM-02-R04",
+      "UVM-02-R05",
+      "UVM-02-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/DB",
+    "business_object_ids": [
+      "projects",
+      "wbs",
+      "orders",
+      "operations",
+      "confirmations",
+      "postings",
+      "cases",
+      "events",
+      "reservations",
+      "lessons"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-09",
+      "DF-15"
+    ],
+    "scenario_id": "AR-02.04",
+    "existing_lifecycle_ids": [
+      "LC-27",
+      "LC-38"
+    ],
+    "existing_qa_ids": [
+      "QA-11",
+      "QA-16"
+    ],
+    "initial_state": [
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "trigger": "ثبت→قطع restart→audit→reset با archive درس؛ rollback خطا",
+    "input": [
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "business_rules": "history append-only، تراکنش و reset امن",
+    "engine_contract": "store.validateSnapshot; store.createStore",
+    "contract_id": "OC-02",
+    "interface": "store transaction, GET /api/snapshot",
+    "expected_state_transitions": [
+      "active seed تازه؛ آرشیو درس، scope و provenance محفوظ؛ بازیابی old reset از history؛ lesson غیرمعتبر فقط سابقه نه candidate",
+      "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ"
+    ],
+    "expected_economic_result": "ثبت→قطع restart→audit→reset با archive درس؛ rollback خطا",
+    "expected_database_effect": "history append-only; archive includes verified lesson",
+    "expected_ui_effect": "reset/restart can search lesson with origin preserved",
+    "expected_audit_evidence": [
+      "file DB و restart",
+      "database hash + integrity/FK"
+    ],
+    "negative_paths": [
+      "failed transaction or unconfirmed reset leaves revision unchanged"
+    ],
+    "boundary_cases": [
+      "reset only with executive confirmation; repeated restart"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-02.01",
+      "UVM-02.02",
+      "UVM-02.03"
+    ],
+    "acceptance_oracle": "ثبت→قطع restart→audit→reset با archive درس؛ rollback خطا",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store.mjs C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-03.01",
+    "description": "وزن فیزیکی مستقل وزن بودجه",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-03",
+      "UVM-03-R01",
+      "UVM-03-R02",
+      "UVM-03-R10"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "business_object_ids": [
+      "operations",
+      "confirmations",
+      "wbs"
+    ],
+    "actor_id": "OWNER",
+    "preconditions": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95"
+    ],
+    "fixture_ids": [
+      "DF-17"
+    ],
+    "scenario_id": "AR-03.01",
+    "existing_lifecycle_ids": [
+      "LC-01"
+    ],
+    "existing_qa_ids": [
+      "QA-02"
+    ],
+    "initial_state": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95"
+    ],
+    "trigger": "فعالیت با وزن 80/20 و بودجه 30/70؛ PP=80 و EV=30",
+    "input": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95"
+    ],
+    "business_rules": "وزن فیزیکی مستقل وزن بودجه",
+    "engine_contract": "economics.calculateProgress",
+    "contract_id": "OC-03",
+    "interface": "GET /api/performance/:id",
+    "expected_state_transitions": [
+      "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast"
+    ],
+    "expected_economic_result": "فعالیت با وزن 80/20 و بودجه 30/70؛ PP=80 و EV=30",
+    "expected_database_effect": "read-only snapshot calculation",
+    "expected_ui_effect": "PP80%, EV30 of BAC100 displayed separately",
+    "expected_audit_evidence": [
+      "snapshot گراف و KPI همراه source ID و asOf"
+    ],
+    "negative_paths": [
+      "budget weight cannot substitute physical weight"
+    ],
+    "boundary_cases": [
+      "weights 80/20 vs 30/70, zero planned weight unknown"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-03.02",
+      "UVM-03.03"
+    ],
+    "acceptance_oracle": "فعالیت با وزن 80/20 و بودجه 30/70؛ PP=80 و EV=30",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics calculateProgress C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01"
+    ]
+  },
+  {
+    "requirement_id": "UVM-03.02",
+    "description": "Plan/Actual as-of و scope",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-03",
+      "UVM-03-R05",
+      "UVM-03-R07",
+      "UVM-03-R08",
+      "UVM-03-R09",
+      "UVM-03-R10"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "business_object_ids": [
+      "operations",
+      "confirmations",
+      "wbs"
+    ],
+    "actor_id": "OWNER",
+    "preconditions": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-15",
+      "DF-17"
+    ],
+    "scenario_id": "AR-03.02",
+    "existing_lifecycle_ids": [
+      "LC-01",
+      "LC-04"
+    ],
+    "existing_qa_ids": [
+      "QA-02",
+      "QA-03"
+    ],
+    "initial_state": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "trigger": "تاییدیه قبل/بعد تاریخ؛ آینده حذف؛ WBS والد/برگ دوباره‌شماری نشود",
+    "input": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "business_rules": "Plan/Actual as-of و scope",
+    "engine_contract": "economics.calculateProgress",
+    "contract_id": "OC-03",
+    "interface": "GET /api/performance/:id",
+    "expected_state_transitions": [
+      "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast",
+      "رد ورودی ناسازگار؛ تکرار idempotent یا تعارض؛ as-of و حذف گردش داخلی؛ عدم بازنویسی baseline"
+    ],
+    "expected_economic_result": "تاییدیه قبل/بعد تاریخ؛ آینده حذف؛ WBS والد/برگ دوباره‌شماری نشود",
+    "expected_database_effect": "no new posting in performance read",
+    "expected_ui_effect": "drilldown shows eligible operations only",
+    "expected_audit_evidence": [
+      "snapshot گراف و KPI همراه source ID و asOf",
+      "آزمون اقتصاد و audit"
+    ],
+    "negative_paths": [
+      "future confirmation excluded or wrong project rejected"
+    ],
+    "boundary_cases": [
+      "date exactly as-of included; next day excluded"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-03.01",
+      "UVM-03.03"
+    ],
+    "acceptance_oracle": "تاییدیه قبل/بعد تاریخ؛ آینده حذف؛ WBS والد/برگ دوباره‌شماری نشود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01"
+    ]
+  },
+  {
+    "requirement_id": "UVM-03.03",
+    "description": "reversal، تکرار و unknown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-03",
+      "UVM-03-R03",
+      "UVM-03-R04",
+      "UVM-03-R06",
+      "UVM-03-R09",
+      "UVM-03-R10"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "business_object_ids": [
+      "operations",
+      "confirmations",
+      "wbs"
+    ],
+    "actor_id": "OWNER",
+    "preconditions": [
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "fixture_ids": [
+      "DF-12",
+      "DF-15"
+    ],
+    "scenario_id": "AR-03.03",
+    "existing_lifecycle_ids": [
+      "LC-03",
+      "LC-04"
+    ],
+    "existing_qa_ids": [
+      "QA-02",
+      "QA-03"
+    ],
+    "initial_state": [
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "trigger": "برگشت مستند→مقدار اصلاح؛ سند تکراری/ناقص→رد یا unknown؛ صفر مستقل",
+    "input": [
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "business_rules": "reversal، تکرار و unknown",
+    "engine_contract": "economics.calculateProgress",
+    "contract_id": "OC-03",
+    "interface": "GET /api/performance/:id",
+    "expected_state_transitions": [
+      "KPI/forecast نامعلوم؛ عدم تبدیل به صفر؛ علت و فهرست منبع ناقص",
+      "رد ورودی ناسازگار؛ تکرار idempotent یا تعارض؛ as-of و حذف گردش داخلی؛ عدم بازنویسی baseline"
+    ],
+    "expected_economic_result": "برگشت مستند→مقدار اصلاح؛ سند تکراری/ناقص→رد یا unknown؛ صفر مستقل",
+    "expected_database_effect": "reversal appended, original unchanged",
+    "expected_ui_effect": "reversal causes KPI recompute, null labelled",
+    "expected_audit_evidence": [
+      "output null + reason",
+      "آزمون اقتصاد و audit"
+    ],
+    "negative_paths": [
+      "duplicate confirmation, invalid reversal or null actual does not become zero"
+    ],
+    "boundary_cases": [
+      "zero verified quantity vs missing evidence"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-03.01",
+      "UVM-03.02"
+    ],
+    "acceptance_oracle": "برگشت مستند→مقدار اصلاح؛ سند تکراری/ناقص→رد یا unknown؛ صفر مستقل",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01"
+    ]
+  },
+  {
+    "requirement_id": "UVM-04.01",
+    "description": "AC اسناد verified و currency/period",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-04",
+      "UVM-04-R01",
+      "UVM-04-R03",
+      "UVM-04-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Finance/Backend",
+    "business_object_ids": [
+      "postings",
+      "wbs",
+      "orders"
+    ],
+    "actor_id": "FINANCE",
+    "preconditions": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "fixture_ids": [
+      "DF-07",
+      "DF-15"
+    ],
+    "scenario_id": "AR-04.01",
+    "existing_lifecycle_ids": [
+      "LC-04",
+      "LC-18",
+      "LC-20"
+    ],
+    "existing_qa_ids": [
+      "QA-03"
+    ],
+    "initial_state": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "trigger": "سند 95 + verified 2→97؛ سند تأییدنشده بی‌اثر",
+    "input": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "business_rules": "AC اسناد verified و currency/period",
+    "engine_contract": "economics.aggregateActualCost",
+    "contract_id": "OC-04",
+    "interface": "GET /api/performance/:id",
+    "expected_state_transitions": [
+      "رد ورودی ناسازگار؛ تکرار idempotent یا تعارض؛ as-of و حذف گردش داخلی؛ عدم بازنویسی baseline",
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+      "رد/انتظار شاهد؛ actual ثابت؛ تکرار تراکنش duplicate نشود"
+    ],
+    "expected_economic_result": "سند 95 + verified 2→97؛ سند تأییدنشده بی‌اثر",
+    "expected_database_effect": "actual postings count increments only with valid verification",
+    "expected_ui_effect": "AC95 then 97 with currency/period",
+    "expected_audit_evidence": [
+      "آزمون اقتصاد و audit",
+      "timeline نسخه، actual/forecast جدا",
+      "API replay و audit"
+    ],
+    "negative_paths": [
+      "unverified/out-of-period/other currency not included"
+    ],
+    "boundary_cases": [
+      "verified 2 in same period vs future 2"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-04.02",
+      "UVM-04.03"
+    ],
+    "acceptance_oracle": "سند 95 + verified 2→97؛ سند تأییدنشده بی‌اثر",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics aggregateActualCost C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-02"
+    ]
+  },
+  {
+    "requirement_id": "UVM-04.02",
+    "description": "انتقال داخلی matched و reversal",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-04",
+      "UVM-04-R02",
+      "UVM-04-R03",
+      "UVM-04-R04",
+      "UVM-04-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Finance/Backend",
+    "business_object_ids": [
+      "postings",
+      "wbs",
+      "orders"
+    ],
+    "actor_id": "FINANCE",
+    "preconditions": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "fixture_ids": [
+      "DF-15"
+    ],
+    "scenario_id": "AR-04.02",
+    "existing_lifecycle_ids": [
+      "LC-04"
+    ],
+    "existing_qa_ids": [
+      "QA-03"
+    ],
+    "initial_state": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "trigger": "matched pair حذف اثر داخلی؛ unmatched مشخص؛ اختلاف ارز رد",
+    "input": [
+      "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer"
+    ],
+    "business_rules": "انتقال داخلی matched و reversal",
+    "engine_contract": "economics.aggregateActualCost",
+    "contract_id": "OC-04",
+    "interface": "GET /api/performance/:id",
+    "expected_state_transitions": [
+      "رد ورودی ناسازگار؛ تکرار idempotent یا تعارض؛ as-of و حذف گردش داخلی؛ عدم بازنویسی baseline"
+    ],
+    "expected_economic_result": "matched pair حذف اثر داخلی؛ unmatched مشخص؛ اختلاف ارز رد",
+    "expected_database_effect": "keep both source docs and explicit correction",
+    "expected_ui_effect": "aggregation reason or unknown shown",
+    "expected_audit_evidence": [
+      "آزمون اقتصاد و audit"
+    ],
+    "negative_paths": [
+      "unmatched internal transfer or cross-currency reversal not silently cancelled"
+    ],
+    "boundary_cases": [
+      "matched pair vs missing counterpart"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-04.01",
+      "UVM-04.03"
+    ],
+    "acceptance_oracle": "matched pair حذف اثر داخلی؛ unmatched مشخص؛ اختلاف ارز رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-02"
+    ]
+  },
+  {
+    "requirement_id": "UVM-04.03",
+    "description": "actual جدا از committed و forecast",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-04",
+      "UVM-04-R05",
+      "UVM-04-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Finance/Backend",
+    "business_object_ids": [
+      "postings",
+      "wbs",
+      "orders"
+    ],
+    "actor_id": "FINANCE",
+    "preconditions": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "fixture_ids": [
+      "DF-07"
+    ],
+    "scenario_id": "AR-04.03",
+    "existing_lifecycle_ids": [
+      "LC-18",
+      "LC-20"
+    ],
+    "existing_qa_ids": [
+      "QA-03"
+    ],
+    "initial_state": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "trigger": "approve/reserve/execute→AC ثابت؛ verify posting→AC جدید",
+    "input": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "business_rules": "actual جدا از committed و forecast",
+    "engine_contract": "economics.aggregateActualCost",
+    "contract_id": "OC-04",
+    "interface": "GET /api/performance/:id",
+    "expected_state_transitions": [
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+      "رد/انتظار شاهد؛ actual ثابت؛ تکرار تراکنش duplicate نشود"
+    ],
+    "expected_economic_result": "approve/reserve/execute→AC ثابت؛ verify posting→AC جدید",
+    "expected_database_effect": "no new posting until independent acceptance",
+    "expected_ui_effect": "forecast changes but AC95 unchanged until verification",
+    "expected_audit_evidence": [
+      "timeline نسخه، actual/forecast جدا",
+      "API replay و audit"
+    ],
+    "negative_paths": [
+      "approve, reserve, execute without posting must not move AC"
+    ],
+    "boundary_cases": [
+      "VERIFY rejected vs accepted"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-04.01",
+      "UVM-04.02"
+    ],
+    "acceptance_oracle": "approve/reserve/execute→AC ثابت؛ verify posting→AC جدید",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics/workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-02"
+    ]
+  },
+  {
+    "requirement_id": "UVM-05.01",
+    "description": "BAC,PV,EV,AC و PP/EVP/CP",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-05",
+      "UVM-05-R01",
+      "UVM-05-R02",
+      "UVM-05-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "business_object_ids": [
+      "projects",
+      "wbs",
+      "confirmations",
+      "postings"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95"
+    ],
+    "fixture_ids": [
+      "DF-00"
+    ],
+    "scenario_id": "AR-05.01",
+    "existing_lifecycle_ids": [
+      "LC-01"
+    ],
+    "existing_qa_ids": [
+      "QA-02"
+    ],
+    "initial_state": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95"
+    ],
+    "trigger": "Golden BAC100/PV80/EV80/AC95→PP/EVP=80, CP=95",
+    "input": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95"
+    ],
+    "business_rules": "BAC,PV,EV,AC و PP/EVP/CP",
+    "engine_contract": "economics.calculatePerformance; forecast-version.freezeForecast",
+    "contract_id": "OC-05",
+    "interface": "GET /api/performance/:id; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast"
+    ],
+    "expected_economic_result": "Golden BAC100/PV80/EV80/AC95→PP/EVP=80, CP=95",
+    "expected_database_effect": "read-only",
+    "expected_ui_effect": "PP80 EVP80 CP95",
+    "expected_audit_evidence": [
+      "snapshot گراف و KPI همراه source ID و asOf"
+    ],
+    "negative_paths": [
+      "BAC absent or quality invalid => no complete EVM"
+    ],
+    "boundary_cases": [
+      "BAC=0 ratio undefined"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-05.02",
+      "UVM-05.03"
+    ],
+    "acceptance_oracle": "Golden BAC100/PV80/EV80/AC95→PP/EVP=80, CP=95",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01",
+      "EN-02",
+      "EN-03"
+    ]
+  },
+  {
+    "requirement_id": "UVM-05.02",
+    "description": "CPI/SPI/CV/SV/ETC/EAC/VAC",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-05",
+      "UVM-05-R01",
+      "UVM-05-R03",
+      "UVM-05-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "business_object_ids": [
+      "projects",
+      "wbs",
+      "confirmations",
+      "postings"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-12",
+      "DF-17"
+    ],
+    "scenario_id": "AR-05.02",
+    "existing_lifecycle_ids": [
+      "LC-01",
+      "LC-03"
+    ],
+    "existing_qa_ids": [
+      "QA-02"
+    ],
+    "initial_state": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر"
+    ],
+    "trigger": "CPI=.842105, SPI=1, CV=-15, SV=0, ETC=23.75, EAC=118.75, VAC=-18.75؛ مخرج صفر null",
+    "input": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر"
+    ],
+    "business_rules": "CPI/SPI/CV/SV/ETC/EAC/VAC",
+    "engine_contract": "economics.calculatePerformance; forecast-version.freezeForecast",
+    "contract_id": "OC-05",
+    "interface": "GET /api/performance/:id; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast",
+      "KPI/forecast نامعلوم؛ عدم تبدیل به صفر؛ علت و فهرست منبع ناقص"
+    ],
+    "expected_economic_result": "CPI=.842105, SPI=1, CV=-15, SV=0, ETC=23.75, EAC=118.75, VAC=-18.75؛ مخرج صفر null",
+    "expected_database_effect": "read-only",
+    "expected_ui_effect": "CPI .842105 SPI1 CV-15 VAC-18.75",
+    "expected_audit_evidence": [
+      "snapshot گراف و KPI همراه source ID و asOf",
+      "output null + reason"
+    ],
+    "negative_paths": [
+      "zero AC/PV denominator => null CPI/SPI"
+    ],
+    "boundary_cases": [
+      "CPI below/equal/above one"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-05.01",
+      "UVM-05.03"
+    ],
+    "acceptance_oracle": "CPI=.842105, SPI=1, CV=-15, SV=0, ETC=23.75, EAC=118.75, VAC=-18.75؛ مخرج صفر null",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01",
+      "EN-02",
+      "EN-03"
+    ]
+  },
+  {
+    "requirement_id": "UVM-05.03",
+    "description": "forecast immutable و نسخه/فرض",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-05",
+      "UVM-05-R04",
+      "UVM-05-R05",
+      "UVM-05-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics",
+    "business_object_ids": [
+      "projects",
+      "wbs",
+      "confirmations",
+      "postings"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-07"
+    ],
+    "scenario_id": "AR-05.03",
+    "existing_lifecycle_ids": [
+      "LC-30",
+      "LC-38"
+    ],
+    "existing_qa_ids": [
+      "QA-08",
+      "QA-16"
+    ],
+    "initial_state": [
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "trigger": "revision n→n+1، snapshot قدیم عیناً ثابت؛ reconstructed label برای legacy",
+    "input": [
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "business_rules": "forecast immutable و نسخه/فرض",
+    "engine_contract": "economics.calculatePerformance; forecast-version.freezeForecast",
+    "contract_id": "OC-05",
+    "interface": "GET /api/performance/:id; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "original frozen forecast با زمان/نسخه؛ بازسازی نسخه قدیم برچسب RECONSTRUCTED؛ snapshot/forecast قدیمی تغییر نکند",
+      "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ"
+    ],
+    "expected_economic_result": "revision n→n+1، snapshot قدیم عیناً ثابت؛ reconstructed label برای legacy",
+    "expected_database_effect": "old revision and snapshot bytes unchanged",
+    "expected_ui_effect": "select historical forecast with origin label",
+    "expected_audit_evidence": [
+      "تاریخچه دو نسخه",
+      "database hash + integrity/FK"
+    ],
+    "negative_paths": [
+      "attempt to overwrite old forecast version rejected"
+    ],
+    "boundary_cases": [
+      "one prior reconstructed vs frozen new version"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-05.01",
+      "UVM-05.02"
+    ],
+    "acceptance_oracle": "revision n→n+1، snapshot قدیم عیناً ثابت؛ reconstructed label برای legacy",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "forecast-version/store C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01",
+      "EN-02",
+      "EN-03"
+    ]
+  },
+  {
+    "requirement_id": "UVM-06.01",
+    "description": "seed deterministic و provenance",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-06",
+      "UVM-06-R01",
+      "UVM-06-R02",
+      "UVM-06-R03",
+      "UVM-06-R04",
+      "UVM-06-R06"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "Data Steward",
+    "business_object_ids": [
+      "products",
+      "projects",
+      "commitments"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-18"
+    ],
+    "scenario_id": "AR-06.01",
+    "existing_lifecycle_ids": [
+      "LC-39"
+    ],
+    "existing_qa_ids": [
+      "QA-01"
+    ],
+    "initial_state": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "trigger": "105 پروژه، 317 تعهد تازه، 6 خانواده؛ import دو بار بدون duplicate",
+    "input": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "business_rules": "seed deterministic و provenance",
+    "engine_contract": "seed.makeSeed; portfolio.appendPortfolio",
+    "contract_id": "OC-06",
+    "interface": "GET /api/snapshot; POST /api/reset",
+    "expected_state_transitions": [
+      "hash ثابت و بدون تغییر seed تاریخی؛ fixture جدید آموزشی به صورت additive؛ مهاجرت بانک قدیم بدون reset مخرب"
+    ],
+    "expected_economic_result": "105 پروژه، 317 تعهد تازه، 6 خانواده؛ import دو بار بدون duplicate",
+    "expected_database_effect": "same seed counts; existing user data not overwritten",
+    "expected_ui_effect": "same catalog/project count for executive",
+    "expected_audit_evidence": [
+      "git diff, integrity script"
+    ],
+    "negative_paths": [
+      "second seed/import creates duplicate => fail"
+    ],
+    "boundary_cases": [
+      "fresh DB and repeated reopen"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-06.02",
+      "UVM-06.03"
+    ],
+    "acceptance_oracle": "105 پروژه، 317 تعهد تازه، 6 خانواده؛ import دو بار بدون duplicate",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "portfolio/seed C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-06.02",
+    "description": "بانک مرجع تاریخی read-only",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-06",
+      "UVM-06-R04",
+      "UVM-06-R05"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "Data Steward",
+    "business_object_ids": [
+      "products",
+      "projects",
+      "commitments"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "fixture_ids": [
+      "DF-00"
+    ],
+    "scenario_id": "AR-06.02",
+    "existing_lifecycle_ids": [
+      "LC-39"
+    ],
+    "existing_qa_ids": [
+      "QA-01",
+      "QA-18"
+    ],
+    "initial_state": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "trigger": "43200 سناریو حفظ؛ عدم واقعی‌نمایی داده‌های آموزشی",
+    "input": [
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "business_rules": "بانک مرجع تاریخی read-only",
+    "engine_contract": "seed.makeSeed; portfolio.appendPortfolio",
+    "contract_id": "OC-06",
+    "interface": "GET /api/snapshot; POST /api/reset",
+    "expected_state_transitions": [
+      "hash ثابت و بدون تغییر seed تاریخی؛ fixture جدید آموزشی به صورت additive؛ مهاجرت بانک قدیم بدون reset مخرب"
+    ],
+    "expected_economic_result": "43200 سناریو حفظ؛ عدم واقعی‌نمایی داده‌های آموزشی",
+    "expected_database_effect": "read-only historical bank",
+    "expected_ui_effect": "history source label not live actual",
+    "expected_audit_evidence": [
+      "git diff, integrity script"
+    ],
+    "negative_paths": [
+      "any history digest mutation => fail"
+    ],
+    "boundary_cases": [
+      "all 43200 historical rows protected; distinguish from new demo"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-06.01",
+      "UVM-06.03"
+    ],
+    "acceptance_oracle": "43200 سناریو حفظ؛ عدم واقعی‌نمایی داده‌های آموزشی",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "scenario-lab/legacy-integrity C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-06.03",
+    "description": "پروژه سالم، منبع مشترک و تنوع نتیجه",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-06",
+      "UVM-06-R07"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "Data Steward",
+    "business_object_ids": [
+      "products",
+      "projects",
+      "commitments"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "پروژه سالم P-DEMO-03 بدون چالش",
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "fixture_ids": [
+      "DF-09",
+      "DF-14",
+      "DF-18"
+    ],
+    "scenario_id": "AR-06.03",
+    "existing_lifecycle_ids": [
+      "LC-02",
+      "LC-19",
+      "LC-35"
+    ],
+    "existing_qa_ids": [
+      "QA-06",
+      "QA-13"
+    ],
+    "initial_state": [
+      "پروژه سالم P-DEMO-03 بدون چالش",
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "trigger": "سالم بدون issue دیده؛ تضاد donor و outcome ناقص جدا",
+    "input": [
+      "پروژه سالم P-DEMO-03 بدون چالش",
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "business_rules": "پروژه سالم، منبع مشترک و تنوع نتیجه",
+    "engine_contract": "seed.makeSeed; portfolio.appendPortfolio",
+    "contract_id": "OC-06",
+    "interface": "GET /api/snapshot; POST /api/reset",
+    "expected_state_transitions": [
+      "پایش و drilldown → موعد سالم و KPI مستقل؛ عدم الزام به ایجاد پرونده",
+      "حتی با تأیید مشاهده، recovery=0؛ وصول35؛ نتیجه ناموفق درس سازمانی است نه شکست اعتبار سیستم",
+      "هر گزینه جداگانه feasible؛ مجموع3 > float2 → bundle blocked"
+    ],
+    "expected_economic_result": "سالم بدون issue دیده؛ تضاد donor و outcome ناقص جدا",
+    "expected_database_effect": "cases do not overwrite unrelated project",
+    "expected_ui_effect": "healthy project and donor consequence visible",
+    "expected_audit_evidence": [
+      "UI/API پروژه سالم",
+      "lesson و remainingRisk",
+      "donor commitment evidence"
+    ],
+    "negative_paths": [
+      "healthy project omitted or donor harmed silently => fail"
+    ],
+    "boundary_cases": [
+      "healthy no-case, failed scenario separate"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-06.01",
+      "UVM-06.02"
+    ],
+    "acceptance_oracle": "سالم بدون issue دیده؛ تضاد donor و outcome ناقص جدا",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "portfolio test C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-07.01",
+    "description": "تشخیص انحراف KPI/موعد از snapshot",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-07",
+      "UVM-07-R01",
+      "UVM-07-R02",
+      "UVM-07-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/Analytics",
+    "business_object_ids": [
+      "projects",
+      "commitments",
+      "issues",
+      "cases"
+    ],
+    "actor_id": "OWNER",
+    "preconditions": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "پروژه سالم P-DEMO-03 بدون چالش",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-12",
+      "DF-14"
+    ],
+    "scenario_id": "AR-07.01",
+    "existing_lifecycle_ids": [
+      "LC-01",
+      "LC-02",
+      "LC-03"
+    ],
+    "existing_qa_ids": [
+      "QA-02",
+      "QA-04"
+    ],
+    "initial_state": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "پروژه سالم P-DEMO-03 بدون چالش",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر"
+    ],
+    "trigger": "CPI=.8421→هشدار؛ >= آستانه→عدم هشدار؛ unknown→نیاز داده",
+    "input": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "پروژه سالم P-DEMO-03 بدون چالش",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر"
+    ],
+    "business_rules": "تشخیص انحراف KPI/موعد از snapshot",
+    "engine_contract": "service.alerts; topdown.openRiskInvestigation",
+    "contract_id": "OC-07",
+    "interface": "GET /api/alerts; POST /api/topdown/open",
+    "expected_state_transitions": [
+      "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast",
+      "پایش و drilldown → موعد سالم و KPI مستقل؛ عدم الزام به ایجاد پرونده",
+      "KPI/forecast نامعلوم؛ عدم تبدیل به صفر؛ علت و فهرست منبع ناقص"
+    ],
+    "expected_economic_result": "CPI=.8421→هشدار؛ >= آستانه→عدم هشدار؛ unknown→نیاز داده",
+    "expected_database_effect": "read-only alert scan",
+    "expected_ui_effect": "CPI and dated commitment risk shown",
+    "expected_audit_evidence": [
+      "snapshot گراف و KPI همراه source ID و asOf",
+      "UI/API پروژه سالم",
+      "output null + reason"
+    ],
+    "negative_paths": [
+      "CPI unknown not assigned numeric alert value"
+    ],
+    "boundary_cases": [
+      "CPI .9 equal threshold is not CPI alert"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-07.02",
+      "UVM-07.03"
+    ],
+    "acceptance_oracle": "CPI=.8421→هشدار؛ >= آستانه→عدم هشدار؛ unknown→نیاز داده",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "service.alerts C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ]
+  },
+  {
+    "requirement_id": "UVM-07.02",
+    "description": "trigger همه انواع و rule/version",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-07",
+      "UVM-07-R02",
+      "UVM-07-R03"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/Analytics",
+    "business_object_ids": [
+      "projects",
+      "commitments",
+      "issues",
+      "cases"
+    ],
+    "actor_id": "OWNER",
+    "preconditions": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "fixture_ids": [
+      "DF-12",
+      "DF-13",
+      "DF-14"
+    ],
+    "scenario_id": "AR-07.02",
+    "existing_lifecycle_ids": [
+      "LC-01",
+      "LC-03",
+      "LC-08"
+    ],
+    "existing_qa_ids": [
+      "QA-02",
+      "QA-04",
+      "QA-05"
+    ],
+    "initial_state": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "trigger": "CV/موعد/عدم دسترسی/unknown→شناسه rule version و علت قابل ردیابی؛ تعریف policy پیش از کد",
+    "input": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "business_rules": "trigger همه انواع و rule/version",
+    "engine_contract": "service.alerts; topdown.openRiskInvestigation",
+    "contract_id": "OC-07",
+    "interface": "GET /api/alerts; POST /api/topdown/open",
+    "expected_state_transitions": [
+      "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast",
+      "KPI/forecast نامعلوم؛ عدم تبدیل به صفر؛ علت و فهرست منبع ناقص",
+      "درخواست رد، هیچ تغییر DB یا تأخیر اضافه؛ duplicate فعال به CAUSE_ALREADY_REGISTERED؛ تعهد سالم/UNKNOWN فاقد risk قطعی"
+    ],
+    "expected_economic_result": "CV/موعد/عدم دسترسی/unknown→شناسه rule version و علت قابل ردیابی؛ تعریف policy پیش از کد",
+    "expected_database_effect": "alert evaluation pure; no case mutation until action",
+    "expected_ui_effect": "rule identifier and data-required reason visible",
+    "expected_audit_evidence": [
+      "snapshot گراف و KPI همراه source ID و asOf",
+      "output null + reason",
+      "status+error+unchanged snapshot"
+    ],
+    "negative_paths": [
+      "unrecognized rule silently creates effect => reject"
+    ],
+    "boundary_cases": [
+      "at threshold or missing evidence; rule version explicit"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-07.01",
+      "UVM-07.03"
+    ],
+    "acceptance_oracle": "CV/موعد/عدم دسترسی/unknown→شناسه rule version و علت قابل ردیابی؛ تعریف policy پیش از کد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "service.alerts P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ],
+    "design_disposition": "TARGET_DESIGN_REQUIRES_CROSS_AGENT_CONTRACT_REVIEW"
+  },
+  {
+    "requirement_id": "UVM-07.03",
+    "description": "Draft پیشنهادی idempotent بدون علت جعلی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-07",
+      "UVM-07-R04",
+      "UVM-07-R05"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend/Analytics",
+    "business_object_ids": [
+      "projects",
+      "commitments",
+      "issues",
+      "cases"
+    ],
+    "actor_id": "OWNER",
+    "preconditions": [
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "fixture_ids": [
+      "DF-13",
+      "DF-14"
+    ],
+    "scenario_id": "AR-07.03",
+    "existing_lifecycle_ids": [
+      "LC-06",
+      "LC-08"
+    ],
+    "existing_qa_ids": [
+      "QA-04",
+      "QA-05"
+    ],
+    "initial_state": [
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "trigger": "تعهد C-TOPDOWN-01→پرونده provisional؛ خودکار trigger پیشنهاد همه هشدارها هنوز قرارداد لازم",
+    "input": [
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "business_rules": "Draft پیشنهادی idempotent بدون علت جعلی",
+    "engine_contract": "service.alerts; topdown.openRiskInvestigation",
+    "contract_id": "OC-07",
+    "interface": "GET /api/alerts; POST /api/topdown/open",
+    "expected_state_transitions": [
+      "مالک درخواست بازکردن investigation؛ cause=UNCONFIRMED و resource/delay=null؛ forecast=43 باقی؛ همان درخواست دوباره ID یکسان؛ بدون علت تأییدشده راهکار ممنوع",
+      "درخواست رد، هیچ تغییر DB یا تأخیر اضافه؛ duplicate فعال به CAUSE_ALREADY_REGISTERED؛ تعهد سالم/UNKNOWN فاقد risk قطعی"
+    ],
+    "expected_economic_result": "تعهد C-TOPDOWN-01→پرونده provisional؛ خودکار trigger پیشنهاد همه هشدارها هنوز قرارداد لازم",
+    "expected_database_effect": "one provisional issue and case; null delay/resource until confirmation",
+    "expected_ui_effect": "unconfirmed status and unchanged forecast",
+    "expected_audit_evidence": [
+      "HTTP open و trace",
+      "status+error+unchanged snapshot"
+    ],
+    "negative_paths": [
+      "healthy/unknown risk open rejected; missing evidence not confirmed"
+    ],
+    "boundary_cases": [
+      "retry same commitment open idempotent"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-07.01",
+      "UVM-07.02"
+    ],
+    "acceptance_oracle": "تعهد C-TOPDOWN-01→پرونده provisional؛ خودکار trigger پیشنهاد همه هشدارها هنوز قرارداد لازم",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "topdown.mjs P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ]
+  },
+  {
+    "requirement_id": "UVM-08.01",
+    "description": "lifecycle وضعیت و revision",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R04",
+      "UVM-08-R05"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "business_object_ids": [
+      "issues",
+      "cases",
+      "solutions",
+      "events"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-07",
+      "DF-09"
+    ],
+    "scenario_id": "AR-08.01",
+    "existing_lifecycle_ids": [
+      "LC-05",
+      "LC-11",
+      "LC-17",
+      "LC-18",
+      "LC-22"
+    ],
+    "existing_qa_ids": [
+      "QA-06",
+      "QA-11"
+    ],
+    "initial_state": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "trigger": "DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED",
+    "input": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "business_rules": "lifecycle وضعیت و revision",
+    "engine_contract": "workflow.applyCommand; topdown.confirmRiskCause",
+    "contract_id": "OC-08",
+    "interface": "POST /api/command; GET /api/trace/:id; POST /api/topdown/confirm",
+    "expected_state_transitions": [
+      "bottom-up: REPORT → SCOPE → پرونده C-FAT-01 و چهار تعهد پایین‌دست؛ همان شناسه از مسیر top-down",
+      "تا تأمین شاهد واحد مرتبط تصویب ممنوع؛ scoring exception باید دلیل داشته باشد و hard gate را دور نزند",
+      "اجرا بدون رزرو معتبر رد؛ رزرو مستقل، overlap یک SLOT رد، adjacency مجاز؛ expired reservation در اجرا مجاز نیست",
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+      "رد؛ پس از VERIFY درس پیشنهادی با شرط کاربرد و decision/observation refs؛ REVIEW مستقل؛ CLOSE، سپس REOPEN حفظ history"
+    ],
+    "expected_economic_result": "DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED",
+    "expected_database_effect": "revision append for accepted action only",
+    "expected_ui_effect": "timeline follows exact state transitions",
+    "expected_audit_evidence": [
+      "trace-by-issue/commit و version",
+      "role/criteria/evidence",
+      "reservation state و trace",
+      "timeline نسخه، actual/forecast جدا",
+      "negative+positive"
+    ],
+    "negative_paths": [
+      "illegal transition e.g. DRAFT directly EXECUTE rejected"
+    ],
+    "boundary_cases": [
+      "all stated states including OBSERVED before verification"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-08.02",
+      "UVM-08.03",
+      "UVM-08.04",
+      "UVM-08.05"
+    ],
+    "acceptance_oracle": "DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-05",
+      "EN-06"
+    ]
+  },
+  {
+    "requirement_id": "UVM-08.02",
+    "description": "شاخه رد/no-action/reopen",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R06"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "business_object_ids": [
+      "issues",
+      "cases",
+      "solutions",
+      "events"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "DECLINE / عدم اقدام",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "fixture_ids": [
+      "DF-09"
+    ],
+    "scenario_id": "AR-08.02",
+    "existing_lifecycle_ids": [
+      "LC-21",
+      "LC-22"
+    ],
+    "existing_qa_ids": [
+      "QA-11",
+      "QA-16"
+    ],
+    "initial_state": [
+      "DECLINE / عدم اقدام",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "trigger": "ASSESSED→DECLINED→CLOSED؛ reopen تاریخچه قبلی را بازنویسی نکند",
+    "input": [
+      "DECLINE / عدم اقدام",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "business_rules": "شاخه رد/no-action/reopen",
+    "engine_contract": "workflow.applyCommand; topdown.confirmRiskCause",
+    "contract_id": "OC-08",
+    "interface": "POST /api/command; GET /api/trace/:id; POST /api/topdown/confirm",
+    "expected_state_transitions": [
+      "دلیل لازم؛ forecast بدون اقدام محفوظ؛ reservation/actual جعلی ایجاد نشود؛ بستن مطابق معیار",
+      "رد؛ پس از VERIFY درس پیشنهادی با شرط کاربرد و decision/observation refs؛ REVIEW مستقل؛ CLOSE، سپس REOPEN حفظ history"
+    ],
+    "expected_economic_result": "ASSESSED→DECLINED→CLOSED؛ reopen تاریخچه قبلی را بازنویسی نکند",
+    "expected_database_effect": "preserve prior decision on reopen, no fake actual",
+    "expected_ui_effect": "decline reason and previous cycle in timeline",
+    "expected_audit_evidence": [
+      "state و history",
+      "negative+positive"
+    ],
+    "negative_paths": [
+      "DECLINE without reason or reopen before CLOSED rejected"
+    ],
+    "boundary_cases": [
+      "no-action distinct from failed execution"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-08.01",
+      "UVM-08.03",
+      "UVM-08.04",
+      "UVM-08.05"
+    ],
+    "acceptance_oracle": "ASSESSED→DECLINED→CLOSED؛ reopen تاریخچه قبلی را بازنویسی نکند",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-05",
+      "EN-06"
+    ]
+  },
+  {
+    "requirement_id": "UVM-08.03",
+    "description": "ثبت چالش پایین به بالا با منبع",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R01"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "business_object_ids": [
+      "issues",
+      "cases",
+      "solutions",
+      "events"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-13",
+      "DF-14"
+    ],
+    "scenario_id": "AR-08.03",
+    "existing_lifecycle_ids": [
+      "LC-05",
+      "LC-08"
+    ],
+    "existing_qa_ids": [
+      "QA-04",
+      "QA-05"
+    ],
+    "initial_state": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "trigger": "operation/resource معتبر→ثبت→trace تعهد متأثر؛ منبع نامربوط رد",
+    "input": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "business_rules": "ثبت چالش پایین به بالا با منبع",
+    "engine_contract": "workflow.applyCommand; topdown.confirmRiskCause",
+    "contract_id": "OC-08",
+    "interface": "POST /api/command; GET /api/trace/:id; POST /api/topdown/confirm",
+    "expected_state_transitions": [
+      "bottom-up: REPORT → SCOPE → پرونده C-FAT-01 و چهار تعهد پایین‌دست؛ همان شناسه از مسیر top-down",
+      "درخواست رد، هیچ تغییر DB یا تأخیر اضافه؛ duplicate فعال به CAUSE_ALREADY_REGISTERED؛ تعهد سالم/UNKNOWN فاقد risk قطعی"
+    ],
+    "expected_economic_result": "operation/resource معتبر→ثبت→trace تعهد متأثر؛ منبع نامربوط رد",
+    "expected_database_effect": "issue + case created atomically, only graph-derived commitments",
+    "expected_ui_effect": "issue trace shows affected commitments",
+    "expected_audit_evidence": [
+      "trace-by-issue/commit و version",
+      "status+error+unchanged snapshot"
+    ],
+    "negative_paths": [
+      "wrong resource/operation/project rejected"
+    ],
+    "boundary_cases": [
+      "same issue ID replay rejected, linked commitments derive downstream"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-08.01",
+      "UVM-08.02",
+      "UVM-08.04",
+      "UVM-08.05"
+    ],
+    "acceptance_oracle": "operation/resource معتبر→ثبت→trace تعهد متأثر؛ منبع نامربوط رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-05",
+      "EN-06"
+    ]
+  },
+  {
+    "requirement_id": "UVM-08.04",
+    "description": "مسیر تعهد در خطر با علت unknown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R01"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "business_object_ids": [
+      "issues",
+      "cases",
+      "solutions",
+      "events"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "fixture_ids": [
+      "DF-13"
+    ],
+    "scenario_id": "AR-08.04",
+    "existing_lifecycle_ids": [
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "existing_qa_ids": [
+      "QA-04",
+      "QA-05"
+    ],
+    "initial_state": [
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "trigger": "C-TOPDOWN-01→UNCONFIRMED و delay/resource null→تأیید شاهد→همان caseId",
+    "input": [
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "business_rules": "مسیر تعهد در خطر با علت unknown",
+    "engine_contract": "workflow.applyCommand; topdown.confirmRiskCause",
+    "contract_id": "OC-08",
+    "interface": "POST /api/command; GET /api/trace/:id; POST /api/topdown/confirm",
+    "expected_state_transitions": [
+      "مالک درخواست بازکردن investigation؛ cause=UNCONFIRMED و resource/delay=null؛ forecast=43 باقی؛ همان درخواست دوباره ID یکسان؛ بدون علت تأییدشده راهکار ممنوع",
+      "همان caseId، SCOPED، پیش‌بینی=45، lateness=3؛ گراف تعهدات پایین‌دست محاسبه می‌شود",
+      "درخواست رد، هیچ تغییر DB یا تأخیر اضافه؛ duplicate فعال به CAUSE_ALREADY_REGISTERED؛ تعهد سالم/UNKNOWN فاقد risk قطعی"
+    ],
+    "expected_economic_result": "C-TOPDOWN-01→UNCONFIRMED و delay/resource null→تأیید شاهد→همان caseId",
+    "expected_database_effect": "same case ID updated atomically",
+    "expected_ui_effect": "late 1 then late3 after cause confirmed",
+    "expected_audit_evidence": [
+      "HTTP open و trace",
+      "HTTP confirm، forecast before/after",
+      "status+error+unchanged snapshot"
+    ],
+    "negative_paths": [
+      "healthy/unknown commitment or unlinked upstream op rejected"
+    ],
+    "boundary_cases": [
+      "open same commitment twice; null cause then confirmed delay2"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-08.01",
+      "UVM-08.02",
+      "UVM-08.03",
+      "UVM-08.05"
+    ],
+    "acceptance_oracle": "C-TOPDOWN-01→UNCONFIRMED و delay/resource null→تأیید شاهد→همان caseId",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "topdown C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-05",
+      "EN-06"
+    ]
+  },
+  {
+    "requirement_id": "UVM-08.05",
+    "description": "ارزیابی و guard اجرای مصوب/رزرو",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-08",
+      "UVM-08-R02",
+      "UVM-08-R03"
+    ],
+    "work_package_id": "WP-01",
+    "owner": "Backend",
+    "business_object_ids": [
+      "issues",
+      "cases",
+      "solutions",
+      "events"
+    ],
+    "actor_id": "AUTHORIZED_ACTOR",
+    "preconditions": [
+      "گزینه خارج از issue/case، فاقد معیار/صلاحیت/ظرفیت/بودجه، unknown و قیمت نامعلوم",
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-04",
+      "DF-06"
+    ],
+    "scenario_id": "AR-08.05",
+    "existing_lifecycle_ids": [
+      "LC-10",
+      "LC-17",
+      "LC-20",
+      "LC-38"
+    ],
+    "existing_qa_ids": [
+      "QA-06",
+      "QA-16"
+    ],
+    "initial_state": [
+      "گزینه خارج از issue/case، فاقد معیار/صلاحیت/ظرفیت/بودجه، unknown و قیمت نامعلوم",
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "trigger": "اجرای قبل approve یا رزرو لازم رد؛ revision stale رد",
+    "input": [
+      "گزینه خارج از issue/case، فاقد معیار/صلاحیت/ظرفیت/بودجه، unknown و قیمت نامعلوم",
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "business_rules": "ارزیابی و guard اجرای مصوب/رزرو",
+    "engine_contract": "workflow.applyCommand; topdown.confirmRiskCause",
+    "contract_id": "OC-08",
+    "interface": "POST /api/command; GET /api/trace/:id; POST /api/topdown/confirm",
+    "expected_state_transitions": [
+      "رد link و hard gate؛ unknown به wait evidence؛ رتبه‌بندی به معنی تصویب نیست",
+      "اجرا بدون رزرو معتبر رد؛ رزرو مستقل، overlap یک SLOT رد، adjacency مجاز؛ expired reservation در اجرا مجاز نیست",
+      "رد/انتظار شاهد؛ actual ثابت؛ تکرار تراکنش duplicate نشود",
+      "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ"
+    ],
+    "expected_economic_result": "اجرای قبل approve یا رزرو لازم رد؛ revision stale رد",
+    "expected_database_effect": "no execution event on rejection",
+    "expected_ui_effect": "execute action blocked, valid held option enabled",
+    "expected_audit_evidence": [
+      "trace گزینه و rule",
+      "reservation state و trace",
+      "API replay و audit",
+      "database hash + integrity/FK"
+    ],
+    "negative_paths": [
+      "execute without approved option or capacity hold rejected"
+    ],
+    "boundary_cases": [
+      "expired reservation boundary; stale case revision reject"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-08.01",
+      "UVM-08.02",
+      "UVM-08.03",
+      "UVM-08.04"
+    ],
+    "acceptance_oracle": "اجرای قبل approve یا رزرو لازم رد؛ revision stale رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-05",
+      "EN-06"
+    ]
+  },
+  {
+    "requirement_id": "UVM-09.01",
+    "description": "مصوبه نسخه forecast بدون تغییر actual",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-09",
+      "UVM-09-R01",
+      "UVM-09-R02",
+      "UVM-09-R03",
+      "UVM-09-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Backend",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "postings",
+      "confirmations",
+      "reservations"
+    ],
+    "actor_id": "OWNER/FINANCE",
+    "preconditions": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-07"
+    ],
+    "scenario_id": "AR-09.01",
+    "existing_lifecycle_ids": [
+      "LC-18",
+      "LC-30"
+    ],
+    "existing_qa_ids": [
+      "QA-03",
+      "QA-08"
+    ],
+    "initial_state": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "trigger": "EAC پیش‌بینی و موعد نسخه‌دار؛ AC95 ثابت",
+    "input": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "business_rules": "مصوبه نسخه forecast بدون تغییر actual",
+    "engine_contract": "workflow.applyCommand; forecast-version.freezeForecast",
+    "contract_id": "OC-09",
+    "interface": "POST /api/command; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+      "original frozen forecast با زمان/نسخه؛ بازسازی نسخه قدیم برچسب RECONSTRUCTED؛ snapshot/forecast قدیمی تغییر نکند"
+    ],
+    "expected_economic_result": "EAC پیش‌بینی و موعد نسخه‌دار؛ AC95 ثابت",
+    "expected_database_effect": "new forecast version append; AC and postings unchanged",
+    "expected_ui_effect": "approved forecast differs from actual",
+    "expected_audit_evidence": [
+      "timeline نسخه، actual/forecast جدا",
+      "تاریخچه دو نسخه"
+    ],
+    "negative_paths": [
+      "approval not allowed to post actual"
+    ],
+    "boundary_cases": [
+      "decision supersession preserves old forecast"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-09.02",
+      "UVM-09.03"
+    ],
+    "acceptance_oracle": "EAC پیش‌بینی و موعد نسخه‌دار؛ AC95 ثابت",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "service/forecast C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-03",
+      "EN-04",
+      "EN-10"
+    ]
+  },
+  {
+    "requirement_id": "UVM-09.02",
+    "description": "verify مستقل و AC/EV/EAC جدید",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-09",
+      "UVM-09-R01",
+      "UVM-09-R04"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Backend",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "postings",
+      "confirmations",
+      "reservations"
+    ],
+    "actor_id": "OWNER/FINANCE",
+    "preconditions": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "fixture_ids": [
+      "DF-07",
+      "DF-15"
+    ],
+    "scenario_id": "AR-09.02",
+    "existing_lifecycle_ids": [
+      "LC-18",
+      "LC-20"
+    ],
+    "existing_qa_ids": [
+      "QA-03"
+    ],
+    "initial_state": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "trigger": "مشاهده هزینه2/تأییدیه5→پیش از verify ثابت، بعد AC97 EV85، ریسک باقی",
+    "input": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "business_rules": "verify مستقل و AC/EV/EAC جدید",
+    "engine_contract": "workflow.applyCommand; forecast-version.freezeForecast",
+    "contract_id": "OC-09",
+    "interface": "POST /api/command; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+      "رد/انتظار شاهد؛ actual ثابت؛ تکرار تراکنش duplicate نشود"
+    ],
+    "expected_economic_result": "مشاهده هزینه2/تأییدیه5→پیش از verify ثابت، بعد AC97 EV85، ریسک باقی",
+    "expected_database_effect": "accepted adds valid posting+confirmation once",
+    "expected_ui_effect": "AC97 EV85 EAC114.117647 and residual risk",
+    "expected_audit_evidence": [
+      "timeline نسخه، actual/forecast جدا",
+      "API replay و audit"
+    ],
+    "negative_paths": [
+      "self verify or wrong posting outside WBS/project rejected"
+    ],
+    "boundary_cases": [
+      "accept and reject independent verification; cost2 verified"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-09.01",
+      "UVM-09.03"
+    ],
+    "acceptance_oracle": "مشاهده هزینه2/تأییدیه5→پیش از verify ثابت، بعد AC97 EV85، ریسک باقی",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "lifecycle C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-03",
+      "EN-04",
+      "EN-10"
+    ]
+  },
+  {
+    "requirement_id": "UVM-09.03",
+    "description": "اجرای جزئی/شکست/لغو/جایگزینی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-09",
+      "UVM-09-R05",
+      "UVM-09-R06",
+      "UVM-09-R07"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Backend",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "postings",
+      "confirmations",
+      "reservations"
+    ],
+    "actor_id": "OWNER/FINANCE",
+    "preconditions": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "DECLINE / عدم اقدام",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "fixture_ids": [
+      "DF-09"
+    ],
+    "scenario_id": "AR-09.03",
+    "existing_lifecycle_ids": [
+      "LC-19",
+      "LC-21",
+      "LC-22",
+      "LC-30"
+    ],
+    "existing_qa_ids": [
+      "QA-21"
+    ],
+    "initial_state": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "DECLINE / عدم اقدام",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "trigger": "partial/failed سبب انحراف واقعی نه closure خودکار؛ cancel/supersede با حفظ نسخه و release رزرو؛ state transition contract تکمیل",
+    "input": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "DECLINE / عدم اقدام",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "business_rules": "اجرای جزئی/شکست/لغو/جایگزینی",
+    "engine_contract": "workflow.applyCommand; forecast-version.freezeForecast",
+    "contract_id": "OC-09",
+    "interface": "POST /api/command; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "حتی با تأیید مشاهده، recovery=0؛ وصول35؛ نتیجه ناموفق درس سازمانی است نه شکست اعتبار سیستم",
+      "دلیل لازم؛ forecast بدون اقدام محفوظ؛ reservation/actual جعلی ایجاد نشود؛ بستن مطابق معیار",
+      "رد؛ پس از VERIFY درس پیشنهادی با شرط کاربرد و decision/observation refs؛ REVIEW مستقل؛ CLOSE، سپس REOPEN حفظ history",
+      "original frozen forecast با زمان/نسخه؛ بازسازی نسخه قدیم برچسب RECONSTRUCTED؛ snapshot/forecast قدیمی تغییر نکند"
+    ],
+    "expected_economic_result": "partial/failed سبب انحراف واقعی نه closure خودکار؛ cancel/supersede با حفظ نسخه و release رزرو؛ state transition contract تکمیل",
+    "expected_database_effect": "preserve decision and append result/cancel; release hold, actual only verified",
+    "expected_ui_effect": "execution status separate from case; residual risk shown",
+    "expected_audit_evidence": [
+      "lesson و remainingRisk",
+      "state و history",
+      "negative+positive",
+      "تاریخچه دو نسخه"
+    ],
+    "negative_paths": [
+      "cancellation cannot erase posting or prior approval; partial not closed"
+    ],
+    "boundary_cases": [
+      "remaining delay3 failed,1 partial,0 achieved"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-09.01",
+      "UVM-09.02"
+    ],
+    "acceptance_oracle": "partial/failed سبب انحراف واقعی نه closure خودکار؛ cancel/supersede با حفظ نسخه و release رزرو؛ state transition contract تکمیل",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-03",
+      "EN-04",
+      "EN-10"
+    ],
+    "design_disposition": "TARGET_DESIGN_REQUIRES_CROSS_AGENT_CONTRACT_REVIEW"
+  },
+  {
+    "requirement_id": "UVM-10.01",
+    "description": "DAG/CPM و float بحرانی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-10",
+      "UVM-10-R01",
+      "UVM-10-R02",
+      "UVM-10-R03"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Planning/Analytics",
+    "business_object_ids": [
+      "operations",
+      "dependencies",
+      "resources",
+      "commitments",
+      "reservations"
+    ],
+    "actor_id": "ASSESSOR",
+    "preconditions": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "fixture_ids": [
+      "DF-13",
+      "DF-15"
+    ],
+    "scenario_id": "AR-10.01",
+    "existing_lifecycle_ids": [
+      "LC-05",
+      "LC-07",
+      "LC-08"
+    ],
+    "existing_qa_ids": [
+      "QA-04",
+      "QA-23"
+    ],
+    "initial_state": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "trigger": "مسیر موازی با float؛ cycle رد؛ تغییر downtime→موعد جدید",
+    "input": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2",
+      "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال"
+    ],
+    "business_rules": "DAG/CPM و float بحرانی",
+    "engine_contract": "resources.graphImpact; forecast.forecastDelays",
+    "contract_id": "OC-10",
+    "interface": "GET /api/graph; GET /api/options/:id",
+    "expected_state_transitions": [
+      "bottom-up: REPORT → SCOPE → پرونده C-FAT-01 و چهار تعهد پایین‌دست؛ همان شناسه از مسیر top-down",
+      "همان caseId، SCOPED، پیش‌بینی=45، lateness=3؛ گراف تعهدات پایین‌دست محاسبه می‌شود",
+      "درخواست رد، هیچ تغییر DB یا تأخیر اضافه؛ duplicate فعال به CAUSE_ALREADY_REGISTERED؛ تعهد سالم/UNKNOWN فاقد risk قطعی"
+    ],
+    "expected_economic_result": "مسیر موازی با float؛ cycle رد؛ تغییر downtime→موعد جدید",
+    "expected_database_effect": "read-only network calculation; invalid graph cannot commit",
+    "expected_ui_effect": "critical path/float and affected commitment",
+    "expected_audit_evidence": [
+      "trace-by-issue/commit و version",
+      "HTTP confirm، forecast before/after",
+      "status+error+unchanged snapshot"
+    ],
+    "negative_paths": [
+      "dependency cycle rejected"
+    ],
+    "boundary_cases": [
+      "zero float vs positive float"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-10.02",
+      "UVM-10.03",
+      "UVM-10.04"
+    ],
+    "acceptance_oracle": "مسیر موازی با float؛ cycle رد؛ تغییر downtime→موعد جدید",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "resources graphImpact C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-04",
+      "EN-05",
+      "EN-06"
+    ]
+  },
+  {
+    "requirement_id": "UVM-10.02",
+    "description": "منابع و ظرفیت مشترک donor",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-10",
+      "UVM-10-R05"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Planning/Analytics",
+    "business_object_ids": [
+      "operations",
+      "dependencies",
+      "resources",
+      "commitments",
+      "reservations"
+    ],
+    "actor_id": "ASSESSOR",
+    "preconditions": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-04"
+    ],
+    "scenario_id": "AR-10.02",
+    "existing_lifecycle_ids": [
+      "LC-09",
+      "LC-35"
+    ],
+    "existing_qa_ids": [
+      "QA-06",
+      "QA-13"
+    ],
+    "initial_state": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "trigger": "انتقال ظرفیت→تأخیر پروژه اهداکننده→مسدود",
+    "input": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "business_rules": "منابع و ظرفیت مشترک donor",
+    "engine_contract": "resources.graphImpact; forecast.forecastDelays",
+    "contract_id": "OC-10",
+    "interface": "GET /api/graph; GET /api/options/:id",
+    "expected_state_transitions": [
+      "EAC بدون اقدام119، تعمیر118، جایگزین116، انتقال115؛ انتقال با جابه‌جایی تعهد اهداکننده مسدود است؛ بهترین گزینه شدنی جایگزین؛ ارزش هزینه3 + زمان 0.065753 آموزشی",
+      "هر گزینه جداگانه feasible؛ مجموع3 > float2 → bundle blocked"
+    ],
+    "expected_economic_result": "انتقال ظرفیت→تأخیر پروژه اهداکننده→مسدود",
+    "expected_database_effect": "no reservation side effect on feasibility read",
+    "expected_ui_effect": "donor blockage and reason",
+    "expected_audit_evidence": [
+      "evaluation و blockers",
+      "donor commitment evidence"
+    ],
+    "negative_paths": [
+      "donor option delaying donor past due blocked"
+    ],
+    "boundary_cases": [
+      "donor delay equal available float vs exceeds"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-10.01",
+      "UVM-10.03",
+      "UVM-10.04"
+    ],
+    "acceptance_oracle": "انتقال ظرفیت→تأخیر پروژه اهداکننده→مسدود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "resources C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-04",
+      "EN-05",
+      "EN-06"
+    ]
+  },
+  {
+    "requirement_id": "UVM-10.03",
+    "description": "همپوشان max، مستقل sum",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-10",
+      "UVM-10-R04"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Planning/Analytics",
+    "business_object_ids": [
+      "operations",
+      "dependencies",
+      "resources",
+      "commitments",
+      "reservations"
+    ],
+    "actor_id": "ASSESSOR",
+    "preconditions": [
+      "چند حادثه همپوشان یک عملیات: delays A=3، B=2، eventGroup یکسان",
+      "A=3، B=2 با گروه مستقل"
+    ],
+    "fixture_ids": [
+      "DF-01",
+      "DF-02"
+    ],
+    "scenario_id": "AR-10.03",
+    "existing_lifecycle_ids": [
+      "LC-28",
+      "LC-29"
+    ],
+    "existing_qa_ids": [
+      "QA-07"
+    ],
+    "initial_state": [
+      "چند حادثه همپوشان یک عملیات: delays A=3، B=2، eventGroup یکسان",
+      "A=3، B=2 با گروه مستقل"
+    ],
+    "trigger": "3/2 روز same eventGroup→3؛ independent→5؛ mixed legacy→unknown",
+    "input": [
+      "چند حادثه همپوشان یک عملیات: delays A=3، B=2، eventGroup یکسان",
+      "A=3، B=2 با گروه مستقل"
+    ],
+    "business_rules": "همپوشان max، مستقل sum",
+    "engine_contract": "resources.graphImpact; forecast.forecastDelays",
+    "contract_id": "OC-10",
+    "interface": "GET /api/graph; GET /api/options/:id",
+    "expected_state_transitions": [
+      "max=3؛ نه 5؛ DAG propagation یک بار به هر تعهد",
+      "sum=5؛ mixed legacy/new → UNKNOWN؛ چند گزارش legacy max با برچسب سازگاری"
+    ],
+    "expected_economic_result": "3/2 روز same eventGroup→3؛ independent→5؛ mixed legacy→unknown",
+    "expected_database_effect": "group evidence stored without overriding raw issue",
+    "expected_ui_effect": "forecast 3/5/unknown labelled",
+    "expected_audit_evidence": [
+      "grouped forecast pure",
+      "version و unknown"
+    ],
+    "negative_paths": [
+      "missing group among overlapping delays yields unknown"
+    ],
+    "boundary_cases": [
+      "3+2 same group=3; independent=5"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-10.01",
+      "UVM-10.02",
+      "UVM-10.04"
+    ],
+    "acceptance_oracle": "3/2 روز same eventGroup→3؛ independent→5؛ mixed legacy→unknown",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "forecast C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-04",
+      "EN-05",
+      "EN-06"
+    ]
+  },
+  {
+    "requirement_id": "UVM-10.04",
+    "description": "همبستگی تقویمی چند عملیات",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-10",
+      "UVM-10-R04",
+      "UVM-10-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Planning/Analytics",
+    "business_object_ids": [
+      "operations",
+      "dependencies",
+      "resources",
+      "commitments",
+      "reservations"
+    ],
+    "actor_id": "ASSESSOR",
+    "preconditions": [
+      "چند حادثه همپوشان یک عملیات: delays A=3، B=2، eventGroup یکسان",
+      "A=3، B=2 با گروه مستقل"
+    ],
+    "fixture_ids": [
+      "DF-01",
+      "DF-02",
+      "DF-15"
+    ],
+    "scenario_id": "AR-10.04",
+    "existing_lifecycle_ids": [
+      "LC-28",
+      "LC-29"
+    ],
+    "existing_qa_ids": [
+      "QA-23"
+    ],
+    "initial_state": [
+      "چند حادثه همپوشان یک عملیات: delays A=3، B=2، eventGroup یکسان",
+      "A=3، B=2 با گروه مستقل"
+    ],
+    "trigger": "رخداد واقعی مشترک در دو عملیات سری/موازی باید فقط اثر مجاز شبکه داشته باشد؛ نیاز interval-event ID و قاعده calendar، عدم حدس",
+    "input": [
+      "چند حادثه همپوشان یک عملیات: delays A=3، B=2، eventGroup یکسان",
+      "A=3، B=2 با گروه مستقل"
+    ],
+    "business_rules": "همبستگی تقویمی چند عملیات",
+    "engine_contract": "resources.graphImpact; forecast.forecastDelays",
+    "contract_id": "OC-10",
+    "interface": "GET /api/graph; GET /api/options/:id",
+    "expected_state_transitions": [
+      "max=3؛ نه 5؛ DAG propagation یک بار به هر تعهد",
+      "sum=5؛ mixed legacy/new → UNKNOWN؛ چند گزارش legacy max با برچسب سازگاری"
+    ],
+    "expected_economic_result": "رخداد واقعی مشترک در دو عملیات سری/موازی باید فقط اثر مجاز شبکه داشته باشد؛ نیاز interval-event ID و قاعده calendar، عدم حدس",
+    "expected_database_effect": "keep event evidence; do not overwrite existing grouped records",
+    "expected_ui_effect": "unknown correlation reason and ranking blocked",
+    "expected_audit_evidence": [
+      "grouped forecast pure",
+      "version و unknown"
+    ],
+    "negative_paths": [
+      "cross-operation common outage without verified calendar => unknown"
+    ],
+    "boundary_cases": [
+      "serial vs parallel affected operations with same event identity; no inferred arithmetic"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-10.01",
+      "UVM-10.02",
+      "UVM-10.03"
+    ],
+    "acceptance_oracle": "رخداد واقعی مشترک در دو عملیات سری/موازی باید فقط اثر مجاز شبکه داشته باشد؛ نیاز interval-event ID و قاعده calendar، عدم حدس",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "forecast P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-04",
+      "EN-05",
+      "EN-06"
+    ],
+    "design_disposition": "TARGET_DESIGN_REQUIRES_CROSS_AGENT_CONTRACT_REVIEW"
+  },
+  {
+    "requirement_id": "UVM-11.01",
+    "description": "ثبت درس مبتنی بر مشاهده و مصوبه",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R01",
+      "UVM-11-R03",
+      "UVM-11-R04"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "business_object_ids": [
+      "lessons",
+      "cases",
+      "events"
+    ],
+    "actor_id": "OWNER/ASSESSOR",
+    "preconditions": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "fixture_ids": [
+      "DF-09"
+    ],
+    "scenario_id": "AR-11.01",
+    "existing_lifecycle_ids": [
+      "LC-19",
+      "LC-20",
+      "LC-22"
+    ],
+    "existing_qa_ids": [
+      "QA-11"
+    ],
+    "initial_state": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "trigger": "verify→lesson draft→review independent→verified؛ پیش از verify رد",
+    "input": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "business_rules": "ثبت درس مبتنی بر مشاهده و مصوبه",
+    "engine_contract": "knowledge.knowledgeForCase; knowledge.reviewKnowledge; workflow.applyCommand",
+    "contract_id": "OC-11",
+    "interface": "GET /api/knowledge; GET /api/knowledge/case/:id; POST /api/knowledge/review",
+    "expected_state_transitions": [
+      "حتی با تأیید مشاهده، recovery=0؛ وصول35؛ نتیجه ناموفق درس سازمانی است نه شکست اعتبار سیستم",
+      "رد/انتظار شاهد؛ actual ثابت؛ تکرار تراکنش duplicate نشود",
+      "رد؛ پس از VERIFY درس پیشنهادی با شرط کاربرد و decision/observation refs؛ REVIEW مستقل؛ CLOSE، سپس REOPEN حفظ history"
+    ],
+    "expected_economic_result": "verify→lesson draft→review independent→verified؛ پیش از verify رد",
+    "expected_database_effect": "lesson references approval and observation revisions; independent review append",
+    "expected_ui_effect": "lesson proposed then verified",
+    "expected_audit_evidence": [
+      "lesson و remainingRisk",
+      "API replay و audit",
+      "negative+positive"
+    ],
+    "negative_paths": [
+      "LEARN before accepted VERIFY or author review rejected"
+    ],
+    "boundary_cases": [
+      "verified unsuccessful observation still lesson eligible"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-11.02",
+      "UVM-11.03",
+      "UVM-11.04",
+      "UVM-11.05",
+      "UVM-11.06"
+    ],
+    "acceptance_oracle": "verify→lesson draft→review independent→verified؛ پیش از verify رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-10"
+    ]
+  },
+  {
+    "requirement_id": "UVM-11.02",
+    "description": "بازیابی درس و شرط کاربرد",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R02"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "business_object_ids": [
+      "lessons",
+      "cases",
+      "events"
+    ],
+    "actor_id": "OWNER/ASSESSOR",
+    "preconditions": [
+      "درس تاریخی LEGACY-S000325-7 و پرونده FAT جدید",
+      "رد درس، پذیرش بدون plan، گزینه متعلق به پرونده دیگر، lesson خارج scope، stale revision، مرور پس از approval"
+    ],
+    "fixture_ids": [
+      "DF-08"
+    ],
+    "scenario_id": "AR-11.02",
+    "existing_lifecycle_ids": [
+      "LC-23",
+      "LC-25"
+    ],
+    "existing_qa_ids": [
+      "QA-10"
+    ],
+    "initial_state": [
+      "درس تاریخی LEGACY-S000325-7 و پرونده FAT جدید",
+      "رد درس، پذیرش بدون plan، گزینه متعلق به پرونده دیگر، lesson خارج scope، stale revision، مرور پس از approval"
+    ],
+    "trigger": "S000325→match موضوع FAT با provenance؛ عدم ادعای FK جعلی؛ query معکوس",
+    "input": [
+      "درس تاریخی LEGACY-S000325-7 و پرونده FAT جدید",
+      "رد درس، پذیرش بدون plan، گزینه متعلق به پرونده دیگر، lesson خارج scope، stale revision، مرور پس از approval"
+    ],
+    "business_rules": "بازیابی درس و شرط کاربرد",
+    "engine_contract": "knowledge.knowledgeForCase; knowledge.reviewKnowledge; workflow.applyCommand",
+    "contract_id": "OC-11",
+    "interface": "GET /api/knowledge; GET /api/knowledge/case/:id; POST /api/knowledge/review",
+    "expected_state_transitions": [
+      "topical match با منشأ تاریخی نه identity؛ متن و شرط کاربرد عیناً؛ caseId جعلی ساخته نشود",
+      "رد درس با دلیل ذخیره؛ خطا در ورودی نامعتبر؛ عدم تغییر قید سخت و عدم rewrite مرور قبلی"
+    ],
+    "expected_economic_result": "S000325→match موضوع FAT با provenance؛ عدم ادعای FK جعلی؛ query معکوس",
+    "expected_database_effect": "historical record unchanged by lookup",
+    "expected_ui_effect": "provenance and match reason visible",
+    "expected_audit_evidence": [
+      "snapshot archive SHA و search",
+      "negative tests"
+    ],
+    "negative_paths": [
+      "unmapped historic lesson cannot invent new project FK"
+    ],
+    "boundary_cases": [
+      "historical topical match FAT vs unmatched topic"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-11.01",
+      "UVM-11.03",
+      "UVM-11.04",
+      "UVM-11.05",
+      "UVM-11.06"
+    ],
+    "acceptance_oracle": "S000325→match موضوع FAT با provenance؛ عدم ادعای FK جعلی؛ query معکوس",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "knowledge C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-10"
+    ]
+  },
+  {
+    "requirement_id": "UVM-11.03",
+    "description": "بررسی درس در گزینه امروز و freeze",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "DEV/unified-value/v3/three-cycles/ARCHITECTURE.md#انتقال دانش به تصمیم امروز"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "business_object_ids": [
+      "lessons",
+      "cases",
+      "events"
+    ],
+    "actor_id": "OWNER/ASSESSOR",
+    "preconditions": [
+      "مرور درس در ASSESSED توسط OWNER، گزینه S-ALTERNATE، دلیل و برنامه کاربرد",
+      "رد درس، پذیرش بدون plan، گزینه متعلق به پرونده دیگر، lesson خارج scope، stale revision، مرور پس از approval"
+    ],
+    "fixture_ids": [
+      "DF-08"
+    ],
+    "scenario_id": "AR-11.03",
+    "existing_lifecycle_ids": [
+      "LC-24",
+      "LC-25"
+    ],
+    "existing_qa_ids": [
+      "QA-10"
+    ],
+    "initial_state": [
+      "مرور درس در ASSESSED توسط OWNER، گزینه S-ALTERNATE، دلیل و برنامه کاربرد",
+      "رد درس، پذیرش بدون plan، گزینه متعلق به پرونده دیگر، lesson خارج scope، stale revision، مرور پس از approval"
+    ],
+    "trigger": "ACCEPTED+plan یا REJECTED+rationale→approve selected option review snapshot؛ اثر مالی خودکار صفر",
+    "input": [
+      "مرور درس در ASSESSED توسط OWNER، گزینه S-ALTERNATE، دلیل و برنامه کاربرد",
+      "رد درس، پذیرش بدون plan، گزینه متعلق به پرونده دیگر، lesson خارج scope، stale revision، مرور پس از approval"
+    ],
+    "business_rules": "بررسی درس در گزینه امروز و freeze",
+    "engine_contract": "knowledge.knowledgeForCase; knowledge.reviewKnowledge; workflow.applyCommand",
+    "contract_id": "OC-11",
+    "interface": "GET /api/knowledge; GET /api/knowledge/case/:id; POST /api/knowledge/review",
+    "expected_state_transitions": [
+      "review version append-only؛ APPROVE freeze مرورهای همان گزینه/assessment؛ درس به تنهایی AC یا پیش‌بینی را تغییر ندهد",
+      "رد درس با دلیل ذخیره؛ خطا در ورودی نامعتبر؛ عدم تغییر قید سخت و عدم rewrite مرور قبلی"
+    ],
+    "expected_economic_result": "ACCEPTED+plan یا REJECTED+rationale→approve selected option review snapshot؛ اثر مالی خودکار صفر",
+    "expected_database_effect": "append review and freeze in selected approval; no cost mutation",
+    "expected_ui_effect": "lesson review rationale/plan visible in approval timeline",
+    "expected_audit_evidence": [
+      "knowledge API + approval",
+      "negative tests"
+    ],
+    "negative_paths": [
+      "accepted lesson without plan, wrong option or stale review rejected"
+    ],
+    "boundary_cases": [
+      "REJECTED requires reason; latest same lesson/option only"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-11.01",
+      "UVM-11.02",
+      "UVM-11.04",
+      "UVM-11.05",
+      "UVM-11.06"
+    ],
+    "acceptance_oracle": "ACCEPTED+plan یا REJECTED+rationale→approve selected option review snapshot؛ اثر مالی خودکار صفر",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "knowledge/workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-10"
+    ]
+  },
+  {
+    "requirement_id": "UVM-11.04",
+    "description": "آرشیو Reset و restart، حفظ شکست",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R05"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "business_object_ids": [
+      "lessons",
+      "cases",
+      "events"
+    ],
+    "actor_id": "OWNER/ASSESSOR",
+    "preconditions": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی"
+    ],
+    "fixture_ids": [
+      "DF-09"
+    ],
+    "scenario_id": "AR-11.04",
+    "existing_lifecycle_ids": [
+      "LC-19",
+      "LC-27"
+    ],
+    "existing_qa_ids": [
+      "QA-11"
+    ],
+    "initial_state": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی"
+    ],
+    "trigger": "failure→lesson verified→reset→archive→restart→reuse",
+    "input": [
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی"
+    ],
+    "business_rules": "آرشیو Reset و restart، حفظ شکست",
+    "engine_contract": "knowledge.knowledgeForCase; knowledge.reviewKnowledge; workflow.applyCommand",
+    "contract_id": "OC-11",
+    "interface": "GET /api/knowledge; GET /api/knowledge/case/:id; POST /api/knowledge/review",
+    "expected_state_transitions": [
+      "حتی با تأیید مشاهده، recovery=0؛ وصول35؛ نتیجه ناموفق درس سازمانی است نه شکست اعتبار سیستم",
+      "active seed تازه؛ آرشیو درس، scope و provenance محفوظ؛ بازیابی old reset از history؛ lesson غیرمعتبر فقط سابقه نه candidate"
+    ],
+    "expected_economic_result": "failure→lesson verified→reset→archive→restart→reuse",
+    "expected_database_effect": "immutable archive with historical revisions",
+    "expected_ui_effect": "archived lesson selectable after restart",
+    "expected_audit_evidence": [
+      "lesson و remainingRisk",
+      "file DB و restart"
+    ],
+    "negative_paths": [
+      "unauthorized reset rejects; unverified archive lesson not candidate"
+    ],
+    "boundary_cases": [
+      "verified failed lesson preserved after reset/restart"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-11.01",
+      "UVM-11.02",
+      "UVM-11.03",
+      "UVM-11.05",
+      "UVM-11.06"
+    ],
+    "acceptance_oracle": "failure→lesson verified→reset→archive→restart→reuse",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store/knowledge C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-10"
+    ]
+  },
+  {
+    "requirement_id": "UVM-11.05",
+    "description": "اثر استفاده مجدد و کاهش تکرار",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R05"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "business_object_ids": [
+      "lessons",
+      "cases",
+      "events"
+    ],
+    "actor_id": "OWNER/ASSESSOR",
+    "preconditions": [
+      "نتیجه verified پس از پذیرش درس"
+    ],
+    "fixture_ids": [
+      "DF-08",
+      "DF-09"
+    ],
+    "scenario_id": "AR-11.05",
+    "existing_lifecycle_ids": [
+      "LC-26"
+    ],
+    "existing_qa_ids": [
+      "QA-22"
+    ],
+    "initial_state": [
+      "نتیجه verified پس از پذیرش درس"
+    ],
+    "trigger": "baseline counterfactual و observation independent؛ عدم شواهد→null؛ KPI reuse≠saving",
+    "input": [
+      "نتیجه verified پس از پذیرش درس"
+    ],
+    "business_rules": "اثر استفاده مجدد و کاهش تکرار",
+    "engine_contract": "knowledge.knowledgeForCase; knowledge.reviewKnowledge; workflow.applyCommand",
+    "contract_id": "OC-11",
+    "interface": "GET /api/knowledge; GET /api/knowledge/case/:id; POST /api/knowledge/review",
+    "expected_state_transitions": [
+      "شمار accepted=1، remainingDelayDays=1؛ valueAttributedToLesson=null و recurrenceReduction=null تا وجود شاهد علی؛ مقایسه صرف با گذشته کافی نیست"
+    ],
+    "expected_economic_result": "baseline counterfactual و observation independent؛ عدم شواهد→null؛ KPI reuse≠saving",
+    "expected_database_effect": "store review and observed result, no fabricated KPI",
+    "expected_ui_effect": "reuse count 1, causal value and recurrence null",
+    "expected_audit_evidence": [
+      "metrics provenance"
+    ],
+    "negative_paths": [
+      "without counterfactual cannot claim causal saving"
+    ],
+    "boundary_cases": [
+      "one reused lesson with one verified outcome, no comparable cohort => null"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-11.01",
+      "UVM-11.02",
+      "UVM-11.03",
+      "UVM-11.04",
+      "UVM-11.06"
+    ],
+    "acceptance_oracle": "baseline counterfactual و observation independent؛ عدم شواهد→null؛ KPI reuse≠saving",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "knowledge P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-10"
+    ],
+    "design_disposition": "TARGET_DESIGN_REQUIRES_CROSS_AGENT_CONTRACT_REVIEW"
+  },
+  {
+    "requirement_id": "UVM-11.06",
+    "description": "یادگیری به عملکرد بازگردد",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-11",
+      "UVM-11-R05"
+    ],
+    "work_package_id": "WP-03",
+    "owner": "Backend",
+    "business_object_ids": [
+      "lessons",
+      "cases",
+      "events"
+    ],
+    "actor_id": "OWNER/ASSESSOR",
+    "preconditions": [
+      "مرور درس در ASSESSED توسط OWNER، گزینه S-ALTERNATE، دلیل و برنامه کاربرد",
+      "نتیجه verified پس از پذیرش درس",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "fixture_ids": [
+      "DF-08",
+      "DF-09"
+    ],
+    "scenario_id": "AR-11.06",
+    "existing_lifecycle_ids": [
+      "LC-24",
+      "LC-26",
+      "LC-30"
+    ],
+    "existing_qa_ids": [
+      "QA-10",
+      "QA-22"
+    ],
+    "initial_state": [
+      "مرور درس در ASSESSED توسط OWNER، گزینه S-ALTERNATE، دلیل و برنامه کاربرد",
+      "نتیجه verified پس از پذیرش درس",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "trigger": "درس→check/plan→تصمیم→verify→درس جدید و update forecast؛ automation پیشگیرانه هنوز تعهد نشده",
+    "input": [
+      "مرور درس در ASSESSED توسط OWNER، گزینه S-ALTERNATE، دلیل و برنامه کاربرد",
+      "نتیجه verified پس از پذیرش درس",
+      "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید"
+    ],
+    "business_rules": "یادگیری به عملکرد بازگردد",
+    "engine_contract": "knowledge.knowledgeForCase; knowledge.reviewKnowledge; workflow.applyCommand",
+    "contract_id": "OC-11",
+    "interface": "GET /api/knowledge; GET /api/knowledge/case/:id; POST /api/knowledge/review",
+    "expected_state_transitions": [
+      "review version append-only؛ APPROVE freeze مرورهای همان گزینه/assessment؛ درس به تنهایی AC یا پیش‌بینی را تغییر ندهد",
+      "شمار accepted=1، remainingDelayDays=1؛ valueAttributedToLesson=null و recurrenceReduction=null تا وجود شاهد علی؛ مقایسه صرف با گذشته کافی نیست",
+      "original frozen forecast با زمان/نسخه؛ بازسازی نسخه قدیم برچسب RECONSTRUCTED؛ snapshot/forecast قدیمی تغییر نکند"
+    ],
+    "expected_economic_result": "درس→check/plan→تصمیم→verify→درس جدید و update forecast؛ automation پیشگیرانه هنوز تعهد نشده",
+    "expected_database_effect": "review linked to option/approval/outcome; no actual without verification",
+    "expected_ui_effect": "knowledge feedback prior lesson to current decision and result",
+    "expected_audit_evidence": [
+      "knowledge API + approval",
+      "metrics provenance",
+      "تاریخچه دو نسخه"
+    ],
+    "negative_paths": [
+      "automatic approval or automatic saving from lesson prohibited"
+    ],
+    "boundary_cases": [
+      "reject vs accept lesson with plan"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-11.01",
+      "UVM-11.02",
+      "UVM-11.03",
+      "UVM-11.04",
+      "UVM-11.05"
+    ],
+    "acceptance_oracle": "درس→check/plan→تصمیم→verify→درس جدید و update forecast؛ automation پیشگیرانه هنوز تعهد نشده",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "three-cycles UI P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-10"
+    ]
+  },
+  {
+    "requirement_id": "UVM-12.01",
+    "description": "scope سرور و persona آموزشی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-12",
+      "UVM-12-R01",
+      "UVM-12-R02",
+      "UVM-12-R04"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Security/Backend",
+    "business_object_ids": [
+      "cases",
+      "events"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "تفویض خارج واحد یا به خود، جانشین نامعتبر، deadline گذشته، تکرار دعوت"
+    ],
+    "fixture_ids": [
+      "DF-14",
+      "DF-16"
+    ],
+    "scenario_id": "AR-12.01",
+    "existing_lifecycle_ids": [
+      "LC-13",
+      "LC-14",
+      "LC-15"
+    ],
+    "existing_qa_ids": [
+      "QA-12",
+      "QA-17"
+    ],
+    "initial_state": [
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "تفویض خارج واحد یا به خود، جانشین نامعتبر، deadline گذشته، تکرار دعوت"
+    ],
+    "trigger": "actor forged/role conflict/cross-scope→403/404؛ scope خواندن/نوشتن",
+    "input": [
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "تفویض خارج واحد یا به خود، جانشین نامعتبر، deadline گذشته، تکرار دعوت"
+    ],
+    "business_rules": "scope سرور و persona آموزشی",
+    "engine_contract": "access.getScope; access.authorizeCommand; access.authorizeRead",
+    "contract_id": "OC-12",
+    "interface": "POST /api/session; POST /api/command; GET /api/workspace",
+    "expected_state_transitions": [
+      "رد 403/404 مطابق قرارداد؛ بدون تغییر snapshot؛ server guard مستقل از UI",
+      "PENDING فقط دعوت بدون افشای پرونده؛ ACK_ASSIGNMENT توسط شخص تعیین‌شده → حق دسترسی محدود؛ REVOKE آن را حذف می‌کند",
+      "رد درخواست؛ عدم افزایش authority؛ عدم تغییر state"
+    ],
+    "expected_economic_result": "actor forged/role conflict/cross-scope→403/404؛ scope خواندن/نوشتن",
+    "expected_database_effect": "no mutation for denied calls",
+    "expected_ui_effect": "role workspace only visible authorized records",
+    "expected_audit_evidence": [
+      "HTTP test مثبت/منفی هر نقش",
+      "role workspace + audit",
+      "deterministic clock"
+    ],
+    "negative_paths": [
+      "forged actor or out-of-scope read/write denied"
+    ],
+    "boundary_cases": [
+      "unauthenticated 401; authorized but forbidden 403/404 scoped"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-12.02",
+      "UVM-12.03"
+    ],
+    "acceptance_oracle": "actor forged/role conflict/cross-scope→403/404؛ scope خواندن/نوشتن",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "access/contract/http C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-12.02",
+    "description": "self approval/verification منع",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-12",
+      "UVM-12-R02"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Security/Backend",
+    "business_object_ids": [
+      "cases",
+      "events"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "fixture_ids": [
+      "DF-09",
+      "DF-14"
+    ],
+    "scenario_id": "AR-12.02",
+    "existing_lifecycle_ids": [
+      "LC-12",
+      "LC-13",
+      "LC-20",
+      "LC-22"
+    ],
+    "existing_qa_ids": [
+      "QA-17",
+      "QA-20"
+    ],
+    "initial_state": [
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "trigger": "نقش/شناسه عامل قبلی→رد review مستقل",
+    "input": [
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW"
+    ],
+    "business_rules": "self approval/verification منع",
+    "engine_contract": "access.getScope; access.authorizeCommand; access.authorizeRead",
+    "contract_id": "OC-12",
+    "interface": "POST /api/session; POST /api/command; GET /api/workspace",
+    "expected_state_transitions": [
+      "عدم تصویب خودکار؛ quorum لازم؛ ثبت رأی/نظر مستدل immutable؛ escalation مجاز",
+      "رد 403/404 مطابق قرارداد؛ بدون تغییر snapshot؛ server guard مستقل از UI",
+      "رد/انتظار شاهد؛ actual ثابت؛ تکرار تراکنش duplicate نشود",
+      "رد؛ پس از VERIFY درس پیشنهادی با شرط کاربرد و decision/observation refs؛ REVIEW مستقل؛ CLOSE، سپس REOPEN حفظ history"
+    ],
+    "expected_economic_result": "نقش/شناسه عامل قبلی→رد review مستقل",
+    "expected_database_effect": "no invalid approval/verification event",
+    "expected_ui_effect": "button denial and independent checker shown",
+    "expected_audit_evidence": [
+      "audit actor و case",
+      "HTTP test مثبت/منفی هر نقش",
+      "API replay و audit",
+      "negative+positive"
+    ],
+    "negative_paths": [
+      "same author verifies own result or reviews own lesson denied"
+    ],
+    "boundary_cases": [
+      "independent persona versus same actor different claimed role"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-12.01",
+      "UVM-12.03"
+    ],
+    "acceptance_oracle": "نقش/شناسه عامل قبلی→رد review مستقل",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-12.03",
+    "description": "revision و audit append-only",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-12",
+      "UVM-12-R02",
+      "UVM-12-R03"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Security/Backend",
+    "business_object_ids": [
+      "cases",
+      "events"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-15"
+    ],
+    "scenario_id": "AR-12.03",
+    "existing_lifecycle_ids": [
+      "LC-38"
+    ],
+    "existing_qa_ids": [
+      "QA-16",
+      "QA-17"
+    ],
+    "initial_state": [
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "trigger": "stale revision رد، restart history ثابت",
+    "input": [
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure"
+    ],
+    "business_rules": "revision و audit append-only",
+    "engine_contract": "access.getScope; access.authorizeCommand; access.authorizeRead",
+    "contract_id": "OC-12",
+    "interface": "POST /api/session; POST /api/command; GET /api/workspace",
+    "expected_state_transitions": [
+      "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ"
+    ],
+    "expected_economic_result": "stale revision رد، restart history ثابت",
+    "expected_database_effect": "accepted revision append immutable history",
+    "expected_ui_effect": "reload with latest revision and conflict feedback",
+    "expected_audit_evidence": [
+      "database hash + integrity/FK"
+    ],
+    "negative_paths": [
+      "stale duplicate command returns conflict without write"
+    ],
+    "boundary_cases": [
+      "two writes same revision max one commit"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-12.01",
+      "UVM-12.02"
+    ],
+    "acceptance_oracle": "stale revision رد، restart history ثابت",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "store/workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-13.01",
+    "description": "no-action در رتبه‌بندی",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "UVM-13-R03",
+      "UVM-13-R07"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "business_object_ids": [
+      "resources",
+      "reservations",
+      "commitments",
+      "solutions",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "DECLINE / عدم اقدام",
+      "بودجه2/0/null",
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "fixture_ids": [
+      "DF-05",
+      "DF-11"
+    ],
+    "scenario_id": "AR-13.01",
+    "existing_lifecycle_ids": [
+      "LC-21",
+      "LC-33",
+      "LC-36"
+    ],
+    "existing_qa_ids": [
+      "QA-13",
+      "QA-14"
+    ],
+    "initial_state": [
+      "DECLINE / عدم اقدام",
+      "بودجه2/0/null",
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "trigger": "بدون گزینه شدنی→no action، zero baseline نه صفر داده مفقود",
+    "input": [
+      "DECLINE / عدم اقدام",
+      "بودجه2/0/null",
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "business_rules": "no-action در رتبه‌بندی",
+    "engine_contract": "portfolio-optimizer.optimizePortfolio; resources.rankOptions",
+    "contract_id": "OC-13",
+    "interface": "POST /api/portfolio/optimize; GET /api/options/:id",
+    "expected_state_transitions": [
+      "دلیل لازم؛ forecast بدون اقدام محفوظ؛ reservation/actual جعلی ایجاد نشود؛ بستن مطابق معیار",
+      "بودجه2 فقط یک انتخاب هزینه2؛ صفر بدون مداخله؛ null WAIT_EVIDENCE؛ نه صفر خودکار",
+      "overlapping ETC رد؛ no-action preferred برای negative؛ search limit truncated بدون ادعای optimal؛ tie deterministic؛ هیچ write خودکار"
+    ],
+    "expected_economic_result": "بدون گزینه شدنی→no action، zero baseline نه صفر داده مفقود",
+    "expected_database_effect": "no write from portfolio evaluation",
+    "expected_ui_effect": "no-action shown, no feasible vs waiting evidence",
+    "expected_audit_evidence": [
+      "state و history",
+      "budget basis",
+      "optimizer output + input equality"
+    ],
+    "negative_paths": [
+      "all infeasible cannot be ranked as recommendable"
+    ],
+    "boundary_cases": [
+      "zero budget vs null budget distinct"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-13.02",
+      "UVM-13.03",
+      "UVM-13.04",
+      "UVM-13.05"
+    ],
+    "acceptance_oracle": "بدون گزینه شدنی→no action، zero baseline نه صفر داده مفقود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "resources/portfolio-optimizer C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-06",
+      "EN-09"
+    ]
+  },
+  {
+    "requirement_id": "UVM-13.02",
+    "description": "قیود پیش از ranking و tie deterministic",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "UVM-13-R01",
+      "UVM-13-R02",
+      "UVM-13-R04",
+      "UVM-13-R05"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "business_object_ids": [
+      "resources",
+      "reservations",
+      "commitments",
+      "solutions",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "گزینه خارج از issue/case، فاقد معیار/صلاحیت/ظرفیت/بودجه، unknown و قیمت نامعلوم",
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "fixture_ids": [
+      "DF-10",
+      "DF-11"
+    ],
+    "scenario_id": "AR-13.02",
+    "existing_lifecycle_ids": [
+      "LC-09",
+      "LC-10",
+      "LC-36"
+    ],
+    "existing_qa_ids": [
+      "QA-13",
+      "QA-14"
+    ],
+    "initial_state": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "گزینه خارج از issue/case، فاقد معیار/صلاحیت/ظرفیت/بودجه، unknown و قیمت نامعلوم",
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "trigger": "high score infeasible رد؛ unknown not ranked؛ tie stable",
+    "input": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "گزینه خارج از issue/case، فاقد معیار/صلاحیت/ظرفیت/بودجه، unknown و قیمت نامعلوم",
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "business_rules": "قیود پیش از ranking و tie deterministic",
+    "engine_contract": "portfolio-optimizer.optimizePortfolio; resources.rankOptions",
+    "contract_id": "OC-13",
+    "interface": "POST /api/portfolio/optimize; GET /api/options/:id",
+    "expected_state_transitions": [
+      "EAC بدون اقدام119، تعمیر118، جایگزین116، انتقال115؛ انتقال با جابه‌جایی تعهد اهداکننده مسدود است؛ بهترین گزینه شدنی جایگزین؛ ارزش هزینه3 + زمان 0.065753 آموزشی",
+      "رد link و hard gate؛ unknown به wait evidence؛ رتبه‌بندی به معنی تصویب نیست",
+      "overlapping ETC رد؛ no-action preferred برای negative؛ search limit truncated بدون ادعای optimal؛ tie deterministic؛ هیچ write خودکار"
+    ],
+    "expected_economic_result": "high score infeasible رد؛ unknown not ranked؛ tie stable",
+    "expected_database_effect": "read-only rankings",
+    "expected_ui_effect": "rank and blocker distinction",
+    "expected_audit_evidence": [
+      "evaluation و blockers",
+      "trace گزینه و rule",
+      "optimizer output + input equality"
+    ],
+    "negative_paths": [
+      "higher score infeasible or unknown not ranked"
+    ],
+    "boundary_cases": [
+      "equal feasible economic value uses stable deterministic ID"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-13.01",
+      "UVM-13.03",
+      "UVM-13.04",
+      "UVM-13.05"
+    ],
+    "acceptance_oracle": "high score infeasible رد؛ unknown not ranked؛ tie stable",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "optimizer C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-06",
+      "EN-09"
+    ]
+  },
+  {
+    "requirement_id": "UVM-13.03",
+    "description": "shared capacity و expiry",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "UVM-13-R06"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "business_object_ids": [
+      "resources",
+      "reservations",
+      "commitments",
+      "solutions",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "دو راهکار در بازه یکسان منبع SLOT، سپس بازه چسبیده"
+    ],
+    "fixture_ids": [
+      "DF-04",
+      "DF-06"
+    ],
+    "scenario_id": "AR-13.03",
+    "existing_lifecycle_ids": [
+      "LC-17",
+      "LC-34"
+    ],
+    "existing_qa_ids": [
+      "QA-14"
+    ],
+    "initial_state": [
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "دو راهکار در بازه یکسان منبع SLOT، سپس بازه چسبیده"
+    ],
+    "trigger": "overlap reject، adjacent accept، deadline گذشته invalid؛ ISO و روز نسبی جدا",
+    "input": [
+      "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+      "دو راهکار در بازه یکسان منبع SLOT، سپس بازه چسبیده"
+    ],
+    "business_rules": "shared capacity و expiry",
+    "engine_contract": "portfolio-optimizer.optimizePortfolio; resources.rankOptions",
+    "contract_id": "OC-13",
+    "interface": "POST /api/portfolio/optimize; GET /api/options/:id",
+    "expected_state_transitions": [
+      "اجرا بدون رزرو معتبر رد؛ رزرو مستقل، overlap یک SLOT رد، adjacency مجاز؛ expired reservation در اجرا مجاز نیست",
+      "overlap block، adjacency pass؛ نقدینگی و موجودی مصرف‌شدنی به صورت aggregate، رزروهای expired خارج hold"
+    ],
+    "expected_economic_result": "overlap reject، adjacent accept، deadline گذشته invalid؛ ISO و روز نسبی جدا",
+    "expected_database_effect": "reservation check read-only; only explicit reserve writes",
+    "expected_ui_effect": "conflict time window and capacity displayed",
+    "expected_audit_evidence": [
+      "reservation state و trace",
+      "shared resource graph"
+    ],
+    "negative_paths": [
+      "overlap exceeding capacity and expired hold invalid"
+    ],
+    "boundary_cases": [
+      "[10,12) and [12,13) adjacent allowed; expiry equality inactive"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-13.01",
+      "UVM-13.02",
+      "UVM-13.04",
+      "UVM-13.05"
+    ],
+    "acceptance_oracle": "overlap reject، adjacent accept، deadline گذشته invalid؛ ISO و روز نسبی جدا",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "resources/governance C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-06",
+      "EN-09"
+    ]
+  },
+  {
+    "requirement_id": "UVM-13.04",
+    "description": "ترکیب چندپرونده بودجه/اثر donor",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "UVM-13-R02"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "business_object_ids": [
+      "resources",
+      "reservations",
+      "commitments",
+      "solutions",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "سبد C-FAT-01 و CASE-P-1405، بودجه10",
+      "بودجه2/0/null",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-04",
+      "DF-05"
+    ],
+    "scenario_id": "AR-13.04",
+    "existing_lifecycle_ids": [
+      "LC-32",
+      "LC-33",
+      "LC-35"
+    ],
+    "existing_qa_ids": [
+      "QA-13",
+      "QA-14"
+    ],
+    "initial_state": [
+      "سبد C-FAT-01 و CASE-P-1405، بودجه10",
+      "بودجه2/0/null",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "trigger": "2 پرونده 16 ترکیب؛ سقف10، هزینه4، net6.1315 M_TOMAN پیش‌بینی",
+    "input": [
+      "سبد C-FAT-01 و CASE-P-1405، بودجه10",
+      "بودجه2/0/null",
+      "اهداکننده شناوری2، هر گزینه delay1.5"
+    ],
+    "business_rules": "ترکیب چندپرونده بودجه/اثر donor",
+    "engine_contract": "portfolio-optimizer.optimizePortfolio; resources.rankOptions",
+    "contract_id": "OC-13",
+    "interface": "POST /api/portfolio/optimize; GET /api/options/:id",
+    "expected_state_transitions": [
+      "16 ترکیب، 6 شدنی/7 مسدود/3 انتظار شاهد، انتخاب S-ALTERNATE + S-P-1405-LOCAL؛ هزینه4، منفعت6.131506849؛ no-action حاضر؛ read-only، human approval لازم",
+      "بودجه2 فقط یک انتخاب هزینه2؛ صفر بدون مداخله؛ null WAIT_EVIDENCE؛ نه صفر خودکار",
+      "هر گزینه جداگانه feasible؛ مجموع3 > float2 → bundle blocked"
+    ],
+    "expected_economic_result": "2 پرونده 16 ترکیب؛ سقف10، هزینه4، net6.1315 M_TOMAN پیش‌بینی",
+    "expected_database_effect": "read-only portfolio; actual unchanged",
+    "expected_ui_effect": "6 feasible/7 blocked/3 wait and cost4/net6.131506849",
+    "expected_audit_evidence": [
+      "optimizer JSON",
+      "budget basis",
+      "donor commitment evidence"
+    ],
+    "negative_paths": [
+      "sum option funding exceeds budget or donor float blocked"
+    ],
+    "boundary_cases": [
+      "budget10 16 combinations incl no-action"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-13.01",
+      "UVM-13.02",
+      "UVM-13.03",
+      "UVM-13.05"
+    ],
+    "acceptance_oracle": "2 پرونده 16 ترکیب؛ سقف10، هزینه4، net6.1315 M_TOMAN پیش‌بینی",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "portfolio optimizer C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-06",
+      "EN-09"
+    ]
+  },
+  {
+    "requirement_id": "UVM-13.05",
+    "description": "bounded search و هزینه مشترک",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-13",
+      "DEV/unified-value/v3/three-cycles/RELEASE.md#محدودیت"
+    ],
+    "work_package_id": "WP-06",
+    "owner": "Analytics/Planning",
+    "business_object_ids": [
+      "resources",
+      "reservations",
+      "commitments",
+      "solutions",
+      "cases"
+    ],
+    "actor_id": "EXECUTIVE",
+    "preconditions": [
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "fixture_ids": [
+      "DF-10",
+      "DF-11"
+    ],
+    "scenario_id": "AR-13.05",
+    "existing_lifecycle_ids": [
+      "LC-36"
+    ],
+    "existing_qa_ids": [
+      "QA-13",
+      "QA-14"
+    ],
+    "initial_state": [
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "trigger": "max8، truncate label؛ مشترک ETC پروژه بدون تفکیک رد؛ read-only",
+    "input": [
+      "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie"
+    ],
+    "business_rules": "bounded search و هزینه مشترک",
+    "engine_contract": "portfolio-optimizer.optimizePortfolio; resources.rankOptions",
+    "contract_id": "OC-13",
+    "interface": "POST /api/portfolio/optimize; GET /api/options/:id",
+    "expected_state_transitions": [
+      "overlapping ETC رد؛ no-action preferred برای negative؛ search limit truncated بدون ادعای optimal؛ tie deterministic؛ هیچ write خودکار"
+    ],
+    "expected_economic_result": "max8، truncate label؛ مشترک ETC پروژه بدون تفکیک رد؛ read-only",
+    "expected_database_effect": "no portfolio mutation or auto reserve",
+    "expected_ui_effect": "search count/truncated label no optimality claim",
+    "expected_audit_evidence": [
+      "optimizer output + input equality"
+    ],
+    "negative_paths": [
+      "two whole-project ETC counted twice rejected"
+    ],
+    "boundary_cases": [
+      "8 cases bound, maxCombinations=1 truncated"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-13.01",
+      "UVM-13.02",
+      "UVM-13.03",
+      "UVM-13.04"
+    ],
+    "acceptance_oracle": "max8، truncate label؛ مشترک ETC پروژه بدون تفکیک رد؛ read-only",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "optimizer C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-06",
+      "EN-09"
+    ]
+  },
+  {
+    "requirement_id": "UVM-14.01",
+    "description": "دو نمای شاخص هم‌مبنا و drilldown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-14",
+      "UVM-14-R01",
+      "UVM-14-R02",
+      "UVM-14-R03",
+      "UVM-14-R05"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend",
+    "business_object_ids": [
+      "projects",
+      "cases",
+      "commitments",
+      "issues",
+      "solutions"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-19"
+    ],
+    "scenario_id": "AR-14.01",
+    "existing_lifecycle_ids": [
+      "LC-01",
+      "LC-37"
+    ],
+    "existing_qa_ids": [
+      "QA-15",
+      "QA-24"
+    ],
+    "initial_state": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "trigger": "projectId/asOf/revision یکسان؛ تغییر شاهد→نمای actual جدید؛ browser مسدود",
+    "input": [
+      "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "business_rules": "دو نمای شاخص هم‌مبنا و drilldown",
+    "engine_contract": "demo/uvm-v3/index.html",
+    "contract_id": "OC-14",
+    "interface": "GET /api/workspace; GET /api/performance; GET /api/alerts",
+    "expected_state_transitions": [
+      "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast",
+      "صفحه بدون overflow، درستی direction، نقش و action، refresh بعد تغییر، دانش و forecast، عدم افشای scope"
+    ],
+    "expected_economic_result": "projectId/asOf/revision یکسان؛ تغییر شاهد→نمای actual جدید؛ browser مسدود",
+    "expected_database_effect": "reads share snapshot; verified evidence only writes",
+    "expected_ui_effect": "same project drilldown PP/EV/AC/CPI",
+    "expected_audit_evidence": [
+      "snapshot گراف و KPI همراه source ID و asOf",
+      "screenshot, trace, playwright JSON; فقط واقعی"
+    ],
+    "negative_paths": [
+      "different project/date/revision across views => fail"
+    ],
+    "boundary_cases": [
+      "change verified cost while physical progress unchanged"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-14.02",
+      "UVM-14.03"
+    ],
+    "acceptance_oracle": "projectId/asOf/revision یکسان؛ تغییر شاهد→نمای actual جدید؛ browser مسدود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "index.html P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01",
+      "EN-02",
+      "EN-03"
+    ]
+  },
+  {
+    "requirement_id": "UVM-14.02",
+    "description": "loading/error/empty/unknown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-14",
+      "UVM-14-R04",
+      "UVM-14-R06"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend",
+    "business_object_ids": [
+      "projects",
+      "cases",
+      "commitments",
+      "issues",
+      "solutions"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "fixture_ids": [
+      "DF-12",
+      "DF-19"
+    ],
+    "scenario_id": "AR-14.02",
+    "existing_lifecycle_ids": [
+      "LC-03",
+      "LC-37"
+    ],
+    "existing_qa_ids": [
+      "QA-24"
+    ],
+    "initial_state": [
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "trigger": "خطای server، نبود داده، null→label مناسب؛ browser مسدود",
+    "input": [
+      "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "business_rules": "loading/error/empty/unknown",
+    "engine_contract": "demo/uvm-v3/index.html",
+    "contract_id": "OC-14",
+    "interface": "GET /api/workspace; GET /api/performance; GET /api/alerts",
+    "expected_state_transitions": [
+      "KPI/forecast نامعلوم؛ عدم تبدیل به صفر؛ علت و فهرست منبع ناقص",
+      "صفحه بدون overflow، درستی direction، نقش و action، refresh بعد تغییر، دانش و forecast، عدم افشای scope"
+    ],
+    "expected_economic_result": "خطای server، نبود داده، null→label مناسب؛ browser مسدود",
+    "expected_database_effect": "read-only UI transitions",
+    "expected_ui_effect": "loading spinner, empty prompt, explicit error and unknown",
+    "expected_audit_evidence": [
+      "output null + reason",
+      "screenshot, trace, playwright JSON; فقط واقعی"
+    ],
+    "negative_paths": [
+      "error/empty/unknown shown as zero or fake success => fail"
+    ],
+    "boundary_cases": [
+      "loading prior to result, null vs empty list"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-14.01",
+      "UVM-14.03"
+    ],
+    "acceptance_oracle": "خطای server، نبود داده، null→label مناسب؛ browser مسدود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "index.html P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01",
+      "EN-02",
+      "EN-03"
+    ]
+  },
+  {
+    "requirement_id": "UVM-14.03",
+    "description": "RTL/LTR/light/dark/responsive",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-14",
+      "UVM-14-R07"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend",
+    "business_object_ids": [
+      "projects",
+      "cases",
+      "commitments",
+      "issues",
+      "solutions"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "fixture_ids": [
+      "DF-19"
+    ],
+    "scenario_id": "AR-14.03",
+    "existing_lifecycle_ids": [
+      "LC-37",
+      "LC-39"
+    ],
+    "existing_qa_ids": [
+      "QA-15",
+      "QA-18"
+    ],
+    "initial_state": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "trigger": "ابعاد موبایل/دسکتاپ، زبان، تم، خوانایی؛ Main unchanged",
+    "input": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "business_rules": "RTL/LTR/light/dark/responsive",
+    "engine_contract": "demo/uvm-v3/index.html",
+    "contract_id": "OC-14",
+    "interface": "GET /api/workspace; GET /api/performance; GET /api/alerts",
+    "expected_state_transitions": [
+      "صفحه بدون overflow، درستی direction، نقش و action، refresh بعد تغییر، دانش و forecast، عدم افشای scope",
+      "hash ثابت و بدون تغییر seed تاریخی؛ fixture جدید آموزشی به صورت additive؛ مهاجرت بانک قدیم بدون reset مخرب"
+    ],
+    "expected_economic_result": "ابعاد موبایل/دسکتاپ، زبان، تم، خوانایی؛ Main unchanged",
+    "expected_database_effect": "read-only visual prefs; protected Main unchanged",
+    "expected_ui_effect": "all responsive and locale combinations",
+    "expected_audit_evidence": [
+      "screenshot, trace, playwright JSON; فقط واقعی",
+      "git diff, integrity script"
+    ],
+    "negative_paths": [
+      "clipped RTL/LTR UI or missing theme style => fail"
+    ],
+    "boundary_cases": [
+      "320/768/1440 px and light/dark"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-14.01",
+      "UVM-14.02"
+    ],
+    "acceptance_oracle": "ابعاد موبایل/دسکتاپ، زبان، تم، خوانایی؛ Main unchanged",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "browser harness B",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-01",
+      "EN-02",
+      "EN-03"
+    ]
+  },
+  {
+    "requirement_id": "UVM-15.01",
+    "description": "Unit/Integration مستقل",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-15",
+      "UVM-15-R01",
+      "UVM-15-R04",
+      "UVM-15-R06",
+      "UVM-15-R07",
+      "UVM-15-R12"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "QA",
+    "business_object_ids": [
+      "events",
+      "lessons"
+    ],
+    "actor_id": "QA",
+    "preconditions": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-18"
+    ],
+    "scenario_id": "AR-15.01",
+    "existing_lifecycle_ids": [
+      "LC-40"
+    ],
+    "existing_qa_ids": [
+      "QA-18"
+    ],
+    "initial_state": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "trigger": "بازاجرای کامل و oracle مستقل؛ هیچ fail",
+    "input": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "business_rules": "Unit/Integration مستقل",
+    "engine_contract": "unit/*v3*; tests; package.json",
+    "contract_id": "OC-15",
+    "interface": "Browser D4; local start; POST /api/reset",
+    "expected_state_transitions": [
+      "PASS فقط بر اساس نتایج تازه، 14 مرورگر فعلی BLOCKED تا اجرای واقعی؛ production gate و SAP pilot جدا"
+    ],
+    "expected_economic_result": "بازاجرای کامل و oracle مستقل؛ هیچ fail",
+    "expected_database_effect": "isolated temp DB only; evidence not runtime write",
+    "expected_ui_effect": "test report and gate status",
+    "expected_audit_evidence": [
+      "rubric و release HOLD/GO"
+    ],
+    "negative_paths": [
+      "any test FAIL/BLOCKED not accepted"
+    ],
+    "boundary_cases": [
+      "fresh exact SHA regression includes positive and negative oracle"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-15.02",
+      "UVM-15.03"
+    ],
+    "acceptance_oracle": "بازاجرای کامل و oracle مستقل؛ هیچ fail",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "1510 historical C",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-15.02",
+    "description": "D4 واقعی همه مسیرها",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-15",
+      "UVM-15-R02",
+      "UVM-15-R03",
+      "UVM-15-R05",
+      "UVM-15-R06",
+      "UVM-15-R07",
+      "UVM-15-R08",
+      "UVM-15-R11",
+      "UVM-15-R13"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "QA",
+    "business_object_ids": [
+      "events",
+      "lessons"
+    ],
+    "actor_id": "QA",
+    "preconditions": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06",
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "fixture_ids": [
+      "DF-19"
+    ],
+    "scenario_id": "AR-15.02",
+    "existing_lifecycle_ids": [
+      "LC-37",
+      "LC-40"
+    ],
+    "existing_qa_ids": [
+      "QA-18"
+    ],
+    "initial_state": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06",
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "trigger": "Chromium نصب در محیط مجاز→B01..B08,C01..C06→PASS کامل، نه fallback fake",
+    "input": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06",
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "business_rules": "D4 واقعی همه مسیرها",
+    "engine_contract": "unit/*v3*; tests; package.json",
+    "contract_id": "OC-15",
+    "interface": "Browser D4; local start; POST /api/reset",
+    "expected_state_transitions": [
+      "صفحه بدون overflow، درستی direction، نقش و action، refresh بعد تغییر، دانش و forecast، عدم افشای scope",
+      "PASS فقط بر اساس نتایج تازه، 14 مرورگر فعلی BLOCKED تا اجرای واقعی؛ production gate و SAP pilot جدا"
+    ],
+    "expected_economic_result": "Chromium نصب در محیط مجاز→B01..B08,C01..C06→PASS کامل، نه fallback fake",
+    "expected_database_effect": "isolated fixture reset; no Main change",
+    "expected_ui_effect": "browser screenshots and interaction trace",
+    "expected_audit_evidence": [
+      "screenshot, trace, playwright JSON; فقط واقعی",
+      "rubric و release HOLD/GO"
+    ],
+    "negative_paths": [
+      "missing executable or browser trace => BLOCKED"
+    ],
+    "boundary_cases": [
+      "all 14 existing + new required role paths desktop/mobile"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-15.01",
+      "UVM-15.03"
+    ],
+    "acceptance_oracle": "Chromium نصب در محیط مجاز→B01..B08,C01..C06→PASS کامل، نه fallback fake",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "QA 14 BLOCKED B",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-15.03",
+    "description": "startup/restart/reset و source hash",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-15",
+      "UVM-15-R09",
+      "UVM-15-R10"
+    ],
+    "work_package_id": "WP-02",
+    "owner": "QA",
+    "business_object_ids": [
+      "events",
+      "lessons"
+    ],
+    "actor_id": "QA",
+    "preconditions": [
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-09"
+    ],
+    "scenario_id": "AR-15.03",
+    "existing_lifecycle_ids": [
+      "LC-27",
+      "LC-38",
+      "LC-39"
+    ],
+    "existing_qa_ids": [
+      "QA-16",
+      "QA-18"
+    ],
+    "initial_state": [
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "trigger": "یک فرمان اجرا، DB موقت، reset درس محفوظ، SHA هسته/UI یکسان",
+    "input": [
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "crash/restart، stale snapshot concurrent requests، rollback بعد failure",
+      "بررسی Main و 48 مرجع قبلی"
+    ],
+    "business_rules": "startup/restart/reset و source hash",
+    "engine_contract": "unit/*v3*; tests; package.json",
+    "contract_id": "OC-15",
+    "interface": "Browser D4; local start; POST /api/reset",
+    "expected_state_transitions": [
+      "active seed تازه؛ آرشیو درس، scope و provenance محفوظ؛ بازیابی old reset از history؛ lesson غیرمعتبر فقط سابقه نه candidate",
+      "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ",
+      "hash ثابت و بدون تغییر seed تاریخی؛ fixture جدید آموزشی به صورت additive؛ مهاجرت بانک قدیم بدون reset مخرب"
+    ],
+    "expected_economic_result": "یک فرمان اجرا، DB موقت، reset درس محفوظ، SHA هسته/UI یکسان",
+    "expected_database_effect": "DB history persists except authorized reset archive",
+    "expected_ui_effect": "localhost startup and prior data recovery",
+    "expected_audit_evidence": [
+      "file DB و restart",
+      "database hash + integrity/FK",
+      "git diff, integrity script"
+    ],
+    "negative_paths": [
+      "wrong DB marker or startup failure => gate hold"
+    ],
+    "boundary_cases": [
+      "fresh and upgrade/restart/reset paths distinct"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-15.01",
+      "UVM-15.02"
+    ],
+    "acceptance_oracle": "یک فرمان اجرا، DB موقت، reset درس محفوظ، SHA هسته/UI یکسان",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "QA P",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-16.01",
+    "description": "SAP/SSO/داده واقعی پایلوت",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-16",
+      "UVM-16-R01",
+      "UVM-16-R02",
+      "UVM-16-R03",
+      "UVM-16-R04"
+    ],
+    "work_package_id": "PILOT",
+    "owner": "ERP/Finance/IT",
+    "business_object_ids": [
+      "none"
+    ],
+    "actor_id": "PILOT_OWNER",
+    "preconditions": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "fixture_ids": [
+      "DF-00"
+    ],
+    "scenario_id": "AR-16.01",
+    "existing_lifecycle_ids": [
+      "LC-40"
+    ],
+    "existing_qa_ids": [
+      "QA-19"
+    ],
+    "initial_state": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "trigger": "مستند اتصال آینده، هیچ credentials یا write ERP در دمو",
+    "input": [
+      "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی"
+    ],
+    "business_rules": "SAP/SSO/داده واقعی پایلوت",
+    "engine_contract": "DEFERRED",
+    "contract_id": "OC-16",
+    "interface": "no demo SAP interface",
+    "expected_state_transitions": [
+      "PASS فقط بر اساس نتایج تازه، 14 مرورگر فعلی BLOCKED تا اجرای واقعی؛ production gate و SAP pilot جدا"
+    ],
+    "expected_economic_result": "مستند اتصال آینده، هیچ credentials یا write ERP در دمو",
+    "expected_database_effect": "no write to ERP",
+    "expected_ui_effect": "DEMO label, pilot deferred",
+    "expected_audit_evidence": [
+      "rubric و release HOLD/GO"
+    ],
+    "negative_paths": [
+      "real SAP write/credential use or production data in demo prohibited"
+    ],
+    "boundary_cases": [
+      "deferred pilot not denominator PASS"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [],
+    "acceptance_oracle": "مستند اتصال آینده، هیچ credentials یا write ERP در دمو",
+    "verification_status": "DEFERRED_PILOT",
+    "implementation_observation": "charter D",
+    "priority": "DEFERRED",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-17.01",
+    "description": "ISS/IS/SS و unknown",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-17",
+      "UVM-17-R01",
+      "UVM-17-R05",
+      "UVM-17-R06"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Domain/Planning",
+    "business_object_ids": [
+      "cases",
+      "solutions"
+    ],
+    "actor_id": "ASSESSOR",
+    "preconditions": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-12"
+    ],
+    "scenario_id": "AR-17.01",
+    "existing_lifecycle_ids": [
+      "LC-11",
+      "LC-12"
+    ],
+    "existing_qa_ids": [
+      "QA-20"
+    ],
+    "initial_state": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum"
+    ],
+    "trigger": "حاشیه 4,7.5، unknown range؛ شدت مستقل از اختیار",
+    "input": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum"
+    ],
+    "business_rules": "ISS/IS/SS و unknown",
+    "engine_contract": "workflow.issueSeverity; workflow.classifyLevel",
+    "contract_id": "OC-17",
+    "interface": "POST /api/command; GET /api/options/:id",
+    "expected_state_transitions": [
+      "تا تأمین شاهد واحد مرتبط تصویب ممنوع؛ scoring exception باید دلیل داشته باشد و hard gate را دور نزند",
+      "عدم تصویب خودکار؛ quorum لازم؛ ثبت رأی/نظر مستدل immutable؛ escalation مجاز"
+    ],
+    "expected_economic_result": "حاشیه 4,7.5، unknown range؛ شدت مستقل از اختیار",
+    "expected_database_effect": "read-only score until valid assessment",
+    "expected_ui_effect": "range/unknown + severity independent of approval",
+    "expected_audit_evidence": [
+      "role/criteria/evidence",
+      "audit actor و case"
+    ],
+    "negative_paths": [
+      "unknown impact cannot force severity numeric zero"
+    ],
+    "boundary_cases": [
+      "4 and 7.5 threshold inclusive/exclusive per score registry"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-17.02"
+    ],
+    "acceptance_oracle": "حاشیه 4,7.5، unknown range؛ شدت مستقل از اختیار",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ]
+  },
+  {
+    "requirement_id": "UVM-17.02",
+    "description": "authority tier و override",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-17",
+      "UVM-17-R02",
+      "UVM-17-R03",
+      "UVM-17-R04",
+      "UVM-17-R06",
+      "UVM-17-R07"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Domain/Planning",
+    "business_object_ids": [
+      "cases",
+      "solutions"
+    ],
+    "actor_id": "ASSESSOR",
+    "preconditions": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-14"
+    ],
+    "scenario_id": "AR-17.02",
+    "existing_lifecycle_ids": [
+      "LC-11",
+      "LC-12"
+    ],
+    "existing_qa_ids": [
+      "QA-20"
+    ],
+    "initial_state": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum"
+    ],
+    "trigger": "ISS بالا L1 ممکن؛ دو واحد کم ISS L2؛ hard L3؛ دلیل override",
+    "input": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum"
+    ],
+    "business_rules": "authority tier و override",
+    "engine_contract": "workflow.issueSeverity; workflow.classifyLevel",
+    "contract_id": "OC-17",
+    "interface": "POST /api/command; GET /api/options/:id",
+    "expected_state_transitions": [
+      "تا تأمین شاهد واحد مرتبط تصویب ممنوع؛ scoring exception باید دلیل داشته باشد و hard gate را دور نزند",
+      "عدم تصویب خودکار؛ quorum لازم؛ ثبت رأی/نظر مستدل immutable؛ escalation مجاز"
+    ],
+    "expected_economic_result": "ISS بالا L1 ممکن؛ دو واحد کم ISS L2؛ hard L3؛ دلیل override",
+    "expected_database_effect": "routing event only with valid reason",
+    "expected_ui_effect": "L1/L2/L3 and routing cause shown",
+    "expected_audit_evidence": [
+      "role/criteria/evidence",
+      "audit actor و case"
+    ],
+    "negative_paths": [
+      "lower authority below scope hard minimum denied"
+    ],
+    "boundary_cases": [
+      "high ISS single unit vs low ISS two units vs hard L3"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-17.01"
+    ],
+    "acceptance_oracle": "ISS بالا L1 ممکن؛ دو واحد کم ISS L2؛ hard L3؛ دلیل override",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow/governance C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ]
+  },
+  {
+    "requirement_id": "UVM-18.01",
+    "description": "EAC no-action/action هم‌مبنا",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-18",
+      "UVM-18-R01",
+      "UVM-18-R02",
+      "UVM-18-R05",
+      "UVM-18-R06"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Finance",
+    "business_object_ids": [
+      "postings",
+      "solutions",
+      "commitments"
+    ],
+    "actor_id": "FINANCE",
+    "preconditions": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-07"
+    ],
+    "scenario_id": "AR-18.01",
+    "existing_lifecycle_ids": [
+      "LC-09",
+      "LC-18"
+    ],
+    "existing_qa_ids": [
+      "QA-03",
+      "QA-13"
+    ],
+    "initial_state": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1"
+    ],
+    "trigger": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC اگر جدا؛ SC دوباره نشود",
+    "input": [
+      "راهکارهای C-FAT-01 سه گزینه و no-action",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1"
+    ],
+    "business_rules": "EAC no-action/action هم‌مبنا",
+    "engine_contract": "economics.evaluateEconomicOption; forecast.collectionTiming",
+    "contract_id": "OC-18",
+    "interface": "GET /api/options/:id; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "EAC بدون اقدام119، تعمیر118، جایگزین116، انتقال115؛ انتقال با جابه‌جایی تعهد اهداکننده مسدود است؛ بهترین گزینه شدنی جایگزین؛ ارزش هزینه3 + زمان 0.065753 آموزشی",
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1"
+    ],
+    "expected_economic_result": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC اگر جدا؛ SC دوباره نشود",
+    "expected_database_effect": "option estimate pure, no postings",
+    "expected_ui_effect": "EAC with/without and cost component",
+    "expected_audit_evidence": [
+      "evaluation و blockers",
+      "timeline نسخه، actual/forecast جدا"
+    ],
+    "negative_paths": [
+      "double subtract SC included in ETC prohibited"
+    ],
+    "boundary_cases": [
+      "SC separate vs included yields equivalent EAC if totals identical"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-18.02",
+      "UVM-18.03"
+    ],
+    "acceptance_oracle": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC اگر جدا؛ SC دوباره نشود",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics evaluateEconomicOption C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-07"
+    ]
+  },
+  {
+    "requirement_id": "UVM-18.02",
+    "description": "منفعت زمان وصول نه اصل پول",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-18",
+      "UVM-18-R02",
+      "UVM-18-R03",
+      "UVM-18-R04",
+      "UVM-18-R05"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Finance",
+    "business_object_ids": [
+      "postings",
+      "solutions",
+      "commitments"
+    ],
+    "actor_id": "FINANCE",
+    "preconditions": [
+      "دو تعهد وصول مالی یک رخداد؛ principal40، rate30%، recovery2"
+    ],
+    "fixture_ids": [
+      "DF-03"
+    ],
+    "scenario_id": "AR-18.02",
+    "existing_lifecycle_ids": [
+      "LC-31"
+    ],
+    "existing_qa_ids": [
+      "QA-09"
+    ],
+    "initial_state": [
+      "دو تعهد وصول مالی یک رخداد؛ principal40، rate30%، recovery2"
+    ],
+    "trigger": "مبلغ40/نرخ.3/بازیابی2→0.065753 M_TOMAN؛ مشترک event یک بار، مستقل جمع، unknown صریح",
+    "input": [
+      "دو تعهد وصول مالی یک رخداد؛ principal40، rate30%، recovery2"
+    ],
+    "business_rules": "منفعت زمان وصول نه اصل پول",
+    "engine_contract": "economics.evaluateEconomicOption; forecast.collectionTiming",
+    "contract_id": "OC-18",
+    "interface": "GET /api/options/:id; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "منفعت زمانی=40×.3×2/365 فقط یک بار؛ دو رخداد مستقل=دو برابر؛ ناسازگاری amount/rate/identity نامعلوم"
+    ],
+    "expected_economic_result": "مبلغ40/نرخ.3/بازیابی2→0.065753 M_TOMAN؛ مشترک event یک بار، مستقل جمع، unknown صریح",
+    "expected_database_effect": "no new receipt from forecast",
+    "expected_ui_effect": "time value .065753 distinct from principal40 and days2",
+    "expected_audit_evidence": [
+      "receipt ID و component"
+    ],
+    "negative_paths": [
+      "missing receipt rate/amount or contradictory shared ID unknown"
+    ],
+    "boundary_cases": [
+      "40*.3*2/365 single vs two independent events"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-18.01",
+      "UVM-18.03"
+    ],
+    "acceptance_oracle": "مبلغ40/نرخ.3/بازیابی2→0.065753 M_TOMAN؛ مشترک event یک بار، مستقل جمع، unknown صریح",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "forecast collectionTiming C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-07"
+    ]
+  },
+  {
+    "requirement_id": "UVM-18.03",
+    "description": "جدایی forecast و realized",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-18",
+      "UVM-18-R05"
+    ],
+    "work_package_id": "WP-04",
+    "owner": "Analytics/Finance",
+    "business_object_ids": [
+      "postings",
+      "solutions",
+      "commitments"
+    ],
+    "actor_id": "FINANCE",
+    "preconditions": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "fixture_ids": [
+      "DF-07",
+      "DF-09"
+    ],
+    "scenario_id": "AR-18.03",
+    "existing_lifecycle_ids": [
+      "LC-18",
+      "LC-19",
+      "LC-20"
+    ],
+    "existing_qa_ids": [
+      "QA-03",
+      "QA-11"
+    ],
+    "initial_state": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "trigger": "پیشنهاد/مصوبه اثر predicted؛ ثبت actual فقط verified؛ سود تحقق یافته نیاز شاهد",
+    "input": [
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "راهکار ناموفق؛ observe remainingDelay=3",
+      "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order"
+    ],
+    "business_rules": "جدایی forecast و realized",
+    "engine_contract": "economics.evaluateEconomicOption; forecast.collectionTiming",
+    "contract_id": "OC-18",
+    "interface": "GET /api/options/:id; GET /api/forecast/:id",
+    "expected_state_transitions": [
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+      "حتی با تأیید مشاهده، recovery=0؛ وصول35؛ نتیجه ناموفق درس سازمانی است نه شکست اعتبار سیستم",
+      "رد/انتظار شاهد؛ actual ثابت؛ تکرار تراکنش duplicate نشود"
+    ],
+    "expected_economic_result": "پیشنهاد/مصوبه اثر predicted؛ ثبت actual فقط verified؛ سود تحقق یافته نیاز شاهد",
+    "expected_database_effect": "actual only accepted independent evidence; no fictional receipt",
+    "expected_ui_effect": "forecast and verified result visibly separate",
+    "expected_audit_evidence": [
+      "timeline نسخه، actual/forecast جدا",
+      "lesson و remainingRisk",
+      "API replay و audit"
+    ],
+    "negative_paths": [
+      "forecast/approval alone can't mark realized benefit"
+    ],
+    "boundary_cases": [
+      "accepted execution observation vs missing counterfactual"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-18.01",
+      "UVM-18.02"
+    ],
+    "acceptance_oracle": "پیشنهاد/مصوبه اثر predicted؛ ثبت actual فقط verified؛ سود تحقق یافته نیاز شاهد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "economics/workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-07"
+    ]
+  },
+  {
+    "requirement_id": "UVM-19.01",
+    "description": "L1/L2/L3 و unit routing",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-19",
+      "UVM-19-R01",
+      "UVM-19-R02",
+      "UVM-19-R03",
+      "UVM-19-R05",
+      "UVM-19-R06",
+      "UVM-19-R07"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Backend/Security",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "reservations"
+    ],
+    "actor_id": "OWNER/EXECUTIVE",
+    "preconditions": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope"
+    ],
+    "fixture_ids": [
+      "DF-14",
+      "DF-16"
+    ],
+    "scenario_id": "AR-19.01",
+    "existing_lifecycle_ids": [
+      "LC-11",
+      "LC-12",
+      "LC-13"
+    ],
+    "existing_qa_ids": [
+      "QA-20"
+    ],
+    "initial_state": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope"
+    ],
+    "trigger": "تک واحد، چندواحد، خارج اختیار؛ scope تعیین مسیر؛ نه امتیاز صرف",
+    "input": [
+      "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope"
+    ],
+    "business_rules": "L1/L2/L3 و unit routing",
+    "engine_contract": "governance.applyGovernance; workflow.classifyLevel",
+    "contract_id": "OC-19",
+    "interface": "POST /api/command; GET /api/workspace",
+    "expected_state_transitions": [
+      "تا تأمین شاهد واحد مرتبط تصویب ممنوع؛ scoring exception باید دلیل داشته باشد و hard gate را دور نزند",
+      "عدم تصویب خودکار؛ quorum لازم؛ ثبت رأی/نظر مستدل immutable؛ escalation مجاز",
+      "رد 403/404 مطابق قرارداد؛ بدون تغییر snapshot؛ server guard مستقل از UI"
+    ],
+    "expected_economic_result": "تک واحد، چندواحد، خارج اختیار؛ scope تعیین مسیر؛ نه امتیاز صرف",
+    "expected_database_effect": "routing audit with scope context",
+    "expected_ui_effect": "appropriate inbox routing",
+    "expected_audit_evidence": [
+      "role/criteria/evidence",
+      "audit actor و case",
+      "HTTP test مثبت/منفی هر نقش"
+    ],
+    "negative_paths": [
+      "one actor outside unit access or authority denied"
+    ],
+    "boundary_cases": [
+      "one unit L1, two L2, hard direct L3"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-19.02",
+      "UVM-19.03",
+      "UVM-19.04"
+    ],
+    "acceptance_oracle": "تک واحد، چندواحد، خارج اختیار؛ scope تعیین مسیر؛ نه امتیاز صرف",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "governance/workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ]
+  },
+  {
+    "requirement_id": "UVM-19.02",
+    "description": "delegation/successor/timeout",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-19",
+      "UVM-19-R04",
+      "UVM-19-R09"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Backend/Security",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "reservations"
+    ],
+    "actor_id": "OWNER/EXECUTIVE",
+    "preconditions": [
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "تفویض خارج واحد یا به خود، جانشین نامعتبر، deadline گذشته، تکرار دعوت",
+      "عدم ACK تا موعد؛ TIMEOUT_ASSIGNMENT قبل/بعد موعد؛ successor موجود/فاقد"
+    ],
+    "fixture_ids": [
+      "DF-16"
+    ],
+    "scenario_id": "AR-19.02",
+    "existing_lifecycle_ids": [
+      "LC-14",
+      "LC-15",
+      "LC-16"
+    ],
+    "existing_qa_ids": [
+      "QA-12"
+    ],
+    "initial_state": [
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "تفویض خارج واحد یا به خود، جانشین نامعتبر، deadline گذشته، تکرار دعوت",
+      "عدم ACK تا موعد؛ TIMEOUT_ASSIGNMENT قبل/بعد موعد؛ successor موجود/فاقد"
+    ],
+    "trigger": "invite→ACK→expiry→جانشین یا escalation؛ revoked access؛ زمان server",
+    "input": [
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "تفویض خارج واحد یا به خود، جانشین نامعتبر، deadline گذشته، تکرار دعوت",
+      "عدم ACK تا موعد؛ TIMEOUT_ASSIGNMENT قبل/بعد موعد؛ successor موجود/فاقد"
+    ],
+    "business_rules": "delegation/successor/timeout",
+    "engine_contract": "governance.applyGovernance; workflow.classifyLevel",
+    "contract_id": "OC-19",
+    "interface": "POST /api/command; GET /api/workspace",
+    "expected_state_transitions": [
+      "PENDING فقط دعوت بدون افشای پرونده؛ ACK_ASSIGNMENT توسط شخص تعیین‌شده → حق دسترسی محدود؛ REVOKE آن را حذف می‌کند",
+      "رد درخواست؛ عدم افزایش authority؛ عدم تغییر state",
+      "قبل موعد رد؛ بعد موعد ثبت timeout و دعوت successor یا escalation max L3؛ هیچ تصویب خودکار؛ clock واقعی server، نه ورودی جعلی"
+    ],
+    "expected_economic_result": "invite→ACK→expiry→جانشین یا escalation؛ revoked access؛ زمان server",
+    "expected_database_effect": "assignment append with status and audit",
+    "expected_ui_effect": "pending invite only; ACK/revoke scope and timer",
+    "expected_audit_evidence": [
+      "role workspace + audit",
+      "deterministic clock",
+      "event history/UTC"
+    ],
+    "negative_paths": [
+      "self delegation, expired/invalid successor or unauthorized ACK rejected"
+    ],
+    "boundary_cases": [
+      "UTC now==deadline expires; revoke removes scope"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-19.01",
+      "UVM-19.03",
+      "UVM-19.04"
+    ],
+    "acceptance_oracle": "invite→ACK→expiry→جانشین یا escalation؛ revoked access؛ زمان server",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "governance C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ]
+  },
+  {
+    "requirement_id": "UVM-19.03",
+    "description": "کمیته و رأی/دلیل",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-19",
+      "UVM-19-R06",
+      "UVM-19-R08",
+      "UVM-19-R09"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Backend/Security",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "reservations"
+    ],
+    "actor_id": "OWNER/EXECUTIVE",
+    "preconditions": [
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope"
+    ],
+    "fixture_ids": [
+      "DF-14",
+      "DF-16"
+    ],
+    "scenario_id": "AR-19.03",
+    "existing_lifecycle_ids": [
+      "LC-12",
+      "LC-13"
+    ],
+    "existing_qa_ids": [
+      "QA-20"
+    ],
+    "initial_state": [
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope"
+    ],
+    "trigger": "L3 quorum مستقل؛ رأی مخالف محفوظ؛ بدون quorum/دلیل/شاهد رد",
+    "input": [
+      "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope"
+    ],
+    "business_rules": "کمیته و رأی/دلیل",
+    "engine_contract": "governance.applyGovernance; workflow.classifyLevel",
+    "contract_id": "OC-19",
+    "interface": "POST /api/command; GET /api/workspace",
+    "expected_state_transitions": [
+      "عدم تصویب خودکار؛ quorum لازم؛ ثبت رأی/نظر مستدل immutable؛ escalation مجاز",
+      "رد 403/404 مطابق قرارداد؛ بدون تغییر snapshot؛ server guard مستقل از UI"
+    ],
+    "expected_economic_result": "L3 quorum مستقل؛ رأی مخالف محفوظ؛ بدون quorum/دلیل/شاهد رد",
+    "expected_database_effect": "votes retained against same revision; invalid approval not written",
+    "expected_ui_effect": "quorum and minority vote rationale",
+    "expected_audit_evidence": [
+      "audit actor و case",
+      "HTTP test مثبت/منفی هر نقش"
+    ],
+    "negative_paths": [
+      "noncommittee, inadequate quorum, duplicate vote, no rationale rejected"
+    ],
+    "boundary_cases": [
+      "YES/NO/ABSTAIN scoped to assessment revision"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-19.01",
+      "UVM-19.02",
+      "UVM-19.04"
+    ],
+    "acceptance_oracle": "L3 quorum مستقل؛ رأی مخالف محفوظ؛ بدون quorum/دلیل/شاهد رد",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "workflow C",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ]
+  },
+  {
+    "requirement_id": "UVM-19.04",
+    "description": "scheduler مهلت",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-19",
+      "UVM-19-R04"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Backend/Security",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "reservations"
+    ],
+    "actor_id": "OWNER/EXECUTIVE",
+    "preconditions": [
+      "عدم ACK تا موعد؛ TIMEOUT_ASSIGNMENT قبل/بعد موعد؛ successor موجود/فاقد"
+    ],
+    "fixture_ids": [
+      "DF-16"
+    ],
+    "scenario_id": "AR-19.04",
+    "existing_lifecycle_ids": [
+      "LC-16"
+    ],
+    "existing_qa_ids": [
+      "QA-12"
+    ],
+    "initial_state": [
+      "عدم ACK تا موعد؛ TIMEOUT_ASSIGNMENT قبل/بعد موعد؛ successor موجود/فاقد"
+    ],
+    "trigger": "timeout فعلاً فرمان انسانی؛ طراحی future scheduler idempotent با clock server، خارج از شرط حداقلی دموی دستی",
+    "input": [
+      "عدم ACK تا موعد؛ TIMEOUT_ASSIGNMENT قبل/بعد موعد؛ successor موجود/فاقد"
+    ],
+    "business_rules": "scheduler مهلت",
+    "engine_contract": "governance.applyGovernance; workflow.classifyLevel",
+    "contract_id": "OC-19",
+    "interface": "POST /api/command; GET /api/workspace",
+    "expected_state_transitions": [
+      "قبل موعد رد؛ بعد موعد ثبت timeout و دعوت successor یا escalation max L3؛ هیچ تصویب خودکار؛ clock واقعی server، نه ورودی جعلی"
+    ],
+    "expected_economic_result": "timeout فعلاً فرمان انسانی؛ طراحی future scheduler idempotent با clock server، خارج از شرط حداقلی دموی دستی",
+    "expected_database_effect": "manual timeout command append once; timeout daemon future pilot",
+    "expected_ui_effect": "pending/deadline/timeout and escalation status",
+    "expected_audit_evidence": [
+      "event history/UTC"
+    ],
+    "negative_paths": [
+      "timeout before exact due rejected; no automatic approval"
+    ],
+    "boundary_cases": [
+      "UTC deadline equality; scheduler outside demo"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-19.01",
+      "UVM-19.02",
+      "UVM-19.03"
+    ],
+    "acceptance_oracle": "timeout فعلاً فرمان انسانی؛ طراحی future scheduler idempotent با clock server، خارج از شرط حداقلی دموی دستی",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "governance P",
+    "priority": "MUST",
+    "engine_contract_ids": [
+      "EN-08"
+    ],
+    "design_disposition": "TARGET_DESIGN_REQUIRES_CROSS_AGENT_CONTRACT_REVIEW"
+  },
+  {
+    "requirement_id": "UVM-20.01",
+    "description": "3 سطح کارتابل، 4 workspace",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-20",
+      "UVM-20-R02",
+      "UVM-20-R05",
+      "UVM-20-R06"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend/QA",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "lessons"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "fixture_ids": [
+      "DF-14",
+      "DF-19"
+    ],
+    "scenario_id": "AR-20.01",
+    "existing_lifecycle_ids": [
+      "LC-13",
+      "LC-14",
+      "LC-37"
+    ],
+    "existing_qa_ids": [
+      "QA-15"
+    ],
+    "initial_state": [
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "trigger": "Expert/Owner/Assessor/Executive، inbox scoped؛ UI browser باز",
+    "input": [
+      "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+      "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "business_rules": "3 سطح کارتابل، 4 workspace",
+    "engine_contract": "access.workspace; demo/uvm-v3/index.html",
+    "contract_id": "OC-20",
+    "interface": "GET /api/workspace; GET /api/trace/:id; POST /api/command",
+    "expected_state_transitions": [
+      "رد 403/404 مطابق قرارداد؛ بدون تغییر snapshot؛ server guard مستقل از UI",
+      "PENDING فقط دعوت بدون افشای پرونده؛ ACK_ASSIGNMENT توسط شخص تعیین‌شده → حق دسترسی محدود؛ REVOKE آن را حذف می‌کند",
+      "صفحه بدون overflow، درستی direction، نقش و action، refresh بعد تغییر، دانش و forecast، عدم افشای scope"
+    ],
+    "expected_economic_result": "Expert/Owner/Assessor/Executive، inbox scoped؛ UI browser باز",
+    "expected_database_effect": "GET workspace scoped read; no mutation",
+    "expected_ui_effect": "Expert/Owner/Assessor/Executive surfaces",
+    "expected_audit_evidence": [
+      "HTTP test مثبت/منفی هر نقش",
+      "role workspace + audit",
+      "screenshot, trace, playwright JSON; فقط واقعی"
+    ],
+    "negative_paths": [
+      "inbox reveals other scopes or arbitrary role access => fail"
+    ],
+    "boundary_cases": [
+      "3 levels 4 spaces, OWNER vs ASSESSOR separate"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-20.02",
+      "UVM-20.03"
+    ],
+    "acceptance_oracle": "Expert/Owner/Assessor/Executive، inbox scoped؛ UI browser باز",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "access/index P",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-20.02",
+    "description": "ثبت ساده و فرم‌های typed",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-20",
+      "UVM-20-R02",
+      "UVM-20-R05"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend/QA",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "lessons"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "fixture_ids": [
+      "DF-19"
+    ],
+    "scenario_id": "AR-20.02",
+    "existing_lifecycle_ids": [
+      "LC-37"
+    ],
+    "existing_qa_ids": [
+      "QA-24"
+    ],
+    "initial_state": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "trigger": "هر نقش گام مجاز، ثبت ≤2 صفحه، advanced JSON فقط استثنا؛ پذیرش کاربر",
+    "input": [
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "business_rules": "ثبت ساده و فرم‌های typed",
+    "engine_contract": "access.workspace; demo/uvm-v3/index.html",
+    "contract_id": "OC-20",
+    "interface": "GET /api/workspace; GET /api/trace/:id; POST /api/command",
+    "expected_state_transitions": [
+      "صفحه بدون overflow، درستی direction، نقش و action، refresh بعد تغییر، دانش و forecast، عدم افشای scope"
+    ],
+    "expected_economic_result": "هر نقش گام مجاز، ثبت ≤2 صفحه، advanced JSON فقط استثنا؛ پذیرش کاربر",
+    "expected_database_effect": "only valid authorized command persists",
+    "expected_ui_effect": "field validation feedback and next action",
+    "expected_audit_evidence": [
+      "screenshot, trace, playwright JSON; فقط واقعی"
+    ],
+    "negative_paths": [
+      "typed form allows invalid data or dead action => fail"
+    ],
+    "boundary_cases": [
+      "two-page simple route and advanced JSON exception"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-20.01",
+      "UVM-20.03"
+    ],
+    "acceptance_oracle": "هر نقش گام مجاز، ثبت ≤2 صفحه، advanced JSON فقط استثنا؛ پذیرش کاربر",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "index P",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  },
+  {
+    "requirement_id": "UVM-20.03",
+    "description": "10 گام و دو ورودی یک شناسه و persistence",
+    "source_reference": [
+      "DEV/unified-value/task-board.json#UVM-20",
+      "UVM-20-R01",
+      "UVM-20-R02",
+      "UVM-20-R03",
+      "UVM-20-R04",
+      "UVM-20-R06",
+      "UVM-20-R07"
+    ],
+    "work_package_id": "WP-05",
+    "owner": "Frontend/QA",
+    "business_object_ids": [
+      "cases",
+      "events",
+      "lessons"
+    ],
+    "actor_id": "ALL_ROLES",
+    "preconditions": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "fixture_ids": [
+      "DF-00",
+      "DF-09",
+      "DF-13",
+      "DF-19"
+    ],
+    "scenario_id": "AR-20.03",
+    "existing_lifecycle_ids": [
+      "LC-05",
+      "LC-06",
+      "LC-18",
+      "LC-22",
+      "LC-27",
+      "LC-37"
+    ],
+    "existing_qa_ids": [
+      "QA-06",
+      "QA-15",
+      "QA-18"
+    ],
+    "initial_state": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "trigger": "demo end-to-end هر نقش، reload/restart و evidence screenshot",
+    "input": [
+      "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+      "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+      "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+      "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+      "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+      "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06"
+    ],
+    "business_rules": "10 گام و دو ورودی یک شناسه و persistence",
+    "engine_contract": "access.workspace; demo/uvm-v3/index.html",
+    "contract_id": "OC-20",
+    "interface": "GET /api/workspace; GET /api/trace/:id; POST /api/command",
+    "expected_state_transitions": [
+      "bottom-up: REPORT → SCOPE → پرونده C-FAT-01 و چهار تعهد پایین‌دست؛ همان شناسه از مسیر top-down",
+      "مالک درخواست بازکردن investigation؛ cause=UNCONFIRMED و resource/delay=null؛ forecast=43 باقی؛ همان درخواست دوباره ID یکسان؛ بدون علت تأییدشده راهکار ممنوع",
+      "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+      "رد؛ پس از VERIFY درس پیشنهادی با شرط کاربرد و decision/observation refs؛ REVIEW مستقل؛ CLOSE، سپس REOPEN حفظ history",
+      "active seed تازه؛ آرشیو درس، scope و provenance محفوظ؛ بازیابی old reset از history؛ lesson غیرمعتبر فقط سابقه نه candidate",
+      "صفحه بدون overflow، درستی direction، نقش و action، refresh بعد تغییر، دانش و forecast، عدم افشای scope"
+    ],
+    "expected_economic_result": "demo end-to-end هر نقش، reload/restart و evidence screenshot",
+    "expected_database_effect": "same case/lesson relations persisted after reload/restart",
+    "expected_ui_effect": "each role sees current permitted step and common trace",
+    "expected_audit_evidence": [
+      "trace-by-issue/commit و version",
+      "HTTP open و trace",
+      "timeline نسخه، actual/forecast جدا",
+      "negative+positive",
+      "file DB و restart",
+      "screenshot, trace, playwright JSON; فقط واقعی"
+    ],
+    "negative_paths": [
+      "route loses case ID or restart loses trace => fail"
+    ],
+    "boundary_cases": [
+      "all ten steps and both entry routes"
+    ],
+    "rollback_behavior": "No destructive reset; on rejected mutation original revision and data identical; immutable history and evidence preserved",
+    "related_requirements": [
+      "UVM-20.01",
+      "UVM-20.02"
+    ],
+    "acceptance_oracle": "demo end-to-end هر نقش، reload/restart و evidence screenshot",
+    "verification_status": "DESIGN_NOT_RUN",
+    "implementation_observation": "browser B",
+    "priority": "MUST",
+    "engine_contract_ids": []
+  }
+]

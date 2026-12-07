@@ -1,0 +1,68 @@
+[
+  {
+    "from_agent": "A1",
+    "to": "A0",
+    "type": "handoff",
+    "artifact": "requirements/",
+    "status": "needs-review",
+    "evidence": [
+      "requirements/"
+    ],
+    "next_action": "cross-contract validation"
+  },
+  {
+    "from_agent": "A2",
+    "to": "A0",
+    "type": "handoff",
+    "artifact": "data/",
+    "status": "needs-review",
+    "evidence": [
+      "data/"
+    ],
+    "next_action": "cross-contract validation"
+  },
+  {
+    "from_agent": "A3",
+    "to": "A0",
+    "type": "handoff",
+    "artifact": "engines/",
+    "status": "needs-review",
+    "evidence": [
+      "engines/"
+    ],
+    "next_action": "cross-contract validation"
+  },
+  {
+    "from_agent": "A4",
+    "to": "A0",
+    "type": "handoff",
+    "artifact": "workflows/",
+    "status": "needs-review",
+    "evidence": [
+      "workflows/"
+    ],
+    "next_action": "cross-contract validation"
+  },
+  {
+    "from_agent": "A5",
+    "to": "A0",
+    "type": "handoff",
+    "artifact": "ui/",
+    "status": "needs-review",
+    "evidence": [
+      "ui/"
+    ],
+    "next_action": "cross-contract validation"
+  },
+  {
+    "from_agent": "A6",
+    "to": "A0",
+    "type": "handoff",
+    "artifact": "acceptance/",
+    "status": "needs-review",
+    "evidence": [
+      "acceptance/"
+    ],
+    "next_action": "cross-contract validation"
+  }
+]

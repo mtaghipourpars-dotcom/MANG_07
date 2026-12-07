@@ -1,0 +1,4694 @@
+{
+  "source": "demo/uvm-v3/index.html",
+  "sha256": "b43a6135be895cbd6df55eb24add3391072460a2009b844616b0a43d9883ca38",
+  "entries": [
+    {
+      "id": "role",
+      "selector": "#role",
+      "tag": "select",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "role",
+        "aria-label": "Demo role"
+      },
+      "source": "demo/uvm-v3/index.html:18",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:18",
+      "api": "POST /api/session; GET /api/workspace; local lang/theme",
+      "requirementIds": [
+        "UVM-12.01",
+        "UVM-14.03",
+        "UVM-20.01"
+      ],
+      "permission": "all",
+      "behavior": "switch persona (server token), clear old scope; change language/theme without data mutation; status updates",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "language",
+      "selector": "#language",
+      "tag": "button",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "language",
+        "data-testid": "locale",
+        "aria-label": "Language"
+      },
+      "source": "demo/uvm-v3/index.html:18",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/session; GET /api/workspace; local lang/theme",
+      "requirementIds": [
+        "UVM-12.01",
+        "UVM-14.03",
+        "UVM-20.01"
+      ],
+      "permission": "all",
+      "behavior": "switch persona (server token), clear old scope; change language/theme without data mutation; status updates",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "theme",
+      "selector": "#theme",
+      "tag": "button",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "theme",
+        "aria-label": "Theme"
+      },
+      "source": "demo/uvm-v3/index.html:18",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/session; GET /api/workspace; local lang/theme",
+      "requirementIds": [
+        "UVM-12.01",
+        "UVM-14.03",
+        "UVM-20.01"
+      ],
+      "permission": "all",
+      "behavior": "switch persona (server token), clear old scope; change language/theme without data mutation; status updates",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "shell:a:19:4",
+      "selector": "[data-page=\"overview\"]",
+      "tag": "a",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "href": "#overview",
+        "data-page": "overview"
+      },
+      "source": "demo/uvm-v3/index.html:19",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "shell:a:19:5",
+      "selector": "[data-page=\"portfolio\"]",
+      "tag": "a",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "href": "#portfolio",
+        "data-page": "portfolio"
+      },
+      "source": "demo/uvm-v3/index.html:19",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "shell:a:19:6",
+      "selector": "[data-page=\"workspace\"]",
+      "tag": "a",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "href": "#workspace",
+        "data-page": "workspace"
+      },
+      "source": "demo/uvm-v3/index.html:19",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "shell:a:19:7",
+      "selector": "[data-page=\"case\"]",
+      "tag": "a",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "href": "#case",
+        "data-page": "case"
+      },
+      "source": "demo/uvm-v3/index.html:19",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "shell:a:19:8",
+      "selector": "[data-page=\"knowledge\"]",
+      "tag": "a",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "href": "#knowledge",
+        "data-page": "knowledge"
+      },
+      "source": "demo/uvm-v3/index.html:19",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "personaNote",
+      "selector": "#personaNote",
+      "tag": "div",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "notice",
+        "style": "margin:14px 0 0",
+        "id": "personaNote"
+      },
+      "source": "demo/uvm-v3/index.html:19",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/session; GET /api/workspace; local lang/theme",
+      "requirementIds": [
+        "UVM-12.01",
+        "UVM-14.03",
+        "UVM-20.01"
+      ],
+      "permission": "all",
+      "behavior": "switch persona (server token), clear old scope; change language/theme without data mutation; status updates",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "main",
+      "selector": "#main",
+      "tag": "main",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "main"
+      },
+      "source": "demo/uvm-v3/index.html:20",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/session; GET /api/workspace; local lang/theme",
+      "requirementIds": [
+        "UVM-12.01",
+        "UVM-14.03",
+        "UVM-20.01"
+      ],
+      "permission": "all",
+      "behavior": "switch persona (server token), clear old scope; change language/theme without data mutation; status updates",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "status",
+      "selector": "#status",
+      "tag": "div",
+      "route": "all",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "status",
+        "data-testid": "status",
+        "class": "status",
+        "role": "status",
+        "aria-live": "polite"
+      },
+      "source": "demo/uvm-v3/index.html:22",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/session; GET /api/workspace; local lang/theme",
+      "requirementIds": [
+        "UVM-12.01",
+        "UVM-14.03",
+        "UVM-20.01"
+      ],
+      "permission": "all",
+      "behavior": "switch persona (server token), clear old scope; change language/theme without data mutation; status updates",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "page-overview",
+      "selector": "#page-overview",
+      "tag": "div",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "page",
+        "id": "page-overview"
+      },
+      "source": "demo/uvm-v3/index.html:23",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "refresh",
+      "selector": "#refresh",
+      "tag": "button",
+      "route": "#overview",
+      "labelFa": "به‌روزرسانی",
+      "labelEn": "Refresh",
+      "attributes": {
+        "id": "refresh",
+        "data-fa": "به‌روزرسانی",
+        "data-en": "Refresh"
+      },
+      "source": "demo/uvm-v3/index.html:23",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "threeCycles",
+      "selector": "#threeCycles",
+      "tag": "section",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "threeCycles"
+      },
+      "source": "demo/uvm-v3/index.html:24",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "cyclePerformance",
+      "selector": "#cyclePerformance",
+      "tag": "div",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "cycle-c",
+        "id": "cyclePerformance"
+      },
+      "source": "demo/uvm-v3/index.html:24",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "cycleIntervention",
+      "selector": "#cycleIntervention",
+      "tag": "div",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "cycle-c",
+        "id": "cycleIntervention"
+      },
+      "source": "demo/uvm-v3/index.html:24",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "cycleLearning",
+      "selector": "#cycleLearning",
+      "tag": "div",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "cycle-c",
+        "id": "cycleLearning"
+      },
+      "source": "demo/uvm-v3/index.html:24",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "feedbackLoop",
+      "selector": "#feedbackLoop",
+      "tag": "div",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "feedback-loop",
+        "id": "feedbackLoop"
+      },
+      "source": "demo/uvm-v3/index.html:24",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolioKpis",
+      "selector": "#portfolioKpis",
+      "tag": "div",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "grid",
+        "id": "portfolioKpis",
+        "data-testid": "portfolio-kpis"
+      },
+      "source": "demo/uvm-v3/index.html:25",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "alerts",
+      "selector": "#alerts",
+      "tag": "div",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "alerts",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:26",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "project",
+      "selector": "#project",
+      "tag": "select",
+      "route": "#overview",
+      "labelFa": "پروژه",
+      "labelEn": "Project",
+      "attributes": {
+        "id": "project"
+      },
+      "source": "demo/uvm-v3/index.html:27",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:27",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "kpis",
+      "selector": "#kpis",
+      "tag": "div",
+      "route": "#overview",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "kpis",
+        "class": "cols"
+      },
+      "source": "demo/uvm-v3/index.html:27",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-14.02",
+        "UVM-07.01",
+        "UVM-11.01"
+      ],
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "overview:button:27:23",
+      "selector": "#main button",
+      "tag": "button",
+      "route": "#overview",
+      "labelFa": "جزئیات پروژه و تعهدات",
+      "labelEn": "Project & commitment details",
+      "attributes": {
+        "data-go": "portfolio",
+        "data-fa": "جزئیات پروژه و تعهدات",
+        "data-en": "Project & commitment details"
+      },
+      "source": "demo/uvm-v3/index.html:27",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "page-portfolio",
+      "selector": "#page-portfolio",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "page",
+        "id": "page-portfolio",
+        "hidden": null
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "projects",
+      "selector": "#projects",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "projects",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/performance",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-06.01",
+        "UVM-10.01"
+      ],
+      "permission": "all",
+      "behavior": "table drilldown by project/commitment, read-only",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "products",
+      "selector": "#products",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "products",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/performance",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-06.01",
+        "UVM-10.01"
+      ],
+      "permission": "all",
+      "behavior": "table drilldown by project/commitment, read-only",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolioProject",
+      "selector": "#portfolioProject",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "portfolioProject"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/performance",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-06.01",
+        "UVM-10.01"
+      ],
+      "permission": "all",
+      "behavior": "table drilldown by project/commitment, read-only",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "commitments",
+      "selector": "#commitments",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "scroll",
+        "id": "commitments"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/performance",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-06.01",
+        "UVM-10.01"
+      ],
+      "permission": "all",
+      "behavior": "table drilldown by project/commitment, read-only",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "resources",
+      "selector": "#resources",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "scroll",
+        "id": "resources"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/performance",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-06.01",
+        "UVM-10.01"
+      ],
+      "permission": "all",
+      "behavior": "table drilldown by project/commitment, read-only",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "operations",
+      "selector": "#operations",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "scroll",
+        "id": "operations"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/performance",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-06.01",
+        "UVM-10.01"
+      ],
+      "permission": "all",
+      "behavior": "table drilldown by project/commitment, read-only",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "postings",
+      "selector": "#postings",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "scroll",
+        "id": "postings"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/graph; /api/performance",
+      "requirementIds": [
+        "UVM-14.01",
+        "UVM-06.01",
+        "UVM-10.01"
+      ],
+      "permission": "all",
+      "behavior": "table drilldown by project/commitment, read-only",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "loadForecast",
+      "selector": "#loadForecast",
+      "tag": "button",
+      "route": "#portfolio",
+      "labelFa": "مشاهده نسخه‌ها",
+      "labelEn": "Load versions",
+      "attributes": {
+        "id": "loadForecast",
+        "data-fa": "مشاهده نسخه‌ها",
+        "data-en": "Load versions"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/forecast/:projectId",
+      "requirementIds": [
+        "UVM-09.01",
+        "UVM-14.01"
+      ],
+      "permission": "scoped",
+      "behavior": "load current project versions; no cross-scope display",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "forecastHistory",
+      "selector": "#forecastHistory",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "forecastHistory",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/forecast/:projectId",
+      "requirementIds": [
+        "UVM-09.01",
+        "UVM-14.01"
+      ],
+      "permission": "scoped",
+      "behavior": "load current project versions; no cross-scope display",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolioOptimizer",
+      "selector": "#portfolioOptimizer",
+      "tag": "section",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "portfolioOptimizer",
+        "hidden": null
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/portfolio/optimize",
+      "requirementIds": [
+        "UVM-13.01",
+        "UVM-18.01"
+      ],
+      "permission": "EXECUTIVE",
+      "behavior": "1..8 distinct visible cases, nullable budget >=0; read-only simulation; no approval",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolioForm",
+      "selector": "#portfolioForm",
+      "tag": "form",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "portfolioForm"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/portfolio/optimize",
+      "requirementIds": [
+        "UVM-13.01",
+        "UVM-18.01"
+      ],
+      "permission": "EXECUTIVE",
+      "behavior": "1..8 distinct visible cases, nullable budget >=0; read-only simulation; no approval",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolioCases",
+      "selector": "#portfolioCases",
+      "tag": "select",
+      "route": "#portfolio",
+      "labelFa": "پرونده‌ها (حداکثر ۸)",
+      "labelEn": "Cases (up to 8)",
+      "attributes": {
+        "id": "portfolioCases",
+        "multiple": null,
+        "size": "5",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:29",
+      "api": "POST /api/portfolio/optimize",
+      "requirementIds": [
+        "UVM-13.01",
+        "UVM-18.01"
+      ],
+      "permission": "EXECUTIVE",
+      "behavior": "1..8 distinct visible cases, nullable budget >=0; read-only simulation; no approval",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolioBudget",
+      "selector": "#portfolioBudget",
+      "tag": "input",
+      "route": "#portfolio",
+      "labelFa": "سقف بودجه مشترک (میلیون تومان)",
+      "labelEn": "Shared funding limit (million tomans)",
+      "attributes": {
+        "id": "portfolioBudget",
+        "type": "number",
+        "min": "0",
+        "step": "any"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:29",
+      "api": "POST /api/portfolio/optimize",
+      "requirementIds": [
+        "UVM-13.01",
+        "UVM-18.01"
+      ],
+      "permission": "EXECUTIVE",
+      "behavior": "1..8 distinct visible cases, nullable budget >=0; read-only simulation; no approval",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolio:button:29:38",
+      "selector": "#portfolioForm button",
+      "tag": "button",
+      "route": "#portfolio",
+      "labelFa": "محاسبه ترکیب‌ها",
+      "labelEn": "Evaluate combinations",
+      "attributes": {
+        "type": "submit",
+        "data-fa": "محاسبه ترکیب‌ها",
+        "data-en": "Evaluate combinations"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": "submit"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolioSummary",
+      "selector": "#portfolioSummary",
+      "tag": "div",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "portfolioSummary",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/portfolio/optimize",
+      "requirementIds": [
+        "UVM-13.01",
+        "UVM-18.01"
+      ],
+      "permission": "EXECUTIVE",
+      "behavior": "1..8 distinct visible cases, nullable budget >=0; read-only simulation; no approval",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolio:summary:29:40",
+      "selector": "#main summary",
+      "tag": "summary",
+      "route": "#portfolio",
+      "labelFa": "جزئیات محاسبات",
+      "labelEn": "Calculation details",
+      "attributes": {
+        "data-fa": "جزئیات محاسبات",
+        "data-en": "Calculation details"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "portfolioResult",
+      "selector": "#portfolioResult",
+      "tag": "pre",
+      "route": "#portfolio",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "portfolioResult"
+      },
+      "source": "demo/uvm-v3/index.html:29",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/portfolio/optimize",
+      "requirementIds": [
+        "UVM-13.01",
+        "UVM-18.01"
+      ],
+      "permission": "EXECUTIVE",
+      "behavior": "1..8 distinct visible cases, nullable budget >=0; read-only simulation; no approval",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "page-workspace",
+      "selector": "#page-workspace",
+      "tag": "div",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "page",
+        "id": "page-workspace",
+        "hidden": null
+      },
+      "source": "demo/uvm-v3/index.html:30",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "workspaceTitle",
+      "selector": "#workspaceTitle",
+      "tag": "h1",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "workspaceTitle",
+        "data-testid": "workspace-label"
+      },
+      "source": "demo/uvm-v3/index.html:30",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/workspace; /api/snapshot",
+      "requirementIds": [
+        "UVM-20.01",
+        "UVM-12.01",
+        "UVM-19.01"
+      ],
+      "permission": "all",
+      "behavior": "filter visible cases; actionable inbox server-authorized; executive level3 decision queue",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "workspaceSubtitle",
+      "selector": "#workspaceSubtitle",
+      "tag": "p",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "muted",
+        "id": "workspaceSubtitle"
+      },
+      "source": "demo/uvm-v3/index.html:30",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/workspace; /api/snapshot",
+      "requirementIds": [
+        "UVM-20.01",
+        "UVM-12.01",
+        "UVM-19.01"
+      ],
+      "permission": "all",
+      "behavior": "filter visible cases; actionable inbox server-authorized; executive level3 decision queue",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "cartable",
+      "selector": "#cartable",
+      "tag": "span",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "cartable",
+        "class": "badge"
+      },
+      "source": "demo/uvm-v3/index.html:30",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/workspace; /api/snapshot",
+      "requirementIds": [
+        "UVM-20.01",
+        "UVM-12.01",
+        "UVM-19.01"
+      ],
+      "permission": "all",
+      "behavior": "filter visible cases; actionable inbox server-authorized; executive level3 decision queue",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "caseSearch",
+      "selector": "#caseSearch",
+      "tag": "input",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "caseSearch",
+        "type": "search",
+        "data-placeholder-fa": "جست‌وجوی پرونده یا چالش",
+        "data-placeholder-en": "Search case or issue"
+      },
+      "source": "demo/uvm-v3/index.html:31",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:31",
+      "api": "GET /api/workspace; /api/snapshot",
+      "requirementIds": [
+        "UVM-20.01",
+        "UVM-12.01",
+        "UVM-19.01"
+      ],
+      "permission": "all",
+      "behavior": "filter visible cases; actionable inbox server-authorized; executive level3 decision queue",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": "search"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "caseState",
+      "selector": "#caseState",
+      "tag": "select",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "caseState"
+      },
+      "source": "demo/uvm-v3/index.html:31",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:31",
+      "api": "GET /api/workspace; /api/snapshot",
+      "requirementIds": [
+        "UVM-20.01",
+        "UVM-12.01",
+        "UVM-19.01"
+      ],
+      "permission": "all",
+      "behavior": "filter visible cases; actionable inbox server-authorized; executive level3 decision queue",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "inbox",
+      "selector": "#inbox",
+      "tag": "div",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "inbox",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:31",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/workspace; /api/snapshot",
+      "requirementIds": [
+        "UVM-20.01",
+        "UVM-12.01",
+        "UVM-19.01"
+      ],
+      "permission": "all",
+      "behavior": "filter visible cases; actionable inbox server-authorized; executive level3 decision queue",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "registerPanel",
+      "selector": "#registerPanel",
+      "tag": "section",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "registerPanel"
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "issueForm",
+      "selector": "#issueForm",
+      "tag": "form",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "issueForm"
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newOperation",
+      "selector": "#newOperation",
+      "tag": "select",
+      "route": "#workspace",
+      "labelFa": "عملیات",
+      "labelEn": "Operation",
+      "attributes": {
+        "id": "newOperation",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:32",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newResource",
+      "selector": "#newResource",
+      "tag": "select",
+      "route": "#workspace",
+      "labelFa": "منبع کلیدی",
+      "labelEn": "Key resource",
+      "attributes": {
+        "id": "newResource",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:32",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newTitle",
+      "selector": "#newTitle",
+      "tag": "input",
+      "route": "#workspace",
+      "labelFa": "عنوان چالش",
+      "labelEn": "Issue title",
+      "attributes": {
+        "id": "newTitle",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:32",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newDelay",
+      "selector": "#newDelay",
+      "tag": "input",
+      "route": "#workspace",
+      "labelFa": "مدت توقف (روز؛ خالی = نامعلوم)",
+      "labelEn": "Delay (days; blank = unknown)",
+      "attributes": {
+        "type": "number",
+        "min": "0",
+        "step": "any",
+        "id": "newDelay"
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:32",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newEventGroup",
+      "selector": "#newEventGroup",
+      "tag": "input",
+      "route": "#workspace",
+      "labelFa": "شناسه رخداد (مشترک=همپوشان، متفاوت=مستقل)",
+      "labelEn": "Occurrence group (same=overlap, distinct=independent)",
+      "attributes": {
+        "id": "newEventGroup"
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:32",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newIssueReason",
+      "selector": "#newIssueReason",
+      "tag": "input",
+      "route": "#workspace",
+      "labelFa": "شرح رخداد / مرجع شاهد",
+      "labelEn": "Occurrence / evidence reference",
+      "attributes": {
+        "id": "newIssueReason",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:32",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newIssue",
+      "selector": "#newIssue",
+      "tag": "button",
+      "route": "#workspace",
+      "labelFa": "ثبت و مشاهده پرونده",
+      "labelEn": "Register & view case",
+      "attributes": {
+        "id": "newIssue",
+        "class": "primary",
+        "type": "submit",
+        "data-fa": "ثبت و مشاهده پرونده",
+        "data-en": "Register & view case"
+      },
+      "source": "demo/uvm-v3/index.html:32",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command REGISTER_ISSUE",
+      "requirementIds": [
+        "UVM-08.03",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR",
+      "behavior": "resource selected from operation; title/evidence required; null delay distinct from zero; submit open same case",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": "submit"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "visibleCases",
+      "selector": "#visibleCases",
+      "tag": "div",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "visibleCases",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:33",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/workspace; /api/snapshot",
+      "requirementIds": [
+        "UVM-20.01",
+        "UVM-12.01",
+        "UVM-19.01"
+      ],
+      "permission": "all",
+      "behavior": "filter visible cases; actionable inbox server-authorized; executive level3 decision queue",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "assignmentAckReason",
+      "selector": "#assignmentAckReason",
+      "tag": "input",
+      "route": "#workspace",
+      "labelFa": "دلیل پذیرش",
+      "labelEn": "Acknowledgement reason",
+      "attributes": {
+        "id": "assignmentAckReason"
+      },
+      "source": "demo/uvm-v3/index.html:33",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:33",
+      "api": "GET /api/workspace; POST /api/command ACK_ASSIGNMENT",
+      "requirementIds": [
+        "UVM-19.02",
+        "UVM-12.01"
+      ],
+      "permission": "invited persona",
+      "behavior": "ack reason required; invitation expires on server; no unauthorized details",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "pendingAssignments",
+      "selector": "#pendingAssignments",
+      "tag": "div",
+      "route": "#workspace",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "pendingAssignments",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:33",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/workspace; POST /api/command ACK_ASSIGNMENT",
+      "requirementIds": [
+        "UVM-19.02",
+        "UVM-12.01"
+      ],
+      "permission": "invited persona",
+      "behavior": "ack reason required; invitation expires on server; no unauthorized details",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "page-case",
+      "selector": "#page-case",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "page",
+        "id": "page-case",
+        "hidden": null
+      },
+      "source": "demo/uvm-v3/index.html:34",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "issue",
+      "selector": "#issue",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "issue"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:35",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "byIssue",
+      "selector": "#byIssue",
+      "tag": "button",
+      "route": "#case",
+      "labelFa": "از چالش",
+      "labelEn": "From issue",
+      "attributes": {
+        "id": "byIssue",
+        "data-fa": "از چالش",
+        "data-en": "From issue"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "commitment",
+      "selector": "#commitment",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "commitment"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:35",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "byCommit",
+      "selector": "#byCommit",
+      "tag": "button",
+      "route": "#case",
+      "labelFa": "از تعهد",
+      "labelEn": "From commitment",
+      "attributes": {
+        "id": "byCommit",
+        "data-fa": "از تعهد",
+        "data-en": "From commitment"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "case",
+      "selector": "#case",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "پرونده",
+      "labelEn": "Case",
+      "attributes": {
+        "id": "case"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:35",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "entryCandidates",
+      "selector": "#entryCandidates",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "entryCandidates"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "causeInquiry",
+      "selector": "#causeInquiry",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "causeInquiry",
+        "hidden": null
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "caseSummary",
+      "selector": "#caseSummary",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "caseSummary"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "caseSteps",
+      "selector": "#caseSteps",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "caseSteps",
+        "class": "steps"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "caseCommitments",
+      "selector": "#caseCommitments",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "caseCommitments",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "governanceStatus",
+      "selector": "#governanceStatus",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "governanceStatus"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "governanceAssignments",
+      "selector": "#governanceAssignments",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "governanceAssignments",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:35",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace-by/issue/:id; /api/trace-by/commitment/:id; /api/trace/:id; POST /api/topdown/open; /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-01.02",
+        "UVM-08.04",
+        "UVM-19.01"
+      ],
+      "permission": "scope; topdown OWNER ASSESSOR EXECUTIVE; confirm OWNER ASSESSOR",
+      "behavior": "multiple results choose one; no linked healthy commitment = no case; confirmed upstream evidence only; exact caseId",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "options",
+      "selector": "#options",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "options",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:36",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/options/:id",
+      "requirementIds": [
+        "UVM-10.01",
+        "UVM-18.01",
+        "UVM-13.01"
+      ],
+      "permission": "scoped",
+      "behavior": "compare alternatives vs no action; unknown distinct; gates and restricted donor warning",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "optionImpacts",
+      "selector": "#optionImpacts",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "optionImpacts",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:36",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/options/:id",
+      "requirementIds": [
+        "UVM-10.01",
+        "UVM-18.01",
+        "UVM-13.01"
+      ],
+      "permission": "scoped",
+      "behavior": "compare alternatives vs no action; unknown distinct; gates and restricted donor warning",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "case:summary:36:76",
+      "selector": "#main summary",
+      "tag": "summary",
+      "route": "#case",
+      "labelFa": "جزئیات ارزیابی و موانع",
+      "labelEn": "Assessment & gate details",
+      "attributes": {
+        "data-fa": "جزئیات ارزیابی و موانع",
+        "data-en": "Assessment & gate details"
+      },
+      "source": "demo/uvm-v3/index.html:36",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "optionDetails",
+      "selector": "#optionDetails",
+      "tag": "pre",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "optionDetails"
+      },
+      "source": "demo/uvm-v3/index.html:36",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/options/:id",
+      "requirementIds": [
+        "UVM-10.01",
+        "UVM-18.01",
+        "UVM-13.01"
+      ],
+      "permission": "scoped",
+      "behavior": "compare alternatives vs no action; unknown distinct; gates and restricted donor warning",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "optionPanel",
+      "selector": "#optionPanel",
+      "tag": "section",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "optionPanel"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "optionForm",
+      "selector": "#optionForm",
+      "tag": "form",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "optionForm"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newOptionTitle",
+      "selector": "#newOptionTitle",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "عنوان",
+      "labelEn": "Title",
+      "attributes": {
+        "id": "newOptionTitle",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newRecovery",
+      "selector": "#newRecovery",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "بازیابی روز",
+      "labelEn": "Recovery days",
+      "attributes": {
+        "type": "number",
+        "min": "0",
+        "step": "any",
+        "id": "newRecovery"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newCost",
+      "selector": "#newCost",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "هزینه راهکار",
+      "labelEn": "Solution cost",
+      "attributes": {
+        "type": "number",
+        "min": "0",
+        "step": "any",
+        "id": "newCost"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newEtc0",
+      "selector": "#newEtc0",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "ETC بدون اقدام",
+      "labelEn": "ETC without action",
+      "attributes": {
+        "type": "number",
+        "min": "0",
+        "step": "any",
+        "id": "newEtc0"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newEtc1",
+      "selector": "#newEtc1",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "ETC با اقدام",
+      "labelEn": "ETC with action",
+      "attributes": {
+        "type": "number",
+        "min": "0",
+        "step": "any",
+        "id": "newEtc1"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newQuality",
+      "selector": "#newQuality",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "صلاحیت کیفی",
+      "labelEn": "Quality qualified",
+      "attributes": {
+        "id": "newQuality"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newCash",
+      "selector": "#newCash",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "تأمین مالی",
+      "labelEn": "Funding confirmed",
+      "attributes": {
+        "id": "newCash"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newReserveResource",
+      "selector": "#newReserveResource",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "منبع رزرو (اختیاری)",
+      "labelEn": "Reservation resource (optional)",
+      "attributes": {
+        "id": "newReserveResource"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newStart",
+      "selector": "#newStart",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "روز شروع رزرو",
+      "labelEn": "Reservation start day",
+      "attributes": {
+        "type": "number",
+        "min": "0",
+        "step": "any",
+        "id": "newStart"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newEnd",
+      "selector": "#newEnd",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "روز پایان رزرو",
+      "labelEn": "Reservation end day",
+      "attributes": {
+        "type": "number",
+        "min": "0",
+        "step": "any",
+        "id": "newEnd"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newQuantity",
+      "selector": "#newQuantity",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "مقدار رزرو",
+      "labelEn": "Reservation quantity",
+      "attributes": {
+        "type": "number",
+        "min": "0",
+        "step": "any",
+        "id": "newQuantity"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": "0",
+        "max": null,
+        "step": "any",
+        "type": "number"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newOptionReason",
+      "selector": "#newOptionReason",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "دلیل / شاهد پیشنهاد",
+      "labelEn": "Proposal reason / evidence",
+      "attributes": {
+        "id": "newOptionReason",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:37",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "newOption",
+      "selector": "#newOption",
+      "tag": "button",
+      "route": "#case",
+      "labelFa": "ثبت گزینه",
+      "labelEn": "Add option",
+      "attributes": {
+        "id": "newOption",
+        "class": "primary",
+        "type": "submit",
+        "data-fa": "ثبت گزینه",
+        "data-en": "Add option"
+      },
+      "source": "demo/uvm-v3/index.html:37",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command ADD_SOLUTION",
+      "requirementIds": [
+        "UVM-08.05",
+        "UVM-18.01",
+        "UVM-20.02"
+      ],
+      "permission": "EXPERT OWNER ASSESSOR with cause confirmed and reported/scoped/assessed",
+      "behavior": "nonnegative estimates or null; tri-state quality/funding; if resource selected reserve interval and quantity required; reason/title required",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": "submit"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "actionPanel",
+      "selector": "#actionPanel",
+      "tag": "section",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "actionPanel",
+        "class": "action-card"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "actionEmpty",
+      "selector": "#actionEmpty",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "actionEmpty"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "actionForm",
+      "selector": "#actionForm",
+      "tag": "form",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "actionForm"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "action",
+      "selector": "#action",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "اقدام",
+      "labelEn": "Action",
+      "attributes": {
+        "id": "action",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:38",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "solutionField",
+      "selector": "#solutionField",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "field",
+        "id": "solutionField"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "solution",
+      "selector": "#solution",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "راهکار",
+      "labelEn": "Solution",
+      "attributes": {
+        "id": "solution"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:38",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "reason",
+      "selector": "#reason",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "دلیل اقدام",
+      "labelEn": "Action rationale",
+      "attributes": {
+        "id": "reason",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:38",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "actionFields",
+      "selector": "#actionFields",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "actionFields",
+        "class": "formgrid"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "case:summary:38:101",
+      "selector": "#main summary",
+      "tag": "summary",
+      "route": "#case",
+      "labelFa": "داده تکمیلی پیشرفته (فقط آموزشی)",
+      "labelEn": "Advanced supplemental data (training only)",
+      "attributes": {
+        "data-fa": "داده تکمیلی پیشرفته (فقط آموزشی)",
+        "data-en": "Advanced supplemental data (training only)"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "extra",
+      "selector": "#extra",
+      "tag": "textarea",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "extra"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:38",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "execute",
+      "selector": "#execute",
+      "tag": "button",
+      "route": "#case",
+      "labelFa": "ثبت اقدام",
+      "labelEn": "Submit action",
+      "attributes": {
+        "id": "execute",
+        "class": "primary",
+        "type": "submit",
+        "data-fa": "ثبت اقدام",
+        "data-en": "Submit action"
+      },
+      "source": "demo/uvm-v3/index.html:38",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "POST /api/command",
+      "requirementIds": [
+        "UVM-08.01",
+        "UVM-08.02",
+        "UVM-08.05",
+        "UVM-12.02",
+        "UVM-19.02",
+        "UVM-20.02"
+      ],
+      "permission": "scoped, role and state guard",
+      "behavior": "typed action forms; reason required; server checks role/revision; JSON supplemental expert only, never source of truth",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": "submit"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "history",
+      "selector": "#history",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "history",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace/:id; /api/snapshot; /api/knowledge",
+      "requirementIds": [
+        "UVM-09.01",
+        "UVM-11.01",
+        "UVM-12.03"
+      ],
+      "permission": "scoped",
+      "behavior": "append-only timeline; verify and actual separate; raw scoped JSON details optional",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "verifiedResults",
+      "selector": "#verifiedResults",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "verifiedResults"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace/:id; /api/snapshot; /api/knowledge",
+      "requirementIds": [
+        "UVM-09.01",
+        "UVM-11.01",
+        "UVM-12.03"
+      ],
+      "permission": "scoped",
+      "behavior": "append-only timeline; verify and actual separate; raw scoped JSON details optional",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "relatedLessons",
+      "selector": "#relatedLessons",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "relatedLessons",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace/:id; /api/snapshot; /api/knowledge",
+      "requirementIds": [
+        "UVM-09.01",
+        "UVM-11.01",
+        "UVM-12.03"
+      ],
+      "permission": "scoped",
+      "behavior": "append-only timeline; verify and actual separate; raw scoped JSON details optional",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "knowledgeCandidates",
+      "selector": "#knowledgeCandidates",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "knowledgeCandidates",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/knowledge/case/:id; POST /api/knowledge/review",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-20.02"
+      ],
+      "permission": "server mayReview",
+      "behavior": "lesson/option/verdict required; accepted requires plan, either verdict rationale; freeze selected option review",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "knowledgeReviewForm",
+      "selector": "#knowledgeReviewForm",
+      "tag": "form",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "knowledgeReviewForm",
+        "hidden": null
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/knowledge/case/:id; POST /api/knowledge/review",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-20.02"
+      ],
+      "permission": "server mayReview",
+      "behavior": "lesson/option/verdict required; accepted requires plan, either verdict rationale; freeze selected option review",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "knowledgeKey",
+      "selector": "#knowledgeKey",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "درس",
+      "labelEn": "Lesson",
+      "attributes": {
+        "id": "knowledgeKey",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:39",
+      "api": "GET /api/knowledge/case/:id; POST /api/knowledge/review",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-20.02"
+      ],
+      "permission": "server mayReview",
+      "behavior": "lesson/option/verdict required; accepted requires plan, either verdict rationale; freeze selected option review",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "knowledgeOption",
+      "selector": "#knowledgeOption",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "راهکار امروز",
+      "labelEn": "Today's option",
+      "attributes": {
+        "id": "knowledgeOption",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:39",
+      "api": "GET /api/knowledge/case/:id; POST /api/knowledge/review",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-20.02"
+      ],
+      "permission": "server mayReview",
+      "behavior": "lesson/option/verdict required; accepted requires plan, either verdict rationale; freeze selected option review",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "knowledgeVerdict",
+      "selector": "#knowledgeVerdict",
+      "tag": "select",
+      "route": "#case",
+      "labelFa": "نظر درباره کاربرد",
+      "labelEn": "Applicability decision",
+      "attributes": {
+        "id": "knowledgeVerdict"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:39",
+      "api": "GET /api/knowledge/case/:id; POST /api/knowledge/review",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-20.02"
+      ],
+      "permission": "server mayReview",
+      "behavior": "lesson/option/verdict required; accepted requires plan, either verdict rationale; freeze selected option review",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "knowledgeRationale",
+      "selector": "#knowledgeRationale",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "دلیل نظر",
+      "labelEn": "Rationale",
+      "attributes": {
+        "id": "knowledgeRationale",
+        "required": null
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:39",
+      "api": "GET /api/knowledge/case/:id; POST /api/knowledge/review",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-20.02"
+      ],
+      "permission": "server mayReview",
+      "behavior": "lesson/option/verdict required; accepted requires plan, either verdict rationale; freeze selected option review",
+      "validation": {
+        "required": true,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "knowledgePlan",
+      "selector": "#knowledgePlan",
+      "tag": "input",
+      "route": "#case",
+      "labelFa": "برنامه کاربرد (برای پذیرش ضروری)",
+      "labelEn": "Application plan (required if accepted)",
+      "attributes": {
+        "id": "knowledgePlan"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:39",
+      "api": "GET /api/knowledge/case/:id; POST /api/knowledge/review",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-20.02"
+      ],
+      "permission": "server mayReview",
+      "behavior": "lesson/option/verdict required; accepted requires plan, either verdict rationale; freeze selected option review",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "case:button:39:114",
+      "selector": "#knowledgeReviewForm button",
+      "tag": "button",
+      "route": "#case",
+      "labelFa": "ثبت بررسی درس",
+      "labelEn": "Record lesson review",
+      "attributes": {
+        "type": "submit",
+        "class": "primary",
+        "data-fa": "ثبت بررسی درس",
+        "data-en": "Record lesson review"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": "submit"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "knowledgeReviews",
+      "selector": "#knowledgeReviews",
+      "tag": "div",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "knowledgeReviews",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/knowledge/case/:id; POST /api/knowledge/review",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-20.02"
+      ],
+      "permission": "server mayReview",
+      "behavior": "lesson/option/verdict required; accepted requires plan, either verdict rationale; freeze selected option review",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "case:summary:39:116",
+      "selector": "#main summary",
+      "tag": "summary",
+      "route": "#case",
+      "labelFa": "زنجیره کامل پیوند و مستندات",
+      "labelEn": "Full linked evidence chain",
+      "attributes": {
+        "data-fa": "زنجیره کامل پیوند و مستندات",
+        "data-en": "Full linked evidence chain"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "trace",
+      "selector": "#trace",
+      "tag": "pre",
+      "route": "#case",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "trace"
+      },
+      "source": "demo/uvm-v3/index.html:39",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/trace/:id; /api/snapshot; /api/knowledge",
+      "requirementIds": [
+        "UVM-09.01",
+        "UVM-11.01",
+        "UVM-12.03"
+      ],
+      "permission": "scoped",
+      "behavior": "append-only timeline; verify and actual separate; raw scoped JSON details optional",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "page-knowledge",
+      "selector": "#page-knowledge",
+      "tag": "div",
+      "route": "#knowledge",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "class": "page",
+        "id": "page-knowledge",
+        "hidden": null
+      },
+      "source": "demo/uvm-v3/index.html:40",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "local navigation/container; inherited from parent screen",
+      "requirementIds": [
+        "UVM-14.03"
+      ],
+      "permission": "scoped",
+      "behavior": "layout or navigation; no direct data mutation",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "lessonSearch",
+      "selector": "#lessonSearch",
+      "tag": "input",
+      "route": "#knowledge",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "lessonSearch",
+        "type": "search",
+        "data-placeholder-fa": "جست‌وجوی عنوان، متن یا شناسه",
+        "data-placeholder-en": "Search title, text or ID"
+      },
+      "source": "demo/uvm-v3/index.html:40",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "labelSource": "demo/uvm-v3/index.html:40",
+      "api": "GET /api/snapshot; /api/knowledge; /api/trace/:id",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-14.02"
+      ],
+      "permission": "scoped",
+      "behavior": "search title/text/id/applicability; historical archive not FK; reset history distinct; case drilldown only visible",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": "search"
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "lessonList",
+      "selector": "#lessonList",
+      "tag": "div",
+      "route": "#knowledge",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "lessonList",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:40",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/knowledge; /api/trace/:id",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-14.02"
+      ],
+      "permission": "scoped",
+      "behavior": "search title/text/id/applicability; historical archive not FK; reset history distinct; case drilldown only visible",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "historicalLessons",
+      "selector": "#historicalLessons",
+      "tag": "div",
+      "route": "#knowledge",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "historicalLessons",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:40",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/knowledge; /api/trace/:id",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-14.02"
+      ],
+      "permission": "scoped",
+      "behavior": "search title/text/id/applicability; historical archive not FK; reset history distinct; case drilldown only visible",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "resetLessons",
+      "selector": "#resetLessons",
+      "tag": "div",
+      "route": "#knowledge",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "resetLessons",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:40",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/knowledge; /api/trace/:id",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-14.02"
+      ],
+      "permission": "scoped",
+      "behavior": "search title/text/id/applicability; historical archive not FK; reset history distinct; case drilldown only visible",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "latestEvents",
+      "selector": "#latestEvents",
+      "tag": "div",
+      "route": "#knowledge",
+      "labelFa": null,
+      "labelEn": null,
+      "attributes": {
+        "id": "latestEvents",
+        "class": "scroll"
+      },
+      "source": "demo/uvm-v3/index.html:40",
+      "status": "EXISTING_STATIC_READ_ONLY",
+      "api": "GET /api/snapshot; /api/knowledge; /api/trace/:id",
+      "requirementIds": [
+        "UVM-11.01",
+        "UVM-14.02"
+      ],
+      "permission": "scoped",
+      "behavior": "search title/text/id/applicability; historical archive not FK; reset history distinct; case drilldown only visible",
+      "validation": {
+        "required": false,
+        "min": null,
+        "max": null,
+        "step": null,
+        "type": null
+      },
+      "feedback": "Loading / error / success / empty / unknown according to owning interaction; no fabricated values",
+      "accessibility": "Visible localized accessible label; keyboard focus and native controls; no color-only status; scroll only inside tables",
+      "acceptance": "verify source selector, label, permitted behavior, data binding and no unauthorized data; target browser NOT_RUN"
+    },
+    {
+      "id": "evidence",
+      "selector": "#evidence",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "مرجع شاهد",
+      "labelEn": "Evidence reference",
+      "source": "demo/uvm-v3/index.html:142",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "reviewText",
+      "selector": "#reviewText",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "شرح بررسی",
+      "labelEn": "Review notes",
+      "source": "demo/uvm-v3/index.html:142",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "accepted",
+      "selector": "#accepted",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "نظر حوزه",
+      "labelEn": "Domain decision",
+      "source": "demo/uvm-v3/index.html:142",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "scoreException",
+      "selector": "#scoreException",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "دلیل مستند استثنای امتیاز (در صورت ناقص بودن)",
+      "labelEn": "Documented score exception (if incomplete)",
+      "source": "demo/uvm-v3/index.html:143",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "remaining",
+      "selector": "#remaining",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "تأخیر باقی‌مانده (روز)",
+      "labelEn": "Remaining delay (days)",
+      "source": "demo/uvm-v3/index.html:144",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "observedCost",
+      "selector": "#observedCost",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "سند هزینه تأییدنشده (میلیون تومان؛ اختیاری)",
+      "labelEn": "Unverified cost evidence (million tomans; optional)",
+      "source": "demo/uvm-v3/index.html:144",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "costDoc",
+      "selector": "#costDoc",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "شناسه سند هزینه",
+      "labelEn": "Cost document ID",
+      "source": "demo/uvm-v3/index.html:144",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "lessonTitle",
+      "selector": "#lessonTitle",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "عنوان درس",
+      "labelEn": "Lesson title",
+      "source": "demo/uvm-v3/index.html:146",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "lessonText",
+      "selector": "#lessonText",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "درس‌آموخته",
+      "labelEn": "Lesson learned",
+      "source": "demo/uvm-v3/index.html:146",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "lessonApplicability",
+      "selector": "#lessonApplicability",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "شرط استفاده مجدد",
+      "labelEn": "Applicability",
+      "source": "demo/uvm-v3/index.html:146",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "lessonId",
+      "selector": "#lessonId",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "درس",
+      "labelEn": "Lesson",
+      "source": "demo/uvm-v3/index.html:147",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "delegateActor",
+      "selector": "#delegateActor",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "مسئول",
+      "labelEn": "Assignee",
+      "source": "demo/uvm-v3/index.html:148",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "delegateSuccessor",
+      "selector": "#delegateSuccessor",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "جانشین",
+      "labelEn": "Successor",
+      "source": "demo/uvm-v3/index.html:148",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "delegateDue",
+      "selector": "#delegateDue",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "مهلت",
+      "labelEn": "Deadline",
+      "source": "demo/uvm-v3/index.html:148",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "assignmentId",
+      "selector": "#assignmentId",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "مسئولیت",
+      "labelEn": "Assignment",
+      "source": "demo/uvm-v3/index.html:149",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "successorDue",
+      "selector": "#successorDue",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "مهلت جدید (اختیاری)",
+      "labelEn": "New deadline (optional)",
+      "source": "demo/uvm-v3/index.html:149",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "reservationExpiry",
+      "selector": "#reservationExpiry",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "انقضای رزرو (اختیاری)",
+      "labelEn": "Reservation expiry (optional)",
+      "source": "demo/uvm-v3/index.html:151",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "level",
+      "selector": "#level",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "سطح",
+      "labelEn": "Level",
+      "source": "demo/uvm-v3/index.html:152",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "due",
+      "selector": "#due",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "مهلت پاسخ",
+      "labelEn": "Response deadline",
+      "source": "demo/uvm-v3/index.html:152",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "vote",
+      "selector": "#vote",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "رأی",
+      "labelEn": "Vote",
+      "source": "demo/uvm-v3/index.html:153",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "noAction",
+      "selector": "#noAction",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "تصمیم",
+      "labelEn": "Decision",
+      "source": "demo/uvm-v3/index.html:154",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "causeOperation",
+      "selector": "#causeOperation",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "عملیات مرتبط بالادست",
+      "labelEn": "Upstream operation",
+      "source": "demo/uvm-v3/index.html:158",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "causeResource",
+      "selector": "#causeResource",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "منبع عملیات",
+      "labelEn": "Operation resource",
+      "source": "demo/uvm-v3/index.html:158",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "causeDelay",
+      "selector": "#causeDelay",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "تأخیر احرازشده علت (روز)",
+      "labelEn": "Confirmed incremental cause delay (days)",
+      "source": "demo/uvm-v3/index.html:158",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "causeEvidence",
+      "selector": "#causeEvidence",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "مرجع شاهد علت",
+      "labelEn": "Cause evidence reference",
+      "source": "demo/uvm-v3/index.html:158",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "causeReason",
+      "selector": "#causeReason",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "دلیل تأیید علت",
+      "labelEn": "Cause confirmation reason",
+      "source": "demo/uvm-v3/index.html:158",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "topdownReason",
+      "selector": "#topdownReason",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "دلیل شروع بررسی",
+      "labelEn": "Investigation reason",
+      "source": "demo/uvm-v3/index.html:180",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/confirm or /api/topdown/open; see interaction-contracts.json",
+      "requirementIds": [
+        "UVM-20.02"
+      ],
+      "permission": "server action and state guard",
+      "behavior": "typed input in owning action form",
+      "validation": "see interaction-contracts.json",
+      "feedback": "submit, error, refresh",
+      "accessibility": "visible label and native input",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "topdownForm",
+      "selector": "#topdownForm",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "بررسی علت تعهد",
+      "labelEn": "Investigate commitment",
+      "source": "demo/uvm-v3/index.html:180",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-08.04"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "topdownOpen",
+      "selector": "#topdownOpen",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "شروع بررسی",
+      "labelEn": "Open investigation",
+      "source": "demo/uvm-v3/index.html:180",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-08.04"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "causeForm",
+      "selector": "#causeForm",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "تأیید علت",
+      "labelEn": "Confirm cause",
+      "source": "demo/uvm-v3/index.html:158",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-08.04"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "confirmRiskCause",
+      "selector": "#confirmRiskCause",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "تأیید علت با شاهد",
+      "labelEn": "Confirm cause with evidence",
+      "source": "demo/uvm-v3/index.html:158",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-08.04"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "score-completion",
+      "selector": "#score-completion",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "امتیاز completion",
+      "labelEn": "completion score",
+      "source": "demo/uvm-v3/index.html:141",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-17.01"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "score-delivery",
+      "selector": "#score-delivery",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "امتیاز delivery",
+      "labelEn": "delivery score",
+      "source": "demo/uvm-v3/index.html:141",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-17.01"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "score-receipt",
+      "selector": "#score-receipt",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "امتیاز receipt",
+      "labelEn": "receipt score",
+      "source": "demo/uvm-v3/index.html:141",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-17.01"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "score-urgency",
+      "selector": "#score-urgency",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "امتیاز urgency",
+      "labelEn": "urgency score",
+      "source": "demo/uvm-v3/index.html:141",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-17.01"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    },
+    {
+      "id": "score-scope",
+      "selector": "#score-scope",
+      "tag": "dynamic-field",
+      "route": "#case",
+      "labelFa": "امتیاز scope",
+      "labelEn": "scope score",
+      "source": "demo/uvm-v3/index.html:141",
+      "status": "EXISTING_DYNAMIC_READ_ONLY",
+      "api": "POST /api/command or /api/topdown/open or /api/topdown/confirm",
+      "requirementIds": [
+        "UVM-17.01"
+      ],
+      "permission": "server action/state guard",
+      "behavior": "conditional typed control",
+      "validation": "see interaction-contracts.json",
+      "feedback": "error/success/refetch",
+      "accessibility": "native label and focus",
+      "acceptance": "browser NOT_RUN"
+    }
+  ]
+}

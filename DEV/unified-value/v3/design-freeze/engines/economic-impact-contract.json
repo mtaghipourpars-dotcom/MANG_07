@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0",
+  "stage": "DESIGN_TARGET_SPEC_ONLY",
+  "policyId": "PVPT-V3-ECON-2-PROPOSED",
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "commonBasis": [
+    "projectId",
+    "baselineId",
+    "asOf",
+    "revision",
+    "currency",
+    "residualScopeId",
+    "ETC source and estimate assumptions",
+    "independent verification reference"
+  ],
+  "optionRules": [
+    {
+      "id": "EC-01",
+      "rule": "Both ETC estimates concern the same remaining scope and asOf. AC is common and unchanged during candidate evaluation. Candidate solution cost is added once when costIncluded=false; true requires ETC-with cost item identity evidence. Never subtract historical sunk cost alone."
+    },
+    {
+      "id": "EC-02",
+      "rule": "Single case and portfolio use the same cash event aggregation: first select all collection events whose prerequisite commitment forecast changed or explicitly linked to candidate; then expand to ALL prerequisite rows of those event IDs in full snapshot, even outside case scope. Day is max of known prerequisite finish dates. Use only supported currency M_TOMAN. Explicit financialEventId required when multiple cash rows in a project and any affected; single legacy row may use unique commitment ID with compatibility tag."
+    },
+    {
+      "id": "EC-03",
+      "rule": "Conflicting amount, rate, currency, alias event ID or unknown prerequisite dates => timingBenefit=null; no per-row recovered-day conflict if prerequisites differ. Separate negative delay costs. A known unchanged event contributes zero without needing principal/rate (event identity still validated). No receipt basis => null; explicitly documented non-applicability may yield zero but never infer no cash effect from missing data."
+    },
+    {
+      "id": "EC-04",
+      "rule": "Net economic forecast is costBenefit plus timingBenefit only if both known and no overlap of financing cost component already in ETC. If financing overlap unknown, net=null but components retained. All outputs are forecasts, never recognized accounting actuals."
+    },
+    {
+      "id": "EC-05",
+      "rule": "Use independent verified observation source, enforce posting order/project/WBS consistency and confirmation operation lineage; compare IDs and valid reversals transactionally; reject entire update on invalid evidence. actual cost independent from approved expenditure, reserved funding and execution state; VERIFY creates new revision only after authorization. Rejected observation changes no actuals."
+    },
+    {
+      "id": "EC-06",
+      "rule": "Verified effect of intervention remains component-wise. Actual cost and completion/receipt result can be observed; counterfactual savings require comparable independent no-action baseline and signed evidence. Observed receipt principal and capacity release remain separate. Realized value unknown if counterfactual or independent approval missing."
+    },
+    {
+      "id": "EC-07",
+      "rule": "Forecast immutable by revision, source timestamp and policyVersion. Existing history without recorded original projection remains explicitly RECONSTRUCTED, not original. Upgrade changes new calculation model only. Recompute snapshot after verification and freeze in same transaction; prior snapshots unchanged."
+    },
+    {
+      "id": "EC-08",
+      "rule": "All calculations are local teaching data unless source verified and authorized; no SAP posting, no inferred real funding rates. Economic engine pure; only workflow transaction admits actual evidence."
+    }
+  ],
+  "eventIdentity": {
+    "canonicalField": "financialEventId",
+    "legacyAlias": "collectionEventId permitted only when equal if both set; mismatch => unknown",
+    "collisionPolicy": "ID globally identifies one receipt event; identical amount/rate/currency and same documented receivable owner, otherwise unknown; separate projects may share ID only with explicit source proving same event",
+    "dayCount": 365,
+    "rateFormat": "decimal fraction e.g. .30",
+    "basis": "simple time-value educational estimate; not full NPV",
+    "outputFields": [
+      "eventId",
+      "commitmentIds",
+      "beforeDay",
+      "afterDay",
+      "recoveredDays",
+      "principal",
+      "annualRate",
+      "currency",
+      "timingBenefit",
+      "sourceRefs",
+      "issues"
+    ]
+  },
+  "actuals": {
+    "observationStateRequired": "OBSERVED, accepted by independent authorized VERIFY",
+    "transactionPolicy": "all-or-nothing; stale revision rejected; no duplicate posting; audit append-only",
+    "attribution": "null unless counterfactual independently supported",
+    "cashActualSeparate": true,
+    "capacityActualSeparate": true
+  },
+  "openChanges": [
+    "EN-GAP-01",
+    "EN-GAP-02",
+    "EN-GAP-03",
+    "EN-GAP-04",
+    "EN-GAP-05"
+  ]
+}

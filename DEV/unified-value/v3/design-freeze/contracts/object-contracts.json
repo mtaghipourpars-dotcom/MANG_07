@@ -1,0 +1,362 @@
+[
+  {
+    "contract_id": "OC-01",
+    "domain": "architecture",
+    "objects": [
+      "projects",
+      "cases"
+    ],
+    "interface": "GET /api/performance/:id; GET /api/trace-by/:kind/:id",
+    "actor": "EXECUTIVE",
+    "module": "service.createDemoService",
+    "requirement_ids": [
+      "UVM-01.01",
+      "UVM-01.02",
+      "UVM-01.03",
+      "UVM-01.04"
+    ]
+  },
+  {
+    "contract_id": "OC-02",
+    "domain": "persistence",
+    "objects": [
+      "projects",
+      "wbs",
+      "orders",
+      "operations",
+      "confirmations",
+      "postings",
+      "cases",
+      "events",
+      "reservations",
+      "lessons"
+    ],
+    "interface": "store transaction, GET /api/snapshot",
+    "actor": "AUTHORIZED_ACTOR",
+    "module": "store.validateSnapshot; store.createStore",
+    "requirement_ids": [
+      "UVM-02.01",
+      "UVM-02.02",
+      "UVM-02.03",
+      "UVM-02.04"
+    ]
+  },
+  {
+    "contract_id": "OC-03",
+    "domain": "progress",
+    "objects": [
+      "operations",
+      "confirmations",
+      "wbs"
+    ],
+    "interface": "GET /api/performance/:id",
+    "actor": "OWNER",
+    "module": "economics.calculateProgress",
+    "requirement_ids": [
+      "UVM-03.01",
+      "UVM-03.02",
+      "UVM-03.03"
+    ]
+  },
+  {
+    "contract_id": "OC-04",
+    "domain": "cost",
+    "objects": [
+      "postings",
+      "wbs",
+      "orders"
+    ],
+    "interface": "GET /api/performance/:id",
+    "actor": "FINANCE",
+    "module": "economics.aggregateActualCost",
+    "requirement_ids": [
+      "UVM-04.01",
+      "UVM-04.02",
+      "UVM-04.03"
+    ]
+  },
+  {
+    "contract_id": "OC-05",
+    "domain": "evm",
+    "objects": [
+      "projects",
+      "wbs",
+      "confirmations",
+      "postings"
+    ],
+    "interface": "GET /api/performance/:id; GET /api/forecast/:id",
+    "actor": "EXECUTIVE",
+    "module": "economics.calculatePerformance; forecast-version.freezeForecast",
+    "requirement_ids": [
+      "UVM-05.01",
+      "UVM-05.02",
+      "UVM-05.03"
+    ]
+  },
+  {
+    "contract_id": "OC-06",
+    "domain": "seed",
+    "objects": [
+      "products",
+      "projects",
+      "commitments"
+    ],
+    "interface": "GET /api/snapshot; POST /api/reset",
+    "actor": "EXECUTIVE",
+    "module": "seed.makeSeed; portfolio.appendPortfolio",
+    "requirement_ids": [
+      "UVM-06.01",
+      "UVM-06.02",
+      "UVM-06.03"
+    ]
+  },
+  {
+    "contract_id": "OC-07",
+    "domain": "alert",
+    "objects": [
+      "projects",
+      "commitments",
+      "issues",
+      "cases"
+    ],
+    "interface": "GET /api/alerts; POST /api/topdown/open",
+    "actor": "OWNER",
+    "module": "service.alerts; topdown.openRiskInvestigation",
+    "requirement_ids": [
+      "UVM-07.01",
+      "UVM-07.02",
+      "UVM-07.03"
+    ]
+  },
+  {
+    "contract_id": "OC-08",
+    "domain": "workflow",
+    "objects": [
+      "issues",
+      "cases",
+      "solutions",
+      "events"
+    ],
+    "interface": "POST /api/command; GET /api/trace/:id; POST /api/topdown/confirm",
+    "actor": "AUTHORIZED_ACTOR",
+    "module": "workflow.applyCommand; topdown.confirmRiskCause",
+    "requirement_ids": [
+      "UVM-08.01",
+      "UVM-08.02",
+      "UVM-08.03",
+      "UVM-08.04",
+      "UVM-08.05"
+    ]
+  },
+  {
+    "contract_id": "OC-09",
+    "domain": "outcome",
+    "objects": [
+      "cases",
+      "events",
+      "postings",
+      "confirmations",
+      "reservations"
+    ],
+    "interface": "POST /api/command; GET /api/forecast/:id",
+    "actor": "OWNER/FINANCE",
+    "module": "workflow.applyCommand; forecast-version.freezeForecast",
+    "requirement_ids": [
+      "UVM-09.01",
+      "UVM-09.02",
+      "UVM-09.03"
+    ]
+  },
+  {
+    "contract_id": "OC-10",
+    "domain": "resources",
+    "objects": [
+      "operations",
+      "dependencies",
+      "resources",
+      "commitments",
+      "reservations"
+    ],
+    "interface": "GET /api/graph; GET /api/options/:id",
+    "actor": "ASSESSOR",
+    "module": "resources.graphImpact; forecast.forecastDelays",
+    "requirement_ids": [
+      "UVM-10.01",
+      "UVM-10.02",
+      "UVM-10.03",
+      "UVM-10.04"
+    ]
+  },
+  {
+    "contract_id": "OC-11",
+    "domain": "knowledge",
+    "objects": [
+      "lessons",
+      "cases",
+      "events"
+    ],
+    "interface": "GET /api/knowledge; GET /api/knowledge/case/:id; POST /api/knowledge/review",
+    "actor": "OWNER/ASSESSOR",
+    "module": "knowledge.knowledgeForCase; knowledge.reviewKnowledge; workflow.applyCommand",
+    "requirement_ids": [
+      "UVM-11.01",
+      "UVM-11.02",
+      "UVM-11.03",
+      "UVM-11.04",
+      "UVM-11.05",
+      "UVM-11.06"
+    ]
+  },
+  {
+    "contract_id": "OC-12",
+    "domain": "scope",
+    "objects": [
+      "cases",
+      "events"
+    ],
+    "interface": "POST /api/session; POST /api/command; GET /api/workspace",
+    "actor": "ALL_ROLES",
+    "module": "access.getScope; access.authorizeCommand; access.authorizeRead",
+    "requirement_ids": [
+      "UVM-12.01",
+      "UVM-12.02",
+      "UVM-12.03"
+    ]
+  },
+  {
+    "contract_id": "OC-13",
+    "domain": "optimization",
+    "objects": [
+      "resources",
+      "reservations",
+      "commitments",
+      "solutions",
+      "cases"
+    ],
+    "interface": "POST /api/portfolio/optimize; GET /api/options/:id",
+    "actor": "EXECUTIVE",
+    "module": "portfolio-optimizer.optimizePortfolio; resources.rankOptions",
+    "requirement_ids": [
+      "UVM-13.01",
+      "UVM-13.02",
+      "UVM-13.03",
+      "UVM-13.04",
+      "UVM-13.05"
+    ]
+  },
+  {
+    "contract_id": "OC-14",
+    "domain": "ui",
+    "objects": [
+      "projects",
+      "cases",
+      "commitments",
+      "issues",
+      "solutions"
+    ],
+    "interface": "GET /api/workspace; GET /api/performance; GET /api/alerts",
+    "actor": "ALL_ROLES",
+    "module": "demo/uvm-v3/index.html",
+    "requirement_ids": [
+      "UVM-14.01",
+      "UVM-14.02",
+      "UVM-14.03"
+    ]
+  },
+  {
+    "contract_id": "OC-15",
+    "domain": "verification",
+    "objects": [
+      "events",
+      "lessons"
+    ],
+    "interface": "Browser D4; local start; POST /api/reset",
+    "actor": "QA",
+    "module": "unit/*v3*; tests; package.json",
+    "requirement_ids": [
+      "UVM-15.01",
+      "UVM-15.02",
+      "UVM-15.03"
+    ]
+  },
+  {
+    "contract_id": "OC-16",
+    "domain": "pilot",
+    "objects": [
+      "none"
+    ],
+    "interface": "no demo SAP interface",
+    "actor": "PILOT_OWNER",
+    "module": "DEFERRED",
+    "requirement_ids": [
+      "UVM-16.01"
+    ]
+  },
+  {
+    "contract_id": "OC-17",
+    "domain": "scoring",
+    "objects": [
+      "cases",
+      "solutions"
+    ],
+    "interface": "POST /api/command; GET /api/options/:id",
+    "actor": "ASSESSOR",
+    "module": "workflow.issueSeverity; workflow.classifyLevel",
+    "requirement_ids": [
+      "UVM-17.01",
+      "UVM-17.02"
+    ]
+  },
+  {
+    "contract_id": "OC-18",
+    "domain": "value",
+    "objects": [
+      "postings",
+      "solutions",
+      "commitments"
+    ],
+    "interface": "GET /api/options/:id; GET /api/forecast/:id",
+    "actor": "FINANCE",
+    "module": "economics.evaluateEconomicOption; forecast.collectionTiming",
+    "requirement_ids": [
+      "UVM-18.01",
+      "UVM-18.02",
+      "UVM-18.03"
+    ]
+  },
+  {
+    "contract_id": "OC-19",
+    "domain": "governance",
+    "objects": [
+      "cases",
+      "events",
+      "reservations"
+    ],
+    "interface": "POST /api/command; GET /api/workspace",
+    "actor": "OWNER/EXECUTIVE",
+    "module": "governance.applyGovernance; workflow.classifyLevel",
+    "requirement_ids": [
+      "UVM-19.01",
+      "UVM-19.02",
+      "UVM-19.03",
+      "UVM-19.04"
+    ]
+  },
+  {
+    "contract_id": "OC-20",
+    "domain": "workspace",
+    "objects": [
+      "cases",
+      "events",
+      "lessons"
+    ],
+    "interface": "GET /api/workspace; GET /api/trace/:id; POST /api/command",
+    "actor": "ALL_ROLES",
+    "module": "access.workspace; demo/uvm-v3/index.html",
+    "requirement_ids": [
+      "UVM-20.01",
+      "UVM-20.02",
+      "UVM-20.03"
+    ]
+  }
+]

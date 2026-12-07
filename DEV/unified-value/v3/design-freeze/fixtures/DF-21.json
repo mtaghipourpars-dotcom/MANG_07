@@ -1,0 +1,206 @@
+{
+  "fixture_id": "DF-21",
+  "version": 1,
+  "title": "اسناد هزینه، دوره، تکرار و برگشت",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "server/uvm-v3/economics.mjs aggregateActualCost"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-21-A",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "postings",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-21.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-21-1",
+            "id": "TEST-INTERNAL",
+            "projectId": "P-DEMO-01",
+            "wbsId": "WBS-01",
+            "orderId": "ORD-01",
+            "amount": 95,
+            "date": "2026-12-01",
+            "currency": "M_TOMAN",
+            "kind": "INTERNAL",
+            "verified": true,
+            "matchedDocument": "POST-01-BASE"
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "ac": 95,
+        "excluded": "MATCHED_INTERNAL_TRANSFER"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-21-B",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "postings",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-21.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-21-1",
+            "id": "TEST-INTERNAL",
+            "projectId": "P-DEMO-01",
+            "wbsId": "WBS-01",
+            "orderId": "ORD-01",
+            "amount": 95,
+            "date": "2026-12-01",
+            "currency": "M_TOMAN",
+            "kind": "INTERNAL",
+            "verified": true,
+            "matchedDocument": "TEST-MISSING"
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "ac": null,
+        "issue": "UNMATCHED_INTERNAL_TRANSFER"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-21-C",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "postings",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-21.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-21-1",
+            "id": "TEST-REVERSAL",
+            "projectId": "P-DEMO-01",
+            "wbsId": "WBS-01",
+            "orderId": "ORD-01",
+            "amount": 5,
+            "date": "2026-12-01",
+            "currency": "M_TOMAN",
+            "kind": "REVERSAL",
+            "verified": true,
+            "reversalOf": "POST-01-BASE"
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "ac": 90
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-21-D",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "postings",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-21.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-21-1",
+            "id": "TEST-FUTURE",
+            "projectId": "P-DEMO-01",
+            "wbsId": "WBS-01",
+            "orderId": "ORD-01",
+            "amount": 10,
+            "date": "2026-12-02",
+            "currency": "M_TOMAN",
+            "kind": "SOURCE",
+            "verified": true
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "acAsOf2026-12-01": 95,
+        "excluded": "OUTSIDE_PERIOD"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-21-E",
+      "mutations": [
+        {
+          "operation": "append",
+          "collection": "postings",
+          "row": {
+            "data_class": "DEMO_SYNTHETIC",
+            "source_system": "PVPT_DESIGN_TEST",
+            "source_reference": "fixtures/DF-21.json",
+            "source_owner": "A2 Design QA",
+            "as_of": "2026-12-01",
+            "confidence": null,
+            "quality_status": "TEST_FIXTURE",
+            "snapshot_id": "DF-21-1",
+            "id": "POST-01-BASE",
+            "projectId": "P-DEMO-01",
+            "wbsId": "WBS-01",
+            "orderId": "ORD-01",
+            "amount": 96,
+            "date": "2026-12-01",
+            "currency": "M_TOMAN",
+            "kind": "SOURCE",
+            "verified": true
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "reject": "DUPLICATE_ID"
+      },
+      "kind": "INVALID_PROBE",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

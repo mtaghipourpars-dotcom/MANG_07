@@ -1,0 +1,1129 @@
+[
+  {
+    "scenario_id": "LC-01",
+    "source": "preimplementation/LIFECYCLE.md::LC-01",
+    "precondition_action": "پروژه آموزشی P-DEMO-01، BAC100، PV80، EV80، AC95",
+    "oracle": "گزارش عملکرد → PP80٪/EVP80٪/CP95٪، CPI=80/95، EAC=118.75؛ AC از posting نه forecast",
+    "negative_oracle": "Reject a missing budget or invalid denominator; retain unknown not 0.",
+    "evidence_required": "snapshot گراف و KPI همراه source ID و asOf",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.01",
+      "UVM-02.02",
+      "UVM-03.01",
+      "UVM-03.02",
+      "UVM-05.01",
+      "UVM-05.02",
+      "UVM-07.01",
+      "UVM-07.02",
+      "UVM-14.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-17-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-02",
+    "source": "preimplementation/LIFECYCLE.md::LC-02",
+    "precondition_action": "پروژه سالم P-DEMO-03 بدون چالش",
+    "oracle": "پایش و drilldown → موعد سالم و KPI مستقل؛ عدم الزام به ایجاد پرونده",
+    "negative_oracle": "Do not create issue for healthy project without evidence.",
+    "evidence_required": "UI/API پروژه سالم",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.01",
+      "UVM-05.01",
+      "UVM-06.03",
+      "UVM-07.01",
+      "UVM-14.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-14-A",
+      "DF-17-B"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-03",
+    "source": "preimplementation/LIFECYCLE.md::LC-03",
+    "precondition_action": "حذف فرضی شاهد لازم، عدد نامعلوم یا مخرج صفر",
+    "oracle": "KPI/forecast نامعلوم؛ عدم تبدیل به صفر؛ علت و فهرست منبع ناقص",
+    "negative_oracle": "Missing inputs cannot present a numeric KPI.",
+    "evidence_required": "output null + reason",
+    "fixture_refs": [
+      "DF-12"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-03.01",
+      "UVM-03.03",
+      "UVM-05.01",
+      "UVM-05.02",
+      "UVM-07.01",
+      "UVM-07.02",
+      "UVM-14.02"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-12-A",
+      "DF-12-C",
+      "DF-12-D",
+      "DF-12-E"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-04",
+    "source": "preimplementation/LIFECYCLE.md::LC-04",
+    "precondition_action": "سند واقعی آموزشی با ارقام/واحد نامعتبر، duplicate، تاریخ آینده، reversal و internal transfer",
+    "oracle": "رد ورودی ناسازگار؛ تکرار idempotent یا تعارض؛ as-of و حذف گردش داخلی؛ عدم بازنویسی baseline",
+    "negative_oracle": "Invalid currency/date/link, unmatched ledger or duplicate cannot silently add cost.",
+    "evidence_required": "آزمون اقتصاد و audit",
+    "fixture_refs": [
+      "DF-07",
+      "DF-12"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-02.01",
+      "UVM-02.02",
+      "UVM-03.02",
+      "UVM-03.03",
+      "UVM-04.01",
+      "UVM-04.02"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-21-A",
+      "DF-21-B",
+      "DF-21-C",
+      "DF-21-D",
+      "DF-21-E",
+      "DF-15-B"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-05",
+    "source": "preimplementation/LIFECYCLE.md::LC-05",
+    "precondition_action": "توقف I-FAT-01 ثبت شده در منبع R-FAT",
+    "oracle": "bottom-up: REPORT → SCOPE → پرونده C-FAT-01 و چهار تعهد پایین‌دست؛ همان شناسه از مسیر top-down",
+    "negative_oracle": "Reject mismatched operation/resource and duplicate causal case.",
+    "evidence_required": "trace-by-issue/commit و version",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.02",
+      "UVM-01.04",
+      "UVM-02.03",
+      "UVM-08.01",
+      "UVM-08.03",
+      "UVM-10.01",
+      "UVM-20.02",
+      "UVM-20.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-14-A",
+      "DF-00"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-06",
+    "source": "preimplementation/LIFECYCLE.md::LC-06",
+    "precondition_action": "تعهد C-TOPDOWN-01 روی پروژه P-1395؛ due=42 و baseline=43",
+    "oracle": "مالک درخواست بازکردن investigation؛ cause=UNCONFIRMED و resource/delay=null؛ forecast=43 باقی؛ همان درخواست دوباره ID یکسان؛ بدون علت تأییدشده راهکار ممنوع",
+    "negative_oracle": "Retry same open twice; no extra effect or case.",
+    "evidence_required": "HTTP open و trace",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.02",
+      "UVM-07.01",
+      "UVM-07.02",
+      "UVM-07.03",
+      "UVM-08.04",
+      "UVM-20.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-13-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-07",
+    "source": "preimplementation/LIFECYCLE.md::LC-07",
+    "precondition_action": "تأیید علت LC-06 با OP-P-1395-FAT/R-P-THERMAL-TEST، شاهد معتبر آموزشی و delay=2",
+    "oracle": "همان caseId، SCOPED، پیش‌بینی=45، lateness=3؛ گراف تعهدات پایین‌دست محاسبه می‌شود",
+    "negative_oracle": "Reject absent evidence or unrelated upstream operation.",
+    "evidence_required": "HTTP confirm، forecast before/after",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.02",
+      "UVM-07.03",
+      "UVM-08.04",
+      "UVM-10.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-13-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-08",
+    "source": "preimplementation/LIFECYCLE.md::LC-08",
+    "precondition_action": "LC-06 بدون شاهد یا منبع نامرتبط یا عملیات خارج پروژه/بالادست، تعهد سالم، تعهد UNKNOWN، کارشناس خارج اختیار، revision قدیمی، پرونده رقیب فعال",
+    "oracle": "درخواست رد، هیچ تغییر DB یا تأخیر اضافه؛ duplicate فعال به CAUSE_ALREADY_REGISTERED؛ تعهد سالم/UNKNOWN فاقد risk قطعی",
+    "negative_oracle": "All listed invalid paths preserve state and financial/forecast digests.",
+    "evidence_required": "status+error+unchanged snapshot",
+    "fixture_refs": [
+      "DF-00",
+      "DF-12"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.02",
+      "UVM-07.02",
+      "UVM-07.03",
+      "UVM-08.03",
+      "UVM-08.04",
+      "UVM-10.01",
+      "UVM-12.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-14-B",
+      "DF-12-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-09",
+    "source": "preimplementation/LIFECYCLE.md::LC-09",
+    "precondition_action": "راهکارهای C-FAT-01 سه گزینه و no-action",
+    "oracle": "EAC بدون اقدام119، تعمیر118، جایگزین116، انتقال115؛ انتقال با جابه‌جایی تعهد اهداکننده مسدود است؛ بهترین گزینه شدنی جایگزین؛ ارزش هزینه3 + زمان 0.065753 آموزشی",
+    "negative_oracle": "Blocked donor must not rank above feasible option.",
+    "evidence_required": "evaluation و blockers",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-06.03",
+      "UVM-10.02",
+      "UVM-13.01",
+      "UVM-13.02",
+      "UVM-18.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-00",
+      "DF-05-D",
+      "DF-20-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-10",
+    "source": "preimplementation/LIFECYCLE.md::LC-10",
+    "precondition_action": "گزینه خارج از issue/case، فاقد معیار/صلاحیت/ظرفیت/بودجه، unknown و قیمت نامعلوم",
+    "oracle": "رد link و hard gate؛ unknown به wait evidence؛ رتبه‌بندی به معنی تصویب نیست",
+    "negative_oracle": "Reject foreign option; unknown not feasible.",
+    "evidence_required": "trace گزینه و rule",
+    "fixture_refs": [
+      "DF-11",
+      "DF-12"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-08.05",
+      "UVM-13.02"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-11-A",
+      "DF-11-B",
+      "DF-12-B"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-11",
+    "source": "preimplementation/LIFECYCLE.md::LC-11",
+    "precondition_action": "ارزیابی چند معیار، review کیفیت و مالی و نقص یکی از آنها",
+    "oracle": "تا تأمین شاهد واحد مرتبط تصویب ممنوع؛ scoring exception باید دلیل داشته باشد و hard gate را دور نزند",
+    "negative_oracle": "Missing quality or finance review must block approval.",
+    "evidence_required": "role/criteria/evidence",
+    "fixture_refs": [
+      "DF-00",
+      "DF-12"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-08.01",
+      "UVM-08.05",
+      "UVM-17.01",
+      "UVM-17.02",
+      "UVM-19.01",
+      "UVM-19.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-07-A",
+      "DF-22-E"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-12",
+    "source": "preimplementation/LIFECYCLE.md::LC-12",
+    "precondition_action": "مسیر L2/L3، کمیته quorum، رأی منفی یا کمبود quorum",
+    "oracle": "عدم تصویب خودکار؛ quorum لازم؛ ثبت رأی/نظر مستدل immutable؛ escalation مجاز",
+    "negative_oracle": "Reject insufficient quorum/unauthorized vote.",
+    "evidence_required": "audit actor و case",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-12.02",
+      "UVM-17.01",
+      "UVM-17.02",
+      "UVM-19.01",
+      "UVM-19.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-22-E",
+      "DF-22-F"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-13",
+    "source": "preimplementation/LIFECYCLE.md::LC-13",
+    "precondition_action": "نقش expert تلاش برای APPROVE/VERIFY/DELEGATE؛ خواندن پروژه خارج scope",
+    "oracle": "رد 403/404 مطابق قرارداد؛ بدون تغییر snapshot؛ server guard مستقل از UI",
+    "negative_oracle": "Direct server read/write denied, even if UI modified.",
+    "evidence_required": "HTTP test مثبت/منفی هر نقش",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-08.05",
+      "UVM-12.01",
+      "UVM-12.02",
+      "UVM-19.01",
+      "UVM-19.03",
+      "UVM-20.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-14-B",
+      "DF-22-C"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-14",
+    "source": "preimplementation/LIFECYCLE.md::LC-14",
+    "precondition_action": "دعوت تفویض، deadline آینده، successor هم‌نقش و هم‌واحد",
+    "oracle": "PENDING فقط دعوت بدون افشای پرونده؛ ACK_ASSIGNMENT توسط شخص تعیین‌شده → حق دسترسی محدود؛ REVOKE آن را حذف می‌کند",
+    "negative_oracle": "Pending invite must not reveal case; revoke removes new access.",
+    "evidence_required": "role workspace + audit",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-12.01",
+      "UVM-19.02",
+      "UVM-20.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-16-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-15",
+    "source": "preimplementation/LIFECYCLE.md::LC-15",
+    "precondition_action": "تفویض خارج واحد یا به خود، جانشین نامعتبر، deadline گذشته، تکرار دعوت",
+    "oracle": "رد درخواست؛ عدم افزایش authority؛ عدم تغییر state",
+    "negative_oracle": "Reject self-delegation, unrelated unit, invalid deadline.",
+    "evidence_required": "deterministic clock",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-12.01",
+      "UVM-19.02"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-16-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-16",
+    "source": "preimplementation/LIFECYCLE.md::LC-16",
+    "precondition_action": "عدم ACK تا موعد؛ TIMEOUT_ASSIGNMENT قبل/بعد موعد؛ successor موجود/فاقد",
+    "oracle": "قبل موعد رد؛ بعد موعد ثبت timeout و دعوت successor یا escalation max L3؛ هیچ تصویب خودکار؛ clock واقعی server، نه ورودی جعلی",
+    "negative_oracle": "Reject timeout before deadline; no autoapproval on timeout.",
+    "evidence_required": "event history/UTC",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-17.02",
+      "UVM-19.02",
+      "UVM-19.04"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-16-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-17",
+    "source": "preimplementation/LIFECYCLE.md::LC-17",
+    "precondition_action": "APPROVE بدون رزرو سپس EXECUTE، ظرفیت مشترک و expiry",
+    "oracle": "اجرا بدون رزرو معتبر رد؛ رزرو مستقل، overlap یک SLOT رد، adjacency مجاز؛ expired reservation در اجرا مجاز نیست",
+    "negative_oracle": "Reject execution without active reservation, overlapping slot and expired hold.",
+    "evidence_required": "reservation state و trace",
+    "fixture_refs": [
+      "DF-04",
+      "DF-06"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-08.01",
+      "UVM-08.05",
+      "UVM-13.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-06-A",
+      "DF-06-B",
+      "DF-06-C",
+      "DF-06-D",
+      "DF-06-E",
+      "DF-22-B"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-18",
+    "source": "preimplementation/LIFECYCLE.md::LC-18",
+    "precondition_action": "تأیید S-ALTERNATE، رزرو، اجرا، مشاهده هزینه آموزشی2 و تاخیر1",
+    "oracle": "قبل VERIFY، AC=95؛ پس از تأیید مالی AC=97؛ تاییدیه FAT با ثبت مستقل EV85 و PP85، CPI=85/97، EAC=114.1176؛ تعهدهای baseline20/24/28/32 →23/27/31/35 قبل، 21/25/29/33 بعد؛ تأخیر باقی 1",
+    "negative_oracle": "Before verify AC=95; duplicate verify must not increase to99.",
+    "evidence_required": "timeline نسخه، actual/forecast جدا",
+    "fixture_refs": [
+      "DF-00",
+      "DF-07"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-02.02",
+      "UVM-02.03",
+      "UVM-04.01",
+      "UVM-04.03",
+      "UVM-08.01",
+      "UVM-09.01",
+      "UVM-09.02",
+      "UVM-18.01",
+      "UVM-18.03",
+      "UVM-20.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-07-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-19",
+    "source": "preimplementation/LIFECYCLE.md::LC-19",
+    "precondition_action": "راهکار ناموفق؛ observe remainingDelay=3",
+    "oracle": "حتی با تأیید مشاهده، recovery=0؛ وصول35؛ نتیجه ناموفق درس سازمانی است نه شکست اعتبار سیستم",
+    "negative_oracle": "Failure cannot be presented as recovered days/protected value.",
+    "evidence_required": "lesson و remainingRisk",
+    "fixture_refs": [
+      "DF-09"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-06.03",
+      "UVM-09.03",
+      "UVM-11.01",
+      "UVM-11.04",
+      "UVM-18.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-09-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-20",
+    "source": "preimplementation/LIFECYCLE.md::LC-20",
+    "precondition_action": "OBSERVE بدون شاهد، VERIFY توسط اجراکننده، سند هزینه تکراری یا خارج WBS/order",
+    "oracle": "رد/انتظار شاهد؛ actual ثابت؛ تکرار تراکنش duplicate نشود",
+    "negative_oracle": "Reject self-verify, missing witness, duplicate or out-of-scope document.",
+    "evidence_required": "API replay و audit",
+    "fixture_refs": [
+      "DF-07"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-04.01",
+      "UVM-04.03",
+      "UVM-08.05",
+      "UVM-09.02",
+      "UVM-11.01",
+      "UVM-12.02",
+      "UVM-18.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-07-B",
+      "DF-22-C"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-21",
+    "source": "preimplementation/LIFECYCLE.md::LC-21",
+    "precondition_action": "DECLINE / عدم اقدام",
+    "oracle": "دلیل لازم؛ forecast بدون اقدام محفوظ؛ reservation/actual جعلی ایجاد نشود؛ بستن مطابق معیار",
+    "negative_oracle": "No-action does not generate actual or reservation.",
+    "evidence_required": "state و history",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-08.02",
+      "UVM-09.03",
+      "UVM-13.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-22-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-22",
+    "source": "preimplementation/LIFECYCLE.md::LC-22",
+    "precondition_action": "LEARN قبل VERIFY، CLOSE پیش از REVIEW",
+    "oracle": "رد؛ پس از VERIFY درس پیشنهادی با شرط کاربرد و decision/observation refs؛ REVIEW مستقل؛ CLOSE، سپس REOPEN حفظ history",
+    "negative_oracle": "Reject LEARN before verify and CLOSE before lesson review.",
+    "evidence_required": "negative+positive",
+    "fixture_refs": [
+      "DF-00",
+      "DF-09"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-02.03",
+      "UVM-08.01",
+      "UVM-08.02",
+      "UVM-09.03",
+      "UVM-11.01",
+      "UVM-11.04",
+      "UVM-12.02",
+      "UVM-20.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-22-D",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-23",
+    "source": "preimplementation/LIFECYCLE.md::LC-23",
+    "precondition_action": "درس تاریخی LEGACY-S000325-7 و پرونده FAT جدید",
+    "oracle": "topical match با منشأ تاریخی نه identity؛ متن و شرط کاربرد عیناً؛ caseId جعلی ساخته نشود",
+    "negative_oracle": "Unverified archive not candidate; no fake identity.",
+    "evidence_required": "snapshot archive SHA و search",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-11.02",
+      "UVM-11.06"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-08-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-24",
+    "source": "preimplementation/LIFECYCLE.md::LC-24",
+    "precondition_action": "مرور درس در ASSESSED توسط OWNER، گزینه S-ALTERNATE، دلیل و برنامه کاربرد",
+    "oracle": "review version append-only؛ APPROVE freeze مرورهای همان گزینه/assessment؛ درس به تنهایی AC یا پیش‌بینی را تغییر ندهد",
+    "negative_oracle": "Acceptance does not auto-select option, change costs, or override guard.",
+    "evidence_required": "knowledge API + approval",
+    "fixture_refs": [
+      "DF-08"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-11.02",
+      "UVM-11.03",
+      "UVM-11.06"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-08-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-25",
+    "source": "preimplementation/LIFECYCLE.md::LC-25",
+    "precondition_action": "رد درس، پذیرش بدون plan، گزینه متعلق به پرونده دیگر، lesson خارج scope، stale revision، مرور پس از approval",
+    "oracle": "رد درس با دلیل ذخیره؛ خطا در ورودی نامعتبر؛ عدم تغییر قید سخت و عدم rewrite مرور قبلی",
+    "negative_oracle": "Reject acceptance without plan, invalid key/option/scope/revision.",
+    "evidence_required": "negative tests",
+    "fixture_refs": [
+      "DF-08"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-11.02",
+      "UVM-11.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-08-B"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-26",
+    "source": "preimplementation/LIFECYCLE.md::LC-26",
+    "precondition_action": "نتیجه verified پس از پذیرش درس",
+    "oracle": "شمار accepted=1، remainingDelayDays=1؛ valueAttributedToLesson=null و recurrenceReduction=null تا وجود شاهد علی؛ مقایسه صرف با گذشته کافی نیست",
+    "negative_oracle": "No causal estimate/recurrence without cohort evidence.",
+    "evidence_required": "metrics provenance",
+    "fixture_refs": [
+      "DF-08",
+      "DF-09"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-11.05",
+      "UVM-11.06",
+      "UVM-18.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-08-A",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-27",
+    "source": "preimplementation/LIFECYCLE.md::LC-27",
+    "precondition_action": "Reset آموزشی با اختیار/تأیید، Restart، بازیابی درس تائیدشده از archive؛ resetهای قدیمی",
+    "oracle": "active seed تازه؛ آرشیو درس، scope و provenance محفوظ؛ بازیابی old reset از history؛ lesson غیرمعتبر فقط سابقه نه candidate",
+    "negative_oracle": "Reset without permission/confirmation rejected; archive hash preserved.",
+    "evidence_required": "file DB و restart",
+    "fixture_refs": [
+      "DF-09"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-02.04",
+      "UVM-11.04",
+      "UVM-15.03",
+      "UVM-20.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-09-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-28",
+    "source": "preimplementation/LIFECYCLE.md::LC-28",
+    "precondition_action": "چند حادثه همپوشان یک عملیات: delays A=3، B=2، eventGroup یکسان",
+    "oracle": "max=3؛ نه 5؛ DAG propagation یک بار به هر تعهد",
+    "negative_oracle": "Group delay must not equal sum5.",
+    "evidence_required": "grouped forecast pure",
+    "fixture_refs": [
+      "DF-01"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-10.01",
+      "UVM-10.03",
+      "UVM-10.04"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-01-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-29",
+    "source": "preimplementation/LIFECYCLE.md::LC-29",
+    "precondition_action": "A=3، B=2 با گروه مستقل",
+    "oracle": "sum=5؛ mixed legacy/new → UNKNOWN؛ چند گزارش legacy max با برچسب سازگاری",
+    "negative_oracle": "Unknown correlation cannot be summed as known.",
+    "evidence_required": "version و unknown",
+    "fixture_refs": [
+      "DF-01",
+      "DF-02"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-10.01",
+      "UVM-10.03",
+      "UVM-10.04"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-01-A",
+      "DF-02-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-30",
+    "source": "preimplementation/LIFECYCLE.md::LC-30",
+    "precondition_action": "مشاهده باقی‌مانده پس از approval، سپس تراکنش جدید",
+    "oracle": "original frozen forecast با زمان/نسخه؛ بازسازی نسخه قدیم برچسب RECONSTRUCTED؛ snapshot/forecast قدیمی تغییر نکند",
+    "negative_oracle": "Frozen forecast cannot change after later action.",
+    "evidence_required": "تاریخچه دو نسخه",
+    "fixture_refs": [
+      "DF-07",
+      "DF-09"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.04",
+      "UVM-05.03",
+      "UVM-09.01",
+      "UVM-09.03",
+      "UVM-11.06",
+      "UVM-12.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-07-A",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-31",
+    "source": "preimplementation/LIFECYCLE.md::LC-31",
+    "precondition_action": "دو تعهد وصول مالی یک رخداد؛ principal40، rate30%، recovery2",
+    "oracle": "منفعت زمانی=40×.3×2/365 فقط یک بار؛ دو رخداد مستقل=دو برابر؛ ناسازگاری amount/rate/identity نامعلوم",
+    "negative_oracle": "Duplicate receipt ID must not produce twice timing; conflicting principal/rate unknown.",
+    "evidence_required": "receipt ID و component",
+    "fixture_refs": [
+      "DF-03"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-18.02"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-03-A",
+      "DF-03-B",
+      "DF-03-C",
+      "DF-03-D"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-32",
+    "source": "preimplementation/LIFECYCLE.md::LC-32",
+    "precondition_action": "سبد C-FAT-01 و CASE-P-1405، بودجه10",
+    "oracle": "16 ترکیب، 6 شدنی/7 مسدود/3 انتظار شاهد، انتخاب S-ALTERNATE + S-P-1405-LOCAL؛ هزینه4، منفعت6.131506849؛ no-action حاضر؛ read-only، human approval لازم",
+    "negative_oracle": "No reservation or approval created by optimization.",
+    "evidence_required": "optimizer JSON",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-13.01",
+      "UVM-13.04"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-05-D"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-33",
+    "source": "preimplementation/LIFECYCLE.md::LC-33",
+    "precondition_action": "بودجه2/0/null",
+    "oracle": "بودجه2 فقط یک انتخاب هزینه2؛ صفر بدون مداخله؛ null WAIT_EVIDENCE؛ نه صفر خودکار",
+    "negative_oracle": "Null budget not equivalent to zero.",
+    "evidence_required": "budget basis",
+    "fixture_refs": [
+      "DF-05"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-13.01",
+      "UVM-13.04"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-05-A",
+      "DF-05-B",
+      "DF-05-C"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-34",
+    "source": "preimplementation/LIFECYCLE.md::LC-34",
+    "precondition_action": "دو راهکار در بازه یکسان منبع SLOT، سپس بازه چسبیده",
+    "oracle": "overlap block، adjacency pass؛ نقدینگی و موجودی مصرف‌شدنی به صورت aggregate، رزروهای expired خارج hold",
+    "negative_oracle": "Reject overlaps; expired hold not active; adjacency non-overlap.",
+    "evidence_required": "shared resource graph",
+    "fixture_refs": [
+      "DF-04",
+      "DF-06"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-10.02",
+      "UVM-13.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-04-A",
+      "DF-04-B",
+      "DF-04-C",
+      "DF-06-A",
+      "DF-06-B",
+      "DF-06-C"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-35",
+    "source": "preimplementation/LIFECYCLE.md::LC-35",
+    "precondition_action": "اهداکننده شناوری2، هر گزینه delay1.5",
+    "oracle": "هر گزینه جداگانه feasible؛ مجموع3 > float2 → bundle blocked",
+    "negative_oracle": "Reject combined donor delay3 over float2.",
+    "evidence_required": "donor commitment evidence",
+    "fixture_refs": [
+      "DF-04"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-06.03",
+      "UVM-10.02",
+      "UVM-13.04"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-20-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-36",
+    "source": "preimplementation/LIFECYCLE.md::LC-36",
+    "precondition_action": "گزینه‌های هم‌پروژه با ETC مشترک، net negative، maxCombinations=1، tie",
+    "oracle": "overlapping ETC رد؛ no-action preferred برای negative؛ search limit truncated بدون ادعای optimal؛ tie deterministic؛ هیچ write خودکار",
+    "negative_oracle": "No claim optimum on truncation; no double-count ETC.",
+    "evidence_required": "optimizer output + input equality",
+    "fixture_refs": [
+      "DF-10",
+      "DF-11"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-10.04",
+      "UVM-13.01",
+      "UVM-13.02",
+      "UVM-13.05"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-10-A",
+      "DF-20-B",
+      "DF-20-C",
+      "DF-20-D"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-37",
+    "source": "preimplementation/LIFECYCLE.md::LC-37",
+    "precondition_action": "browser 4 persona × زبان fa/en × theme × desktop/mobile؛ مسیرهای عملیاتی B01..B08/C01..C06",
+    "oracle": "صفحه بدون overflow، درستی direction، نقش و action، refresh بعد تغییر، دانش و forecast، عدم افشای scope",
+    "negative_oracle": "No cross-scope exposure; no horizontal overflow; unknown distinct.",
+    "evidence_required": "screenshot, trace, playwright JSON; فقط واقعی",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-11.06",
+      "UVM-14.01",
+      "UVM-14.02",
+      "UVM-14.03",
+      "UVM-15.02",
+      "UVM-20.01",
+      "UVM-20.02",
+      "UVM-20.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-19-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-38",
+    "source": "preimplementation/LIFECYCLE.md::LC-38",
+    "precondition_action": "crash/restart، stale snapshot concurrent requests، rollback بعد failure",
+    "oracle": "تراکنش اتمیک؛ حداکثر یکی از stale concurrent write پذیرفته؛ event append-only؛ restart داده محفوظ",
+    "negative_oracle": "Stale revision write rejected; rollback all related changes.",
+    "evidence_required": "database hash + integrity/FK",
+    "fixture_refs": [
+      "DF-00",
+      "DF-07"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.04",
+      "UVM-02.01",
+      "UVM-02.02",
+      "UVM-02.03",
+      "UVM-02.04",
+      "UVM-05.03",
+      "UVM-08.05",
+      "UVM-12.03",
+      "UVM-15.03",
+      "UVM-20.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-07-B",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-39",
+    "source": "preimplementation/LIFECYCLE.md::LC-39",
+    "precondition_action": "بررسی Main و 48 مرجع قبلی",
+    "oracle": "hash ثابت و بدون تغییر seed تاریخی؛ fixture جدید آموزشی به صورت additive؛ مهاجرت بانک قدیم بدون reset مخرب",
+    "negative_oracle": "Any mutation of protected bytes or legacy data fails.",
+    "evidence_required": "git diff, integrity script",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.03",
+      "UVM-02.01",
+      "UVM-06.01",
+      "UVM-06.02",
+      "UVM-14.03",
+      "UVM-15.03"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": []
+  },
+  {
+    "scenario_id": "LC-40",
+    "source": "preimplementation/LIFECYCLE.md::LC-40",
+    "precondition_action": "کل آزمون‌های واحد/API و سناریوهای بالا، اجرای مستقل از تیم طراحی",
+    "oracle": "PASS فقط بر اساس نتایج تازه، 14 مرورگر فعلی BLOCKED تا اجرای واقعی؛ production gate و SAP pilot جدا",
+    "negative_oracle": "Any missing/blocked run remains blocked not pass.",
+    "evidence_required": "rubric و release HOLD/GO",
+    "fixture_refs": [
+      "DF-00"
+    ],
+    "fixture_binding_status": "VALID_IDS_CANDIDATE_SUBSET",
+    "execution_status": "NOT_RUN",
+    "baseline_commit": "cdd010889caa075d3d673146241de6b9c20b4824",
+    "isolation": "fresh temporary DB or isolated copy; do not mutate existing demo store",
+    "requirement_ids": [
+      "UVM-01.04",
+      "UVM-06.02",
+      "UVM-15.01",
+      "UVM-15.02",
+      "UVM-15.03",
+      "UVM-16.01"
+    ],
+    "oracle_origin": "Existing LC description plus independent negative review; execution not authorized.",
+    "fixture_variant_refs": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": []
+  }
+]

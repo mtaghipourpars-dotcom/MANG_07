@@ -1,0 +1,273 @@
+{
+  "fixture_id": "DF-07",
+  "version": 1,
+  "title": "صحه‌گذاری مستقل هزینه و پیشرفت",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "unit/uvm-v3-lifecycle.test.mjs"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-07-A",
+      "mutations": [],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "acBeforeVerify": 95,
+        "evBeforeVerify": 80,
+        "acAfterVerify": 97,
+        "evAfterVerify": 85,
+        "eacAfterVerify": 114.11764705882354,
+        "remainingDelayDays": 1
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "EXPERT",
+          "action": "REPORT",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "SCOPE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ASSESS",
+          "fields": {
+            "criteria": {
+              "completion": 6,
+              "delivery": 6,
+              "receipt": 6,
+              "urgency": 6,
+              "scope": 6
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "quality checked",
+            "approved": true,
+            "evidence": "TEST-Q"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "FINANCE",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "finance checked",
+            "approved": true,
+            "evidence": "TEST-F"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "APPROVE",
+          "fields": {
+            "solutionId": "S-ALTERNATE",
+            "scoreException": "Educational decision"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "RESERVE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "EXPERT",
+          "action": "EXECUTE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "EXPERT",
+          "action": "OBSERVE",
+          "fields": {
+            "observation": {
+              "evidence": "TEST-OBS",
+              "remainingDelayDays": 1,
+              "postings": [
+                {
+                  "id": "TEST-POST-VERIFIED",
+                  "projectId": "P-DEMO-01",
+                  "wbsId": "WBS-01",
+                  "orderId": "ORD-01",
+                  "amount": 2,
+                  "date": "2026-12-01",
+                  "currency": "M_TOMAN",
+                  "kind": "SOURCE"
+                }
+              ],
+              "confirmations": [
+                {
+                  "id": "TEST-FAT-CONF",
+                  "operationId": "OP-01-FAT",
+                  "quantity": 100,
+                  "date": "2026-12-01"
+                }
+              ]
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "FINANCE",
+          "action": "VERIFY",
+          "fields": {
+            "accepted": true,
+            "evidence": "TEST-VERIFY"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    },
+    {
+      "variant_id": "DF-07-B",
+      "mutations": [],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "duplicateVerification": "REJECT",
+        "ac": 97,
+        "ev": 85
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": [
+        {
+          "actor": "EXPERT",
+          "action": "REPORT",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "SCOPE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ASSESS",
+          "fields": {
+            "criteria": {
+              "completion": 6,
+              "delivery": 6,
+              "receipt": 6,
+              "urgency": 6,
+              "scope": 6
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "ASSESSOR",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "quality checked",
+            "approved": true,
+            "evidence": "TEST-Q"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "FINANCE",
+          "action": "ADDITIONAL_INFO",
+          "fields": {
+            "text": "finance checked",
+            "approved": true,
+            "evidence": "TEST-F"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "APPROVE",
+          "fields": {
+            "solutionId": "S-ALTERNATE",
+            "scoreException": "Educational decision"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "OWNER",
+          "action": "RESERVE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "EXPERT",
+          "action": "EXECUTE",
+          "fields": {},
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "EXPERT",
+          "action": "OBSERVE",
+          "fields": {
+            "observation": {
+              "evidence": "TEST-OBS",
+              "remainingDelayDays": 1,
+              "postings": [
+                {
+                  "id": "TEST-POST-VERIFIED",
+                  "projectId": "P-DEMO-01",
+                  "wbsId": "WBS-01",
+                  "orderId": "ORD-01",
+                  "amount": 2,
+                  "date": "2026-12-01",
+                  "currency": "M_TOMAN",
+                  "kind": "SOURCE"
+                }
+              ],
+              "confirmations": [
+                {
+                  "id": "TEST-FAT-CONF",
+                  "operationId": "OP-01-FAT",
+                  "quantity": 100,
+                  "date": "2026-12-01"
+                }
+              ]
+            }
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "FINANCE",
+          "action": "VERIFY",
+          "fields": {
+            "accepted": true,
+            "evidence": "TEST-VERIFY"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        },
+        {
+          "actor": "FINANCE",
+          "action": "VERIFY",
+          "fields": {
+            "accepted": true,
+            "evidence": "TEST-VERIFY"
+          },
+          "revisionBinding": "latest observed case and snapshot revision unless negative variant explicitly fixed"
+        }
+      ]
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

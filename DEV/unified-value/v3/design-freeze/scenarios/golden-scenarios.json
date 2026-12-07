@@ -1,0 +1,184 @@
+[
+  {
+    "scenario_id": "GS-01",
+    "name": "تعهد در معرض خطر بدون چالش",
+    "lifecycle_refs": [
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "fixture_refs": [
+      "DF-13",
+      "DF-14"
+    ],
+    "oracle": "C-TOPDOWN-01 / P-1395: due42, baseline43; open provisional cause null, same case upon repeat; verify confirmed cause +2 days forecast45 late3; wrong link/missing evidence unchanged. Then follow GS02 lifecycle with new approved and independently observed option; exact new linked option fixture still must prove.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-02",
+    "name": "چالش منبع کلیدی",
+    "lifecycle_refs": [
+      "LC-05",
+      "LC-09",
+      "LC-10",
+      "LC-11",
+      "LC-12",
+      "LC-17",
+      "LC-18",
+      "LC-20",
+      "LC-22"
+    ],
+    "fixture_refs": [
+      "DF-00",
+      "DF-07"
+    ],
+    "oracle": "I-FAT-01→C-FAT-01→4 commitments; no-action vs alternate; delay3 resolves by2; EAC forecast116; approval not actual; reserve then execute and observe; verify posting +2 independently; separate confirmation EV85; close only verified lesson. Direct trace via both viewpoints same case.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-03",
+    "name": "پیشرفت فیزیکی مناسب و کارایی نامناسب",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-03",
+      "LC-04"
+    ],
+    "fixture_refs": [
+      "DF-00",
+      "DF-17"
+    ],
+    "oracle": "BAC100 PV80 EV80 AC95, unit M_TOMAN; PP80 EVP80 CP95 CPI=16/19 SPI=1 EAC=475/4; evidence source from confirmations/postings; missing denominator returns unknown.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-04",
+    "name": "تعارض منابع بین پروژه‌ها",
+    "lifecycle_refs": [
+      "LC-17",
+      "LC-34",
+      "LC-35"
+    ],
+    "fixture_refs": [
+      "DF-04",
+      "DF-06"
+    ],
+    "oracle": "Capacity 1, overlapping [20,21) and [20,21) reject; adjacency [20,21),[21,22) permitted; donor float2 less than combined delay3 blocks.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-05",
+    "name": "اثرهای اقتصادی مشترک",
+    "lifecycle_refs": [
+      "LC-28",
+      "LC-29",
+      "LC-31"
+    ],
+    "fixture_refs": [
+      "DF-01",
+      "DF-02",
+      "DF-03"
+    ],
+    "oracle": "Same outage max vs separate independent sum; duplicate event 40*.3*2/365 exactly once; conflicting bases UNKNOWN.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-06",
+    "name": "گذشته، امروز و آینده دانش",
+    "lifecycle_refs": [
+      "LC-23",
+      "LC-24",
+      "LC-25",
+      "LC-26",
+      "LC-27"
+    ],
+    "fixture_refs": [
+      "DF-08",
+      "DF-09"
+    ],
+    "oracle": "S000325 topical match; accept with applicationPlan or reject with rationale; freeze selected option/revision only; independently verify residual delay; archive reset/restart; no causal benefit without matched exposure/control.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-07",
+    "name": "شکست راهکار",
+    "lifecycle_refs": [
+      "LC-19",
+      "LC-20",
+      "LC-22"
+    ],
+    "fixture_refs": [
+      "DF-09"
+    ],
+    "oracle": "Residual delay3, recovery0, collection35, observation independently verified as failure not rejected solely due to poor result; verified lesson then close/reopen.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-08",
+    "name": "تصمیم اقتصادی در سطح سبد",
+    "lifecycle_refs": [
+      "LC-32",
+      "LC-33",
+      "LC-34",
+      "LC-35",
+      "LC-36"
+    ],
+    "fixture_refs": [
+      "DF-00",
+      "DF-04",
+      "DF-05",
+      "DF-10",
+      "DF-11"
+    ],
+    "oracle": "4 alternatives each including no-action yields16 combinations; reference expected counts6/7/3 from portfolio-example; combined cost4 value6+2*24/365; prove enumeration independently with per-option capacity/source evidence; no mutation.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-09",
+    "name": "نقص و تعارض داده",
+    "lifecycle_refs": [
+      "LC-03",
+      "LC-04",
+      "LC-08",
+      "LC-13",
+      "LC-25",
+      "LC-36",
+      "LC-38"
+    ],
+    "fixture_refs": [
+      "DF-02",
+      "DF-07",
+      "DF-12",
+      "DF-14",
+      "DF-15"
+    ],
+    "oracle": "Missing is null with reason; stale scope, foreign IDs, invalid periods/currency, duplicate documents rejected or flagged according to explicit input contract.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  },
+  {
+    "scenario_id": "GS-10",
+    "name": "حفظ تاریخچه",
+    "lifecycle_refs": [
+      "LC-27",
+      "LC-30",
+      "LC-38",
+      "LC-39"
+    ],
+    "fixture_refs": [
+      "DF-00",
+      "DF-07",
+      "DF-09"
+    ],
+    "oracle": "Frozen revisions unchanged; append audit; reset only confirmed permitted actor; lesson archive remains searchable after restart.",
+    "status": "NOT_RUN",
+    "independence": "A6 independent expectation; no application execution"
+  }
+]

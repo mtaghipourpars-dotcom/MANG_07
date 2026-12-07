@@ -1,0 +1,118 @@
+[
+  {
+    "id": "EN-GAP-01",
+    "requirementIds": [
+      "UVM-18.02",
+      "UVM-13.04"
+    ],
+    "severity": "CRITICAL",
+    "currentEvidence": [
+      "server/uvm-v3/forecast.mjs:87",
+      "server/uvm-v3/portfolio-optimizer.mjs:36",
+      "server/uvm-v3/service.mjs:9"
+    ],
+    "observed": "Single-case rejects distinct recoveredDays for same event; portfolio uses max prerequisite finish. Case filters rows by case commitmentIds and project, may ignore prerequisite or downstream donor economic impact. Currency not checked in per-case collection.",
+    "target": "EC-02/03; full snapshot event expansion and same semantics for both engines with scope projection after computation; event alias and owner consistency",
+    "acceptance": "EO-17, EO-18",
+    "status": "DESIGN_RESOLVED_NOT_IMPLEMENTED"
+  },
+  {
+    "id": "EN-GAP-02",
+    "requirementIds": [
+      "UVM-10.04"
+    ],
+    "severity": "CRITICAL",
+    "currentEvidence": [
+      "server/uvm-v3/forecast.mjs:20",
+      "server/uvm-v3/forecast.mjs:48",
+      "server/uvm-v3/resources.mjs:65",
+      "server/uvm-v3/resources.mjs:101"
+    ],
+    "observed": "Forecast groups local to operation; graph handles explicit outage separately, but issue forecast not integrated to shared resource interval.",
+    "target": "Calendar occurrence design: one evidence-backed resource event; nonpreemptive schedule per graph; no simultaneous operational delay representation for same cause; mixed unknown and duplicate representation rejected; conservative unknown if no calendar basis.",
+    "acceptance": "EO-11",
+    "status": "DESIGN_RESOLVED_NOT_IMPLEMENTED"
+  },
+  {
+    "id": "EN-GAP-03",
+    "requirementIds": [
+      "UVM-04.01",
+      "UVM-02.02",
+      "UVM-09.02",
+      "UVM-18.03"
+    ],
+    "severity": "HIGH",
+    "currentEvidence": [
+      "server/uvm-v3/service.mjs:35",
+      "server/uvm-v3/economics.mjs:144"
+    ],
+    "observed": "VERIFY admission checks project,date,amount but not WBS/order inline; store constraints may additionally reject, not established here. Financial verified actual needs lineage, provenance and independent scope.",
+    "target": "EC-05, F-05, validate entire observation before mutation including posting IDs and reversals; independent finance verification for cost.",
+    "acceptance": "EO-06, EO-07",
+    "status": "DESIGN_RESOLVED_NOT_IMPLEMENTED"
+  },
+  {
+    "id": "EN-GAP-04",
+    "requirementIds": [
+      "UVM-07.02",
+      "UVM-07.03"
+    ],
+    "severity": "HIGH",
+    "currentEvidence": [
+      "server/uvm-v3/service.mjs:29"
+    ],
+    "observed": "Current alerts only CPI<.9, CPI missing, commitment late. No explicit CV/availability alert, policy identity or deterministic suggestion key.",
+    "target": "Policy DEMO-ALERT-2 proposed: CPI<.9, CV<0 (same basis), commitment late>0, resource available=false or 0 only if KEY, missing/unknown KPI/commitment/key availability => DATA_REQUIRED. No inferred cause; idempotent key ruleVersion+ruleId+subjectId+baselineId, append revision changes; only confirmed at-risk commitment can open investigation through explicit authorized command. CV and CPI may refer same case context, not create duplicates.",
+    "acceptance": "EO-19",
+    "status": "DESIGN_RESOLVED_NOT_IMPLEMENTED"
+  },
+  {
+    "id": "EN-GAP-05",
+    "requirementIds": [
+      "UVM-11.05",
+      "UVM-11.06",
+      "UVM-18.03"
+    ],
+    "severity": "HIGH",
+    "currentEvidence": [
+      "server/uvm-v3/knowledge.mjs:27",
+      "server/uvm-v3/economics.mjs:240"
+    ],
+    "observed": "Value attributed to lesson and recurrence reduction always null; actual attribution not supported by repo evidence.",
+    "target": "Keep null unless independent matched baseline/counterfactual exists; count review frozen in decision and verified outcome separately. Synthetic comparison only in labeled isolated fixture.",
+    "acceptance": "EO-21",
+    "status": "DESIGN_RESOLVED_UNVERIFIED_REAL_DATA_DEFERRED"
+  },
+  {
+    "id": "EN-GAP-06",
+    "requirementIds": [
+      "UVM-13.03",
+      "UVM-19.02"
+    ],
+    "severity": "HIGH",
+    "currentEvidence": [
+      "server/uvm-v3/resources.mjs:205",
+      "server/uvm-v3/portfolio-optimizer.mjs:136",
+      "server/uvm-v3/service.mjs:9"
+    ],
+    "observed": "Relative and UTC expiry comparisons use separate mechanisms; mixed clocks may be coerced incorrectly in checkReservations called by single-case assessment.",
+    "target": "Normalize only with corresponding explicit clock; no implicit numeric/ISO comparison; missing or invalid clock => WAIT_EVIDENCE; expiry at equality releases hold; UTC server clock for workflow, relative only teaching schedule.",
+    "acceptance": "EO-14",
+    "status": "DESIGN_RESOLVED_NOT_IMPLEMENTED"
+  },
+  {
+    "id": "EN-GAP-07",
+    "requirementIds": [
+      "UVM-03.01",
+      "UVM-05.01"
+    ],
+    "severity": "MEDIUM",
+    "currentEvidence": [
+      "server/uvm-v3/economics.mjs:93"
+    ],
+    "observed": "PP sums quantity*weight; mixing natural units could silently combine incomparable quantities.",
+    "target": "Demo plannedQty=100; for future units use normalized common work-unit weighted plannedQty basis explicitly or unknown; freeze method by baseline and never conflate cost weights.",
+    "acceptance": "EO-02",
+    "status": "DESIGN_RESOLVED_NOT_IMPLEMENTED"
+  }
+]

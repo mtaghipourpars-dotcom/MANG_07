@@ -1,0 +1,367 @@
+{
+  "source": "demo/uvm-v3/index.html:79-100,139-199",
+  "canonical": "workflow and governance contracts of A4 are authoritative; client only consumes allowed actions",
+  "defaultPayload": "caseId, revision, expectedRevision, reason; no actor override. REGISTER_ISSUE and OPEN_COMMITMENT use own typed contract.",
+  "actions": [
+    {
+      "action": "REGISTER_ISSUE",
+      "role": "EXPERT OWNER ASSESSOR",
+      "fields": [
+        "newOperation",
+        "newResource",
+        "newTitle",
+        "newDelay",
+        "newEventGroup",
+        "newIssueReason"
+      ],
+      "validation": "operation/resource from snapshot relation; null distinct zero; title/reason required",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "OPEN_COMMITMENT",
+      "role": "OWNER ASSESSOR EXECUTIVE",
+      "fields": [
+        "commitment",
+        "topdownReason"
+      ],
+      "validation": "visible AT_RISK, no existing linked case; open without assumed delay",
+      "endpoint": "POST /api/topdown/open",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "CONFIRM_CAUSE",
+      "role": "OWNER ASSESSOR",
+      "fields": [
+        "causeOperation",
+        "causeResource",
+        "causeDelay",
+        "causeEvidence",
+        "causeReason"
+      ],
+      "validation": "upstream operation + linked resource; evidence required; delay>=0",
+      "endpoint": "POST /api/topdown/confirm",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "ADD_SOLUTION",
+      "role": "EXPERT OWNER ASSESSOR",
+      "fields": [
+        "newOptionTitle",
+        "newRecovery",
+        "newCost",
+        "newEtc0",
+        "newEtc1",
+        "newQuality",
+        "newCash",
+        "newReserveResource",
+        "newStart",
+        "newEnd",
+        "newQuantity",
+        "newOptionReason"
+      ],
+      "validation": "confirmed cause; title/reason required; nullable estimates >=0; tri-state; if reservation specified start<end quantity>0",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "ASSESS",
+      "role": "ASSESSOR",
+      "fields": [
+        "score-completion",
+        "score-delivery",
+        "score-receipt",
+        "score-urgency",
+        "score-scope"
+      ],
+      "validation": "each 0..10 inclusive or null with reason",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "ADDITIONAL_INFO",
+      "role": "OWNER ASSESSOR",
+      "fields": [
+        "evidence",
+        "reviewText",
+        "accepted"
+      ],
+      "validation": "required text/evidence; boolean review",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "APPROVE",
+      "role": "OWNER EXECUTIVE",
+      "fields": [
+        "solution",
+        "scoreException"
+      ],
+      "validation": "selected option feasible and authority/quorum; required exception if policy permits incomplete score",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "DECLINE",
+      "role": "OWNER EXECUTIVE",
+      "fields": [
+        "noAction"
+      ],
+      "validation": "explicit decision no-action/decline, reason; preserve residual risk",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "RESERVE",
+      "role": "OWNER",
+      "fields": [
+        "reservationExpiry"
+      ],
+      "validation": "UTC ISO from local datetime and explicit timezone; guard server clock; optional only by policy",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "EXECUTE",
+      "role": "EXPERT OWNER",
+      "fields": [],
+      "validation": "only approval and valid required reservation",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "OBSERVE",
+      "role": "EXPERT OWNER",
+      "fields": [
+        "evidence",
+        "remaining",
+        "observedCost",
+        "costDoc"
+      ],
+      "validation": "evidence; remaining days >=0 or unknown; observed expense only if costDoc; confirmation source typed fields to be added",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "VERIFY",
+      "role": "ASSESSOR OWNER EXECUTIVE",
+      "fields": [
+        "accepted",
+        "evidence"
+      ],
+      "validation": "independent verifier, source evidence; no self verify; commit actual only on acceptance",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "LEARN",
+      "role": "EXPERT OWNER",
+      "fields": [
+        "lessonTitle",
+        "lessonText",
+        "lessonApplicability"
+      ],
+      "validation": "verified observation required; title and text; applicability conditions explicit",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "REVIEW_LESSON",
+      "role": "OWNER ASSESSOR EXECUTIVE",
+      "fields": [
+        "lessonId",
+        "accepted"
+      ],
+      "validation": "associated proposed current observation revision; reviewer not author",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "REVIEW_KNOWLEDGE",
+      "role": "server mayReview",
+      "fields": [
+        "knowledgeKey",
+        "knowledgeOption",
+        "knowledgeVerdict",
+        "knowledgeRationale",
+        "knowledgePlan"
+      ],
+      "validation": "accepted/rejected; reason required; plan required accepted; current case/option revision",
+      "endpoint": "POST /api/knowledge/review",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "DELEGATE",
+      "role": "OWNER EXECUTIVE",
+      "fields": [
+        "delegateActor",
+        "delegateSuccessor",
+        "delegateDue"
+      ],
+      "validation": "authorized actor from server directory; distinct successor if allowed; future deadline UTC",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "ACK_ASSIGNMENT",
+      "role": "invited persona",
+      "fields": [
+        "assignmentAckReason"
+      ],
+      "validation": "pending unexpired invitation and reason; server time",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "REVOKE_ASSIGNMENT",
+      "role": "OWNER EXECUTIVE",
+      "fields": [
+        "assignmentId"
+      ],
+      "validation": "active assignment; audit preserved",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "TIMEOUT_ASSIGNMENT",
+      "role": "OWNER EXECUTIVE",
+      "fields": [
+        "assignmentId",
+        "successorDue"
+      ],
+      "validation": "server now >= expiry; allowed successor and new deadline; no auto approve",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "TIMEOUT_ESCALATION",
+      "role": "OWNER EXECUTIVE",
+      "fields": [
+        "successorDue"
+      ],
+      "validation": "expired pending escalation with server clock",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "ESCALATE",
+      "role": "OWNER ASSESSOR EXECUTIVE",
+      "fields": [
+        "level",
+        "due"
+      ],
+      "validation": "level 1..3, policy and escalation reason; downward only authorized",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "VOTE",
+      "role": "EXECUTIVE",
+      "fields": [
+        "solution",
+        "vote"
+      ],
+      "validation": "YES NO ABSTAIN; same assessment revision; one vote per member",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "ACK",
+      "role": "OWNER ASSESSOR EXECUTIVE",
+      "fields": [],
+      "validation": "pending authorized escalation in deadline",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "REPORT",
+      "role": "EXPERT OWNER ASSESSOR",
+      "fields": [],
+      "validation": "draft state, evidence and reason",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "SCOPE",
+      "role": "OWNER ASSESSOR",
+      "fields": [],
+      "validation": "confirmed cause and scope guard",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "CLOSE",
+      "role": "OWNER EXECUTIVE",
+      "fields": [],
+      "validation": "declined or verified result and reviewed lesson; preserve unresolved commitments",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "action": "REOPEN",
+      "role": "OWNER EXECUTIVE",
+      "fields": [],
+      "validation": "closed case only; immutable prior decision and observation",
+      "endpoint": "POST /api/command",
+      "postSuccess": "clear written fields, fetch same-scope current revision; display success with returned identity; no auto duplicate",
+      "postError": "retain draft for same scope, show localized error, no optimistic mutation; 409 refresh and re-evaluate; no auto retry",
+      "status": "DESIGN_ONLY"
+    }
+  ],
+  "deferred": [
+    "CREATE_CASE existing API for orphan issue: target only where eligible, use shared-case entry and one create command; no duplicate. No direct data mutation.",
+    "RESET is intentional no button in release V3 UI; API only and explicit confirmation; never automatic."
+  ]
+}

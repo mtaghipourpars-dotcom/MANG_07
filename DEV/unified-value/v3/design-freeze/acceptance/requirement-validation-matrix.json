@@ -1,0 +1,4119 @@
+[
+  {
+    "requirement_id": "UVM-01.01",
+    "atomic_scenario_ref": "AR-01.01",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-02"
+    ],
+    "qa_refs": [
+      "QA-02",
+      "QA-15"
+    ],
+    "positive_oracle": "P-DEMO-01→دو نما→projectId/asOf/revision یکسان",
+    "negative_oracle": [
+      "Reject a missing budget or invalid denominator; retain unknown not 0.",
+      "Do not create issue for healthy project without evidence."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-14"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-01.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-01",
+        "LC-02"
+      ],
+      "qa": [
+        "QA-02",
+        "QA-15"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-02"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02",
+      "QA-15"
+    ],
+    "fixture_variant_candidates": [
+      "DF-14-A",
+      "DF-17-A",
+      "DF-17-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-01.02",
+    "atomic_scenario_ref": "AR-01.02",
+    "lifecycle_refs": [
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "qa_refs": [
+      "QA-04",
+      "QA-05"
+    ],
+    "positive_oracle": "آغاز بالا/پایین→trace-by همان caseId؛ تکرار بدون duplicate",
+    "negative_oracle": [
+      "Reject mismatched operation/resource and duplicate causal case.",
+      "Retry same open twice; no extra effect or case.",
+      "Reject absent evidence or unrelated upstream operation.",
+      "All listed invalid paths preserve state and financial/forecast digests."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-13"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-01.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-05",
+        "LC-06",
+        "LC-07"
+      ],
+      "qa": [
+        "QA-04",
+        "QA-06"
+      ]
+    },
+    "mapping_difference": [
+      "LC-08"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "reviewed_qa_refs": [
+      "QA-04",
+      "QA-05",
+      "QA-06"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-12-A",
+      "DF-13-A",
+      "DF-14-A",
+      "DF-14-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-01.03",
+    "atomic_scenario_ref": "AR-01.03",
+    "lifecycle_refs": [
+      "LC-39"
+    ],
+    "qa_refs": [
+      "QA-18"
+    ],
+    "positive_oracle": "hash قبل/بعد 48 فایل برابر",
+    "negative_oracle": [
+      "Any mutation of protected bytes or legacy data fails."
+    ],
+    "fixture_candidates": [
+      "DF-00"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-01.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-39"
+      ],
+      "qa": [
+        "QA-18"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-39"
+    ],
+    "reviewed_qa_refs": [
+      "QA-18"
+    ],
+    "fixture_variant_candidates": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-01.04",
+    "atomic_scenario_ref": "AR-01.04",
+    "lifecycle_refs": [
+      "LC-05",
+      "LC-30",
+      "LC-38",
+      "LC-40"
+    ],
+    "qa_refs": [
+      "QA-08",
+      "QA-16",
+      "QA-18"
+    ],
+    "positive_oracle": "هر ID→entity/API/UI/test؛ API version explicit و backward compatibility",
+    "negative_oracle": [
+      "Reject mismatched operation/resource and duplicate causal case.",
+      "Frozen forecast cannot change after later action.",
+      "Stale revision write rejected; rollback all related changes.",
+      "Any missing/blocked run remains blocked not pass."
+    ],
+    "fixture_candidates": [
+      "DF-00"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-01.04",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-40"
+      ],
+      "qa": [
+        "QA-18"
+      ]
+    },
+    "mapping_difference": [
+      "LC-05",
+      "LC-30",
+      "LC-38"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-05",
+      "LC-30",
+      "LC-38",
+      "LC-40"
+    ],
+    "reviewed_qa_refs": [
+      "QA-08",
+      "QA-16",
+      "QA-18"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-07-A",
+      "DF-07-B",
+      "DF-09-A",
+      "DF-14-A",
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-02.01",
+    "atomic_scenario_ref": "AR-02.01",
+    "lifecycle_refs": [
+      "LC-04",
+      "LC-38",
+      "LC-39"
+    ],
+    "qa_refs": [
+      "QA-01",
+      "QA-16"
+    ],
+    "positive_oracle": "seed→migration→restart→رد orphan/duplicate→rollback",
+    "negative_oracle": [
+      "Invalid currency/date/link, unmatched ledger or duplicate cannot silently add cost.",
+      "Stale revision write rejected; rollback all related changes.",
+      "Any mutation of protected bytes or legacy data fails."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-02.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-38",
+        "LC-39"
+      ],
+      "qa": [
+        "QA-01",
+        "QA-16"
+      ]
+    },
+    "mapping_difference": [
+      "LC-04"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-04",
+      "LC-38",
+      "LC-39"
+    ],
+    "reviewed_qa_refs": [
+      "QA-01",
+      "QA-16"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-B",
+      "DF-09-A",
+      "DF-15-B",
+      "DF-18-A",
+      "DF-19-A",
+      "DF-21-A",
+      "DF-21-B",
+      "DF-21-C",
+      "DF-21-D",
+      "DF-21-E"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-02.02",
+    "atomic_scenario_ref": "AR-02.02",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-04",
+      "LC-18"
+    ],
+    "qa_refs": [
+      "QA-02",
+      "QA-03"
+    ],
+    "positive_oracle": "سند با operation و order موجود، FK معیوب رد؛ lineage تا project",
+    "negative_oracle": [
+      "Reject a missing budget or invalid denominator; retain unknown not 0.",
+      "Invalid currency/date/link, unmatched ledger or duplicate cannot silently add cost.",
+      "Before verify AC=95; duplicate verify must not increase to99."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-02.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-04",
+        "LC-38"
+      ],
+      "qa": [
+        "QA-03",
+        "QA-16"
+      ]
+    },
+    "mapping_difference": [
+      "LC-01",
+      "LC-18",
+      "LC-38"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-04",
+      "LC-18",
+      "LC-38"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02",
+      "QA-03",
+      "QA-16"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-07-B",
+      "DF-09-A",
+      "DF-15-B",
+      "DF-17-A",
+      "DF-21-A",
+      "DF-21-B",
+      "DF-21-C",
+      "DF-21-D",
+      "DF-21-E"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-02.03",
+    "atomic_scenario_ref": "AR-02.03",
+    "lifecycle_refs": [
+      "LC-05",
+      "LC-18",
+      "LC-22",
+      "LC-38"
+    ],
+    "qa_refs": [
+      "QA-06",
+      "QA-11",
+      "QA-16"
+    ],
+    "positive_oracle": "ثبت→نسخه مستقل→trace→restart؛ شناسه بیگانه رد",
+    "negative_oracle": [
+      "Reject mismatched operation/resource and duplicate causal case.",
+      "Before verify AC=95; duplicate verify must not increase to99.",
+      "Reject LEARN before verify and CLOSE before lesson review.",
+      "Stale revision write rejected; rollback all related changes."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-02.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-05",
+        "LC-18",
+        "LC-22",
+        "LC-38"
+      ],
+      "qa": [
+        "QA-06",
+        "QA-11",
+        "QA-16"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-05",
+      "LC-18",
+      "LC-22",
+      "LC-38"
+    ],
+    "reviewed_qa_refs": [
+      "QA-06",
+      "QA-11",
+      "QA-16"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-07-A",
+      "DF-07-B",
+      "DF-09-A",
+      "DF-14-A",
+      "DF-22-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-02.04",
+    "atomic_scenario_ref": "AR-02.04",
+    "lifecycle_refs": [
+      "LC-27",
+      "LC-38"
+    ],
+    "qa_refs": [
+      "QA-11",
+      "QA-16"
+    ],
+    "positive_oracle": "ثبت→قطع restart→audit→reset با archive درس؛ rollback خطا",
+    "negative_oracle": [
+      "Reset without permission/confirmation rejected; archive hash preserved.",
+      "Stale revision write rejected; rollback all related changes."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-09",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-02.04",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-27",
+        "LC-38"
+      ],
+      "qa": [
+        "QA-11",
+        "QA-16"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-27",
+      "LC-38"
+    ],
+    "reviewed_qa_refs": [
+      "QA-11",
+      "QA-16"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-B",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-03.01",
+    "atomic_scenario_ref": "AR-03.01",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-03"
+    ],
+    "qa_refs": [
+      "QA-02"
+    ],
+    "positive_oracle": "فعالیت با وزن 80/20 و بودجه 30/70؛ PP=80 و EV=30",
+    "negative_oracle": [
+      "Reject a missing budget or invalid denominator; retain unknown not 0.",
+      "Missing inputs cannot present a numeric KPI."
+    ],
+    "fixture_candidates": [
+      "DF-17"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-03.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-01"
+      ],
+      "qa": [
+        "QA-02"
+      ]
+    },
+    "mapping_difference": [
+      "LC-03"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-03"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-12-C",
+      "DF-12-D",
+      "DF-12-E",
+      "DF-17-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-03.02",
+    "atomic_scenario_ref": "AR-03.02",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-04"
+    ],
+    "qa_refs": [
+      "QA-02",
+      "QA-03"
+    ],
+    "positive_oracle": "تاییدیه قبل/بعد تاریخ؛ آینده حذف؛ WBS والد/برگ دوباره‌شماری نشود",
+    "negative_oracle": [
+      "Reject a missing budget or invalid denominator; retain unknown not 0.",
+      "Invalid currency/date/link, unmatched ledger or duplicate cannot silently add cost."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-15",
+      "DF-17"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-03.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-01",
+        "LC-04"
+      ],
+      "qa": [
+        "QA-02",
+        "QA-03"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-04"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02",
+      "QA-03"
+    ],
+    "fixture_variant_candidates": [
+      "DF-15-B",
+      "DF-17-A",
+      "DF-21-A",
+      "DF-21-B",
+      "DF-21-C",
+      "DF-21-D",
+      "DF-21-E"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-03.03",
+    "atomic_scenario_ref": "AR-03.03",
+    "lifecycle_refs": [
+      "LC-03",
+      "LC-04"
+    ],
+    "qa_refs": [
+      "QA-02",
+      "QA-03"
+    ],
+    "positive_oracle": "برگشت مستند→مقدار اصلاح؛ سند تکراری/ناقص→رد یا unknown؛ صفر مستقل",
+    "negative_oracle": [
+      "Missing inputs cannot present a numeric KPI.",
+      "Invalid currency/date/link, unmatched ledger or duplicate cannot silently add cost."
+    ],
+    "fixture_candidates": [
+      "DF-12",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-03.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-03",
+        "LC-04"
+      ],
+      "qa": [
+        "QA-02",
+        "QA-03"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-03",
+      "LC-04"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02",
+      "QA-03"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-12-C",
+      "DF-12-D",
+      "DF-12-E",
+      "DF-15-B",
+      "DF-21-A",
+      "DF-21-B",
+      "DF-21-C",
+      "DF-21-D",
+      "DF-21-E"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-04.01",
+    "atomic_scenario_ref": "AR-04.01",
+    "lifecycle_refs": [
+      "LC-04",
+      "LC-18",
+      "LC-20"
+    ],
+    "qa_refs": [
+      "QA-03"
+    ],
+    "positive_oracle": "سند 95 + verified 2→97؛ سند تأییدنشده بی‌اثر",
+    "negative_oracle": [
+      "Invalid currency/date/link, unmatched ledger or duplicate cannot silently add cost.",
+      "Before verify AC=95; duplicate verify must not increase to99.",
+      "Reject self-verify, missing witness, duplicate or out-of-scope document."
+    ],
+    "fixture_candidates": [
+      "DF-07",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-04.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-04",
+        "LC-18",
+        "LC-20"
+      ],
+      "qa": [
+        "QA-03"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-04",
+      "LC-18",
+      "LC-20"
+    ],
+    "reviewed_qa_refs": [
+      "QA-03"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-07-B",
+      "DF-15-B",
+      "DF-21-A",
+      "DF-21-B",
+      "DF-21-C",
+      "DF-21-D",
+      "DF-21-E",
+      "DF-22-C"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-04.02",
+    "atomic_scenario_ref": "AR-04.02",
+    "lifecycle_refs": [
+      "LC-04"
+    ],
+    "qa_refs": [
+      "QA-03"
+    ],
+    "positive_oracle": "matched pair حذف اثر داخلی؛ unmatched مشخص؛ اختلاف ارز رد",
+    "negative_oracle": [
+      "Invalid currency/date/link, unmatched ledger or duplicate cannot silently add cost."
+    ],
+    "fixture_candidates": [
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-04.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-04"
+      ],
+      "qa": [
+        "QA-03"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-04"
+    ],
+    "reviewed_qa_refs": [
+      "QA-03"
+    ],
+    "fixture_variant_candidates": [
+      "DF-15-B",
+      "DF-21-A",
+      "DF-21-B",
+      "DF-21-C",
+      "DF-21-D",
+      "DF-21-E"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-04.03",
+    "atomic_scenario_ref": "AR-04.03",
+    "lifecycle_refs": [
+      "LC-18",
+      "LC-20"
+    ],
+    "qa_refs": [
+      "QA-03",
+      "QA-06"
+    ],
+    "positive_oracle": "approve/reserve/execute→AC ثابت؛ verify posting→AC جدید",
+    "negative_oracle": [
+      "Before verify AC=95; duplicate verify must not increase to99.",
+      "Reject self-verify, missing witness, duplicate or out-of-scope document."
+    ],
+    "fixture_candidates": [
+      "DF-07"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-04.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-18",
+        "LC-20"
+      ],
+      "qa": [
+        "QA-03"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-18",
+      "LC-20"
+    ],
+    "reviewed_qa_refs": [
+      "QA-03",
+      "QA-06"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-07-B",
+      "DF-22-C"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-05.01",
+    "atomic_scenario_ref": "AR-05.01",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-02",
+      "LC-03"
+    ],
+    "qa_refs": [
+      "QA-02"
+    ],
+    "positive_oracle": "Golden BAC100/PV80/EV80/AC95→PP/EVP=80, CP=95",
+    "negative_oracle": [
+      "Reject a missing budget or invalid denominator; retain unknown not 0.",
+      "Do not create issue for healthy project without evidence.",
+      "Missing inputs cannot present a numeric KPI."
+    ],
+    "fixture_candidates": [
+      "DF-00"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-05.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-01"
+      ],
+      "qa": [
+        "QA-02"
+      ]
+    },
+    "mapping_difference": [
+      "LC-02",
+      "LC-03"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-02",
+      "LC-03"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-12-C",
+      "DF-12-D",
+      "DF-12-E",
+      "DF-14-A",
+      "DF-17-A",
+      "DF-17-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-05.02",
+    "atomic_scenario_ref": "AR-05.02",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-03"
+    ],
+    "qa_refs": [
+      "QA-02"
+    ],
+    "positive_oracle": "CPI=.842105, SPI=1, CV=-15, SV=0, ETC=23.75, EAC=118.75, VAC=-18.75؛ مخرج صفر null",
+    "negative_oracle": [
+      "Reject a missing budget or invalid denominator; retain unknown not 0.",
+      "Missing inputs cannot present a numeric KPI."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-12",
+      "DF-17"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-05.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-01",
+        "LC-03"
+      ],
+      "qa": [
+        "QA-02"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-03"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-12-C",
+      "DF-12-D",
+      "DF-12-E",
+      "DF-17-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-05.03",
+    "atomic_scenario_ref": "AR-05.03",
+    "lifecycle_refs": [
+      "LC-30",
+      "LC-38"
+    ],
+    "qa_refs": [
+      "QA-08",
+      "QA-16"
+    ],
+    "positive_oracle": "revision n→n+1، snapshot قدیم عیناً ثابت؛ reconstructed label برای legacy",
+    "negative_oracle": [
+      "Frozen forecast cannot change after later action.",
+      "Stale revision write rejected; rollback all related changes."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-07"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-05.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-30",
+        "LC-38"
+      ],
+      "qa": [
+        "QA-08",
+        "QA-16"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-30",
+      "LC-38"
+    ],
+    "reviewed_qa_refs": [
+      "QA-08",
+      "QA-16"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-07-B",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-06.01",
+    "atomic_scenario_ref": "AR-06.01",
+    "lifecycle_refs": [
+      "LC-39"
+    ],
+    "qa_refs": [
+      "QA-01"
+    ],
+    "positive_oracle": "105 پروژه، 317 تعهد تازه، 6 خانواده؛ import دو بار بدون duplicate",
+    "negative_oracle": [
+      "Any mutation of protected bytes or legacy data fails."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-18"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-06.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-39"
+      ],
+      "qa": [
+        "QA-01"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-39"
+    ],
+    "reviewed_qa_refs": [
+      "QA-01"
+    ],
+    "fixture_variant_candidates": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-06.02",
+    "atomic_scenario_ref": "AR-06.02",
+    "lifecycle_refs": [
+      "LC-39",
+      "LC-40"
+    ],
+    "qa_refs": [
+      "QA-18"
+    ],
+    "positive_oracle": "43200 سناریو حفظ؛ عدم واقعی‌نمایی داده‌های آموزشی",
+    "negative_oracle": [
+      "Any mutation of protected bytes or legacy data fails.",
+      "Any missing/blocked run remains blocked not pass."
+    ],
+    "fixture_candidates": [
+      "DF-00"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-06.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-39"
+      ],
+      "qa": [
+        "QA-01",
+        "QA-18"
+      ]
+    },
+    "mapping_difference": [
+      "LC-40"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-39",
+      "LC-40"
+    ],
+    "reviewed_qa_refs": [
+      "QA-01",
+      "QA-18"
+    ],
+    "fixture_variant_candidates": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-06.03",
+    "atomic_scenario_ref": "AR-06.03",
+    "lifecycle_refs": [
+      "LC-02",
+      "LC-09",
+      "LC-19"
+    ],
+    "qa_refs": [
+      "QA-02",
+      "QA-06",
+      "QA-21"
+    ],
+    "positive_oracle": "سالم بدون issue دیده؛ تضاد donor و outcome ناقص جدا",
+    "negative_oracle": [
+      "Do not create issue for healthy project without evidence.",
+      "Blocked donor must not rank above feasible option.",
+      "Failure cannot be presented as recovered days/protected value."
+    ],
+    "fixture_candidates": [
+      "DF-09",
+      "DF-14",
+      "DF-18"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-06.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-02",
+        "LC-19",
+        "LC-35"
+      ],
+      "qa": [
+        "QA-06",
+        "QA-13"
+      ]
+    },
+    "mapping_difference": [
+      "LC-09",
+      "LC-35"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-02",
+      "LC-09",
+      "LC-19",
+      "LC-35"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02",
+      "QA-06",
+      "QA-13",
+      "QA-21"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-05-D",
+      "DF-09-A",
+      "DF-14-A",
+      "DF-17-B",
+      "DF-20-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-07.01",
+    "atomic_scenario_ref": "AR-07.01",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-02",
+      "LC-03",
+      "LC-06"
+    ],
+    "qa_refs": [
+      "QA-02",
+      "QA-04",
+      "QA-05"
+    ],
+    "positive_oracle": "CPI=.8421→هشدار؛ >= آستانه→عدم هشدار؛ unknown→نیاز داده",
+    "negative_oracle": [
+      "Reject a missing budget or invalid denominator; retain unknown not 0.",
+      "Do not create issue for healthy project without evidence.",
+      "Missing inputs cannot present a numeric KPI.",
+      "Retry same open twice; no extra effect or case."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-12",
+      "DF-14"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-07.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-01",
+        "LC-02",
+        "LC-03"
+      ],
+      "qa": [
+        "QA-02",
+        "QA-04"
+      ]
+    },
+    "mapping_difference": [
+      "LC-06"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-02",
+      "LC-03",
+      "LC-06"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02",
+      "QA-04",
+      "QA-05"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-12-C",
+      "DF-12-D",
+      "DF-12-E",
+      "DF-13-A",
+      "DF-14-A",
+      "DF-17-A",
+      "DF-17-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-07.02",
+    "atomic_scenario_ref": "AR-07.02",
+    "lifecycle_refs": [
+      "LC-03",
+      "LC-06",
+      "LC-08"
+    ],
+    "qa_refs": [
+      "QA-04",
+      "QA-05"
+    ],
+    "positive_oracle": "CV/موعد/عدم دسترسی/unknown→شناسه rule version و علت قابل ردیابی؛ تعریف policy پیش از کد",
+    "negative_oracle": [
+      "Missing inputs cannot present a numeric KPI.",
+      "Retry same open twice; no extra effect or case.",
+      "All listed invalid paths preserve state and financial/forecast digests."
+    ],
+    "fixture_candidates": [
+      "DF-12",
+      "DF-13",
+      "DF-14"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-07.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-01",
+        "LC-03",
+        "LC-08"
+      ],
+      "qa": [
+        "QA-02",
+        "QA-04",
+        "QA-05"
+      ]
+    },
+    "mapping_difference": [
+      "LC-01",
+      "LC-06"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-03",
+      "LC-06",
+      "LC-08"
+    ],
+    "reviewed_qa_refs": [
+      "QA-02",
+      "QA-04",
+      "QA-05"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-12-C",
+      "DF-12-D",
+      "DF-12-E",
+      "DF-13-A",
+      "DF-14-B",
+      "DF-17-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-07.03",
+    "atomic_scenario_ref": "AR-07.03",
+    "lifecycle_refs": [
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "qa_refs": [
+      "QA-04",
+      "QA-05"
+    ],
+    "positive_oracle": "تعهد C-TOPDOWN-01→پرونده provisional؛ خودکار trigger پیشنهاد همه هشدارها هنوز قرارداد لازم",
+    "negative_oracle": [
+      "Retry same open twice; no extra effect or case.",
+      "Reject absent evidence or unrelated upstream operation.",
+      "All listed invalid paths preserve state and financial/forecast digests."
+    ],
+    "fixture_candidates": [
+      "DF-13",
+      "DF-14"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-07.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-06",
+        "LC-08"
+      ],
+      "qa": [
+        "QA-04",
+        "QA-05"
+      ]
+    },
+    "mapping_difference": [
+      "LC-07"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "reviewed_qa_refs": [
+      "QA-04",
+      "QA-05"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-13-A",
+      "DF-14-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-08.01",
+    "atomic_scenario_ref": "AR-08.01",
+    "lifecycle_refs": [
+      "LC-05",
+      "LC-18",
+      "LC-22"
+    ],
+    "qa_refs": [
+      "QA-06",
+      "QA-11"
+    ],
+    "positive_oracle": "DRAFT→REPORTED→SCOPED→ASSESSED→APPROVED→EXECUTED→OBSERVED→CLOSED",
+    "negative_oracle": [
+      "Reject mismatched operation/resource and duplicate causal case.",
+      "Before verify AC=95; duplicate verify must not increase to99.",
+      "Reject LEARN before verify and CLOSE before lesson review."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-07",
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-08.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-05",
+        "LC-11",
+        "LC-17",
+        "LC-18",
+        "LC-22"
+      ],
+      "qa": [
+        "QA-06",
+        "QA-11"
+      ]
+    },
+    "mapping_difference": [
+      "LC-11",
+      "LC-17"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-05",
+      "LC-11",
+      "LC-17",
+      "LC-18",
+      "LC-22"
+    ],
+    "reviewed_qa_refs": [
+      "QA-06",
+      "QA-11"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-06-A",
+      "DF-06-B",
+      "DF-06-C",
+      "DF-06-D",
+      "DF-06-E",
+      "DF-07-A",
+      "DF-09-A",
+      "DF-14-A",
+      "DF-22-B",
+      "DF-22-D",
+      "DF-22-E"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-08.02",
+    "atomic_scenario_ref": "AR-08.02",
+    "lifecycle_refs": [
+      "LC-21",
+      "LC-22"
+    ],
+    "qa_refs": [
+      "QA-06",
+      "QA-11"
+    ],
+    "positive_oracle": "ASSESSED→DECLINED→CLOSED؛ reopen تاریخچه قبلی را بازنویسی نکند",
+    "negative_oracle": [
+      "No-action does not generate actual or reservation.",
+      "Reject LEARN before verify and CLOSE before lesson review."
+    ],
+    "fixture_candidates": [
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-08.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-21",
+        "LC-22"
+      ],
+      "qa": [
+        "QA-11",
+        "QA-16"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-21",
+      "LC-22"
+    ],
+    "reviewed_qa_refs": [
+      "QA-06",
+      "QA-11",
+      "QA-16"
+    ],
+    "fixture_variant_candidates": [
+      "DF-09-A",
+      "DF-22-A",
+      "DF-22-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-08.03",
+    "atomic_scenario_ref": "AR-08.03",
+    "lifecycle_refs": [
+      "LC-05",
+      "LC-08"
+    ],
+    "qa_refs": [
+      "QA-06",
+      "QA-05"
+    ],
+    "positive_oracle": "operation/resource معتبر→ثبت→trace تعهد متأثر؛ منبع نامربوط رد",
+    "negative_oracle": [
+      "Reject mismatched operation/resource and duplicate causal case.",
+      "All listed invalid paths preserve state and financial/forecast digests."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-13",
+      "DF-14"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-08.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-05",
+        "LC-08"
+      ],
+      "qa": [
+        "QA-04",
+        "QA-05"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-05",
+      "LC-08"
+    ],
+    "reviewed_qa_refs": [
+      "QA-04",
+      "QA-05",
+      "QA-06"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-12-A",
+      "DF-14-A",
+      "DF-14-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-08.04",
+    "atomic_scenario_ref": "AR-08.04",
+    "lifecycle_refs": [
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "qa_refs": [
+      "QA-04",
+      "QA-05"
+    ],
+    "positive_oracle": "C-TOPDOWN-01→UNCONFIRMED و delay/resource null→تأیید شاهد→همان caseId",
+    "negative_oracle": [
+      "Retry same open twice; no extra effect or case.",
+      "Reject absent evidence or unrelated upstream operation.",
+      "All listed invalid paths preserve state and financial/forecast digests."
+    ],
+    "fixture_candidates": [
+      "DF-13"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-08.04",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-06",
+        "LC-07",
+        "LC-08"
+      ],
+      "qa": [
+        "QA-04",
+        "QA-05"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "reviewed_qa_refs": [
+      "QA-04",
+      "QA-05"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-13-A",
+      "DF-14-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-08.05",
+    "atomic_scenario_ref": "AR-08.05",
+    "lifecycle_refs": [
+      "LC-10",
+      "LC-11",
+      "LC-13",
+      "LC-17"
+    ],
+    "qa_refs": [
+      "QA-06",
+      "QA-17"
+    ],
+    "positive_oracle": "اجرای قبل approve یا رزرو لازم رد؛ revision stale رد",
+    "negative_oracle": [
+      "Reject foreign option; unknown not feasible.",
+      "Missing quality or finance review must block approval.",
+      "Direct server read/write denied, even if UI modified.",
+      "Reject execution without active reservation, overlapping slot and expired hold."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-04",
+      "DF-06"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-08.05",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-10",
+        "LC-17",
+        "LC-20",
+        "LC-38"
+      ],
+      "qa": [
+        "QA-06",
+        "QA-16"
+      ]
+    },
+    "mapping_difference": [
+      "LC-11",
+      "LC-13",
+      "LC-20",
+      "LC-38"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-10",
+      "LC-11",
+      "LC-13",
+      "LC-17",
+      "LC-20",
+      "LC-38"
+    ],
+    "reviewed_qa_refs": [
+      "QA-06",
+      "QA-16",
+      "QA-17"
+    ],
+    "fixture_variant_candidates": [
+      "DF-06-A",
+      "DF-06-B",
+      "DF-06-C",
+      "DF-06-D",
+      "DF-06-E",
+      "DF-07-A",
+      "DF-07-B",
+      "DF-09-A",
+      "DF-11-A",
+      "DF-11-B",
+      "DF-12-B",
+      "DF-14-B",
+      "DF-22-B",
+      "DF-22-C",
+      "DF-22-E"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-09.01",
+    "atomic_scenario_ref": "AR-09.01",
+    "lifecycle_refs": [
+      "LC-18",
+      "LC-30"
+    ],
+    "qa_refs": [
+      "QA-03",
+      "QA-08"
+    ],
+    "positive_oracle": "EAC پیش‌بینی و موعد نسخه‌دار؛ AC95 ثابت",
+    "negative_oracle": [
+      "Before verify AC=95; duplicate verify must not increase to99.",
+      "Frozen forecast cannot change after later action."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-07"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-09.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-18",
+        "LC-30"
+      ],
+      "qa": [
+        "QA-03",
+        "QA-08"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-18",
+      "LC-30"
+    ],
+    "reviewed_qa_refs": [
+      "QA-03",
+      "QA-08"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-09.02",
+    "atomic_scenario_ref": "AR-09.02",
+    "lifecycle_refs": [
+      "LC-18",
+      "LC-20"
+    ],
+    "qa_refs": [
+      "QA-03",
+      "QA-06"
+    ],
+    "positive_oracle": "مشاهده هزینه2/تأییدیه5→پیش از verify ثابت، بعد AC97 EV85، ریسک باقی",
+    "negative_oracle": [
+      "Before verify AC=95; duplicate verify must not increase to99.",
+      "Reject self-verify, missing witness, duplicate or out-of-scope document."
+    ],
+    "fixture_candidates": [
+      "DF-07",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-09.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-18",
+        "LC-20"
+      ],
+      "qa": [
+        "QA-03"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-18",
+      "LC-20"
+    ],
+    "reviewed_qa_refs": [
+      "QA-03",
+      "QA-06"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-07-B",
+      "DF-22-C"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-09.03",
+    "atomic_scenario_ref": "AR-09.03",
+    "lifecycle_refs": [
+      "LC-19",
+      "LC-21",
+      "LC-22",
+      "LC-30"
+    ],
+    "qa_refs": [
+      "QA-21"
+    ],
+    "positive_oracle": "partial/failed سبب انحراف واقعی نه closure خودکار؛ cancel/supersede با حفظ نسخه و release رزرو؛ state transition contract تکمیل",
+    "negative_oracle": [
+      "Failure cannot be presented as recovered days/protected value.",
+      "No-action does not generate actual or reservation.",
+      "Reject LEARN before verify and CLOSE before lesson review.",
+      "Frozen forecast cannot change after later action."
+    ],
+    "fixture_candidates": [
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-09.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-19",
+        "LC-21",
+        "LC-22",
+        "LC-30"
+      ],
+      "qa": [
+        "QA-21"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-19",
+      "LC-21",
+      "LC-22",
+      "LC-30"
+    ],
+    "reviewed_qa_refs": [
+      "QA-21"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-09-A",
+      "DF-22-A",
+      "DF-22-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-10.01",
+    "atomic_scenario_ref": "AR-10.01",
+    "lifecycle_refs": [
+      "LC-07",
+      "LC-28",
+      "LC-29"
+    ],
+    "qa_refs": [
+      "QA-07",
+      "QA-23"
+    ],
+    "positive_oracle": "مسیر موازی با float؛ cycle رد؛ تغییر downtime→موعد جدید",
+    "negative_oracle": [
+      "Reject absent evidence or unrelated upstream operation.",
+      "Group delay must not equal sum5.",
+      "Unknown correlation cannot be summed as known."
+    ],
+    "fixture_candidates": [
+      "DF-13",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-10.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-05",
+        "LC-07",
+        "LC-08"
+      ],
+      "qa": [
+        "QA-04",
+        "QA-23"
+      ]
+    },
+    "mapping_difference": [
+      "LC-05",
+      "LC-08",
+      "LC-28",
+      "LC-29"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-05",
+      "LC-07",
+      "LC-08",
+      "LC-28",
+      "LC-29"
+    ],
+    "reviewed_qa_refs": [
+      "QA-04",
+      "QA-07",
+      "QA-23"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-01-A",
+      "DF-02-A",
+      "DF-12-A",
+      "DF-13-A",
+      "DF-14-A",
+      "DF-14-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-10.02",
+    "atomic_scenario_ref": "AR-10.02",
+    "lifecycle_refs": [
+      "LC-09",
+      "LC-34",
+      "LC-35"
+    ],
+    "qa_refs": [
+      "QA-06",
+      "QA-14"
+    ],
+    "positive_oracle": "انتقال ظرفیت→تأخیر پروژه اهداکننده→مسدود",
+    "negative_oracle": [
+      "Blocked donor must not rank above feasible option.",
+      "Reject overlaps; expired hold not active; adjacency non-overlap.",
+      "Reject combined donor delay3 over float2."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-04"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-10.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-09",
+        "LC-35"
+      ],
+      "qa": [
+        "QA-06",
+        "QA-13"
+      ]
+    },
+    "mapping_difference": [
+      "LC-34"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-09",
+      "LC-34",
+      "LC-35"
+    ],
+    "reviewed_qa_refs": [
+      "QA-06",
+      "QA-13",
+      "QA-14"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-04-A",
+      "DF-04-B",
+      "DF-04-C",
+      "DF-05-D",
+      "DF-06-A",
+      "DF-06-B",
+      "DF-06-C",
+      "DF-20-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-10.03",
+    "atomic_scenario_ref": "AR-10.03",
+    "lifecycle_refs": [
+      "LC-28",
+      "LC-29"
+    ],
+    "qa_refs": [
+      "QA-07"
+    ],
+    "positive_oracle": "3/2 روز same eventGroup→3؛ independent→5؛ mixed legacy→unknown",
+    "negative_oracle": [
+      "Group delay must not equal sum5.",
+      "Unknown correlation cannot be summed as known."
+    ],
+    "fixture_candidates": [
+      "DF-01",
+      "DF-02"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-10.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-28",
+        "LC-29"
+      ],
+      "qa": [
+        "QA-07"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-28",
+      "LC-29"
+    ],
+    "reviewed_qa_refs": [
+      "QA-07"
+    ],
+    "fixture_variant_candidates": [
+      "DF-01-A",
+      "DF-02-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-10.04",
+    "atomic_scenario_ref": "AR-10.04",
+    "lifecycle_refs": [
+      "LC-28",
+      "LC-29",
+      "LC-36"
+    ],
+    "qa_refs": [
+      "QA-23"
+    ],
+    "positive_oracle": "رخداد واقعی مشترک در دو عملیات سری/موازی باید فقط اثر مجاز شبکه داشته باشد؛ نیاز interval-event ID و قاعده calendar، عدم حدس",
+    "negative_oracle": [
+      "Group delay must not equal sum5.",
+      "Unknown correlation cannot be summed as known.",
+      "No claim optimum on truncation; no double-count ETC."
+    ],
+    "fixture_candidates": [
+      "DF-01",
+      "DF-02",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-10.04",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-28",
+        "LC-29"
+      ],
+      "qa": [
+        "QA-23"
+      ]
+    },
+    "mapping_difference": [
+      "LC-36"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-28",
+      "LC-29",
+      "LC-36"
+    ],
+    "reviewed_qa_refs": [
+      "QA-23"
+    ],
+    "fixture_variant_candidates": [
+      "DF-01-A",
+      "DF-02-A",
+      "DF-10-A",
+      "DF-20-B",
+      "DF-20-C",
+      "DF-20-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-11.01",
+    "atomic_scenario_ref": "AR-11.01",
+    "lifecycle_refs": [
+      "LC-19",
+      "LC-20",
+      "LC-22"
+    ],
+    "qa_refs": [
+      "QA-11"
+    ],
+    "positive_oracle": "verify→lesson draft→review independent→verified؛ پیش از verify رد",
+    "negative_oracle": [
+      "Failure cannot be presented as recovered days/protected value.",
+      "Reject self-verify, missing witness, duplicate or out-of-scope document.",
+      "Reject LEARN before verify and CLOSE before lesson review."
+    ],
+    "fixture_candidates": [
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-11.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-19",
+        "LC-20",
+        "LC-22"
+      ],
+      "qa": [
+        "QA-11"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-19",
+      "LC-20",
+      "LC-22"
+    ],
+    "reviewed_qa_refs": [
+      "QA-11"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-B",
+      "DF-09-A",
+      "DF-22-C",
+      "DF-22-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-11.02",
+    "atomic_scenario_ref": "AR-11.02",
+    "lifecycle_refs": [
+      "LC-23",
+      "LC-24",
+      "LC-25"
+    ],
+    "qa_refs": [
+      "QA-10",
+      "QA-11"
+    ],
+    "positive_oracle": "S000325→match موضوع FAT با provenance؛ عدم ادعای FK جعلی؛ query معکوس",
+    "negative_oracle": [
+      "Unverified archive not candidate; no fake identity.",
+      "Acceptance does not auto-select option, change costs, or override guard.",
+      "Reject acceptance without plan, invalid key/option/scope/revision."
+    ],
+    "fixture_candidates": [
+      "DF-08"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-11.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-23",
+        "LC-25"
+      ],
+      "qa": [
+        "QA-10"
+      ]
+    },
+    "mapping_difference": [
+      "LC-24"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-23",
+      "LC-24",
+      "LC-25"
+    ],
+    "reviewed_qa_refs": [
+      "QA-10",
+      "QA-11"
+    ],
+    "fixture_variant_candidates": [
+      "DF-08-A",
+      "DF-08-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-11.03",
+    "atomic_scenario_ref": "AR-11.03",
+    "lifecycle_refs": [
+      "LC-24",
+      "LC-25"
+    ],
+    "qa_refs": [
+      "QA-10"
+    ],
+    "positive_oracle": "ACCEPTED+plan یا REJECTED+rationale→approve selected option review snapshot؛ اثر مالی خودکار صفر",
+    "negative_oracle": [
+      "Acceptance does not auto-select option, change costs, or override guard.",
+      "Reject acceptance without plan, invalid key/option/scope/revision."
+    ],
+    "fixture_candidates": [
+      "DF-08"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-11.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-24",
+        "LC-25"
+      ],
+      "qa": [
+        "QA-10"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-24",
+      "LC-25"
+    ],
+    "reviewed_qa_refs": [
+      "QA-10"
+    ],
+    "fixture_variant_candidates": [
+      "DF-08-A",
+      "DF-08-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-11.04",
+    "atomic_scenario_ref": "AR-11.04",
+    "lifecycle_refs": [
+      "LC-19",
+      "LC-22",
+      "LC-27"
+    ],
+    "qa_refs": [
+      "QA-11"
+    ],
+    "positive_oracle": "failure→lesson verified→reset→archive→restart→reuse",
+    "negative_oracle": [
+      "Failure cannot be presented as recovered days/protected value.",
+      "Reject LEARN before verify and CLOSE before lesson review.",
+      "Reset without permission/confirmation rejected; archive hash preserved."
+    ],
+    "fixture_candidates": [
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-11.04",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-19",
+        "LC-27"
+      ],
+      "qa": [
+        "QA-11"
+      ]
+    },
+    "mapping_difference": [
+      "LC-22"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-19",
+      "LC-22",
+      "LC-27"
+    ],
+    "reviewed_qa_refs": [
+      "QA-11"
+    ],
+    "fixture_variant_candidates": [
+      "DF-09-A",
+      "DF-22-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-11.05",
+    "atomic_scenario_ref": "AR-11.05",
+    "lifecycle_refs": [
+      "LC-26"
+    ],
+    "qa_refs": [
+      "QA-22"
+    ],
+    "positive_oracle": "baseline counterfactual و observation independent؛ عدم شواهد→null؛ KPI reuse≠saving",
+    "negative_oracle": [
+      "No causal estimate/recurrence without cohort evidence."
+    ],
+    "fixture_candidates": [
+      "DF-08",
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-11.05",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-26"
+      ],
+      "qa": [
+        "QA-22"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-26"
+    ],
+    "reviewed_qa_refs": [
+      "QA-22"
+    ],
+    "fixture_variant_candidates": [
+      "DF-08-A",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-11.06",
+    "atomic_scenario_ref": "AR-11.06",
+    "lifecycle_refs": [
+      "LC-23",
+      "LC-24",
+      "LC-26",
+      "LC-37"
+    ],
+    "qa_refs": [
+      "QA-10",
+      "QA-15",
+      "QA-22"
+    ],
+    "positive_oracle": "درس→check/plan→تصمیم→verify→درس جدید و update forecast؛ automation پیشگیرانه هنوز تعهد نشده",
+    "negative_oracle": [
+      "Unverified archive not candidate; no fake identity.",
+      "Acceptance does not auto-select option, change costs, or override guard.",
+      "No causal estimate/recurrence without cohort evidence.",
+      "No cross-scope exposure; no horizontal overflow; unknown distinct."
+    ],
+    "fixture_candidates": [
+      "DF-08",
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-11.06",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-24",
+        "LC-26",
+        "LC-30"
+      ],
+      "qa": [
+        "QA-10",
+        "QA-22"
+      ]
+    },
+    "mapping_difference": [
+      "LC-23",
+      "LC-30",
+      "LC-37"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-23",
+      "LC-24",
+      "LC-26",
+      "LC-30",
+      "LC-37"
+    ],
+    "reviewed_qa_refs": [
+      "QA-10",
+      "QA-15",
+      "QA-22"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-08-A",
+      "DF-09-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-12.01",
+    "atomic_scenario_ref": "AR-12.01",
+    "lifecycle_refs": [
+      "LC-08",
+      "LC-13",
+      "LC-15"
+    ],
+    "qa_refs": [
+      "QA-05",
+      "QA-17"
+    ],
+    "positive_oracle": "actor forged/role conflict/cross-scope→403/404؛ scope خواندن/نوشتن",
+    "negative_oracle": [
+      "All listed invalid paths preserve state and financial/forecast digests.",
+      "Direct server read/write denied, even if UI modified.",
+      "Reject self-delegation, unrelated unit, invalid deadline."
+    ],
+    "fixture_candidates": [
+      "DF-14",
+      "DF-16"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-12.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-13",
+        "LC-14",
+        "LC-15"
+      ],
+      "qa": [
+        "QA-12",
+        "QA-17"
+      ]
+    },
+    "mapping_difference": [
+      "LC-08",
+      "LC-14"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-08",
+      "LC-13",
+      "LC-14",
+      "LC-15"
+    ],
+    "reviewed_qa_refs": [
+      "QA-05",
+      "QA-12",
+      "QA-17"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-14-B",
+      "DF-16-A",
+      "DF-22-C"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-12.02",
+    "atomic_scenario_ref": "AR-12.02",
+    "lifecycle_refs": [
+      "LC-12",
+      "LC-20",
+      "LC-22"
+    ],
+    "qa_refs": [
+      "QA-06",
+      "QA-11",
+      "QA-20"
+    ],
+    "positive_oracle": "نقش/شناسه عامل قبلی→رد review مستقل",
+    "negative_oracle": [
+      "Reject insufficient quorum/unauthorized vote.",
+      "Reject self-verify, missing witness, duplicate or out-of-scope document.",
+      "Reject LEARN before verify and CLOSE before lesson review."
+    ],
+    "fixture_candidates": [
+      "DF-09",
+      "DF-14"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-12.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-12",
+        "LC-13",
+        "LC-20",
+        "LC-22"
+      ],
+      "qa": [
+        "QA-17",
+        "QA-20"
+      ]
+    },
+    "mapping_difference": [
+      "LC-13"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-12",
+      "LC-13",
+      "LC-20",
+      "LC-22"
+    ],
+    "reviewed_qa_refs": [
+      "QA-06",
+      "QA-11",
+      "QA-17",
+      "QA-20"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-B",
+      "DF-09-A",
+      "DF-14-B",
+      "DF-22-C",
+      "DF-22-D",
+      "DF-22-E",
+      "DF-22-F"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-12.03",
+    "atomic_scenario_ref": "AR-12.03",
+    "lifecycle_refs": [
+      "LC-30",
+      "LC-38"
+    ],
+    "qa_refs": [
+      "QA-08",
+      "QA-16",
+      "QA-17"
+    ],
+    "positive_oracle": "stale revision رد، restart history ثابت",
+    "negative_oracle": [
+      "Frozen forecast cannot change after later action.",
+      "Stale revision write rejected; rollback all related changes."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-15"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-12.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-38"
+      ],
+      "qa": [
+        "QA-16",
+        "QA-17"
+      ]
+    },
+    "mapping_difference": [
+      "LC-30"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-30",
+      "LC-38"
+    ],
+    "reviewed_qa_refs": [
+      "QA-08",
+      "QA-16",
+      "QA-17"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-07-B",
+      "DF-09-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-13.01",
+    "atomic_scenario_ref": "AR-13.01",
+    "lifecycle_refs": [
+      "LC-09",
+      "LC-32",
+      "LC-33",
+      "LC-36"
+    ],
+    "qa_refs": [
+      "QA-13",
+      "QA-14"
+    ],
+    "positive_oracle": "بدون گزینه شدنی→no action، zero baseline نه صفر داده مفقود",
+    "negative_oracle": [
+      "Blocked donor must not rank above feasible option.",
+      "No reservation or approval created by optimization.",
+      "Null budget not equivalent to zero.",
+      "No claim optimum on truncation; no double-count ETC."
+    ],
+    "fixture_candidates": [
+      "DF-05",
+      "DF-11"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-13.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-21",
+        "LC-33",
+        "LC-36"
+      ],
+      "qa": [
+        "QA-13",
+        "QA-14"
+      ]
+    },
+    "mapping_difference": [
+      "LC-09",
+      "LC-21",
+      "LC-32"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-09",
+      "LC-21",
+      "LC-32",
+      "LC-33",
+      "LC-36"
+    ],
+    "reviewed_qa_refs": [
+      "QA-13",
+      "QA-14"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-05-A",
+      "DF-05-B",
+      "DF-05-C",
+      "DF-05-D",
+      "DF-10-A",
+      "DF-20-A",
+      "DF-20-B",
+      "DF-20-C",
+      "DF-20-D",
+      "DF-22-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-13.02",
+    "atomic_scenario_ref": "AR-13.02",
+    "lifecycle_refs": [
+      "LC-09",
+      "LC-10",
+      "LC-36"
+    ],
+    "qa_refs": [
+      "QA-13",
+      "QA-14"
+    ],
+    "positive_oracle": "high score infeasible رد؛ unknown not ranked؛ tie stable",
+    "negative_oracle": [
+      "Blocked donor must not rank above feasible option.",
+      "Reject foreign option; unknown not feasible.",
+      "No claim optimum on truncation; no double-count ETC."
+    ],
+    "fixture_candidates": [
+      "DF-10",
+      "DF-11"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-13.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-09",
+        "LC-10",
+        "LC-36"
+      ],
+      "qa": [
+        "QA-13",
+        "QA-14"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-09",
+      "LC-10",
+      "LC-36"
+    ],
+    "reviewed_qa_refs": [
+      "QA-13",
+      "QA-14"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-05-D",
+      "DF-10-A",
+      "DF-11-A",
+      "DF-11-B",
+      "DF-12-B",
+      "DF-20-A",
+      "DF-20-B",
+      "DF-20-C",
+      "DF-20-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-13.03",
+    "atomic_scenario_ref": "AR-13.03",
+    "lifecycle_refs": [
+      "LC-17",
+      "LC-34"
+    ],
+    "qa_refs": [
+      "QA-14"
+    ],
+    "positive_oracle": "overlap reject، adjacent accept، deadline گذشته invalid؛ ISO و روز نسبی جدا",
+    "negative_oracle": [
+      "Reject execution without active reservation, overlapping slot and expired hold.",
+      "Reject overlaps; expired hold not active; adjacency non-overlap."
+    ],
+    "fixture_candidates": [
+      "DF-04",
+      "DF-06"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-13.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-17",
+        "LC-34"
+      ],
+      "qa": [
+        "QA-14"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-17",
+      "LC-34"
+    ],
+    "reviewed_qa_refs": [
+      "QA-14"
+    ],
+    "fixture_variant_candidates": [
+      "DF-04-A",
+      "DF-04-B",
+      "DF-04-C",
+      "DF-06-A",
+      "DF-06-B",
+      "DF-06-C",
+      "DF-06-D",
+      "DF-06-E",
+      "DF-22-B"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-13.04",
+    "atomic_scenario_ref": "AR-13.04",
+    "lifecycle_refs": [
+      "LC-32",
+      "LC-33",
+      "LC-35"
+    ],
+    "qa_refs": [
+      "QA-13",
+      "QA-14"
+    ],
+    "positive_oracle": "2 پرونده 16 ترکیب؛ سقف10، هزینه4، net6.1315 M_TOMAN پیش‌بینی",
+    "negative_oracle": [
+      "No reservation or approval created by optimization.",
+      "Null budget not equivalent to zero.",
+      "Reject combined donor delay3 over float2."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-04",
+      "DF-05"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-13.04",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-32",
+        "LC-33",
+        "LC-35"
+      ],
+      "qa": [
+        "QA-13",
+        "QA-14"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-32",
+      "LC-33",
+      "LC-35"
+    ],
+    "reviewed_qa_refs": [
+      "QA-13",
+      "QA-14"
+    ],
+    "fixture_variant_candidates": [
+      "DF-05-A",
+      "DF-05-B",
+      "DF-05-C",
+      "DF-05-D",
+      "DF-20-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-13.05",
+    "atomic_scenario_ref": "AR-13.05",
+    "lifecycle_refs": [
+      "LC-36"
+    ],
+    "qa_refs": [
+      "QA-13",
+      "QA-23"
+    ],
+    "positive_oracle": "max8، truncate label؛ مشترک ETC پروژه بدون تفکیک رد؛ read-only",
+    "negative_oracle": [
+      "No claim optimum on truncation; no double-count ETC."
+    ],
+    "fixture_candidates": [
+      "DF-10",
+      "DF-11"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-13.05",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-36"
+      ],
+      "qa": [
+        "QA-13",
+        "QA-14"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-36"
+    ],
+    "reviewed_qa_refs": [
+      "QA-13",
+      "QA-14",
+      "QA-23"
+    ],
+    "fixture_variant_candidates": [
+      "DF-10-A",
+      "DF-20-B",
+      "DF-20-C",
+      "DF-20-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-14.01",
+    "atomic_scenario_ref": "AR-14.01",
+    "lifecycle_refs": [
+      "LC-01",
+      "LC-02",
+      "LC-37"
+    ],
+    "qa_refs": [
+      "QA-15",
+      "QA-24"
+    ],
+    "positive_oracle": "projectId/asOf/revision یکسان؛ تغییر شاهد→نمای actual جدید؛ browser مسدود",
+    "negative_oracle": [
+      "Reject a missing budget or invalid denominator; retain unknown not 0.",
+      "Do not create issue for healthy project without evidence.",
+      "No cross-scope exposure; no horizontal overflow; unknown distinct."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-19"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-14.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-01",
+        "LC-37"
+      ],
+      "qa": [
+        "QA-15",
+        "QA-24"
+      ]
+    },
+    "mapping_difference": [
+      "LC-02"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-01",
+      "LC-02",
+      "LC-37"
+    ],
+    "reviewed_qa_refs": [
+      "QA-15",
+      "QA-24"
+    ],
+    "fixture_variant_candidates": [
+      "DF-14-A",
+      "DF-17-A",
+      "DF-17-B",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-14.02",
+    "atomic_scenario_ref": "AR-14.02",
+    "lifecycle_refs": [
+      "LC-03",
+      "LC-37"
+    ],
+    "qa_refs": [
+      "QA-24"
+    ],
+    "positive_oracle": "خطای server، نبود داده، null→label مناسب؛ browser مسدود",
+    "negative_oracle": [
+      "Missing inputs cannot present a numeric KPI.",
+      "No cross-scope exposure; no horizontal overflow; unknown distinct."
+    ],
+    "fixture_candidates": [
+      "DF-12",
+      "DF-19"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-14.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-03",
+        "LC-37"
+      ],
+      "qa": [
+        "QA-24"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-03",
+      "LC-37"
+    ],
+    "reviewed_qa_refs": [
+      "QA-24"
+    ],
+    "fixture_variant_candidates": [
+      "DF-12-A",
+      "DF-12-C",
+      "DF-12-D",
+      "DF-12-E",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-14.03",
+    "atomic_scenario_ref": "AR-14.03",
+    "lifecycle_refs": [
+      "LC-37",
+      "LC-39"
+    ],
+    "qa_refs": [
+      "QA-15",
+      "QA-18",
+      "QA-24"
+    ],
+    "positive_oracle": "ابعاد موبایل/دسکتاپ، زبان، تم، خوانایی؛ Main unchanged",
+    "negative_oracle": [
+      "No cross-scope exposure; no horizontal overflow; unknown distinct.",
+      "Any mutation of protected bytes or legacy data fails."
+    ],
+    "fixture_candidates": [
+      "DF-19"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-14.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-37",
+        "LC-39"
+      ],
+      "qa": [
+        "QA-15",
+        "QA-18"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-37",
+      "LC-39"
+    ],
+    "reviewed_qa_refs": [
+      "QA-15",
+      "QA-18",
+      "QA-24"
+    ],
+    "fixture_variant_candidates": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-15.01",
+    "atomic_scenario_ref": "AR-15.01",
+    "lifecycle_refs": [
+      "LC-40"
+    ],
+    "qa_refs": [
+      "QA-18"
+    ],
+    "positive_oracle": "بازاجرای کامل و oracle مستقل؛ هیچ fail",
+    "negative_oracle": [
+      "Any missing/blocked run remains blocked not pass."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-18"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-15.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-40"
+      ],
+      "qa": [
+        "QA-18"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-40"
+    ],
+    "reviewed_qa_refs": [
+      "QA-18"
+    ],
+    "fixture_variant_candidates": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-15.02",
+    "atomic_scenario_ref": "AR-15.02",
+    "lifecycle_refs": [
+      "LC-37",
+      "LC-40"
+    ],
+    "qa_refs": [
+      "QA-18",
+      "QA-24"
+    ],
+    "positive_oracle": "Chromium نصب در محیط مجاز→B01..B08,C01..C06→PASS کامل، نه fallback fake",
+    "negative_oracle": [
+      "No cross-scope exposure; no horizontal overflow; unknown distinct.",
+      "Any missing/blocked run remains blocked not pass."
+    ],
+    "fixture_candidates": [
+      "DF-19"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-15.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-37",
+        "LC-40"
+      ],
+      "qa": [
+        "QA-18"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-37",
+      "LC-40"
+    ],
+    "reviewed_qa_refs": [
+      "QA-18",
+      "QA-24"
+    ],
+    "fixture_variant_candidates": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-15.03",
+    "atomic_scenario_ref": "AR-15.03",
+    "lifecycle_refs": [
+      "LC-27",
+      "LC-38",
+      "LC-39",
+      "LC-40"
+    ],
+    "qa_refs": [
+      "QA-16",
+      "QA-18"
+    ],
+    "positive_oracle": "یک فرمان اجرا، DB موقت، reset درس محفوظ، SHA هسته/UI یکسان",
+    "negative_oracle": [
+      "Reset without permission/confirmation rejected; archive hash preserved.",
+      "Stale revision write rejected; rollback all related changes.",
+      "Any mutation of protected bytes or legacy data fails.",
+      "Any missing/blocked run remains blocked not pass."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-15.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-27",
+        "LC-38",
+        "LC-39"
+      ],
+      "qa": [
+        "QA-16",
+        "QA-18"
+      ]
+    },
+    "mapping_difference": [
+      "LC-40"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-27",
+      "LC-38",
+      "LC-39",
+      "LC-40"
+    ],
+    "reviewed_qa_refs": [
+      "QA-16",
+      "QA-18"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-B",
+      "DF-09-A",
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-16.01",
+    "atomic_scenario_ref": "AR-16.01",
+    "lifecycle_refs": [],
+    "qa_refs": [
+      "QA-19"
+    ],
+    "positive_oracle": "مستند اتصال آینده، هیچ credentials یا write ERP در دمو",
+    "negative_oracle": [],
+    "fixture_candidates": [
+      "DF-00"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-16.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "DEFERRED_PILOT",
+    "design_status": "DEFERRED",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-40"
+      ],
+      "qa": [
+        "QA-19"
+      ]
+    },
+    "mapping_difference": [
+      "LC-40"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-40"
+    ],
+    "reviewed_qa_refs": [
+      "QA-19"
+    ],
+    "fixture_variant_candidates": [
+      "DF-18-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-17.01",
+    "atomic_scenario_ref": "AR-17.01",
+    "lifecycle_refs": [
+      "LC-11",
+      "LC-12"
+    ],
+    "qa_refs": [
+      "QA-20"
+    ],
+    "positive_oracle": "حاشیه 4,7.5، unknown range؛ شدت مستقل از اختیار",
+    "negative_oracle": [
+      "Missing quality or finance review must block approval.",
+      "Reject insufficient quorum/unauthorized vote."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-12"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-17.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-11",
+        "LC-12"
+      ],
+      "qa": [
+        "QA-20"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-11",
+      "LC-12"
+    ],
+    "reviewed_qa_refs": [
+      "QA-20"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-22-E",
+      "DF-22-F"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-17.02",
+    "atomic_scenario_ref": "AR-17.02",
+    "lifecycle_refs": [
+      "LC-11",
+      "LC-12",
+      "LC-16"
+    ],
+    "qa_refs": [
+      "QA-20"
+    ],
+    "positive_oracle": "ISS بالا L1 ممکن؛ دو واحد کم ISS L2؛ hard L3؛ دلیل override",
+    "negative_oracle": [
+      "Missing quality or finance review must block approval.",
+      "Reject insufficient quorum/unauthorized vote.",
+      "Reject timeout before deadline; no autoapproval on timeout."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-14"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-17.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-11",
+        "LC-12"
+      ],
+      "qa": [
+        "QA-20"
+      ]
+    },
+    "mapping_difference": [
+      "LC-16"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-11",
+      "LC-12",
+      "LC-16"
+    ],
+    "reviewed_qa_refs": [
+      "QA-20"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-16-A",
+      "DF-22-E",
+      "DF-22-F"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-18.01",
+    "atomic_scenario_ref": "AR-18.01",
+    "lifecycle_refs": [
+      "LC-09",
+      "LC-18"
+    ],
+    "qa_refs": [
+      "QA-03",
+      "QA-06",
+      "QA-13"
+    ],
+    "positive_oracle": "EAC0=AC+ETC0 و EAC1=AC+ETC1+SC اگر جدا؛ SC دوباره نشود",
+    "negative_oracle": [
+      "Blocked donor must not rank above feasible option.",
+      "Before verify AC=95; duplicate verify must not increase to99."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-07"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-18.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-09",
+        "LC-18"
+      ],
+      "qa": [
+        "QA-03",
+        "QA-13"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-09",
+      "LC-18"
+    ],
+    "reviewed_qa_refs": [
+      "QA-03",
+      "QA-06",
+      "QA-13"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-05-D",
+      "DF-07-A",
+      "DF-20-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-18.02",
+    "atomic_scenario_ref": "AR-18.02",
+    "lifecycle_refs": [
+      "LC-31"
+    ],
+    "qa_refs": [
+      "QA-09"
+    ],
+    "positive_oracle": "مبلغ40/نرخ.3/بازیابی2→0.065753 M_TOMAN؛ مشترک event یک بار، مستقل جمع، unknown صریح",
+    "negative_oracle": [
+      "Duplicate receipt ID must not produce twice timing; conflicting principal/rate unknown."
+    ],
+    "fixture_candidates": [
+      "DF-03"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-18.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-31"
+      ],
+      "qa": [
+        "QA-09"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-31"
+    ],
+    "reviewed_qa_refs": [
+      "QA-09"
+    ],
+    "fixture_variant_candidates": [
+      "DF-03-A",
+      "DF-03-B",
+      "DF-03-C",
+      "DF-03-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-18.03",
+    "atomic_scenario_ref": "AR-18.03",
+    "lifecycle_refs": [
+      "LC-18",
+      "LC-20",
+      "LC-26"
+    ],
+    "qa_refs": [
+      "QA-03",
+      "QA-11",
+      "QA-22"
+    ],
+    "positive_oracle": "پیشنهاد/مصوبه اثر predicted؛ ثبت actual فقط verified؛ سود تحقق یافته نیاز شاهد",
+    "negative_oracle": [
+      "Before verify AC=95; duplicate verify must not increase to99.",
+      "Reject self-verify, missing witness, duplicate or out-of-scope document.",
+      "No causal estimate/recurrence without cohort evidence."
+    ],
+    "fixture_candidates": [
+      "DF-07",
+      "DF-09"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-18.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-18",
+        "LC-19",
+        "LC-20"
+      ],
+      "qa": [
+        "QA-03",
+        "QA-11"
+      ]
+    },
+    "mapping_difference": [
+      "LC-19",
+      "LC-26"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-18",
+      "LC-19",
+      "LC-20",
+      "LC-26"
+    ],
+    "reviewed_qa_refs": [
+      "QA-03",
+      "QA-11",
+      "QA-22"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-07-B",
+      "DF-08-A",
+      "DF-09-A",
+      "DF-22-C"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-19.01",
+    "atomic_scenario_ref": "AR-19.01",
+    "lifecycle_refs": [
+      "LC-11",
+      "LC-12",
+      "LC-13"
+    ],
+    "qa_refs": [
+      "QA-20"
+    ],
+    "positive_oracle": "تک واحد، چندواحد، خارج اختیار؛ scope تعیین مسیر؛ نه امتیاز صرف",
+    "negative_oracle": [
+      "Missing quality or finance review must block approval.",
+      "Reject insufficient quorum/unauthorized vote.",
+      "Direct server read/write denied, even if UI modified."
+    ],
+    "fixture_candidates": [
+      "DF-14",
+      "DF-16"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-19.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-11",
+        "LC-12",
+        "LC-13"
+      ],
+      "qa": [
+        "QA-20"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-11",
+      "LC-12",
+      "LC-13"
+    ],
+    "reviewed_qa_refs": [
+      "QA-20"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-14-B",
+      "DF-22-C",
+      "DF-22-E",
+      "DF-22-F"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-19.02",
+    "atomic_scenario_ref": "AR-19.02",
+    "lifecycle_refs": [
+      "LC-14",
+      "LC-15",
+      "LC-16"
+    ],
+    "qa_refs": [
+      "QA-12"
+    ],
+    "positive_oracle": "invite→ACK→expiry→جانشین یا escalation؛ revoked access؛ زمان server",
+    "negative_oracle": [
+      "Pending invite must not reveal case; revoke removes new access.",
+      "Reject self-delegation, unrelated unit, invalid deadline.",
+      "Reject timeout before deadline; no autoapproval on timeout."
+    ],
+    "fixture_candidates": [
+      "DF-16"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-19.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-14",
+        "LC-15",
+        "LC-16"
+      ],
+      "qa": [
+        "QA-12"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-14",
+      "LC-15",
+      "LC-16"
+    ],
+    "reviewed_qa_refs": [
+      "QA-12"
+    ],
+    "fixture_variant_candidates": [
+      "DF-16-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-19.03",
+    "atomic_scenario_ref": "AR-19.03",
+    "lifecycle_refs": [
+      "LC-11",
+      "LC-12"
+    ],
+    "qa_refs": [
+      "QA-20"
+    ],
+    "positive_oracle": "L3 quorum مستقل؛ رأی مخالف محفوظ؛ بدون quorum/دلیل/شاهد رد",
+    "negative_oracle": [
+      "Missing quality or finance review must block approval.",
+      "Reject insufficient quorum/unauthorized vote."
+    ],
+    "fixture_candidates": [
+      "DF-14",
+      "DF-16"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-19.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-12",
+        "LC-13"
+      ],
+      "qa": [
+        "QA-20"
+      ]
+    },
+    "mapping_difference": [
+      "LC-11",
+      "LC-13"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-11",
+      "LC-12",
+      "LC-13"
+    ],
+    "reviewed_qa_refs": [
+      "QA-20"
+    ],
+    "fixture_variant_candidates": [
+      "DF-07-A",
+      "DF-14-B",
+      "DF-22-C",
+      "DF-22-E",
+      "DF-22-F"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-19.04",
+    "atomic_scenario_ref": "AR-19.04",
+    "lifecycle_refs": [
+      "LC-16"
+    ],
+    "qa_refs": [
+      "QA-12"
+    ],
+    "positive_oracle": "timeout فعلاً فرمان انسانی؛ طراحی future scheduler idempotent با clock server، خارج از شرط حداقلی دموی دستی",
+    "negative_oracle": [
+      "Reject timeout before deadline; no autoapproval on timeout."
+    ],
+    "fixture_candidates": [
+      "DF-16"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-19.04",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-16"
+      ],
+      "qa": [
+        "QA-12"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-16"
+    ],
+    "reviewed_qa_refs": [
+      "QA-12"
+    ],
+    "fixture_variant_candidates": [
+      "DF-16-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-20.01",
+    "atomic_scenario_ref": "AR-20.01",
+    "lifecycle_refs": [
+      "LC-13",
+      "LC-14",
+      "LC-37"
+    ],
+    "qa_refs": [
+      "QA-15",
+      "QA-17",
+      "QA-24"
+    ],
+    "positive_oracle": "Expert/Owner/Assessor/Executive، inbox scoped؛ UI browser باز",
+    "negative_oracle": [
+      "Direct server read/write denied, even if UI modified.",
+      "Pending invite must not reveal case; revoke removes new access.",
+      "No cross-scope exposure; no horizontal overflow; unknown distinct."
+    ],
+    "fixture_candidates": [
+      "DF-14",
+      "DF-19"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-20.01",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-13",
+        "LC-14",
+        "LC-37"
+      ],
+      "qa": [
+        "QA-15"
+      ]
+    },
+    "mapping_difference": [],
+    "reviewed_lifecycle_refs": [
+      "LC-13",
+      "LC-14",
+      "LC-37"
+    ],
+    "reviewed_qa_refs": [
+      "QA-15",
+      "QA-17",
+      "QA-24"
+    ],
+    "fixture_variant_candidates": [
+      "DF-14-B",
+      "DF-16-A",
+      "DF-19-A",
+      "DF-22-C"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-20.02",
+    "atomic_scenario_ref": "AR-20.02",
+    "lifecycle_refs": [
+      "LC-05",
+      "LC-37"
+    ],
+    "qa_refs": [
+      "QA-24"
+    ],
+    "positive_oracle": "هر نقش گام مجاز، ثبت ≤2 صفحه، advanced JSON فقط استثنا؛ پذیرش کاربر",
+    "negative_oracle": [
+      "Reject mismatched operation/resource and duplicate causal case.",
+      "No cross-scope exposure; no horizontal overflow; unknown distinct."
+    ],
+    "fixture_candidates": [
+      "DF-19"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-20.02",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-37"
+      ],
+      "qa": [
+        "QA-24"
+      ]
+    },
+    "mapping_difference": [
+      "LC-05"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-05",
+      "LC-37"
+    ],
+    "reviewed_qa_refs": [
+      "QA-24"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-14-A",
+      "DF-19-A"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  },
+  {
+    "requirement_id": "UVM-20.03",
+    "atomic_scenario_ref": "AR-20.03",
+    "lifecycle_refs": [
+      "LC-05",
+      "LC-06",
+      "LC-18",
+      "LC-27",
+      "LC-37",
+      "LC-38"
+    ],
+    "qa_refs": [
+      "QA-04",
+      "QA-06",
+      "QA-16",
+      "QA-24"
+    ],
+    "positive_oracle": "demo end-to-end هر نقش، reload/restart و evidence screenshot",
+    "negative_oracle": [
+      "Reject mismatched operation/resource and duplicate causal case.",
+      "Retry same open twice; no extra effect or case.",
+      "Before verify AC=95; duplicate verify must not increase to99.",
+      "Reset without permission/confirmation rejected; archive hash preserved.",
+      "No cross-scope exposure; no horizontal overflow; unknown distinct.",
+      "Stale revision write rejected; rollback all related changes."
+    ],
+    "fixture_candidates": [
+      "DF-00",
+      "DF-09",
+      "DF-13",
+      "DF-19"
+    ],
+    "source": "preimplementation/REQUIREMENTS.md::UVM-20.03",
+    "planned_evidence": {
+      "expected": "independent oracle and source ids",
+      "observed": null,
+      "artifact": null,
+      "exit_code": null
+    },
+    "status": "NOT_RUN",
+    "design_status": "DESIGNED_FIXTURE_EXACT_INPUT_REVIEW_PENDING",
+    "agent_a1_mapping": {
+      "lc": [
+        "LC-05",
+        "LC-06",
+        "LC-18",
+        "LC-22",
+        "LC-27",
+        "LC-37"
+      ],
+      "qa": [
+        "QA-06",
+        "QA-15",
+        "QA-18"
+      ]
+    },
+    "mapping_difference": [
+      "LC-22",
+      "LC-38"
+    ],
+    "reviewed_lifecycle_refs": [
+      "LC-05",
+      "LC-06",
+      "LC-18",
+      "LC-22",
+      "LC-27",
+      "LC-37",
+      "LC-38"
+    ],
+    "reviewed_qa_refs": [
+      "QA-04",
+      "QA-06",
+      "QA-15",
+      "QA-16",
+      "QA-18",
+      "QA-24"
+    ],
+    "fixture_variant_candidates": [
+      "DF-00",
+      "DF-07-A",
+      "DF-07-B",
+      "DF-09-A",
+      "DF-13-A",
+      "DF-14-A",
+      "DF-19-A",
+      "DF-22-D"
+    ],
+    "missing_variant_refs": [],
+    "fixture_id_resolution": "PASS_STATIC_ID_REFERENCE_ONLY"
+  }
+]

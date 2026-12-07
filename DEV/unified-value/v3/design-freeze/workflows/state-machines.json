@@ -1,0 +1,158 @@
+{
+  "version": "V3-design-freeze",
+  "design_only": true,
+  "state_dimensions": {
+    "commitmentRisk": {
+      "states": [
+        "ON_TRACK",
+        "AT_RISK",
+        "UNKNOWN"
+      ],
+      "kind": "derived; evaluate graph at snapshot; no manually assigned risk label",
+      "transitions": "all pairs based on verified/new evidence; never inferred from workflow state"
+    },
+    "cause": {
+      "states": [
+        "UNCONFIRMED",
+        "CONFIRMED"
+      ],
+      "transitions": [
+        [
+          "UNCONFIRMED",
+          "CONFIRMED",
+          "CONFIRM_RISK_CAUSE"
+        ]
+      ]
+    },
+    "case": {
+      "states": [
+        "DRAFT",
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED",
+        "APPROVED",
+        "EXECUTED",
+        "OBSERVED",
+        "DECLINED",
+        "CLOSED"
+      ],
+      "transition_registry": "transition-contracts.json"
+    },
+    "option": {
+      "states": [
+        "PROPOSED",
+        "ASSESSED",
+        "SELECTED",
+        "NOT_SELECTED"
+      ],
+      "kind": "derived from latest assessment/approval; never equals feasibility",
+      "feasibility": [
+        "FEASIBLE",
+        "BLOCKED",
+        "WAIT_EVIDENCE"
+      ]
+    },
+    "assessment": {
+      "states": [
+        "CURRENT",
+        "STALE",
+        "SUPERSEDED"
+      ],
+      "kind": "version reference; preserve previous snapshots"
+    },
+    "approval": {
+      "states": [
+        "APPROVED",
+        "DECLINED",
+        "CANCELLED",
+        "SUPERSEDED"
+      ],
+      "kind": "versioned decision record; not reservation"
+    },
+    "reservation": {
+      "states": [
+        "RESERVED",
+        "EXPIRED",
+        "RELEASED"
+      ],
+      "transitions": [
+        [
+          "RESERVED",
+          "EXPIRED",
+          "server utc >=expiresAt"
+        ],
+        [
+          "RESERVED",
+          "RELEASED",
+          "cancel/close/reopen/supersede"
+        ]
+      ],
+      "kind": "active only before expiry; never double-reserve"
+    },
+    "execution": {
+      "states": [
+        "NOT_STARTED",
+        "EXECUTED"
+      ],
+      "resultStatus": [
+        "COMPLETED",
+        "PARTIAL",
+        "FAILED"
+      ],
+      "kind": "result only after observed evidence; failure does not erase execution"
+    },
+    "observation": {
+      "states": [
+        "PENDING_VERIFICATION",
+        "ACCEPTED",
+        "REJECTED",
+        "SUPERSEDED"
+      ],
+      "kind": "accepted/rejected independent verifier; superseded after re-observation"
+    },
+    "lesson": {
+      "states": [
+        "PROPOSED",
+        "VERIFIED",
+        "DECLINED"
+      ],
+      "transitions": [
+        [
+          "PROPOSED",
+          "VERIFIED",
+          "REVIEW_LESSON accepted"
+        ],
+        [
+          "PROPOSED",
+          "DECLINED",
+          "REVIEW_LESSON rejected"
+        ]
+      ],
+      "kind": "verified accuracy independent from success of solution; archival location not status"
+    },
+    "assignment": {
+      "states": [
+        "PENDING",
+        "ACKNOWLEDGED",
+        "REVOKED",
+        "TIMED_OUT"
+      ],
+      "kind": "grant scope only ACKNOWLEDGED and now<due"
+    },
+    "escalation": {
+      "states": [
+        "PENDING_ACK",
+        "ACKNOWLEDGED",
+        "TIMED_OUT"
+      ],
+      "kind": "ack is not approval"
+    }
+  },
+  "source_baseline": [
+    "server/uvm-v3/workflow.mjs",
+    "server/uvm-v3/topdown.mjs",
+    "server/uvm-v3/governance.mjs",
+    "server/uvm-v3/knowledge.mjs",
+    "server/uvm-v3/service.mjs"
+  ]
+}

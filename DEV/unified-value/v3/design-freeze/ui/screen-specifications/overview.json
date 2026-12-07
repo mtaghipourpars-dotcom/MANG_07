@@ -1,0 +1,56 @@
+{
+  "route": "#overview",
+  "source": "demo/uvm-v3/index.html",
+  "componentIds": [
+    "page-overview",
+    "refresh",
+    "threeCycles",
+    "cyclePerformance",
+    "cycleIntervention",
+    "cycleLearning",
+    "feedbackLoop",
+    "portfolioKpis",
+    "alerts",
+    "project",
+    "kpis",
+    "overview:button:27:23"
+  ],
+  "bindings": [
+    {
+      "componentIds": [
+        "refresh",
+        "threeCycles",
+        "cyclePerformance",
+        "cycleIntervention",
+        "cycleLearning",
+        "feedbackLoop",
+        "portfolioKpis",
+        "alerts",
+        "project",
+        "kpis"
+      ],
+      "api": "GET /api/snapshot; /api/graph; /api/alerts; /api/performance; /api/knowledge",
+      "permission": "all",
+      "behavior": "refresh scoped values, selected project consistent; cycle buttons navigate portfolio/case/knowledge; alerts drill into project/commitment"
+    }
+  ],
+  "states": [
+    "loading",
+    "ready",
+    "empty",
+    "error",
+    "unknown",
+    "access_denied",
+    "stale",
+    "submitting",
+    "success"
+  ],
+  "roleScope": "GET /api/workspace + server projection; no local authority",
+  "acceptance": "see ui-acceptance-checklist.json",
+  "status": "DESIGN_ONLY",
+  "targetControls": [
+    "cycleLearningMetrics",
+    "performanceBasis",
+    "alertEvidence"
+  ]
+}

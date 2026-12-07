@@ -1,0 +1,146 @@
+{
+  "fixture_id": "DF-12",
+  "version": 1,
+  "title": "عدم قطعیت داده",
+  "data_class": "DEMO_SYNTHETIC",
+  "base": "DF-00.json",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "materialization": "clone independent base for each variant; apply mutations in order by id; enrich patched records with fixture provenance; execute steps only in future approved runtime; INVALID_PROBE never persisted",
+  "sources": [
+    "server/uvm-v3/economics.mjs",
+    "preimplementation/DATA.md"
+  ],
+  "variants": [
+    {
+      "variant_id": "DF-12-A",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "commitments",
+          "id": "C1-CASH",
+          "fields": {
+            "dueDay": null
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "dueDay": null,
+        "late": null,
+        "commitmentStatus": "UNKNOWN"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-12-B",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "resources",
+          "id": "R-FAT-ALT",
+          "fields": {
+            "capacity": null
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "feasibility": "WAIT_EVIDENCE"
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-12-C",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "projects",
+          "id": "P-DEMO-01",
+          "fields": {
+            "postingsComplete": false
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "postings",
+          "id": "POST-01-BASE",
+          "fields": {
+            "verified": false
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "ac": null,
+        "cpi": null
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-12-D",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "projects",
+          "id": "P-DEMO-01",
+          "fields": {
+            "confirmationsComplete": false
+          }
+        },
+        {
+          "operation": "patch",
+          "collection": "confirmations",
+          "id": "CONF-01-MFG",
+          "fields": {
+            "verified": false
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "ev": null
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    },
+    {
+      "variant_id": "DF-12-E",
+      "mutations": [
+        {
+          "operation": "patch",
+          "collection": "postings",
+          "id": "POST-01-BASE",
+          "fields": {
+            "currency": "USD"
+          }
+        }
+      ],
+      "inputs": {
+        "caseId": "C-FAT-01",
+        "solutionId": "S-ALTERNATE"
+      },
+      "expected": {
+        "ac": null,
+        "cpi": null
+      },
+      "kind": "VALID_SNAPSHOT",
+      "steps": []
+    }
+  ],
+  "status": "DESIGN_STATIC_ONLY"
+}

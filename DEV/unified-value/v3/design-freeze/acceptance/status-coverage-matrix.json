@@ -1,0 +1,263 @@
+[
+  {
+    "domain": "commitment",
+    "states": [
+      "ON_TRACK",
+      "AT_RISK",
+      "UNKNOWN"
+    ],
+    "source": "resources.mjs:156",
+    "candidate_lifecycle_cases": [
+      "LC-01",
+      "LC-02",
+      "LC-03",
+      "LC-06",
+      "LC-07"
+    ],
+    "notes": "Risk result, not stored lifecycle state; no MANUAL transition.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "case",
+    "states": [
+      "DRAFT",
+      "REPORTED",
+      "SCOPED",
+      "ASSESSED",
+      "APPROVED",
+      "EXECUTED",
+      "OBSERVED",
+      "DECLINED",
+      "CLOSED"
+    ],
+    "source": "workflow.mjs:105,197-310",
+    "candidate_lifecycle_cases": [
+      "LC-05",
+      "LC-06",
+      "LC-07",
+      "LC-11",
+      "LC-12",
+      "LC-17",
+      "LC-18",
+      "LC-21",
+      "LC-22"
+    ],
+    "notes": "REOPEN returns SCOPED; RESERVE and VERIFY are events, not case enums.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "cause",
+    "states": [
+      "UNCONFIRMED",
+      "CONFIRMED"
+    ],
+    "source": "topdown.mjs",
+    "candidate_lifecycle_cases": [
+      "LC-06",
+      "LC-07",
+      "LC-08"
+    ],
+    "notes": "Candidate status and canonical link; no effect before confirmed.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "solution_feasibility",
+    "states": [
+      "FEASIBLE",
+      "BLOCKED",
+      "WAIT_EVIDENCE"
+    ],
+    "source": "resources.mjs:264-307",
+    "candidate_lifecycle_cases": [
+      "LC-09",
+      "LC-10",
+      "LC-17",
+      "LC-34"
+    ],
+    "notes": "Unknown not ranked.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "solution_score",
+    "states": [
+      "COMPLETE",
+      "RANGE",
+      "WAIT_EVIDENCE",
+      "BLOCKED"
+    ],
+    "source": "workflow.mjs:20-42",
+    "candidate_lifecycle_cases": [
+      "LC-10",
+      "LC-11",
+      "LC-12"
+    ],
+    "notes": "Ranges preserved; hard gates before SS.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "authority_review",
+    "states": [
+      "PENDING_REVIEW",
+      "REVIEW_REQUIRED"
+    ],
+    "source": "workflow.mjs:49-51",
+    "candidate_lifecycle_cases": [
+      "LC-11",
+      "LC-12",
+      "LC-13"
+    ],
+    "notes": "Severity does not replace authority.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "assignment",
+    "states": [
+      "PENDING",
+      "ACKNOWLEDGED",
+      "REVOKED",
+      "TIMED_OUT"
+    ],
+    "source": "governance.mjs:47-74",
+    "candidate_lifecycle_cases": [
+      "LC-14",
+      "LC-15",
+      "LC-16"
+    ],
+    "notes": "Timeout equality boundary, successor.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "escalation",
+    "states": [
+      "PENDING_ACK",
+      "ACKNOWLEDGED",
+      "TIMED_OUT"
+    ],
+    "source": "workflow.mjs:226-247",
+    "candidate_lifecycle_cases": [
+      "LC-12",
+      "LC-14",
+      "LC-16"
+    ],
+    "notes": "No automatic approval.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "reservation",
+    "states": [
+      "RESERVED",
+      "ACTIVE",
+      "CONFIRMED",
+      "RELEASED",
+      "EXPIRED"
+    ],
+    "source": "service.mjs:50-74; governance.mjs:82",
+    "candidate_lifecycle_cases": [
+      "LC-17",
+      "LC-34",
+      "LC-38"
+    ],
+    "notes": "ACTIVE and CONFIRMED accepted legacy aliases by predicate; not new canonical state.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "verification",
+    "states": [
+      "ACCEPTED",
+      "REJECTED"
+    ],
+    "source": "workflow.mjs:279-284",
+    "candidate_lifecycle_cases": [
+      "LC-18",
+      "LC-19",
+      "LC-20",
+      "LC-22"
+    ],
+    "notes": "Boolean accepted; failure of solution separate from rejection of evidence.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "lesson",
+    "states": [
+      "PROPOSED",
+      "VERIFIED",
+      "DECLINED",
+      "ARCHIVED_LEGACY"
+    ],
+    "source": "workflow.mjs:285-302; knowledge.mjs:24",
+    "candidate_lifecycle_cases": [
+      "LC-22",
+      "LC-23",
+      "LC-25",
+      "LC-27"
+    ],
+    "notes": "Archive historical labels retained.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "review",
+    "states": [
+      "ACCEPTED",
+      "REJECTED"
+    ],
+    "source": "knowledge.mjs:42-58",
+    "candidate_lifecycle_cases": [
+      "LC-24",
+      "LC-25",
+      "LC-26"
+    ],
+    "notes": "Freeze review in selected approval.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "portfolio",
+    "states": [
+      "FEASIBLE_RECOMMENDATION",
+      "NO_FEASIBLE_INTERVENTION",
+      "WAIT_EVIDENCE",
+      "NO_ACTION_PREFERRED",
+      "SEARCH_LIMIT_REACHED"
+    ],
+    "source": "portfolio-optimizer.mjs:188",
+    "candidate_lifecycle_cases": [
+      "LC-32",
+      "LC-33",
+      "LC-34",
+      "LC-35",
+      "LC-36"
+    ],
+    "notes": "Status of modeled finite search only.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "STATUS_INVENTORIED_NOT_EXHAUSTIVE_TRANSITION_PROOF"
+  },
+  {
+    "domain": "execution_target",
+    "states": [
+      "PARTIAL",
+      "FAILED",
+      "CANCELLED",
+      "SUPERSEDED"
+    ],
+    "source": "preimplementation/ARCHITECTURE-TARGET.md; workflow.mjs:268-285",
+    "candidate_lifecycle_cases": [
+      "LC-19",
+      "LC-21",
+      "LC-30"
+    ],
+    "notes": "Target substates need final guards/fixtures from A4; not present as case enums.",
+    "actual_transition_coverage": "NOT_RUN",
+    "design_status": "TARGET_CONTRACT_REVIEW_PENDING"
+  }
+]

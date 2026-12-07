@@ -1,0 +1,482 @@
+{
+  "scenario_id": "GS-01-COMPOSED",
+  "data_class": "DEMO_SYNTHETIC",
+  "base_fixture": "DF-00",
+  "base_sha256": "dfdbfddb5202ac85b23d0377ed9e971be68944e26da92da6fde86df8e5df7936",
+  "derived_from": "DF-13-A; source fixture P-1395; new exact synthetic option and witnesses created only in test clone",
+  "status": "DESIGN_TARGET_NOT_RUN",
+  "scope": "full top-down to lesson; target contract may require knowledge application evidence bound to accepted review; not business data",
+  "baseline": {
+    "projectId": "P-1395",
+    "bac": 130,
+    "ac": 109.2,
+    "ev": 104,
+    "pp": 75,
+    "commitmentIds": [
+      "C-TOPDOWN-01",
+      "C-P-1395-COMP",
+      "C-P-1395-DEL",
+      "C-P-1395-CASH"
+    ],
+    "due": [
+      42,
+      43,
+      46,
+      51
+    ],
+    "finish": [
+      43,
+      43,
+      46,
+      51
+    ],
+    "resourceCapacity": 2,
+    "cashPrincipal": 52,
+    "annualRate": 0.3
+  },
+  "expected": {
+    "unconfirmedFinish": [
+      43,
+      43,
+      46,
+      51
+    ],
+    "confirmedFinish": [
+      45,
+      45,
+      48,
+      53
+    ],
+    "approvedOrVerifiedFinish": [
+      44,
+      44,
+      47,
+      52
+    ],
+    "finalCaseId": "TD:C-TOPDOWN-01",
+    "verifiedLesson": "QA-GS01-LESSON",
+    "priorLessonKey": "legacy:LEGACY-S000325-7",
+    "lessonCausalAttribution": null
+  },
+  "steps": [
+    {
+      "step": 1,
+      "actor": "EXECUTIVE",
+      "endpoint": "/api/topdown/open",
+      "action": "OPEN_RISK_INVESTIGATION",
+      "payload": {
+        "commitmentId": "C-TOPDOWN-01",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "caseState": "REPORTED",
+        "forecastFinish": 43,
+        "causeStatus": "UNCONFIRMED",
+        "issueId": "TD-I:C-TOPDOWN-01",
+        "delayDays": null,
+        "resourceId": null
+      }
+    },
+    {
+      "step": 2,
+      "actor": "EXECUTIVE",
+      "endpoint": "/api/topdown/open",
+      "action": "OPEN_RISK_INVESTIGATION",
+      "payload": {
+        "commitmentId": "C-TOPDOWN-01",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "created": false,
+        "duplicate": false,
+        "forecastFinish": 43
+      }
+    },
+    {
+      "step": 3,
+      "actor": "OWNER",
+      "endpoint": "/api/topdown/confirm",
+      "action": "CONFIRM_RISK_CAUSE",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "operationId": "OP-P-1395-FAT",
+        "resourceId": "R-P-THERMAL-TEST",
+        "delayDays": 2,
+        "evidence": "QA-GS01-CAUSE-WITNESS",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "caseState": "SCOPED",
+        "forecastFinish": 45,
+        "late": 3,
+        "causeStatus": "CONFIRMED"
+      }
+    },
+    {
+      "step": 4,
+      "actor": "OWNER",
+      "endpoint": "/api/command",
+      "action": "ADD_SOLUTION",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "solution": {
+          "id": "QA-GS01-ALTERNATE",
+          "title": "آزمون آموزشی در ظرفیت جایگزینِ همان ایستگاه",
+          "issueId": "TD-I:C-TOPDOWN-01",
+          "resourceId": "R-P-THERMAL-TEST",
+          "start": 43,
+          "end": 44,
+          "quantity": 1,
+          "unit": "SLOT",
+          "cost": 2,
+          "qualified": true,
+          "cashAvailable": true,
+          "recoveryDays": 1,
+          "etcWithout": 30,
+          "etcWith": 25,
+          "costIncluded": false
+        },
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseState": "SCOPED",
+        "solutionId": "QA-GS01-ALTERNATE",
+        "actualCostUnchanged": 109.2,
+        "feasibility": "FEASIBLE"
+      }
+    },
+    {
+      "step": 5,
+      "actor": "ASSESSOR",
+      "endpoint": "/api/command",
+      "action": "ASSESS",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "criteria": {
+          "completion": 6,
+          "delivery": 6,
+          "receipt": 6,
+          "urgency": 6,
+          "scope": 6
+        },
+        "solutionCriteria": {
+          "QA-GS01-ALTERNATE": {
+            "effectiveness": 6,
+            "costUtility": 6,
+            "feasibility": 6,
+            "speed": 6,
+            "riskUtility": 6,
+            "sideEffectUtility": 6,
+            "strategicFit": 6
+          }
+        },
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseState": "ASSESSED",
+        "requiredReviewUnits": [
+          "QUALITY",
+          "FINANCE"
+        ],
+        "level": 2,
+        "eacWithout": 139.2,
+        "eacWith": 136.2,
+        "costBenefit": 3,
+        "timingBenefit": 0.042739726027397264,
+        "netValue": 3.0427397260273974
+      }
+    },
+    {
+      "step": 6,
+      "actor": "OWNER",
+      "endpoint": "/api/knowledge/review",
+      "action": "KNOWLEDGE_REVIEW",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "solutionId": "QA-GS01-ALTERNATE",
+        "lessonKey": "legacy:LEGACY-S000325-7",
+        "verdict": "ACCEPTED",
+        "rationale": "درس FAT مرتبط با ظرفیت/صلاحیت و کنترل ریسک است؛ هویت پروژه یکسان فرض نشود.",
+        "applicationPlan": "قبل از رزرو، ظرفیت SLOT و qualityApproved را با شاهد QA-GS01-Q بررسی و ثبت کن.",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "reviewCount": 1,
+        "caseState": "ASSESSED",
+        "actualCostUnchanged": 109.2
+      }
+    },
+    {
+      "step": 7,
+      "actor": "ASSESSOR",
+      "endpoint": "/api/command",
+      "action": "ADDITIONAL_INFO",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "text": "ظرفیت SLOT و صلاحیت تأیید شد",
+        "approved": true,
+        "evidence": "QA-GS01-Q",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "reviewUnit": "QUALITY"
+      }
+    },
+    {
+      "step": 8,
+      "actor": "FINANCE",
+      "endpoint": "/api/command",
+      "action": "ADDITIONAL_INFO",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "text": "دو میلیون تومان بودجه آموزشی تأیید شد",
+        "approved": true,
+        "evidence": "QA-GS01-F",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "reviewUnit": "FINANCE"
+      }
+    },
+    {
+      "step": 9,
+      "actor": "OWNER",
+      "endpoint": "/api/command",
+      "action": "APPROVE",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "solutionId": "QA-GS01-ALTERNATE",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseState": "APPROVED",
+        "selection": "QA-GS01-ALTERNATE",
+        "frozenLessonKey": "legacy:LEGACY-S000325-7",
+        "actualCostUnchanged": 109.2
+      }
+    },
+    {
+      "step": 10,
+      "actor": "OWNER",
+      "endpoint": "/api/command",
+      "action": "RESERVE",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseState": "APPROVED",
+        "activeReservations": 1,
+        "resourceId": "R-P-THERMAL-TEST",
+        "window": [
+          43,
+          44
+        ],
+        "actualCostUnchanged": 109.2
+      }
+    },
+    {
+      "step": 11,
+      "actor": "EXPERT",
+      "endpoint": "/api/command",
+      "action": "EXECUTE",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseState": "EXECUTED",
+        "actualCostUnchanged": 109.2
+      }
+    },
+    {
+      "step": 12,
+      "actor": "EXPERT",
+      "endpoint": "/api/command",
+      "action": "OBSERVE",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "observation": {
+          "resultStatus": "PARTIAL",
+          "evidence": "QA-GS01-OBS",
+          "remainingDelayDays": 1,
+          "postings": [
+            {
+              "id": "QA-GS01-POST",
+              "projectId": "P-1395",
+              "wbsId": "WBS-P-1395-FAT",
+              "orderId": "ORD-P-1395-FAT",
+              "amount": 2,
+              "date": "2026-12-01",
+              "currency": "M_TOMAN",
+              "kind": "SOURCE"
+            }
+          ],
+          "confirmations": [
+            {
+              "id": "QA-GS01-CONF",
+              "operationId": "OP-P-1395-FAT",
+              "quantity": 100,
+              "date": "2026-12-01"
+            }
+          ],
+          "knowledgeApplicationEvidence": [
+            {
+              "reviewIdBinding": "accepted_review_id_from_approval",
+              "action": "Checked R-P-THERMAL-TEST capacity and quality before reserve",
+              "witness": "QA-GS01-Q"
+            }
+          ]
+        },
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseState": "OBSERVED",
+        "actualCostUnchanged": 109.2,
+        "evUnchanged": 104
+      }
+    },
+    {
+      "step": 13,
+      "actor": "FINANCE",
+      "endpoint": "/api/command",
+      "action": "VERIFY",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "accepted": true,
+        "evidence": "QA-GS01-FIN-VERIFY",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseState": "OBSERVED",
+        "confirmedOutcome": true,
+        "ac": 111.2,
+        "ev": 123.5,
+        "pp": 90,
+        "eac": 117.05263157894737,
+        "remainingDelayDays": 1,
+        "forecastFinish": 44,
+        "commitmentLate": 2,
+        "collectionForecastDay": 52,
+        "valueAttributedToLesson": null
+      }
+    },
+    {
+      "step": 14,
+      "actor": "EXPERT",
+      "endpoint": "/api/command",
+      "action": "LEARN",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "lesson": {
+          "id": "QA-GS01-LESSON",
+          "title": "تأخیر FAT: مداخله جزئی نه حذف تأخیر پایه",
+          "text": "با ظرفیت آزاد و صلاحیت کنترل‌شده یک روز بازیابی شد؛ یک روز تأخیر علتی و یک روز تأخیر پایه باقی ماند. اثر مالی منتسب به درس اثبات نشده است.",
+          "applicability": "پرونده FAT با کنترل مستقل ظرفیت و witness صلاحیت؛ بررسی شناسه پروژه و رابطه تعهد ضروری."
+        },
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "lessonStatus": "PROPOSED",
+        "caseState": "OBSERVED"
+      }
+    },
+    {
+      "step": 15,
+      "actor": "OWNER",
+      "endpoint": "/api/command",
+      "action": "REVIEW_LESSON",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "lessonId": "QA-GS01-LESSON",
+        "accepted": true,
+        "evidence": "QA-GS01-LESSON-REVIEW",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "lessonStatus": "VERIFIED",
+        "caseState": "OBSERVED"
+      }
+    },
+    {
+      "step": 16,
+      "actor": "OWNER",
+      "endpoint": "/api/command",
+      "action": "CLOSE",
+      "payload": {
+        "caseId": "TD:C-TOPDOWN-01",
+        "reason": "GS01 educational independent lifecycle verification"
+      },
+      "revisionBinding": "fetch latest case.revision and snapshot.revision immediately before each mutation; no blind retries",
+      "expected": {
+        "caseState": "CLOSED",
+        "allReservationsReleased": true,
+        "verifiedLessonId": "QA-GS01-LESSON",
+        "ac": 111.2
+      }
+    }
+  ],
+  "negativeBranches": [
+    {
+      "atStep": 3,
+      "mutation": "missing evidence",
+      "expected": "400 and unchanged forecast43"
+    },
+    {
+      "atStep": 4,
+      "mutation": "foreign issueId",
+      "expected": "reject; no extra option"
+    },
+    {
+      "atStep": 6,
+      "mutation": "empty applicationPlan",
+      "expected": "400 and unchanged revision"
+    },
+    {
+      "atStep": 9,
+      "mutation": "omit FINANCE review",
+      "expected": "409; no approved or reserved effect"
+    },
+    {
+      "atStep": 11,
+      "mutation": "skip reserve",
+      "expected": "409; no execution"
+    },
+    {
+      "atStep": 13,
+      "mutation": "VERIFY from observer persona EXPERT",
+      "expected": "403; no posting/confirmation"
+    },
+    {
+      "atStep": 15,
+      "mutation": "close before independent review",
+      "expected": "409; no close"
+    }
+  ],
+  "assertions": [
+    "GET /api/trace-by/commitment/:id and /api/trace-by/issue/:id yield matching caseId and version after confirm and final close",
+    "AC remains109.2 until independently verified posting; EV104 until independent confirmation. After cost2 and FAT100 confirmation AC111.2 and EV123.5 (104+19.5), PP90 (75+15).",
+    "Approved/verified recovery does not remove original one day late against extra commitment due42. Final forecast44 late2; report historical baseline and actual separate.",
+    "No principal collection counted as benefit. Timing estimate 52×.3×1/365 M_TOMAN, not actual collection.",
+    "Reopen/reset/restart persistence separately proven by GS10 and linked DF09.",
+    "Freeze prior lesson review in decision; applicability witness captured, causal attribution null."
+  ]
+}

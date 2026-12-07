@@ -1,0 +1,72 @@
+{
+  "paths": [
+    {
+      "id": "WF-BOTTOM-UP",
+      "entry": "REGISTER_ISSUE",
+      "actions": [
+        "REGISTER_ISSUE",
+        "SCOPE",
+        "ADD_SOLUTION",
+        "ASSESS",
+        "ADDITIONAL_INFO or VOTE if required",
+        "APPROVE",
+        "RESERVE if demand",
+        "EXECUTE",
+        "OBSERVE",
+        "VERIFY",
+        "LEARN",
+        "REVIEW_LESSON",
+        "CLOSE"
+      ],
+      "case_identity": "unique issueId; trace commitment and issue to same case"
+    },
+    {
+      "id": "WF-TOP-DOWN",
+      "entry": "OPEN_RISK_INVESTIGATION",
+      "actions": [
+        "OPEN_RISK_INVESTIGATION",
+        "CONFIRM_RISK_CAUSE",
+        "ADD_SOLUTION",
+        "ASSESS",
+        "APPROVE",
+        "RESERVE if demand",
+        "EXECUTE",
+        "OBSERVE",
+        "VERIFY",
+        "LEARN",
+        "REVIEW_LESSON",
+        "CLOSE"
+      ],
+      "case_identity": "TD:<commitmentId> retained upon confirmed cause"
+    },
+    {
+      "id": "WF-NO-ACTION",
+      "actions": [
+        "ASSESS",
+        "DECLINE",
+        "CLOSE",
+        "REOPEN"
+      ],
+      "effect": "no actual or savings; reason retained"
+    },
+    {
+      "id": "WF-KNOWLEDGE",
+      "actions": [
+        "LEARN",
+        "REVIEW_LESSON",
+        "CLOSE",
+        "OPEN_RISK_INVESTIGATION or REGISTER_ISSUE",
+        "ASSESS",
+        "KNOWLEDGE_REVIEW",
+        "APPROVE",
+        "EXECUTE",
+        "OBSERVE",
+        "VERIFY",
+        "LEARN"
+      ],
+      "effect": "freeze lesson applied or rejected in new approval"
+    }
+  ],
+  "transitions": "transition-contracts.json",
+  "state_machines": "state-machines.json"
+}

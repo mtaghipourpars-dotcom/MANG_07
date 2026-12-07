@@ -1,0 +1,54 @@
+{
+  "clock": {
+    "type": "UTC ISO8601 server",
+    "relative_schedule_days": "separate never converted implicitly",
+    "expiration": "now >= deadline",
+    "no_scheduler": "manual TIMEOUT_ESCALATION/TIMEOUT_ASSIGNMENT only; pilot scheduler deferred"
+  },
+  "assignment": {
+    "allowed_assigner": [
+      "OWNER",
+      "EXECUTIVE"
+    ],
+    "allowed_target": [
+      "EXPERT",
+      "OWNER",
+      "ASSESSOR"
+    ],
+    "constraints": [
+      "target implicated unit",
+      "not assigning actor",
+      "successor same role and unit, distinct",
+      "future due",
+      "one active assignment per target"
+    ],
+    "access": "PENDING no scope; ACKNOWLEDGED grants specific case until due; REVOKED/TIMED_OUT remove assignment scope",
+    "timeout": "successor PENDING (default 24h or supplied future due); otherwise escalate min(3,level+1)"
+  },
+  "escalation": {
+    "initial": "PENDING_ACK",
+    "approval_block": [
+      "PENDING_ACK",
+      "TIMED_OUT"
+    ],
+    "ack": "different actor; target L3 must be executive; before deadline",
+    "timeout": "manual after deadline; old TIMED_OUT and append new PENDING_ACK; level min(3,level+1)",
+    "default_due_hours": 24,
+    "at_L3": "retain level3 pending acknowledgment; never silent approve"
+  },
+  "source": [
+    "server/uvm-v3/governance.mjs",
+    "server/uvm-v3/workflow.mjs",
+    "UVM-19.04"
+  ],
+  "targets": [
+    {
+      "id": "GOV-G01",
+      "rule": "All guards use one supplied trusted server now for transaction; eliminate mixed Date.now paths during test."
+    },
+    {
+      "id": "GOV-G02",
+      "rule": "Explicit current expectedRevision required for mutating API; no silent server fallback."
+    }
+  ]
+}

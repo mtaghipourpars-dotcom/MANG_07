@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "baseline": "../fixtures/DF-00.json",
+  "fixturePathResolution": "manifest paths are relative to design-freeze/; base reference in each fixture resolves relative to fixtures directory",
+  "patchSemantics": {
+    "patch": "lookup exact collection/id, assert exists, shallow merge fields and update educational provenance",
+    "unset": "lookup exact collection/id, assert exists, remove only named fields and update educational provenance",
+    "append": "append full record; on VALID_SNAPSHOT require unique id; INVALID_PROBE may intentionally violate constraints"
+  },
+  "stepContract": {
+    "actor": "PERSONAS key; actor HARNESS invokes harness, not production API",
+    "action": "logical workflow action; map using transition-contracts.json endpoint; RESET_DEMO/RESTART_TEST_DB route harness explicitly",
+    "caseIdBinding": "fields.caseId if present else inputs.caseId; for CREATE_CASE use fields.id; other no-case actions do not send caseId",
+    "reasonBinding": "fields.reason if present else TEST fixture_id + variant_id",
+    "revisionBinding": "latest current case revision and snapshot revision for writes; for create/open expectedRevision only; explicit stale variant overrides",
+    "clockBinding": "use controlled UTC fixture clock in pure test harness; never spoof real HTTP server clock; browser test use short real runtime deadlines under environment contract",
+    "assignmentIdBinding": "lastAssignmentId refers to last created assignment; successorAssignmentId refers to new record with previousAssignmentId matching expired assignment",
+    "expected": "spec oracle compare via documented tolerance, never seed expected results",
+    "runtimeStatus": "NOT_RUN unless evidence explicitly created in later implementation phase"
+  },
+  "variantKinds": {
+    "VALID_SNAPSHOT": "must pass independent FK/DAG/provenance/static constraints before runtime; command steps may intentionally fail",
+    "INVALID_PROBE": "never persisted; negative payload to isolated validation boundary only",
+    "MICRO_ENGINE_VECTOR": "isolated mathematical vector, not persisted or mixed into full snapshot; normalize under engine contract"
+  },
+  "provenanceForNewOrPatchedRows": {
+    "data_class": "DEMO_SYNTHETIC",
+    "source_system": "PVPT_DESIGN_TEST",
+    "source_reference": "fixtures/<fixture_id>.json",
+    "source_owner": "A2 Design QA",
+    "as_of": "2026-12-01",
+    "quality_status": "TEST_FIXTURE",
+    "confidence": null,
+    "snapshot_id": "<fixture_id>-1"
+  },
+  "restrictions": [
+    "no writes to user or seed database",
+    "no runtime execution in design stage",
+    "no merge across variants",
+    "do not alter expected after observing runtime result without ADR",
+    "no production claim"
+  ]
+}

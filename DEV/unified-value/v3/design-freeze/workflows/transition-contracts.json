@@ -1,0 +1,1272 @@
+{
+  "baseline": "cdd010889caa075d3d673146241de6b9c20b4824",
+  "design_only": true,
+  "transitions": [
+    {
+      "action": "CREATE_CASE",
+      "from_states": [
+        "ABSENT"
+      ],
+      "to_state": "DRAFT",
+      "roles": [
+        "EXPERT",
+        "OWNER",
+        "ASSESSOR",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "reason nonblank",
+        "scope and causal commitment graph",
+        "issue unique; existing case returns existing identity"
+      ],
+      "effects": [
+        "create case revision 0; append event only if new"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#createCase",
+      "requirements": [
+        "UVM-08.01",
+        "UVM-08.03"
+      ],
+      "errors": [
+        "INVALID_LINK",
+        "DUPLICATE_ID"
+      ],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "expectedRevision",
+        "reason",
+        "id",
+        "issueId",
+        "unit",
+        "commitmentIds"
+      ]
+    },
+    {
+      "action": "REGISTER_ISSUE",
+      "from_states": [
+        "ABSENT"
+      ],
+      "to_state": "REPORTED",
+      "roles": [
+        "EXPERT",
+        "OWNER",
+        "ASSESSOR"
+      ],
+      "guards": [
+        "resource belongs to operation; operation belongs to project; nonnegative delay or null",
+        "derive all downstream commitments; no unrelated input",
+        "scope and nonblank reason"
+      ],
+      "effects": [
+        "create issue and canonical case atomically; revision 1"
+      ],
+      "source": "server/uvm-v3/service.mjs#command; server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-08.03"
+      ],
+      "errors": [
+        "INVALID_LINK",
+        "BAD_INPUT"
+      ],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "expectedRevision",
+        "reason",
+        "issue.id",
+        "issue.title",
+        "issue.projectId",
+        "issue.operationId",
+        "issue.resourceId",
+        "issue.delayDays",
+        "caseId",
+        "unit"
+      ]
+    },
+    {
+      "action": "OPEN_COMMITMENT",
+      "from_states": [
+        "ABSENT",
+        "ANY"
+      ],
+      "to_state": "DRAFT_OR_EXISTING",
+      "roles": [
+        "OWNER",
+        "ASSESSOR",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "visible commitment and causal issue if no case; ambiguous requires selection"
+      ],
+      "effects": [
+        "same caseId on existing case; no duplicate event"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-08.01",
+        "UVM-08.04"
+      ],
+      "errors": [
+        "AMBIGUOUS_CASE",
+        "ISSUE_REQUIRED"
+      ],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "expectedRevision",
+        "reason",
+        "commitmentId",
+        "issueId?",
+        "caseId?",
+        "unit?"
+      ]
+    },
+    {
+      "action": "OPEN_RISK_INVESTIGATION",
+      "from_states": [
+        "ABSENT",
+        "ANY"
+      ],
+      "to_state": "REPORTED_OR_EXISTING",
+      "roles": [
+        "OWNER",
+        "ASSESSOR",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "AT_RISK calculated late>0; current snapshot; project scope; visible existing case checked first"
+      ],
+      "effects": [
+        "create provisional issue cause UNCONFIRMED; delay/resource null; freeze risk evidence; no graph delay"
+      ],
+      "source": "server/uvm-v3/topdown.mjs#openRiskInvestigation",
+      "requirements": [
+        "UVM-08.04"
+      ],
+      "errors": [
+        "NOT_AT_RISK",
+        "AMBIGUOUS_CASE"
+      ],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/topdown/open",
+      "target_payload_fields": [
+        "expectedRevision",
+        "reason",
+        "commitmentId"
+      ]
+    },
+    {
+      "action": "CONFIRM_RISK_CAUSE",
+      "from_states": [
+        "REPORTED",
+        "SCOPED"
+      ],
+      "to_state": "SCOPED",
+      "roles": [
+        "OWNER",
+        "ASSESSOR"
+      ],
+      "guards": [
+        "TOP_DOWN and UNCONFIRMED; current snapshot+case revisions; nonblank evidence; measured delay>=0; upstream same-project operation; valid resource; no other active canonical cause"
+      ],
+      "effects": [
+        "update existing issue CONFIRMED; derive commitments; retain caseId; append event"
+      ],
+      "source": "server/uvm-v3/topdown.mjs#confirmRiskCause",
+      "requirements": [
+        "UVM-08.04"
+      ],
+      "errors": [
+        "INVALID_LINK",
+        "CAUSE_ALREADY_REGISTERED",
+        "INVALID_STATE"
+      ],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/topdown/confirm",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "operationId",
+        "resourceId",
+        "delayDays",
+        "evidence"
+      ]
+    },
+    {
+      "action": "REPORT",
+      "from_states": [
+        "DRAFT"
+      ],
+      "to_state": "REPORTED",
+      "roles": [
+        "EXPERT",
+        "OWNER",
+        "ASSESSOR"
+      ],
+      "guards": [],
+      "effects": [
+        "reporterId"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-08.01"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ]
+    },
+    {
+      "action": "SCOPE",
+      "from_states": [
+        "REPORTED",
+        "SCOPED"
+      ],
+      "to_state": "SCOPED",
+      "roles": [
+        "OWNER",
+        "ASSESSOR"
+      ],
+      "guards": [
+        "at least one commitment; only downstream causal links"
+      ],
+      "effects": [
+        "update affected commitments"
+      ],
+      "source": "server/uvm-v3/service.mjs#command",
+      "requirements": [
+        "UVM-08.01",
+        "UVM-08.03"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "commitmentIds?"
+      ]
+    },
+    {
+      "action": "ADD_SOLUTION",
+      "from_states": [
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED"
+      ],
+      "to_state": "SCOPED",
+      "roles": [
+        "EXPERT",
+        "OWNER",
+        "ASSESSOR"
+      ],
+      "guards": [
+        "cause confirmed; candidate issueId matches; unique id; cost/recovery finite>=0 or null; all resources/donor in scope"
+      ],
+      "effects": [
+        "append option; invalidate current assessment for approval by state"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-08.05"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "solution.id",
+        "solution.issueId",
+        "solution.title",
+        "solution.cost",
+        "solution.recoveryDays",
+        "solution.resourceId?",
+        "solution.reservations?",
+        "solution.donorCommitmentId?"
+      ]
+    },
+    {
+      "action": "ASSESS",
+      "from_states": [
+        "SCOPED",
+        "ASSESSED"
+      ],
+      "to_state": "ASSESSED",
+      "roles": [
+        "ASSESSOR"
+      ],
+      "guards": [
+        "nonempty options; server-derived option feasibility; cause confirmed"
+      ],
+      "effects": [
+        "freeze assessment basis+revision, required review units, scores, minimum authority"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#assessment",
+      "requirements": [
+        "UVM-08.05",
+        "UVM-17.01",
+        "UVM-19.01"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "criteria",
+        "solutionCriteria?"
+      ]
+    },
+    {
+      "action": "ADDITIONAL_INFO",
+      "from_states": [
+        "ASSESSED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "ASSESSOR",
+        "OWNER"
+      ],
+      "guards": [
+        "text; evidence; actual actor unit in requiredReviewUnits; current assessment revision"
+      ],
+      "effects": [
+        "append unit review with approved boolean; latest per unit governs"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-19.01"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "text",
+        "evidence",
+        "approved"
+      ]
+    },
+    {
+      "action": "ESCALATE",
+      "from_states": [
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED",
+        "APPROVED",
+        "EXECUTED",
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER",
+        "ASSESSOR",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "target differs; 1..3; decrease Executive only; target>=scope minimum; due future UTC"
+      ],
+      "effects": [
+        "append PENDING_ACK; change case.level"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-17.02",
+        "UVM-19.01"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "level",
+        "due?"
+      ]
+    },
+    {
+      "action": "ACK",
+      "from_states": [
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED",
+        "APPROVED",
+        "EXECUTED",
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER",
+        "ASSESSOR",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "pending escalation; independent actor; L3 executive; now<due"
+      ],
+      "effects": [
+        "ack actor/time"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-19.02"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ]
+    },
+    {
+      "action": "TIMEOUT_ESCALATION",
+      "from_states": [
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED",
+        "APPROVED",
+        "EXECUTED",
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "pending and now>=due; human invocation"
+      ],
+      "effects": [
+        "TIMED_OUT; new PENDING_ACK at min(level+1,3); preserve previous"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-19.04"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "due?"
+      ]
+    },
+    {
+      "action": "VOTE",
+      "from_states": [
+        "ASSESSED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "L3; eligible member; YES/NO/ABSTAIN; one vote per member per assessment; linked option; reason"
+      ],
+      "effects": [
+        "append vote, simulated signature"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-19.03"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "solutionId",
+        "vote"
+      ]
+    },
+    {
+      "action": "APPROVE",
+      "from_states": [
+        "ASSESSED"
+      ],
+      "to_state": "APPROVED",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "no unacknowledged escalation; linked option; reviewed and fresh feasibility true; fresh evaluation exactly equals assessed; score complete or documented exception; independent evaluator; authority and quorum"
+      ],
+      "effects": [
+        "immutable approval and selected option/evaluation/review snapshots; no actual posting"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#approvedOption",
+      "requirements": [
+        "UVM-08.05",
+        "UVM-09.01",
+        "UVM-12.02",
+        "UVM-19.03"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "solutionId",
+        "scoreException?"
+      ]
+    },
+    {
+      "action": "DECLINE",
+      "from_states": [
+        "ASSESSED"
+      ],
+      "to_state": "DECLINED",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "L3 Executive; explicit reason; noAction flag"
+      ],
+      "effects": [
+        "freeze decline/no-action reason; no cost or schedule actual"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-08.02"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "noAction"
+      ]
+    },
+    {
+      "action": "RESERVE",
+      "from_states": [
+        "APPROVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER"
+      ],
+      "guards": [
+        "current revision; selected option; complete demand and FEASIBLE under portfolio; no active reservation; valid UTC expiry if provided"
+      ],
+      "effects": [
+        "atomic reserve each demand; expiry historical; append event; no actual"
+      ],
+      "source": "server/uvm-v3/service.mjs#command",
+      "requirements": [
+        "UVM-08.05",
+        "UVM-09.01"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "expiresAt?"
+      ]
+    },
+    {
+      "action": "EXECUTE",
+      "from_states": [
+        "APPROVED"
+      ],
+      "to_state": "EXECUTED",
+      "roles": [
+        "EXPERT",
+        "OWNER"
+      ],
+      "guards": [
+        "approved option; reservation if any demands; matching active reservations for all required demands"
+      ],
+      "effects": [
+        "execution revision links approval; release not automatic until completion/cancel"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-08.05",
+        "UVM-09.03"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ]
+    },
+    {
+      "action": "OBSERVE",
+      "from_states": [
+        "EXECUTED"
+      ],
+      "to_state": "OBSERVED",
+      "roles": [
+        "EXPERT",
+        "OWNER"
+      ],
+      "guards": [
+        "evidence reference; remainingDelayDays nonnegative or null; observation links execution and approval"
+      ],
+      "effects": [
+        "store observed values pending verify; no ledger writes"
+      ],
+      "source": "server/uvm-v3/service.mjs#command; server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-09.02"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "observation.evidence",
+        "observation.remainingDelayDays?",
+        "observation.postings?",
+        "observation.confirmations?"
+      ]
+    },
+    {
+      "action": "VERIFY",
+      "from_states": [
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "ASSESSOR",
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "different actor from observer/executor; evidence; accepted boolean; not already accepted; verify cost/confirmation links and as-of"
+      ],
+      "effects": [
+        "accepted: persist valid actuals atomically once; rejected: no ledger effect; retain observation and decision"
+      ],
+      "source": "server/uvm-v3/service.mjs#command",
+      "requirements": [
+        "UVM-09.02",
+        "UVM-12.02"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "accepted",
+        "evidence",
+        "knowledgeApplicationVerification?"
+      ]
+    },
+    {
+      "action": "LEARN",
+      "from_states": [
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "EXPERT",
+        "OWNER"
+      ],
+      "guards": [
+        "latest verified observation; unique id/title/text; condition of applicability and source witness"
+      ],
+      "effects": [
+        "PROPOSED lesson linked to case/issue/commitments/resource/approval/observation; source provenance"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-11.01"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "lesson.id",
+        "lesson.title",
+        "lesson.text",
+        "lesson.applicability"
+      ]
+    },
+    {
+      "action": "REVIEW_LESSON",
+      "from_states": [
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER",
+        "ASSESSOR",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "lesson latest observation; independent from lesson author; accepted bool; reason"
+      ],
+      "effects": [
+        "VERIFIED or DECLINED; revision and reviewer"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-11.01"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "lessonId",
+        "accepted",
+        "evidence"
+      ]
+    },
+    {
+      "action": "CLOSE",
+      "from_states": [
+        "OBSERVED",
+        "DECLINED"
+      ],
+      "to_state": "CLOSED",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "OBSERVED needs accepted verification and verified lesson; DECLINED requires decline reason"
+      ],
+      "effects": [
+        "release reservations; archive immutable episode; preserve links"
+      ],
+      "source": "server/uvm-v3/service.mjs#command",
+      "requirements": [
+        "UVM-08.02",
+        "UVM-11.01"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ]
+    },
+    {
+      "action": "REOPEN",
+      "from_states": [
+        "CLOSED"
+      ],
+      "to_state": "SCOPED",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "reason; fresh revisions"
+      ],
+      "effects": [
+        "snapshot prior episode then clear only active pointers; release held reservations; keep prior events and lessons; new assessment required"
+      ],
+      "source": "server/uvm-v3/workflow.mjs#applyCommand",
+      "requirements": [
+        "UVM-08.02",
+        "UVM-09.03",
+        "UVM-11.04"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ]
+    },
+    {
+      "action": "KNOWLEDGE_REVIEW",
+      "from_states": [
+        "ASSESSED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER",
+        "ASSESSOR",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "candidate verified and related in scope; evaluated option; lesson key; revision and expectedRevision current; rationale; ACCEPTED requires applicationPlan"
+      ],
+      "effects": [
+        "append review with lesson source+content and assessmentRevision; no automatic calculations"
+      ],
+      "source": "server/uvm-v3/knowledge.mjs#reviewKnowledge",
+      "requirements": [
+        "UVM-11.02",
+        "UVM-11.03",
+        "UVM-11.06"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/knowledge/review",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "lessonKey",
+        "solutionId",
+        "verdict",
+        "rationale",
+        "applicationPlan?"
+      ]
+    },
+    {
+      "action": "DELEGATE",
+      "from_states": [
+        "DRAFT",
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED",
+        "APPROVED",
+        "EXECUTED",
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "target known persona E/O/A and implicated unit, not assigning actor",
+        "successor optional same role+unit distinct from both",
+        "due future UTC, no unexpired active assignment"
+      ],
+      "effects": [
+        "PENDING invitation only, not access"
+      ],
+      "source": "server/uvm-v3/governance.mjs#applyGovernance",
+      "requirements": [
+        "UVM-19.02",
+        "UVM-19.04"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "actorId",
+        "successorId?",
+        "due"
+      ]
+    },
+    {
+      "action": "ACK_ASSIGNMENT",
+      "from_states": [
+        "DRAFT",
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED",
+        "APPROVED",
+        "EXECUTED",
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "EXPERT",
+        "OWNER",
+        "ASSESSOR"
+      ],
+      "guards": [
+        "only target of unexpired PENDING matching role"
+      ],
+      "effects": [
+        "ACKNOWLEDGED grant case scope until due"
+      ],
+      "source": "server/uvm-v3/governance.mjs#applyGovernance",
+      "requirements": [
+        "UVM-19.02",
+        "UVM-19.04"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "assignmentId"
+      ]
+    },
+    {
+      "action": "REVOKE_ASSIGNMENT",
+      "from_states": [
+        "DRAFT",
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED",
+        "APPROVED",
+        "EXECUTED",
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "PENDING or ACKNOWLEDGED"
+      ],
+      "effects": [
+        "REVOKED and scope removed unless intrinsic unit scope"
+      ],
+      "source": "server/uvm-v3/governance.mjs#applyGovernance",
+      "requirements": [
+        "UVM-19.02",
+        "UVM-19.04"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "assignmentId"
+      ]
+    },
+    {
+      "action": "TIMEOUT_ASSIGNMENT",
+      "from_states": [
+        "DRAFT",
+        "REPORTED",
+        "SCOPED",
+        "ASSESSED",
+        "APPROVED",
+        "EXECUTED",
+        "OBSERVED"
+      ],
+      "to_state": "SAME",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "PENDING or ACKNOWLEDGED and now>=due"
+      ],
+      "effects": [
+        "TIMED_OUT, create successor PENDING or pending escalation; manual action"
+      ],
+      "source": "server/uvm-v3/governance.mjs#applyGovernance",
+      "requirements": [
+        "UVM-19.02",
+        "UVM-19.04"
+      ],
+      "errors": [],
+      "status": "BASELINE_WITH_TARGET_GUARDS",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "assignmentId",
+        "due?"
+      ]
+    },
+    {
+      "action": "REPORT_EXECUTION_OUTCOME",
+      "from_states": [
+        "EXECUTED"
+      ],
+      "to_state": "OBSERVED",
+      "roles": [
+        "EXPERT",
+        "OWNER"
+      ],
+      "guards": [
+        "evidence",
+        "resultStatus in COMPLETED/PARTIAL/FAILED",
+        "remaining delay>=0 or UNKNOWN",
+        "actual witness separate from forecast"
+      ],
+      "effects": [
+        "append observation with resultStatus",
+        "no financial actual before VERIFY",
+        "partial/failure residual risk persists"
+      ],
+      "source": "Proposed ADR-WF-01; absent in baseline",
+      "requirements": [
+        "UVM-09.03"
+      ],
+      "errors": [],
+      "status": "DESIGN_TARGET_NOT_IMPLEMENTED",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "observation.resultStatus",
+        "observation.evidence",
+        "observation.remainingDelayDays?",
+        "observation.postings?",
+        "observation.confirmations?",
+        "observation.knowledgeApplicationEvidence?"
+      ],
+      "alias_policy": "Target extension to OBSERVE (same behavior); retain existing action for backward compatibility, validate resultStatus on both. No duplicate outcome."
+    },
+    {
+      "action": "RESUBMIT_OBSERVATION",
+      "from_states": [
+        "OBSERVED"
+      ],
+      "to_state": "OBSERVED",
+      "roles": [
+        "EXPERT",
+        "OWNER"
+      ],
+      "guards": [
+        "latest verification rejected; new evidence; original execution retained"
+      ],
+      "effects": [
+        "archive rejected observation and verification; new observation revision; reset active verification only"
+      ],
+      "source": "Proposed ADR-WF-01; absent in baseline",
+      "requirements": [
+        "UVM-09.03"
+      ],
+      "errors": [],
+      "status": "DESIGN_TARGET_NOT_IMPLEMENTED",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason",
+        "observation.resultStatus",
+        "observation.evidence",
+        "observation.remainingDelayDays?",
+        "observation.postings?",
+        "observation.confirmations?",
+        "observation.knowledgeApplicationEvidence?"
+      ]
+    },
+    {
+      "action": "CANCEL_APPROVAL",
+      "from_states": [
+        "APPROVED"
+      ],
+      "to_state": "SCOPED",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "same or higher approving authority and reason; no executed work"
+      ],
+      "effects": [
+        "archive approval as cancelled; release reservations; clear active selection; recompute forecast; new assessment required"
+      ],
+      "source": "Proposed ADR-WF-01; absent in baseline",
+      "requirements": [
+        "UVM-09.03"
+      ],
+      "errors": [],
+      "status": "DESIGN_TARGET_NOT_IMPLEMENTED",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ]
+    },
+    {
+      "action": "SUPERSEDE_DECISION",
+      "from_states": [
+        "OBSERVED"
+      ],
+      "to_state": "SCOPED",
+      "roles": [
+        "OWNER",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "verified observation (partial/failed allowed); new decision justification; previous costs remain"
+      ],
+      "effects": [
+        "archive previous approval/execution/observation/verification; retain lesson refs; release reservations; clear active approval; reassess remaining work"
+      ],
+      "source": "Proposed ADR-WF-01; absent in baseline",
+      "requirements": [
+        "UVM-09.03"
+      ],
+      "errors": [],
+      "status": "DESIGN_TARGET_NOT_IMPLEMENTED",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ]
+    },
+    {
+      "action": "REQUEST_REASSESSMENT",
+      "from_states": [
+        "ASSESSED"
+      ],
+      "to_state": "SCOPED",
+      "roles": [
+        "OWNER",
+        "ASSESSOR",
+        "EXECUTIVE"
+      ],
+      "guards": [
+        "reason and stale forecast or changed inputs"
+      ],
+      "effects": [
+        "preserve prior assessed basis; invalidate current approval eligibility; no new actual"
+      ],
+      "source": "Proposed ADR-WF-01; absent in baseline",
+      "requirements": [
+        "UVM-09.03"
+      ],
+      "errors": [],
+      "status": "DESIGN_TARGET_NOT_IMPLEMENTED",
+      "common_guard": "Authenticated demo session, authorized role and scoped entity (pending assignment ACK exception), reason, current case revision and explicit current snapshot revision for all writes; idempotent retry by command key where specified.",
+      "negative_oracle": "Rejected command must preserve domain rows, revision, ledger, decisions and reservation; return 400 malformed / 403 forbidden / 404 hidden-or-missing / 409 stale or guard / 422 causal validation. Existing baseline errors not normalized; target contract.",
+      "endpoint": "POST /api/command",
+      "target_payload_fields": [
+        "caseId",
+        "revision",
+        "expectedRevision",
+        "reason"
+      ]
+    }
+  ]
+}

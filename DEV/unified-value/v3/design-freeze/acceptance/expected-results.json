@@ -1,0 +1,100 @@
+{
+  "provenance": "independent Python Fraction arithmetic in design; no app execution",
+  "values": {
+    "baseline": {
+      "inputs": {
+        "BAC": 100,
+        "PV": 80,
+        "EV": 80,
+        "AC": 95,
+        "PP": 80
+      },
+      "expected": {
+        "CPI": "16/19",
+        "SPI": "1",
+        "CV": -15,
+        "SV": 0,
+        "EAC": "475/4",
+        "ETC": "95/4",
+        "VAC": "-75/4",
+        "EVP": 80,
+        "CP": 95
+      }
+    },
+    "post_verified": {
+      "inputs": {
+        "BAC": 100,
+        "AC": 97,
+        "EV": 85,
+        "PP": 85
+      },
+      "expected": {
+        "CPI": "85/97",
+        "EAC": "1940/17",
+        "ETC": "291/17"
+      }
+    },
+    "fat": {
+      "baseline_finish": [
+        20,
+        24,
+        28,
+        32
+      ],
+      "no_action_finish": [
+        23,
+        27,
+        31,
+        35
+      ],
+      "alternate_finish": [
+        21,
+        25,
+        29,
+        33
+      ],
+      "recovery_days": 2,
+      "residual_days": 1,
+      "ETC0": 24,
+      "ETC1": 19,
+      "incremental_cost": 2,
+      "EAC0": 119,
+      "EAC1": 116,
+      "cost_benefit": 3,
+      "timing_value": "24/365",
+      "net_value": "1119/365"
+    },
+    "duplicate_receipt": {
+      "principal": 40,
+      "annual_rate": 0.3,
+      "days": 2,
+      "one_unique_event": "24/365",
+      "two_independent_events": "48/365",
+      "conflict": null
+    },
+    "portfolio": {
+      "independent_arithmetic": {
+        "number_of_possible_combinations": 16,
+        "two_interventions_cost": 4,
+        "cost_benefit": 6,
+        "timing_value": "48/365",
+        "net_value": "2238/365"
+      },
+      "historical_expected_classification": {
+        "feasible": 6,
+        "blocked": 7,
+        "waitEvidence": 3,
+        "evidence": "three-cycles/portfolio-example.json (reported historical output, independent feasibility enumeration NOT_RUN)"
+      }
+    }
+  },
+  "tolerance": "absolute 1e-8 for ratio/day-count currency outputs; exact equality for integer states/counts; do not infer that every listed input is bound to executable fixture",
+  "engine_oracle_ref_candidates": [
+    "EO-01",
+    "EO-07",
+    "EO-08",
+    "EO-17",
+    "EO-20"
+  ],
+  "observed_runtime": null
+}
